@@ -1,4 +1,4 @@
-abstract class AppImages {
+abstract class AppAssets {
   ///add app images here
 
   static const String icGallery = 'assets/images/ic_gallery.png';
