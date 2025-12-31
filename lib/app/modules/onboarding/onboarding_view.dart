@@ -1,16 +1,17 @@
+import 'package:capturepro/app/common/util/extensions.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/custom_onboarding_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'onboarding_controller.dart';
-import 'onboarding_binding.dart';
 
 class OnboardingView extends GetView<OnboardingController> {
-  const OnboardingView({Key? key}) : super(key: key);
+  const OnboardingView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Onboarding')),
-      body: const Center(child: Text('Onboarding View')),
+    return CustomOnboardingScaffold(
+      child: Column(children: [AppAssets.imagesOnboard1.svg()]),
     );
   }
 }

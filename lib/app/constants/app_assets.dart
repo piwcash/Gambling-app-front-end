@@ -3,14 +3,19 @@
 abstract class AppAssets {
   /// add app assets here
 
+  static const String imagesAuthBg3x = 'assets/images/auth_bg3x.png';
+  static const String imagesBg = 'assets/images/bg.svg';
+  static const String imagesOnboard1 = 'assets/images/onboard1.svg';
+  static const String imagesOnboard2 = 'assets/images/onboard2.svg';
+  static const String imagesOnboard3 = 'assets/images/onboard3.svg';
+  static const String imagesOnboard4 = 'assets/images/onboard4.svg';
   static const String imagesIcGallery = 'assets/images/ic_gallery.png';
-  static const String logoLogo = 'assets/logo/logo.png';
+  static const String logoAppLogo2 = 'assets/logo/app_logo2.png';
   static const String iconsCalendarDays2 = 'assets/icons/calendar-days2.svg';
   static const String iconsSearch = 'assets/icons/search.svg';
   static const String iconsContact = 'assets/icons/contact.svg';
   static const String iconsUnselectedMore = 'assets/icons/unselected_more.svg';
-  static const String iconsBriefcaseBusiness =
-      'assets/icons/briefcase-business.svg';
+  static const String iconsBriefcaseBusiness = 'assets/icons/briefcase-business.svg';
   static const String iconsHouse = 'assets/icons/house.svg';
   static const String iconsMilestoneCheck = 'assets/icons/milestone_check.svg';
   static const String iconsChecked = 'assets/icons/checked.svg';
@@ -51,12 +56,10 @@ abstract class AppAssets {
   static const String iconsEmail = 'assets/icons/email.svg';
   static const String iconsCard = 'assets/icons/card.svg';
   static const String iconsInfo = 'assets/icons/info.svg';
-  static const String iconsBadgeDollarSign =
-      'assets/icons/badge-dollar-sign.svg';
+  static const String iconsBadgeDollarSign = 'assets/icons/badge-dollar-sign.svg';
   static const String iconsAdd = 'assets/icons/add.svg';
   static const String iconsCalender2 = 'assets/icons/calender2.svg';
-  static const String iconsFileQuestionMark =
-      'assets/icons/file-question-mark.svg';
+  static const String iconsFileQuestionMark = 'assets/icons/file-question-mark.svg';
   static const String iconsE = 'assets/icons/e.svg';
   static const String iconsMessage = 'assets/icons/message.svg';
   static const String iconsCrown = 'assets/icons/crown.svg';

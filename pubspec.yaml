@@ -26,6 +26,7 @@ dependencies:
   octo_image: ^2.0.0
   connectivity_plus: ^7.0.0
   internet_connection_checker_plus: ^2.9.1+2
+  flutter_svg: ^2.2.3
 
 dev_dependencies:
   flutter_test:
@@ -44,10 +45,35 @@ flutter_icons:
   android: "launcher_icon"
   remove_alpha_ios: true
   ios: true
-  image_path: "assets/logo/logo.png"
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
     - assets/logo/
+    - assets/icons/
+
+
+  fonts:
+    - family: RocGrotesk
+      fonts:
+        - asset: assets/fonts/fonnts.com-Roc_Grotesk_Light.otf
+          weight: 300
+        - asset: assets/fonts/fonnts.com-Roc_Grotesk_Regular.otf
+          weight: 400
+        - asset: assets/fonts/fonnts.com-Roc_Grotesk_Medium.otf
+          weight: 500
+        - asset: assets/fonts/fonnts.com-Roc_Grotesk_Bold.otf
+          weight: 700
+        - asset: assets/fonts/fonnts.com-Roc_Grotesk_Black.otf
+          weight: 900
+
+    - family: SFPro
+      fonts:
+        - asset: assets/fonts/SFPRODISPLAYREGULAR.OTF
+          weight: 400
+        - asset: assets/fonts/SFPRODISPLAYMEDIUM.OTF
+          weight: 500
+        - asset: assets/fonts/SFPRODISPLAYBOLD.OTF
+          weight: 700
+

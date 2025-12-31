@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../data/api_response.dart';
@@ -161,6 +162,42 @@ extension DebugLog on String {
       ' $this'
       '\n******************************* DebugLog *******************************\n',
       wrapWidth: 1024,
+    );
+  }
+}
+
+extension SvgAssetExtension on String {
+  Widget svg({
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    Color? color,
+  }) {
+    return SvgPicture.asset(
+      this,
+      width: width,
+      height: height,
+      fit: fit,
+      colorFilter: color != null
+          ? ColorFilter.mode(color, BlendMode.srcIn)
+          : null,
+    );
+  }
+}
+
+extension PngAssestExtension on String {
+  Widget png({
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.cover,
+    Color? color,
+  }) {
+    return Image.asset(
+      this,
+      width: width,
+      height: height,
+      fit: fit,
+      color: color,
     );
   }
 }

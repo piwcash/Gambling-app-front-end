@@ -5,7 +5,7 @@ abstract class AppStrings {
   static const noConnection = 'No connection. Please turn on your internet!';
   static const unauthorize = 'Unauthorize. Please login again!';
 
-  static const String appName = 'Getx Template';
+  static const String appName = 'Capture Pro';
   static const String fontFamily = 'Getx Template';
   static const String ok = 'Ok';
   static const String error = 'Error';
