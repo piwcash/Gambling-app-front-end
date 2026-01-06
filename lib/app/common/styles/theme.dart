@@ -5,13 +5,13 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_strings.dart';
 
 class AppTheme {
-  static const String _fontFamily = AppStrings.fontFamily;
+  static const String _fontFamily = AppStrings.fontFamilySFPro;
   // static const String _fontFamily = AppString.fontFamilyRubik;
 
   static const TextStyle _baseTextStyle = TextStyle(
     color: Colors.white,
     fontWeight: FontWeight.w300,
-    fontFamily: AppStrings.fontFamily,
+    fontFamily: AppStrings.fontFamilySFPro,
     // fontFamily: AppString.fontFamilyRubik
   );
 

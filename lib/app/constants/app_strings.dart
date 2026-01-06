@@ -1,3 +1,6 @@
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/onboard_model.dart';
+
 abstract class AppStrings {
   static const unknownError = 'Unknow error! Please try again after some time.';
   static const connectionTimeout =
@@ -6,7 +9,9 @@ abstract class AppStrings {
   static const unauthorize = 'Unauthorize. Please login again!';
 
   static const String appName = 'Capture Pro';
-  static const String fontFamily = 'Getx Template';
+  static const String fontFamilyRocGrotesk = 'RocGrotesk';
+  static const String fontFamilySFPro = 'SFPro';
+
   static const String ok = 'Ok';
   static const String error = 'Error';
   static const String noInternet = 'No internet. Please try again later.';
@@ -39,5 +44,65 @@ abstract class AppStrings {
   static const from = 'From';
   static const to = 'To';
   static const success = 'Success';
+  static const getStarted = 'Get Stated';
+  static const next = 'Next';
+  static const skip = 'Skip';
+  static const signin = 'Sign In';
+  static const rememberMe = 'Remember me';
+  // static const emailAddress = 'Email address';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+
   static const checkboxValidation = 'Dummy Checkbox Validation Message';
+
+  static final List<OnboardingModel> onboardingList = [
+    OnboardingModel(
+      title: 'Post Your Job Easily',
+      subtitle:
+          'Post any home repair or improvement\njob in minutes.\n\nDescribe what you need, set your budget,\nand let the right contractors find you.',
+      img: AppAssets.imagesOnboard1,
+    ),
+    OnboardingModel(
+      title: 'Chat & Finalize Details',
+      subtitle:
+          'Chat directly with contractors to discuss\nrequirements, compare offers, and finalize\nyour agreement—all within the app.',
+      img: AppAssets.imagesOnboard2,
+    ),
+    OnboardingModel(
+      title: 'Secure Payments',
+      subtitle:
+          'Make safe, quick payments for small jobs\nright through the platform.\nYour transactions are protected and\ntransparent.',
+      img: AppAssets.imagesOnboard3,
+    ),
+    OnboardingModel(
+      title: 'Trusted Professionals',
+      subtitle:
+          'All contractors are verified and reviewed,\nso you can hire with confidence and peace\nof mind.',
+      img: AppAssets.imagesOnboard4,
+    ),
+  ];
 }

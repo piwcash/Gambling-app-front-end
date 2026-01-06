@@ -1,6 +1,7 @@
 import 'package:capturepro/app/common/util/extensions.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class CustomOnboardingScaffold extends StatelessWidget {
@@ -23,7 +24,8 @@ class CustomOnboardingScaffold extends StatelessWidget {
           padding: EdgeInsets.only(top: context.height * .1),
           child: Column(
             children: [
-              AppAssets.logoAppLogo2.png(width: context.width * .35),
+              AppAssets.logoAppLogo2.png(width: context.width * .3),
+              40.verticalSpace,
               child,
             ],
           ),

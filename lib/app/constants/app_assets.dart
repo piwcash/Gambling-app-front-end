@@ -5,10 +5,10 @@ abstract class AppAssets {
 
   static const String imagesAuthBg3x = 'assets/images/auth_bg3x.png';
   static const String imagesBg = 'assets/images/bg.svg';
-  static const String imagesOnboard1 = 'assets/images/onboard1.svg';
-  static const String imagesOnboard2 = 'assets/images/onboard2.svg';
-  static const String imagesOnboard3 = 'assets/images/onboard3.svg';
-  static const String imagesOnboard4 = 'assets/images/onboard4.svg';
+  static const String imagesOnboard4 = 'assets/images/onboard4.png';
+  static const String imagesOnboard3 = 'assets/images/onboard3.png';
+  static const String imagesOnboard2 = 'assets/images/onboard2.png';
+  static const String imagesOnboard1 = 'assets/images/onboard1.png';
   static const String imagesIcGallery = 'assets/images/ic_gallery.png';
   static const String logoAppLogo2 = 'assets/logo/app_logo2.png';
   static const String iconsCalendarDays2 = 'assets/icons/calendar-days2.svg';
