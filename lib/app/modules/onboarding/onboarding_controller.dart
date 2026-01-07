@@ -10,6 +10,7 @@ class OnboardingController extends GetxController {
 
   void onPageChanged(int index) {
     currentIndex.value = index;
+    update();
   }
 
   void nextPage() {

@@ -1,4 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/choose_interface_dialog.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_onboarding_scaffold.dart';
 import 'package:capturepro/app/modules/widgets/onboard_title_subtitle_widget.dart';
@@ -43,6 +45,7 @@ class OnboardingView extends GetView<OnboardingController> {
               },
             ),
           ),
+          10.verticalSpace,
 
           /// DOTS
           Obx(
@@ -52,7 +55,7 @@ class OnboardingView extends GetView<OnboardingController> {
                 AppStrings.onboardingList.length,
                 (index) => Container(
                   margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: controller.currentIndex.value == index ? 20 : 8,
+                  width: controller.currentIndex.value == index ? 25 : 8,
                   height: 8,
                   decoration: BoxDecoration(
                     color: controller.currentIndex.value == index
@@ -65,46 +68,79 @@ class OnboardingView extends GetView<OnboardingController> {
             ),
           ),
 
-          24.verticalSpace,
+          34.verticalSpace,
 
-          /// BUTTONS
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Obx(() {
+              final isLastPage =
+                  controller.currentIndex.value ==
+                  AppStrings.onboardingList.length - 1;
 
-              children: [
-                CustomButton(
-                  title: AppStrings.skip,
-                  backGroundColor: AppColors.yellowFDC700,
-                ),
-
-                // TextButton(
-                //   onPressed: controller.skip,
-                //   child: const Text('Skip'),
-                // ),
-                Obx(
-                  () => CustomButton(
-                    title:
-                        controller.currentIndex.value ==
-                            AppStrings.onboardingList.length - 1
-                        ? AppStrings.getStarted
-                        : AppStrings.next,
+              if (isLastPage) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: CustomButton(
+                    backGroundColor: AppColors.yellowFDC700,
+                    width: context.width,
+                    borderRadius: 12,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    textFontWeight: FontWeight.w500,
+                    title: AppStrings.getStarted,
+                    onTap:
+                        (controller.currentIndex.value <
+                            AppStrings.onboardingList.length - 1)
+                        ? controller.nextPage
+                        : () {
+                            showDialog(
+                              context: context,
+                              barrierDismissible: true,
+                              builder: (_) => const ChooseInterfaceDialog(),
+                            );
+                          },
                   ),
+                );
+              }
+
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: CustomButton(
+                        title: AppStrings.skip,
+                        backGroundColor: AppColors.white,
+                        borderRadius: 12,
+                        borderWidth: 1,
+                        textFontWeight: FontWeight.w500,
+                        borderColor: AppColors.greyD1D5DC,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        // onTap: controller.skip,
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            builder: (_) => const ChooseInterfaceDialog(),
+                          );
+                        },
+                      ),
+                    ),
+                    15.horizontalSpace,
+                    Expanded(
+                      child: CustomButton(
+                        backGroundColor: AppColors.yellowFDC700,
+                        borderRadius: 12,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        textFontWeight: FontWeight.w500,
+                        title: AppStrings.next,
+                        onTap: controller.nextPage,
+                      ),
+                    ),
+                  ],
                 ),
-                // ElevatedButton(
-                //   onPressed: controller.nextPage,
-                //   child: Obx(
-                //     () => Text(
-                //       controller.currentIndex.value ==
-                //               AppStrings.onboardingList.length - 1
-                //           ? 'Get Started'
-                //           : 'Next',
-                //     ),
-                //   ),
-                // ),
-              ],
-            ),
+              );
+            }),
           ),
 
           24.verticalSpace,
@@ -113,20 +149,3 @@ class OnboardingView extends GetView<OnboardingController> {
     );
   }
 }
-
-// class OnboardingView extends GetView<OnboardingController> {
-//   const OnboardingView({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return CustomOnboardingScaffold(
-//       child: Column(
-//         children: [
-//           AppAssets.imagesOnboard1.png(),
-
-//           // List data will shown here
-//         ],
-//       ),
-//     );
-//   }
-// }

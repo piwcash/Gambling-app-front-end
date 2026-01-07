@@ -7,6 +7,8 @@ import 'package:get/get_utils/src/extensions/context_extensions.dart';
 
 class CustomButton extends StatefulWidget {
   final String? title;
+  final String? fontFamily;
+
   final double? borderRadius;
   final Widget? child;
   final double? textPadding;
@@ -43,6 +45,7 @@ class CustomButton extends StatefulWidget {
     this.bgGradientColor,
     this.titleStyle,
     this.textColor,
+    this.fontFamily,
     this.child,
     this.textFontWeight,
     this.borderColor,
@@ -76,11 +79,11 @@ class CustomButtonState extends State<CustomButton> {
       onTap: (widget.isLoading ?? false) ? null : widget.onTap,
       child: Container(
         width: widget.width ?? context.width,
-        height: widget.height ?? 56,
+        height: widget.height ?? 50,
         margin: widget.margin,
         decoration: BoxDecoration(
           color: widget.backGroundColor ?? AppColors.white,
-          borderRadius: BorderRadius.circular(widget.borderRadius ?? 56.0),
+          borderRadius: BorderRadius.circular(widget.borderRadius ?? 50.0),
           border: Border.all(
             color: widget.borderColor ?? AppColors.transparent,
             width: widget.borderWidth ?? 0,
@@ -106,7 +109,8 @@ class CustomButtonState extends State<CustomButton> {
                       text: (widget.title ?? "Button Text"),
                       textSize: widget.textSize ?? 18.spMin,
                       color: widget.textColor ?? AppColors.black,
-                      fontFamily: AppStrings.fontFamilySFPro,
+                      fontFamily:
+                          widget.fontFamily ?? AppStrings.fontFamilySFPro,
                       fontWeight: widget.textFontWeight ?? FontWeight.w700,
 
                       // style:
@@ -140,7 +144,8 @@ class CustomButtonState extends State<CustomButton> {
                       text: (widget.title ?? "Button Text"),
                       textSize: widget.textSize ?? 18.spMin,
                       color: widget.textColor ?? AppColors.black,
-                      fontFamily: AppStrings.fontFamilySFPro,
+                      fontFamily:
+                          widget.fontFamily ?? AppStrings.fontFamilySFPro,
                       fontWeight: widget.textFontWeight ?? FontWeight.w700,
                     ),
                   ),
@@ -156,7 +161,7 @@ class CustomButtonState extends State<CustomButton> {
                     text: (widget.title ?? "Button Text"),
                     textSize: widget.textSize ?? 18.spMin,
                     color: widget.textColor ?? AppColors.black,
-                    fontFamily: AppStrings.fontFamilySFPro,
+                    fontFamily: widget.fontFamily ?? AppStrings.fontFamilySFPro,
                     textAlign: TextAlign.center,
 
                     fontWeight: widget.textFontWeight ?? FontWeight.w700,

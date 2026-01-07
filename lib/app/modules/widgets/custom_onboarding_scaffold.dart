@@ -24,8 +24,8 @@ class CustomOnboardingScaffold extends StatelessWidget {
           padding: EdgeInsets.only(top: context.height * .1),
           child: Column(
             children: [
-              AppAssets.logoAppLogo2.png(width: context.width * .3),
-              40.verticalSpace,
+              AppAssets.logoAppLogo3.png(width: context.width * .3),
+              10.verticalSpace,
               child,
             ],
           ),

@@ -10,6 +10,7 @@ abstract class AppAssets {
   static const String imagesOnboard2 = 'assets/images/onboard2.png';
   static const String imagesOnboard1 = 'assets/images/onboard1.png';
   static const String imagesIcGallery = 'assets/images/ic_gallery.png';
+  static const String logoAppLogo3 = 'assets/logo/app_logo3.png';
   static const String logoAppLogo2 = 'assets/logo/app_logo2.png';
   static const String iconsCalendarDays2 = 'assets/icons/calendar-days2.svg';
   static const String iconsSearch = 'assets/icons/search.svg';

@@ -49,6 +49,20 @@ abstract class AppStrings {
   static const skip = 'Skip';
   static const signin = 'Sign In';
   static const rememberMe = 'Remember me';
+  static const chooseYourInterface = 'Choose Your Interface';
+  static const chooseYourInterfaceSubtitle =
+      'Select how you want to use Capture Pro';
+
+  static const findAProfessional = 'Find a Professional';
+  static const findAProfessionalDesc =
+      'Post jobs and hire skilled professionals for your projects';
+  static const continueAsCustomer = 'Continue as Customer';
+
+  static const offerYourServices = 'Offer Your Services';
+  static const offerYourServicesDesc =
+      'Find work opportunities and grow your professional business';
+  static const continueAsPro = 'Continue as Pro';
+
   // static const emailAddress = 'Email address';
   // static const next = 'Next';
   // static const next = 'Next';
@@ -95,7 +109,7 @@ abstract class AppStrings {
     OnboardingModel(
       title: 'Secure Payments',
       subtitle:
-          'Make safe, quick payments for small jobs\nright through the platform.\nYour transactions are protected and\ntransparent.',
+          'Make safe, quick payments for small jobs\nright through the platform.\n\nYour transactions are protected and\ntransparent.',
       img: AppAssets.imagesOnboard3,
     ),
     OnboardingModel(
