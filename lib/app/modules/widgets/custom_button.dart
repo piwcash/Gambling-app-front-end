@@ -82,8 +82,8 @@ class CustomButtonState extends State<CustomButton> {
         height: widget.height ?? 50,
         margin: widget.margin,
         decoration: BoxDecoration(
-          color: widget.backGroundColor ?? AppColors.white,
-          borderRadius: BorderRadius.circular(widget.borderRadius ?? 50.0),
+          color: widget.backGroundColor ?? AppColors.yellowFDC700,
+          borderRadius: BorderRadius.circular(widget.borderRadius ?? 12.0),
           border: Border.all(
             color: widget.borderColor ?? AppColors.transparent,
             width: widget.borderWidth ?? 0,

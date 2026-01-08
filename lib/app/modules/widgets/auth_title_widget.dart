@@ -1,3 +1,5 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 
 class AuthTitleWidget extends StatelessWidget {
@@ -14,18 +16,49 @@ class AuthTitleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+        titleRichText(),
+        5.verticalSpace,
+
+        AppText(
           textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 6),
-        Text(
-          subtitle,
-          style: const TextStyle(fontSize: 13, color: Colors.grey),
-          textAlign: TextAlign.center,
+          text: subtitle,
+          textSize: 16.spMin,
+          fontWeight: FontWeight.w400,
+          color: AppColors.blue4A5565,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          lineHeight: 1.5,
         ),
       ],
     );
   }
+}
+
+//title rich text
+Widget titleRichText() {
+  return RichText(
+    text: TextSpan(
+      children: [
+        TextSpan(
+          text: AppStrings.welcomeTo,
+
+          style: TextStyle(
+            fontSize: 28.spMin,
+            fontWeight: FontWeight.w500,
+            color: AppColors.blue030712,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+          ),
+        ),
+
+        TextSpan(
+          text: AppStrings.capturePro,
+          style: TextStyle(
+            fontSize: 28.spMin,
+            fontWeight: FontWeight.w500,
+            color: AppColors.yellowA65F00,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+          ),
+        ),
+      ],
+    ),
+  );
 }

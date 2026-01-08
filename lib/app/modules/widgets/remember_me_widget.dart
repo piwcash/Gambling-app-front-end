@@ -1,3 +1,5 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 
 class RememberMeWidget extends StatelessWidget {
@@ -16,14 +18,30 @@ class RememberMeWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Checkbox(value: value, onChanged: onChanged),
-        const Text("Remember me"),
+        Checkbox(
+          value: value,
+          onChanged: onChanged,
+          checkColor: AppColors.black,
+          fillColor: WidgetStateProperty.all(AppColors.yellowFDC700),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        ),
+        // const Text("Remember me"),
+        AppText(
+          text: AppStrings.rememberMe,
+          textSize: 16.spMin,
+          fontWeight: FontWeight.w500,
+          color: AppColors.black262626,
+        ),
         const Spacer(),
         GestureDetector(
           onTap: onForgot,
-          child: const Text(
-            "Forgot Password?",
-            style: TextStyle(color: Colors.orange, fontWeight: FontWeight.w500),
+          child: AppText(
+            text: AppStrings.forgotPswd,
+            textSize: 16.spMin,
+            fontWeight: FontWeight.w500,
+            color: AppColors.yellowA65F00,
+            underline: true,
+            underlineColor: AppColors.yellowA65F00,
           ),
         ),
       ],

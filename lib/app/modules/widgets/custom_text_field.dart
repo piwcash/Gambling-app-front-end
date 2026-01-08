@@ -12,13 +12,14 @@ class CustomTextFieldWidget extends StatelessWidget {
   final TextEditingController? controller;
   final ValueChanged<String?>? onChanged, onSaved;
   final int? maxLength, maxLines;
-  final int minLines;
+  final int? minLines;
   final bool? readOnly;
   final List<TextInputFormatter>? inputFormatters;
 
   final bool addHint, enabled;
   final bool? isDense;
   final bool? isObscure;
+  final String? Function(String?)? validator;
 
   final VoidCallback? onTapOnSuffixIcon;
 
@@ -43,6 +44,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.contentPadding,
     this.padding,
     this.hintText,
+    this.validator,
     this.controller,
     this.prefixIcon,
     this.suffixIcon,
@@ -86,6 +88,7 @@ class CustomTextFieldWidget extends StatelessWidget {
       child: Opacity(
         opacity: isDisable ? 0.3 : 1.0,
         child: TextFormField(
+          validator: validator,
           textAlign: textAlign ?? TextAlign.start,
           obscureText: isObscure ?? false,
           onTapOutside: (event) {

@@ -1,8 +1,17 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/constants/app_strings.dart';
+import 'package:capturepro/app/modules/login/login_controller.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/auth_title_widget.dart';
+import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:capturepro/app/modules/widgets/remember_me_widget.dart';
 import 'package:capturepro/app/modules/widgets/social_login_widget.dart';
+import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -18,41 +27,43 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
+    var controller = Get.put(LoginController());
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               children: [
-                const SizedBox(height: 40),
+                10.verticalSpace,
 
-                /// LOGO
-                // const AppLogoWidget(),
-                const SizedBox(height: 20),
+                AppAssets.logoHippo.png(height: context.width * .2),
+
+                10.verticalSpace,
 
                 /// TITLE
-                const AuthTitleWidget(
+                AuthTitleWidget(
                   title: "Welcome to Capture Pro",
-                  subtitle:
-                      "Hey, Enter your details to sign in to your account",
+                  subtitle: AppStrings.heyEnterYourDetails,
                 ),
 
-                const SizedBox(height: 30),
+                10.verticalSpace,
 
                 /// EMAIL
-                CustomTextFieldWidget(
-                  hintText: "Email address",
-                  controller: emailController,
+                CustomTitleTextfieldWidget(
+                  controller: controller.emailTextController,
+                  title: AppStrings.emailAddress,
+                  hintText: AppStrings.exampleCom,
                 ),
 
-                const SizedBox(height: 16),
+                5.verticalSpace,
 
                 /// PASSWORD
-                CustomTextFieldWidget(
-                  hintText: "Password",
-                  controller: passwordController,
-                  // isPassword: true,
+                CustomTitleTextfieldWidget(
+                  controller: controller.pswdTextController,
+                  title: AppStrings.password,
+                  hintText: AppStrings.enterPswd,
                 ),
 
                 const SizedBox(height: 10),
@@ -71,36 +82,39 @@ class _LoginViewState extends State<LoginView> {
                 const SizedBox(height: 20),
 
                 /// SIGN IN BUTTON
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () {
-                      // sign in logic
-                    },
-                    child: const Text(
-                      "Sign In",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                CustomButton(
+                  title: AppStrings.signin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  textSize: 18.spMin,
+                  textFontWeight: FontWeight.w500,
                 ),
 
+                // SizedBox(
+                //   width: double.infinity,
+                //   height: 48,
+                //   child: ElevatedButton(
+                //     style: ElevatedButton.styleFrom(
+                //       backgroundColor: Colors.amber,
+                //       shape: RoundedRectangleBorder(
+                //         borderRadius: BorderRadius.circular(12),
+                //       ),
+                //     ),
+                //     onPressed: () {
+                //       // sign in logic
+                //     },
+                //     child: const Text(
+                //       "Sign In",
+                //       style: TextStyle(
+                //         color: Colors.black,
+                //         fontWeight: FontWeight.w600,
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 const SizedBox(height: 20),
 
                 /// OR
-                const Text(
-                  "Or login with",
-                  style: TextStyle(color: Colors.grey),
-                ),
+                orLoginWithWidget(),
 
                 const SizedBox(height: 16),
 
@@ -112,14 +126,20 @@ class _LoginViewState extends State<LoginView> {
                 /// SIGN UP
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
-                    Text("Don't have an account? "),
-                    Text(
-                      "Create now",
-                      style: TextStyle(
-                        color: Colors.orange,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  children: [
+                    AppText(
+                      text: AppStrings.dontHaveAccount,
+                      textSize: 16.spMin,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blue1E2939,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    ),
+                    AppText(
+                      text: AppStrings.createNow,
+                      textSize: 16.spMin,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.yellowA65F00,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
                     ),
                   ],
                 ),
@@ -128,6 +148,26 @@ class _LoginViewState extends State<LoginView> {
           ),
         ),
       ),
+    );
+  }
+
+  //OR LOGIN WITH WIDGET
+  Widget orLoginWithWidget() {
+    return Row(
+      children: [
+        Expanded(child: Divider(thickness: 1, color: AppColors.greyE5E7EB)),
+        20.horizontalSpace,
+        AppText(
+          text: AppStrings.orLoginWith,
+          textSize: 14.spMin,
+          fontWeight: FontWeight.w500,
+          color: AppColors.grey6A7282,
+          fontFamily: AppStrings.fontFamilyUrbanist,
+        ),
+        20.horizontalSpace,
+
+        Expanded(child: Divider(thickness: 1, color: AppColors.greyE5E7EB)),
+      ],
     );
   }
 }

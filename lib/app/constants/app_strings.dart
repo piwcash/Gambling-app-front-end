@@ -11,6 +11,7 @@ abstract class AppStrings {
   static const String appName = 'Capture Pro';
   static const String fontFamilyRocGrotesk = 'RocGrotesk';
   static const String fontFamilySFPro = 'SFPro';
+  static const String fontFamilyUrbanist = 'Urbanist';
 
   static const String ok = 'Ok';
   static const String error = 'Error';
@@ -63,7 +64,32 @@ abstract class AppStrings {
       'Find work opportunities and grow your professional business';
   static const continueAsPro = 'Continue as Pro';
 
-  // static const emailAddress = 'Email address';
+  static const welcomeTo = 'Welcome to Capture';
+  static const capturePro = ' Pro';
+  static const heyEnterYourDetails =
+      'Hey, Enter your details to get sign in to\nyour account';
+  static const enterPswd = 'Enter password';
+  static const exampleCom = 'example@gmail.com';
+  static const forgotPswd = 'Forgot Password?';
+  static const orLoginWith = 'Or login with';
+  static const dontHaveAccount = "Don’t have an account?";
+  static const createNow = ' Create now';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
