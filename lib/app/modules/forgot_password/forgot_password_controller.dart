@@ -1,5 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class ForgotPasswordController extends GetxController {
-  // TODO: Implement ForgotPassword logic
+  TextEditingController emailTextEditingController = TextEditingController();
 }

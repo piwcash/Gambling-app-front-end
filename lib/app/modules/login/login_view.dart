@@ -1,29 +1,18 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/constants/app_strings.dart';
 import 'package:capturepro/app/modules/login/login_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/auth_title_widget.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
-import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:capturepro/app/modules/widgets/remember_me_widget.dart';
 import 'package:capturepro/app/modules/widgets/social_login_widget.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 
-class LoginView extends StatefulWidget {
+class LoginView extends StatelessWidget {
   const LoginView({super.key});
-
-  @override
-  State<LoginView> createState() => _LoginViewState();
-}
-
-class _LoginViewState extends State<LoginView> {
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  bool rememberMe = true;
 
   @override
   Widget build(BuildContext context) {
@@ -60,26 +49,38 @@ class _LoginViewState extends State<LoginView> {
                 5.verticalSpace,
 
                 /// PASSWORD
-                CustomTitleTextfieldWidget(
-                  controller: controller.pswdTextController,
-                  title: AppStrings.password,
-                  hintText: AppStrings.enterPswd,
+                Obx(
+                  () => CustomTitleTextfieldWidget(
+                    controller: controller.pswdTextController,
+                    title: AppStrings.password,
+                    isVisible: controller.isPswdVisible.value,
+                    suffixIcon: controller.isPswdVisible.value
+                        ? AppAssets.iconsEyeVisible.svg()
+                        : AppAssets.iconsEyeHide.svg(),
+                    hintText: AppStrings.enterPswd,
+                    onTapSuffixIcon: () {
+                      controller.updatePasswordVisibility();
+                    },
+                  ),
                 ),
 
-                const SizedBox(height: 10),
+                5.verticalSpace,
 
                 /// REMEMBER + FORGOT
-                RememberMeWidget(
-                  value: rememberMe,
-                  onChanged: (val) {
-                    setState(() => rememberMe = val ?? false);
-                  },
-                  onForgot: () {
-                    // navigate to forgot password
-                  },
+                Obx(
+                  () => RememberMeWidget(
+                    value: controller.rememberMe.value,
+                    onChanged: (val) {
+                      controller.updateRememberMe(val ?? false);
+                    },
+                    onForgot: () {
+                      Get.toNamed(Routes.FORGOT_PASSWORD);
+                      // navigate to forgot password
+                    },
+                  ),
                 ),
 
-                const SizedBox(height: 20),
+                15.verticalSpace,
 
                 /// SIGN IN BUTTON
                 CustomButton(
@@ -89,39 +90,17 @@ class _LoginViewState extends State<LoginView> {
                   textFontWeight: FontWeight.w500,
                 ),
 
-                // SizedBox(
-                //   width: double.infinity,
-                //   height: 48,
-                //   child: ElevatedButton(
-                //     style: ElevatedButton.styleFrom(
-                //       backgroundColor: Colors.amber,
-                //       shape: RoundedRectangleBorder(
-                //         borderRadius: BorderRadius.circular(12),
-                //       ),
-                //     ),
-                //     onPressed: () {
-                //       // sign in logic
-                //     },
-                //     child: const Text(
-                //       "Sign In",
-                //       style: TextStyle(
-                //         color: Colors.black,
-                //         fontWeight: FontWeight.w600,
-                //       ),
-                //     ),
-                //   ),
-                // ),
-                const SizedBox(height: 20),
+                35.verticalSpace,
 
                 /// OR
                 orLoginWithWidget(),
 
-                const SizedBox(height: 16),
+                15.verticalSpace,
 
                 /// SOCIAL
                 const SocialLoginWidget(),
 
-                const SizedBox(height: 30),
+                20.verticalSpace,
 
                 /// SIGN UP
                 Row(
@@ -134,12 +113,19 @@ class _LoginViewState extends State<LoginView> {
                       color: AppColors.blue1E2939,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                     ),
-                    AppText(
-                      text: AppStrings.createNow,
-                      textSize: 16.spMin,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.yellowA65F00,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    InkWell(
+                      onTap: () {
+                        Get.toNamed(Routes.SIGNUP);
+                      },
+                      child: AppText(
+                        text: AppStrings.createNow,
+                        textSize: 16.spMin,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.yellowA65F00,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        underline: true,
+                        underlineColor: AppColors.yellowA65F00,
+                      ),
                     ),
                   ],
                 ),

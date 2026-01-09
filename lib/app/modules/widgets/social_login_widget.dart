@@ -1,3 +1,6 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/common/util/extensions.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 
 class SocialLoginWidget extends StatelessWidget {
@@ -7,12 +10,13 @@ class SocialLoginWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: const [
-        CircleAvatar(child: Icon(Icons.facebook)),
-        SizedBox(width: 16),
-        CircleAvatar(child: Icon(Icons.g_mobiledata)),
-        SizedBox(width: 16),
-        CircleAvatar(child: Icon(Icons.apple)),
+      children: [
+        AppAssets.iconsFb.svg(),
+        20.horizontalSpace,
+        AppAssets.iconsGoogle.svg(),
+        20.horizontalSpace,
+
+        AppAssets.iconsApple.svg(),
       ],
     );
   }

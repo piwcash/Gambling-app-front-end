@@ -102,8 +102,9 @@ class CustomTextFieldWidget extends StatelessWidget {
           autovalidateMode: autovalidateMode,
           controller: controller,
           onChanged: onChanged,
-          minLines: minLines,
-          maxLines: maxLines,
+
+          minLines: isObscure ?? false ? 1 : minLines,
+          maxLines: isObscure ?? false ? 1 : maxLines,
           onSaved: onSaved,
           enabled: enabled,
           inputFormatters:

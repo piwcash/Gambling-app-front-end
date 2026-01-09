@@ -14,7 +14,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final String? Function(String?)? validator;
 
   final TextEditingController controller;
-  final String? suffix;
+  final Widget? suffixIcon;
   final bool? readOnly;
   final bool? isVisible;
 
@@ -25,7 +25,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     super.key,
     required this.controller,
     required this.title,
-    this.suffix,
+    this.suffixIcon,
     this.onTapSuffixIcon,
     this.hintText,
     this.maxLines,
@@ -60,6 +60,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
             controller: controller,
             maxLines: maxLines,
             isObscure: isVisible,
+            suffixIcon: suffixIcon,
 
             minLines: minLines,
             validator: validator,

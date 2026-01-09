@@ -74,22 +74,26 @@ abstract class AppStrings {
   static const orLoginWith = 'Or login with';
   static const dontHaveAccount = "Don’t have an account?";
   static const createNow = ' Create now';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
+  static const letGetStarted = "Let’s get started";
+  static const enterDetailsToRegister =
+      'Enter your details to register and start\nconnecting with vendors and attendees.';
+  static const singUp = 'Sign Up';
+  static const alreadyHaveAccount = 'Already have an account? ';
+  static const login = 'Login';
+  static const submit = 'Submit';
+  static const forgotPswd2 = 'Forgot password?';
+  static const enterRegisterEmail =
+      'Enter your registered email address to\nrecover your password.';
+  static const otpVerification = 'OTP Verifications ';
+  static const enterTheCodeSent =
+      'Enter the code sent to your registered email\nto reset your password.';
+  static const didntReceiveOtp = "Didn’t receive OTP? ";
+  static const resendOtp = 'Resend OTP';
+  static const verify = 'Verify';
+  static const createNewPswd = 'Create new password';
+  static const yourNewPswdMustBe =
+      'Your new password must be unique from\nthose previously used';
+  static const requestBooking = 'Request Booking';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';

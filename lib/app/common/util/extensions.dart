@@ -166,6 +166,14 @@ extension DebugLog on String {
   }
 }
 
+extension SentenceCase on String {
+  String sentenceCase() {
+    if (trim().isEmpty) return this;
+
+    return this[0].toUpperCase() + substring(1).toLowerCase();
+  }
+}
+
 extension SvgAssetExtension on String {
   Widget svg({
     double? width,

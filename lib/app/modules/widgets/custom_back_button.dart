@@ -1,3 +1,4 @@
+import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:get/get.dart';
@@ -16,14 +17,16 @@ class CustomBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onBackTap ?? () => Get.back(),
-      icon:
-          leading ??
-          Icon(
-            Icons.arrow_back,
-            color: backButtonColor ?? Get.theme.primaryIconTheme.color,
-          ).paddingOnly(left: 10.w),
+    return InkWell(
+      onTap:
+          onBackTap ??
+          () {
+            Get.back();
+          },
+      child: Padding(
+        padding: EdgeInsets.only(left: 8.w),
+        child: AppAssets.iconsArrowLeft.svg(),
+      ),
     );
   }
 }

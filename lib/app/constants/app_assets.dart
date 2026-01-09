@@ -25,6 +25,7 @@ abstract class AppAssets {
   static const String iconsMilestoneInfo = 'assets/icons/milestone_info.svg';
   static const String iconsUser = 'assets/icons/user.svg';
   static const String iconsFileUser2 = 'assets/icons/file-user2.svg';
+  static const String iconsGmail = 'assets/icons/gmail.svg';
   static const String iconsDollar = 'assets/icons/dollar.svg';
   static const String iconsHippo = 'assets/icons/hippo.svg';
   static const String iconsOtp = 'assets/icons/otp.svg';
@@ -63,12 +64,15 @@ abstract class AppAssets {
   static const String iconsCalender2 = 'assets/icons/calender2.svg';
   static const String iconsFileQuestionMark = 'assets/icons/file-question-mark.svg';
   static const String iconsE = 'assets/icons/e.svg';
+  static const String iconsVisibleEye = 'assets/icons/visible_eye.svg';
   static const String iconsMessage = 'assets/icons/message.svg';
   static const String iconsCrown = 'assets/icons/crown.svg';
   static const String iconsArrowDown = 'assets/icons/arrow_down.svg';
   static const String iconsUploadPic = 'assets/icons/upload_pic.svg';
   static const String iconsPhoneCall = 'assets/icons/phone-call.svg';
+  static const String iconsFacebook = 'assets/icons/facebook.svg';
   static const String iconsGoogle = 'assets/icons/google.svg';
+  static const String iconsEyeHide = 'assets/icons/eye_hide.svg';
   static const String iconsAttachment = 'assets/icons/attachment.svg';
   static const String iconsMapPinHouse = 'assets/icons/map-pin-house.svg';
   static const String iconsDollarSign = 'assets/icons/dollar-sign.svg';

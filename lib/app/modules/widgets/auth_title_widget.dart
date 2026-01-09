@@ -62,3 +62,41 @@ Widget titleRichText() {
     ),
   );
 }
+
+class AuthTitleWidget2 extends StatelessWidget {
+  final String title;
+  final String subtitle;
+
+  const AuthTitleWidget2({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        AppText(
+          textAlign: TextAlign.center,
+          text: title,
+          textSize: 28.spMin,
+          fontWeight: FontWeight.w500,
+          color: AppColors.blue030712,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+        ),
+        5.verticalSpace,
+
+        AppText(
+          textAlign: TextAlign.center,
+          text: subtitle,
+          textSize: 16.spMin,
+          fontWeight: FontWeight.w400,
+          color: AppColors.blue4A5565,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          lineHeight: 1.5,
+        ),
+      ],
+    );
+  }
+}
