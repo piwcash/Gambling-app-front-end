@@ -2,6 +2,7 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/auth_title_widget.dart';
+import 'package:capturepro/app/modules/widgets/back_button_scaffold.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/term_section_widget.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
@@ -24,9 +25,9 @@ class _SignupViewState extends State<SignupView> {
   @override
   Widget build(BuildContext context) {
     var controller = Get.put(SignupController());
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: SafeArea(
+    return BackButtonScaffold(
+      // backgroundColor: AppColors.white,
+      child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
@@ -53,8 +54,6 @@ class _SignupViewState extends State<SignupView> {
                   hintText: AppStrings.exampleCom,
                 ),
 
-                5.verticalSpace,
-
                 /// PASSWORD
                 /// PASSWORD
                 Obx(
@@ -71,8 +70,6 @@ class _SignupViewState extends State<SignupView> {
                     },
                   ),
                 ),
-
-                5.verticalSpace,
 
                 ///CONFIRM PASSWORD
                 Obx(

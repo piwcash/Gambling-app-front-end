@@ -1,6 +1,8 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/modules/login/login_controller.dart';
+import 'package:capturepro/app/modules/common_modules/login/login_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/auth_title_widget.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
@@ -115,7 +117,9 @@ class LoginView extends StatelessWidget {
                     ),
                     InkWell(
                       onTap: () {
-                        Get.toNamed(Routes.SIGNUP);
+                        Storage.getValue(Constants.role) == Roles.pro.name
+                            ? Get.toNamed(Routes.PRO_SIGNUP)
+                            : Get.toNamed(Routes.SIGNUP);
                       },
                       child: AppText(
                         text: AppStrings.createNow,

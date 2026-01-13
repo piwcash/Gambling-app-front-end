@@ -2,22 +2,34 @@ import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
     hide HomeBinding;
 import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
 import 'package:get/get.dart';
+import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_view.dart';
+import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_create_payment/pro_create_payment_view.dart';
+import 'package:capturepro/app/modules/pro/pro_create_payment/pro_create_payment_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_view.dart';
+import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_create_business_details/pro_create_business_details_view.dart';
+import 'package:capturepro/app/modules/pro/pro_create_business_details/pro_create_business_details_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_complete_profile/pro_complete_profile_view.dart';
+import 'package:capturepro/app/modules/pro/pro_complete_profile/pro_complete_profile_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_view.dart';
+import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
 import 'package:capturepro/app/modules/home/home_view.dart';
 import 'package:capturepro/app/modules/home/home_binding.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_binding.dart';
-import 'package:capturepro/app/modules/reset_password/reset_password_view.dart';
-import 'package:capturepro/app/modules/reset_password/reset_password_binding.dart';
-import 'package:capturepro/app/modules/forgot_password/forgot_password_view.dart';
-import 'package:capturepro/app/modules/forgot_password/forgot_password_binding.dart';
+import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_view.dart';
+import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_binding.dart';
+import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_view.dart';
+import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_binding.dart';
 import 'package:capturepro/app/modules/signup/signup_view.dart';
 import 'package:capturepro/app/modules/signup/signup_binding.dart';
-import 'package:capturepro/app/modules/login/login_view.dart';
-import 'package:capturepro/app/modules/login/login_binding.dart';
-import 'package:capturepro/app/modules/onboarding/onboarding_view.dart';
-import 'package:capturepro/app/modules/onboarding/onboarding_binding.dart';
+import 'package:capturepro/app/modules/common_modules/login/login_view.dart';
+import 'package:capturepro/app/modules/common_modules/login/login_binding.dart';
+import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view.dart';
+import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
 import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/splash/splash_binding.dart';
 part 'app_routes.dart';
@@ -28,6 +40,36 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_REVIEW_AND_SUBMIT,
+      page: () => const ProReviewAndSubmitView(),
+      binding: ProReviewAndSubmitBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_CREATE_PAYMENT,
+      page: () => const ProCreatePaymentView(),
+      binding: ProCreatePaymentBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_LICENSE_AND_INSURANCE,
+      page: () => const ProLicenseAndInsuranceView(),
+      binding: ProLicenseAndInsuranceBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_CREATE_BUSINESS_DETAILS,
+      page: () => const ProCreateBusinessDetailsView(),
+      binding: ProCreateBusinessDetailsBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_COMPLETE_PROFILE,
+      page: () => const ProCompleteProfileView(),
+      binding: ProCompleteProfileBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_SIGNUP,
+      page: () => const ProSignupView(),
+      binding: ProSignupBinding(),
+    ),
     GetPage(
       name: Routes.VIEW_BIDS,
       page: () => const ViewBidsView(),

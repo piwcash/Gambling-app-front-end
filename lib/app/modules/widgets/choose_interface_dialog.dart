@@ -1,12 +1,11 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/constants/app_colors.dart';
-import 'package:capturepro/app/constants/app_strings.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/interface_option_card_widget.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ChooseInterfaceDialog extends StatelessWidget {
   const ChooseInterfaceDialog({super.key});
@@ -64,6 +63,8 @@ class ChooseInterfaceDialog extends StatelessWidget {
               buttonColor: AppColors.purple155DFC,
               buttonTextColor: Colors.white,
               onTap: () {
+                Storage.saveValue(Constants.role, Roles.customer.name);
+
                 Navigator.pop(context);
                 Get.offAllNamed(Routes.LOGIN);
 
@@ -80,8 +81,9 @@ class ChooseInterfaceDialog extends StatelessWidget {
               buttonText: AppStrings.continueAsPro,
               buttonColor: AppColors.yellowFECA38,
               buttonTextColor: AppColors.black,
-
               onTap: () {
+                Storage.saveValue(Constants.role, Roles.pro.name);
+
                 Navigator.pop(context);
                 Get.offAllNamed(Routes.LOGIN);
                 // Navigate as pro

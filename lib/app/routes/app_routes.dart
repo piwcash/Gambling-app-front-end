@@ -1,6 +1,12 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const PRO_REVIEW_AND_SUBMIT = _Paths.PRO_REVIEW_AND_SUBMIT;
+  static const PRO_CREATE_PAYMENT = _Paths.PRO_CREATE_PAYMENT;
+  static const PRO_LICENSE_AND_INSURANCE = _Paths.PRO_LICENSE_AND_INSURANCE;
+  static const PRO_CREATE_BUSINESS_DETAILS = _Paths.PRO_CREATE_BUSINESS_DETAILS;
+  static const PRO_COMPLETE_PROFILE = _Paths.PRO_COMPLETE_PROFILE;
+  static const PRO_SIGNUP = _Paths.PRO_SIGNUP;
   static const VIEW_BIDS = _Paths.VIEW_BIDS;
   static const OTP_VERIFICATION = _Paths.OTP_VERIFICATION;
   static const RESET_PASSWORD = _Paths.RESET_PASSWORD;
@@ -13,6 +19,12 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const PRO_REVIEW_AND_SUBMIT = '/pro_review_and_submit';
+  static const PRO_CREATE_PAYMENT = '/pro_create_payment';
+  static const PRO_LICENSE_AND_INSURANCE = '/pro_license_and_insurance';
+  static const PRO_CREATE_BUSINESS_DETAILS = '/pro_create_business_details';
+  static const PRO_COMPLETE_PROFILE = '/pro_complete_profile';
+  static const PRO_SIGNUP = '/pro_signup';
   static const VIEW_BIDS = '/view_bids';
   static const OTP_VERIFICATION = '/otp_verification';
   static const RESET_PASSWORD = '/reset_password';

@@ -94,15 +94,67 @@ abstract class AppStrings {
   static const yourNewPswdMustBe =
       'Your new password must be unique from\nthose previously used';
   static const requestBooking = 'Request Booking';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
+  static const completeYourProfile = 'Complete your Profile';
+  static const letsStartWithYourBasicInfo =
+      'Let\'s start with your basic information';
+  static const fullName = 'Full name';
+  static const enterFullName = 'Enter full name';
+  static const phoneNumber = 'Phone number ';
+  static const enterPhoneNumber = 'Enter phone number ';
+  static const experience = 'Experience';
+  static const enterExperience = 'Enter your experience';
+  static const aboutDescription = 'About / Description';
+  static const tellUsAboutYourself = 'Tell us about yourself and your work...';
+  static const nextStep = 'Next Step';
+  static const accountInfo = 'Account Info';
+  static const businessDetails = 'Business Details';
+  static const businessInformation = 'Business Information';
+  static const tellUsAboutYourBusiness = 'Tell us about your business';
+  static const businessName = 'Business name';
+  static const enterv = 'Enter business name';
+  static const role = 'Role';
+  static const enterRole = 'Select role';
+  static const category = 'Category';
+  static const enterCategory = 'Select category';
+
+  static const hourlyDailyRate = 'Hourly/ daily rate';
+  static const selectCategory = 'Select category';
+  static const subCategory = 'Sub category';
+  static const enterSubCategory = 'Select sub category';
+  static const serviceArea = 'Service Area';
+  static const selectSubCategory = 'Select sub category';
+  static const bsunessDescription = 'Business Description';
+  static const describeYourServices =
+      'Describe your services, specializations, and\nwhat makes your business unique...';
+  static const licenseAndInsuranceVerification =
+      'License & Insurance Verification';
+  static const licenseAndInsurance = 'License & Insurance';
+
+  static const thisInfoBuild = 'This information builds trust with customers';
+  static const professionalLicense = 'Professional License';
+  static const clickToUploadLicense = 'Click to upload license document';
+  static const licenseFileTypes = 'PDF, JPG, or PNG (Max 10MB)';
+  static const licenseNumber = 'License Number ';
+  static const issuingState = 'Issuing State ';
+  static const expirationDate = 'Expiration Date ';
+  static const mmddyyyy = 'mm/dd/yyyy';
+  static const liabilityInsurance = 'Liability Insurance';
+  static const insuranceCertificate = 'Insurance Certificate ';
+  static const clickToUploadInsuranceCertificate =
+      'Click to upload insurance certificate';
+  static const insuranceProvider = 'Insurance Provider ';
+  static const policyNumber = 'Policy Number';
+  static const coverageAmount = 'Coverage Amount';
+  static const expirationDate2 = 'Expiration Date';
+  static const suretyBond = 'Surety Bond';
+  static const clickToUploadBondCertificate =
+      'Click to upload bond certificate';
+  static const bondProvider = 'Bond Provider';
+  static const bondAmount = 'Bond Amount';
+  static const required = 'Required';
+  static const recommended = 'Recommended';
+  static const licenseDocument = 'License Document ';
+  // static const mmddyyyy = 'mm/dd/yyyy';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
