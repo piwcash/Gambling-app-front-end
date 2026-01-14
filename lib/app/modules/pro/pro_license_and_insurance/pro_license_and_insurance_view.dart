@@ -22,7 +22,7 @@ class ProLicenseAndInsuranceView
       backgroundColor: AppColors.white,
       appBar: ProfileStepAppBar(
         heading: AppStrings.licenseAndInsurance,
-        currentStep: 4,
+        currentStep: 3,
         subtitle: AppStrings.thisInfoBuild,
         title: AppStrings.licenseAndInsuranceVerification,
         totalSteps: 5,
@@ -170,7 +170,44 @@ class ProLicenseAndInsuranceView
               8.verticalSpace,
 
               Divider(thickness: 2, color: AppColors.green00C951),
+              5.verticalSpace,
+
+              SectionTitleWithBadge(
+                icon: AppAssets.iconsSurety.svg(),
+                title: AppStrings.suretyBond,
+                badgeText: AppStrings.optional,
+                badgeColor: AppColors.green00C951,
+              ),
               8.verticalSpace,
+
+              AppText(
+                text: AppStrings.bondCertificate,
+                textSize: 16.spMin,
+                fontWeight: FontWeight.w500,
+                color: AppColors.blue101828,
+              ),
+              8.verticalSpace,
+
+              UploadDocumentCard(
+                title: AppStrings.clickToUploadBondCertificate,
+                subtitle: AppStrings.licenseFileTypes,
+                onTap: () {
+                  // open file picker
+                },
+              ),
+              8.verticalSpace,
+
+              CustomTitleTextfieldWidget(
+                controller: controller.bondProviderController,
+                title: AppStrings.bondProvider,
+                hintText: AppStrings.bondProvider,
+              ),
+
+              CustomTitleTextfieldWidget(
+                controller: controller.bondAmountController,
+                title: AppStrings.bondAmount,
+                hintText: AppStrings.bondAmount,
+              ),
 
               // CustomTitleTextfieldWidget(
               //   controller: controller.fullNameTextController,
@@ -206,6 +243,7 @@ class ProLicenseAndInsuranceView
                   Get.toNamed(Routes.PRO_CREATE_PAYMENT);
                 },
               ),
+              SizedBox(height: context.height * .05),
             ],
           ),
         ),

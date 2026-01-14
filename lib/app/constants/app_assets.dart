@@ -107,6 +107,7 @@ abstract class AppAssets {
   static const String iconsSelectedBid = 'assets/icons/selected_bid.svg';
   static const String iconsBuilding = 'assets/icons/building.svg';
   static const String iconsUser2 = 'assets/icons/user2.svg';
+  static const String iconsCard3 = 'assets/icons/card3.svg';
   static const String iconsCalendarDays = 'assets/icons/calendar-days.svg';
   static const String iconsSelectedMore = 'assets/icons/selected_more.svg';
 }

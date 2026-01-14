@@ -35,10 +35,10 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: Colors.white,
         child: Column(
           children: [
-            30.verticalSpace,
+            40.verticalSpace,
             // Top AppBar Row
             SizedBox(
-              height: 56,
+              // height: 56,
               child: Row(
                 children: [
                   CustomBackButton(),
@@ -65,7 +65,7 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
-
+            10.verticalSpace,
             // Progress Bar
             LinearProgressIndicator(
               value: currentStep / totalSteps,

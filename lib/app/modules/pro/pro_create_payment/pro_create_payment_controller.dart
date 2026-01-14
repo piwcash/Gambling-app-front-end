@@ -1,5 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProCreatePaymentController extends GetxController {
-  // TODO: Implement ProCreatePayment logic
+  TextEditingController bankNameController = TextEditingController();
+  TextEditingController accountHolderController = TextEditingController();
+  TextEditingController accountNumberController = TextEditingController();
+  TextEditingController routingNumberController = TextEditingController();
+  TextEditingController fanacaController = TextEditingController();
 }

@@ -65,7 +65,7 @@ class AppText extends StatelessWidget {
       fontSize: textSize,
       fontStyle: fontStyle ?? FontStyle.normal,
       height: lineHeight ?? 1.0,
-      fontFamily: fontFamily ?? AppStrings.fontFamilySFPro,
+      fontFamily: fontFamily ?? AppStrings.fontFamilyRocGrotesk,
       decorationColor: underlineColor ?? AppColors.black,
       decorationThickness: 1,
       decoration: strikeThrough == true

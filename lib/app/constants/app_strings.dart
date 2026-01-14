@@ -154,17 +154,35 @@ abstract class AppStrings {
   static const required = 'Required';
   static const recommended = 'Recommended';
   static const licenseDocument = 'License Document ';
-  // static const mmddyyyy = 'mm/dd/yyyy';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
+  static const optional = 'Optional';
+  static const bondCertificate = 'Bond Certificate';
+  static const bankName = 'Bank Name';
+  static const accountHolderName = 'Account Holder Name';
+  static const accountNumber = 'Account Number';
+  static const routingNumber = 'Routing Number';
+  static const fanaca = 'fanaca';
+  static const secureBankConnection = 'Secure Bank Connection via Stripe';
+  static const yourBankingInfo =
+      'Your banking information is encrypted and securely\nstored by Stripe. Capture Pro never stores your full\naccount details.';
+  static const paymentSetup = 'Payment Setup';
+  static const paymentInformation = 'Payment Information';
+  static const addYourBank =
+      'Add your bank account to receive payments\nfrom completed jobs';
+  static const finalStep = 'Final Step';
+  static const reviewAndSubmit = 'Review & Submit';
+  static const pleaseReviewYourInfo =
+      'Please review your information and agree to\nour terms';
+  static const edit = 'Edit';
+  static const iAgreeToTerms =
+      'I agree to the Terms of Service and\nPrivacy Policy';
+  static const consentToBackground = 'I consent to a background check';
+  static const byClickThisBox =
+      'By checking this box, you agree to our platform\nterms, contractor agreement, and payment\nprocessing terms.';
+  static const consentDescription =
+      'Capture Pro conducts background checks on\nall professionals to ensure customer safety.\nThis helps build trust and credibility.\nbackground checks';
+  static const whatNext = 'What happens next?';
+  static const nextStepInfo =
+      " Our verification team will review\nyour application and documents within 48 hours.\nOnce approved, you'll receive login credentials and\ncan start bidding on jobs immediately!";
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
