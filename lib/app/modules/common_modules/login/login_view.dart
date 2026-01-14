@@ -90,6 +90,12 @@ class LoginView extends StatelessWidget {
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   textSize: 18.spMin,
                   textFontWeight: FontWeight.w500,
+                  onTap: () {
+                    //  Storage.getValue(Constants.role) == Roles.pro.name
+                    //     ? Get.toNamed(Routes.PRO_SIGNUP)
+                    //     :
+                    Get.toNamed(Routes.CUSTOMER_BOTTOM_NAVBAR);
+                  },
                 ),
 
                 35.verticalSpace,
@@ -117,6 +123,9 @@ class LoginView extends StatelessWidget {
                     ),
                     InkWell(
                       onTap: () {
+                        var role = Storage.getValue(Constants.role);
+
+                        printLog("role: $role");
                         Storage.getValue(Constants.role) == Roles.pro.name
                             ? Get.toNamed(Routes.PRO_SIGNUP)
                             : Get.toNamed(Routes.SIGNUP);

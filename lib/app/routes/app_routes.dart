@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const CUSTOMER_BOTTOM_NAVBAR = _Paths.CUSTOMER_BOTTOM_NAVBAR;
   static const PRO_REVIEW_AND_SUBMIT = _Paths.PRO_REVIEW_AND_SUBMIT;
   static const PRO_CREATE_PAYMENT = _Paths.PRO_CREATE_PAYMENT;
   static const PRO_LICENSE_AND_INSURANCE = _Paths.PRO_LICENSE_AND_INSURANCE;
@@ -19,6 +20,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const CUSTOMER_BOTTOM_NAVBAR = '/customer_bottom_navbar';
   static const PRO_REVIEW_AND_SUBMIT = '/pro_review_and_submit';
   static const PRO_CREATE_PAYMENT = '/pro_create_payment';
   static const PRO_LICENSE_AND_INSURANCE = '/pro_license_and_insurance';
