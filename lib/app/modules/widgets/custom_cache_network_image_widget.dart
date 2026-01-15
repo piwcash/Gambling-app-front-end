@@ -176,10 +176,10 @@ class CustomCacheNetworkImage extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: img,
       fit: fit,
-      progressIndicatorBuilder: (_, __, progress) =>
+      progressIndicatorBuilder: (_, _, progress) =>
           progressIndicator ??
           Center(child: CircularProgressIndicator(value: progress.progress)),
-      errorWidget: (_, __, ___) => errorWidget ?? const Icon(Icons.error),
+      errorWidget: (_, _, _) => errorWidget ?? const Icon(Icons.error),
       imageBuilder: (_, imageProvider) {
         return _wrapShape(
           child: DecoratedBox(
