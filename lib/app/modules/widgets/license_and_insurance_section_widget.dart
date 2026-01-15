@@ -73,7 +73,7 @@ class LicenseAndInsuranceSectionWidget extends StatelessWidget {
             ),
             5.verticalSpace,
             CustomCacheNetworkImage(
-              imageRadius: 8,
+              // imageRadius: 8,
               img: img,
               width: Get.width * .5,
               height: Get.width * .3,

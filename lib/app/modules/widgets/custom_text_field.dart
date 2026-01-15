@@ -25,6 +25,7 @@ class CustomTextFieldWidget extends StatelessWidget {
 
   final Function()? onTap;
   final InputBorder? border;
+  final BorderRadius borderRadius;
   final InputBorder? enableBorder;
   final InputBorder? focusBorder;
   final AutovalidateMode autovalidateMode;
@@ -74,6 +75,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.onTapOnSuffixIcon,
     this.isObscure,
     this.textAlign,
+    this.borderRadius = const BorderRadius.all(Radius.circular(10.0)),
   });
 
   @override
@@ -128,26 +130,27 @@ class CustomTextFieldWidget extends StatelessWidget {
             isDense: isDense,
             border:
                 border ??
-                const OutlineInputBorder(
+                OutlineInputBorder(
                   gapPadding: 0,
                   borderSide: BorderSide(color: AppColors.greyE5E7EB),
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                  borderRadius: borderRadius,
                 ),
             enabledBorder:
                 enableBorder ??
-                const OutlineInputBorder(
+                OutlineInputBorder(
                   borderSide: BorderSide(color: AppColors.greyE5E7EB),
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                  borderRadius: borderRadius,
                 ),
             focusedBorder:
                 focusBorder ??
-                const OutlineInputBorder(
+                OutlineInputBorder(
                   borderSide: BorderSide(color: AppColors.greyE5E7EB),
-                  borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                  borderRadius: borderRadius,
                 ),
             // alignLabelWithHint: maxLines == null,
             labelText: addHint
                 ? null
+                // ignore: dead_code
                 : ((controller?.text != null || !false) ? labelText : null),
             hintText: hintText,
             hintStyle:
@@ -155,8 +158,8 @@ class CustomTextFieldWidget extends StatelessWidget {
                 TextStyle(
                   color: AppColors.grey6A7282,
                   fontSize: 16.spMin,
-
                   fontWeight: FontWeight.w400,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
                 ),
             prefixIconConstraints: const BoxConstraints(
               maxHeight: 60,

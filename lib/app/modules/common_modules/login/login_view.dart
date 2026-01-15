@@ -92,10 +92,9 @@ class LoginView extends StatelessWidget {
                   textSize: 18.spMin,
                   textFontWeight: FontWeight.w500,
                   onTap: () {
-                    //  Storage.getValue(Constants.role) == Roles.pro.name
-                    //     ? Get.toNamed(Routes.PRO_SIGNUP)
-                    //     :
-                    Get.toNamed(Routes.CUSTOMER_BOTTOM_NAVBAR);
+                    Storage.getValue(Constants.role) == Roles.pro.name
+                        ? Get.toNamed(Routes.PRO_BOTTOM_NAVBAR)
+                        : Get.toNamed(Routes.CUSTOMER_BOTTOM_NAVBAR);
                   },
                 ),
 

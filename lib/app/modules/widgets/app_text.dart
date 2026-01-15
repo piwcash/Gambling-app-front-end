@@ -52,7 +52,7 @@ class AppText extends StatelessWidget {
       maxLines: maxlines,
       overflow: maxlines != null ? TextOverflow.ellipsis : null,
       textAlign: textAlign,
-      style: getStyle(color ?? AppColors.white, textSize ?? 16.sp),
+      style: getStyle(color ?? AppColors.black0A0A0A, textSize ?? 16.sp),
     );
   }
 

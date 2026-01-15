@@ -1,26 +1,37 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_view.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_view.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'customer_bottom_navbar_controller.dart';
 
-class CustomerBottomNavbarView extends GetView<CustomerBottomNavbarController> {
+class CustomerBottomNavbarView extends StatelessWidget {
   const CustomerBottomNavbarView({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(CustomerBottomNavbarController());
 
+    // Customer dashboard tab views
     final pages = [
-      const Center(child: Text('Home')),
-      const Center(child: Text('Bids')),
-      const Center(child: Text('Inbox')),
-      const Center(child: Text('More')),
+      const CustomerHomeView(),
+      const CustomerBidsView(),
+      const CustomerNewJobView(),
+      const CustomerInboxView(),
+      const CustomerMoreView(),
     ];
 
     return Obx(
       () => Scaffold(
         body: pages[controller.currentIndex.value],
 
-        bottomNavigationBar: CustomBottomNavBar(
+        bottomNavigationBar: _CustomBottomNavBar(
           currentIndex: controller.currentIndex.value,
           onTap: controller.changeTab,
           onAddTap: controller.onAddTap,
@@ -30,13 +41,12 @@ class CustomerBottomNavbarView extends GetView<CustomerBottomNavbarController> {
   }
 }
 
-class CustomBottomNavBar extends StatelessWidget {
+class _CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
   final VoidCallback onAddTap;
 
-  const CustomBottomNavBar({
-    super.key,
+  const _CustomBottomNavBar({
     required this.currentIndex,
     required this.onTap,
     required this.onAddTap,
@@ -44,87 +54,117 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 72,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x14000000),
-            blurRadius: 10,
-            offset: Offset(0, -4),
-          ),
-        ],
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _navItem(icon: Icons.home_outlined, label: 'Home', index: 0),
-              _navItem(icon: Icons.gavel_outlined, label: 'Bids', index: 1),
-
-              const SizedBox(width: 48), // space for center button
-
-              _navItem(
-                icon: Icons.chat_bubble_outline,
-                label: 'Inbox',
-                index: 2,
-              ),
-              _navItem(icon: Icons.menu, label: 'More', index: 3),
-            ],
-          ),
-
-          /// Center Add Button
-          Positioned(
-            top: -24,
-            child: GestureDetector(
-              onTap: onAddTap,
-              child: Container(
-                height: 56,
-                width: 56,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFFF5D547),
-                ),
-                child: const Icon(Icons.add, size: 28, color: Colors.black),
-              ),
+    return SafeArea(
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8.h),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          boxShadow: [
+            BoxShadow(
+              blurRadius: 8,
+              color: AppColors.black.withValues(alpha: 0.08),
+              offset: Offset(0, -1),
             ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildTabItem(
+              icon: AppAssets.iconsUnselectedHome,
+              label: AppStrings.home.tr,
+              index: 0,
+              isActive: currentIndex == 0,
+              onTap: onTap,
+            ),
+
+            _buildTabItem(
+              icon: AppAssets.iconsUnselectedBid,
+              label: AppStrings.bids.tr,
+              index: 1,
+              isActive: currentIndex == 1,
+              onTap: onTap,
+            ),
+
+            _buildCenterTab(
+              index: 2,
+              isActive: currentIndex == 2,
+              onTap: onTap,
+            ),
+
+            _buildTabItem(
+              icon: AppAssets.iconsInbox,
+              label: AppStrings.inbox.tr,
+              index: 3,
+              isActive: currentIndex == 3,
+              onTap: onTap,
+            ),
+
+            _buildTabItem(
+              icon: AppAssets.iconsUnselectedMore,
+              label: AppStrings.more.tr,
+              index: 4,
+              isActive: currentIndex == 4,
+              onTap: onTap,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Nav tab item
+  Widget _buildTabItem({
+    required String icon,
+    required String label,
+    required int index,
+    required bool isActive,
+    required Function(int) onTap,
+  }) {
+    final color = isActive ? AppColors.yellowA65F00 : AppColors.grey6A7282;
+
+    return InkWell(
+      onTap: () => onTap(index),
+      splashColor: AppColors.yellowA65F00.withValues(alpha: 0.4),
+      borderRadius: BorderRadius.circular(16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SvgPicture.asset(
+            icon,
+            colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+            width: 18.w,
+            height: 18.h,
           ),
+
+          yHeight(5.h),
+
+          AppText(text: label, textSize: 14.spMin, color: color),
         ],
       ),
     );
   }
 
-  Widget _navItem({
-    required IconData icon,
-    required String label,
+  // Nav central tab item
+  Widget _buildCenterTab({
     required int index,
+    required bool isActive,
+    required Function(int) onTap,
   }) {
-    final bool isActive = currentIndex == index;
-
-    return GestureDetector(
+    return InkWell(
       onTap: () => onTap(index),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 22,
-            color: isActive ? const Color(0xFFF5A623) : Colors.grey,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-              color: isActive ? const Color(0xFFF5A623) : Colors.grey,
-            ),
-          ),
-        ],
+      child: Container(
+        padding: EdgeInsets.all(10.dm),
+        decoration: BoxDecoration(
+          color: AppColors.yellowFFF085,
+          shape: BoxShape.circle,
+        ),
+        child: SvgPicture.asset(
+          AppAssets.iconsAdd,
+          colorFilter: ColorFilter.mode(AppColors.brown432004, BlendMode.srcIn),
+          width: 24.w,
+          height: 24.h,
+        ),
       ),
     );
   }

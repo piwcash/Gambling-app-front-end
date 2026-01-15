@@ -2,6 +2,9 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/models/onboard_model.dart';
 
 abstract class AppStrings {
+  static const String userNetworkImg =
+      "https://images.unsplash.com/photo-1701615004837-40d8573b6652?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHVzZXJ8ZW58MHx8MHx8fDA%3D";
+
   static const unknownError = 'Unknow error! Please try again after some time.';
   static const connectionTimeout =
       'Connection timeout. Please try again after some time.';
@@ -20,6 +23,13 @@ abstract class AppStrings {
   static const String retry = 'Retry';
   static const String somethingWentWrong = 'Something went wrong.';
   static const String home = 'Home';
+  static const String bids = 'Bids';
+  static const String inbox = 'Inbox';
+  static const String more = 'More';
+
+  static const String houseCleanersViewRecently =
+      "House Cleaners you viewed recently";
+
   static const emailAddress = 'Email Address';
   static const mobileNumber = 'Mobile Number';
   static const String emailOrMobile = '$emailAddress or $mobileNumber';
@@ -189,7 +199,7 @@ abstract class AppStrings {
   static const didntSignup = "Didn't receive OTP? ";
   static const iAgreeToReceive = 'I agree to receive email alerts and updates';
   static const termsAndConditions = 'Terms and Conditions';
-  // static const next = 'Next';
+  static const whatDoYouNeedHelp = "What do you need help with?";
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';

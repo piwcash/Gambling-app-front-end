@@ -1,5 +1,4 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/common/util/extensions.dart';
 import 'package:capturepro/app/modules/widgets/auth_title_widget.dart';
 import 'package:flutter/widgets.dart';
 

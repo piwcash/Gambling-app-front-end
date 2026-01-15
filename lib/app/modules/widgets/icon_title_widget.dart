@@ -1,5 +1,4 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/common/util/extensions.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 

@@ -27,7 +27,7 @@ class ProBottomNavbarView extends GetView<ProBottomNavbarController> {
 }
 
 class _BottomNavBar extends GetView<ProBottomNavbarController> {
-  const _BottomNavBar({super.key});
+  const _BottomNavBar();
 
   final items = const [
     ProBottomNavItem(

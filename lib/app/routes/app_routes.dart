@@ -1,6 +1,11 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const CUSTOMER_NEW_JOB = _Paths.CUSTOMER_NEW_JOB;
+  static const CUSTOMER_MORE = _Paths.CUSTOMER_MORE;
+  static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
+  static const CUSTOMER_BIDS = _Paths.CUSTOMER_BIDS;
+  static const CUSTOMER_HOME = _Paths.CUSTOMER_HOME;
   static const PRO_BOTTOM_NAVBAR = _Paths.PRO_BOTTOM_NAVBAR;
   static const CUSTOMER_BOTTOM_NAVBAR = _Paths.CUSTOMER_BOTTOM_NAVBAR;
   static const PRO_REVIEW_AND_SUBMIT = _Paths.PRO_REVIEW_AND_SUBMIT;
@@ -21,6 +26,11 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const CUSTOMER_NEW_JOB = '/customer_new_job';
+  static const CUSTOMER_MORE = '/customer_more';
+  static const CUSTOMER_INBOX = '/customer_inbox';
+  static const CUSTOMER_BIDS = '/customer_bids';
+  static const CUSTOMER_HOME = '/customer_home';
   static const PRO_BOTTOM_NAVBAR = '/pro_bottom_navbar';
   static const CUSTOMER_BOTTOM_NAVBAR = '/customer_bottom_navbar';
   static const PRO_REVIEW_AND_SUBMIT = '/pro_review_and_submit';

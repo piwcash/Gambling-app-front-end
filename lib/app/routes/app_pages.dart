@@ -1,9 +1,19 @@
-import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
-    hide HomeBinding;
-import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+// import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
+//     hide HomeBinding;
+// import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
 import 'package:get/get.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_view.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_more_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_view.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
+import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_view.dart';
 import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_view.dart';
@@ -44,6 +54,31 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.CUSTOMER_NEW_JOB,
+      page: () => const CustomerNewJobView(),
+      binding: CustomerNewJobBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_MORE,
+      page: () => const CustomerMoreView(),
+      binding: CustomerMoreBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_INBOX,
+      page: () => const CustomerInboxView(),
+      binding: CustomerInboxBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_BIDS,
+      page: () => const CustomerBidsView(),
+      binding: CustomerBidsBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_HOME,
+      page: () => const CustomerHomeView(),
+      binding: CustomerHomeBinding(),
+    ),
     GetPage(
       name: Routes.PRO_BOTTOM_NAVBAR,
       page: () => const ProBottomNavbarView(),
