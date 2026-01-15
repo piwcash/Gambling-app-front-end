@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:capturepro/app/constants/app_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:capturepro/app/data/api_helper.dart';
@@ -51,6 +51,11 @@ abstract class Initializer {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
+
+    // Transparent status bar
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(statusBarColor: AppColors.transparent),
+    );
   }
 }
 
