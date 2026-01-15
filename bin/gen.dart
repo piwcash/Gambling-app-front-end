@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:capturepro/app/common/util/exports.dart';
 
 // ------------------ CASE HELPERS ------------------
 String snakeToPascal(String input) {
@@ -15,7 +16,7 @@ String snakeToUpper(String input) {
 
 void main(List<String> args) {
   if (args.isEmpty) {
-    print(
+    printLog(
       '❌ Usage: dart run bin/gen.dart <module_name> OR dart run bin/gen.dart delete <module_name>',
     );
     exit(1);
@@ -24,7 +25,7 @@ void main(List<String> args) {
   // ------------------ DELETE FLOW ------------------
   if (args.first == 'delete') {
     if (args.length < 2) {
-      print('❌ Usage: dart run bin/gen.dart delete <module_name>');
+      printLog('❌ Usage: dart run bin/gen.dart delete <module_name>');
       exit(1);
     }
 
@@ -34,11 +35,12 @@ void main(List<String> args) {
     final folder = 'lib/app/modules/$snake';
 
     final dir = Directory(folder);
+
     if (dir.existsSync()) {
       dir.deleteSync(recursive: true);
-      print('🗑️ Deleted folder $folder');
+      printLog('🗑️ Deleted folder $folder');
     } else {
-      print('⚠️ Folder $folder does not exist');
+      printLog('⚠️ Folder $folder does not exist');
     }
 
     _cleanRoutes(pascal, snake);
@@ -61,7 +63,7 @@ import '${snake}_controller.dart';
 import '${snake}_binding.dart';
 
 class ${pascal}View extends GetView<${pascal}Controller> {
-  const ${pascal}View({Key? key}) : super(key: key);
+  const ${pascal}View({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +99,7 @@ class ${pascal}Binding extends Bindings {
 
   _addRoutes(pascal, snake);
 
-  print('✅ Created module at $folder and updated routes');
+  printLog('✅ Created module at $folder and updated routes');
 }
 
 // ------------------ ROUTE MANAGEMENT ------------------
@@ -129,7 +131,7 @@ void _addRoutes(String pascal, String snake) {
     }
 
     routesFile.writeAsStringSync(content);
-    print('✅ Updated app_routes.dart with $pascal');
+    printLog('✅ Updated app_routes.dart with $pascal');
   }
 
   // --- app_pages.dart ---
@@ -164,7 +166,7 @@ void _addRoutes(String pascal, String snake) {
     }
 
     pagesFile.writeAsStringSync(content);
-    print('✅ Added GetPage to app_pages.dart');
+    printLog('✅ Added GetPage to app_pages.dart');
   }
 }
 
@@ -194,7 +196,7 @@ void _cleanRoutes(String pascal, String snake) {
     content = content.replaceAll("static const $routeKey = '/$snake';", '');
 
     routesFile.writeAsStringSync(content);
-    print('🗑️ Removed route from app_routes.dart');
+    printLog('🗑️ Removed route from app_routes.dart');
   }
 
   final pagesFile = File('lib/app/routes/app_pages.dart');
@@ -211,6 +213,6 @@ void _cleanRoutes(String pascal, String snake) {
     content = content.replaceAll(RegExp(r'GetPage\([\s\S]*?\),'), '');
 
     pagesFile.writeAsStringSync(content);
-    print('🗑️ Removed GetPage from app_pages.dart');
+    printLog('🗑️ Removed GetPage from app_pages.dart');
   }
 }
