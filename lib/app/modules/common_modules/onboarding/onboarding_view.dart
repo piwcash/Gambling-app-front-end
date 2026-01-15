@@ -1,5 +1,4 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/choose_interface_dialog.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_onboarding_scaffold.dart';
@@ -31,7 +30,13 @@ class OnboardingView extends GetView<OnboardingController> {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(child: item.img.png(height: context.height * .35)),
+                    SizedBox(
+                      child: item.img.png(
+                        height: context.height * .35,
+                        // width: context.width * .9,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                     20.verticalSpace,
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -45,7 +50,7 @@ class OnboardingView extends GetView<OnboardingController> {
               },
             ),
           ),
-          10.verticalSpace,
+          30.verticalSpace,
 
           /// DOTS
           Obx(
@@ -143,7 +148,7 @@ class OnboardingView extends GetView<OnboardingController> {
             }),
           ),
 
-          24.verticalSpace,
+          20.verticalSpace,
         ],
       ),
     );

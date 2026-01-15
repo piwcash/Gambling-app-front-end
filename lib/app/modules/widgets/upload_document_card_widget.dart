@@ -1,10 +1,8 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter_svg/svg.dart';
 
 class UploadDocumentCard extends StatelessWidget {
   final String title;
@@ -43,6 +41,8 @@ class UploadDocumentCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              5.verticalSpace,
+
               AppAssets.iconsUpload.svg(),
               10.verticalSpace,
               AppText(
@@ -62,6 +62,7 @@ class UploadDocumentCard extends StatelessWidget {
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 textAlign: TextAlign.center,
               ),
+              10.verticalSpace,
             ],
           ),
         ),

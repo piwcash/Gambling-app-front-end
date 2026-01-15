@@ -31,15 +31,13 @@ class ProLicenseAndInsuranceView
         },
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              20.verticalSpace,
-
               Divider(thickness: 2, color: AppColors.orangeF9A200),
-              20.verticalSpace,
+              10.verticalSpace,
 
               SectionTitleWithBadge(
                 icon: AppAssets.iconsShield.svg(),
@@ -47,7 +45,7 @@ class ProLicenseAndInsuranceView
                 badgeText: AppStrings.required,
                 badgeColor: AppColors.orangeF9A200,
               ),
-              10.verticalSpace,
+              15.verticalSpace,
 
               AppText(
                 text: AppStrings.licenseDocument,
@@ -86,7 +84,6 @@ class ProLicenseAndInsuranceView
                   ),
                 ],
               ),
-              5.verticalSpace,
 
               //EXPIRY DATE
               CustomTitleTextfieldWidget(
@@ -96,7 +93,7 @@ class ProLicenseAndInsuranceView
               ), // //FULL NAME
 
               Divider(thickness: 2, color: AppColors.purple155DFC),
-              5.verticalSpace,
+              10.verticalSpace,
 
               SectionTitleWithBadge(
                 icon: AppAssets.iconsCheckShield.svg(),
@@ -104,7 +101,7 @@ class ProLicenseAndInsuranceView
                 badgeText: AppStrings.recommended,
                 badgeColor: AppColors.purple155DFC,
               ),
-              8.verticalSpace,
+              10.verticalSpace,
 
               AppText(
                 text: AppStrings.insuranceCertificate,
@@ -121,7 +118,7 @@ class ProLicenseAndInsuranceView
                   // open file picker
                 },
               ),
-              8.verticalSpace,
+              15.verticalSpace,
 
               //ISURANCE PROVIDER AND POLICY NUMBER SIDE BY SIDE
               Row(
@@ -144,8 +141,6 @@ class ProLicenseAndInsuranceView
                 ],
               ),
 
-              8.verticalSpace,
-
               //COVERAGE AMOUNT AND EXPIRATION DATE SIDE BY SIDE
               Row(
                 children: [
@@ -167,10 +162,8 @@ class ProLicenseAndInsuranceView
                 ],
               ),
 
-              8.verticalSpace,
-
               Divider(thickness: 2, color: AppColors.green00C951),
-              5.verticalSpace,
+              10.verticalSpace,
 
               SectionTitleWithBadge(
                 icon: AppAssets.iconsSurety.svg(),
@@ -178,7 +171,7 @@ class ProLicenseAndInsuranceView
                 badgeText: AppStrings.optional,
                 badgeColor: AppColors.green00C951,
               ),
-              8.verticalSpace,
+              15.verticalSpace,
 
               AppText(
                 text: AppStrings.bondCertificate,
@@ -195,7 +188,7 @@ class ProLicenseAndInsuranceView
                   // open file picker
                 },
               ),
-              8.verticalSpace,
+              12.verticalSpace,
 
               CustomTitleTextfieldWidget(
                 controller: controller.bondProviderController,

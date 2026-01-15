@@ -29,8 +29,9 @@ class ProCreatePaymentView extends GetView<ProCreatePaymentController> {
         },
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
+          padding: EdgeInsets.zero,
           child: Column(
             children: [
               10.verticalSpace,
@@ -72,7 +73,8 @@ class ProCreatePaymentView extends GetView<ProCreatePaymentController> {
               CustomTitleTextfieldWidget(
                 controller: controller.fanacaController,
                 title: AppStrings.fanaca,
-                hintText: AppStrings.fanaca,
+                hintText: AppStrings.selectFanaca,
+
                 suffixIcon: AppAssets.iconsArrowDown.svg(),
                 readOnly: true,
               ),
@@ -83,6 +85,8 @@ class ProCreatePaymentView extends GetView<ProCreatePaymentController> {
                   Get.toNamed(Routes.PRO_REVIEW_AND_SUBMIT);
                 },
               ),
+
+              30.verticalSpace,
             ],
           ),
         ),

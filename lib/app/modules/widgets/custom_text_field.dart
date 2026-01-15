@@ -191,7 +191,7 @@ class CustomTextFieldWidget extends StatelessWidget {
                 suffixIconConstraints ??
                 const BoxConstraints(maxHeight: 40, maxWidth: 40),
           ),
-          style: TextStyle(color: textColor ?? AppColors.kPrimaryColor),
+          style: TextStyle(color: textColor ?? AppColors.black),
         ),
       ),
     );

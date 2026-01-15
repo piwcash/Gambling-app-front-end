@@ -42,7 +42,7 @@ Widget titleRichText() {
           text: AppStrings.welcomeTo,
 
           style: TextStyle(
-            fontSize: 28.spMin,
+            fontSize: 26.spMin,
             fontWeight: FontWeight.w500,
             color: AppColors.blue030712,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -52,7 +52,7 @@ Widget titleRichText() {
         TextSpan(
           text: AppStrings.capturePro,
           style: TextStyle(
-            fontSize: 28.spMin,
+            fontSize: 26.spMin,
             fontWeight: FontWeight.w500,
             color: AppColors.yellowA65F00,
             fontFamily: AppStrings.fontFamilyRocGrotesk,

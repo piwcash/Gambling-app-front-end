@@ -31,12 +31,15 @@ class LoginView extends StatelessWidget {
 
                 AppAssets.logoHippo.png(height: context.width * .2),
 
-                10.verticalSpace,
+                20.verticalSpace,
 
                 /// TITLE
-                AuthTitleWidget(
-                  title: "Welcome to Capture Pro",
-                  subtitle: AppStrings.heyEnterYourDetails,
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: AuthTitleWidget(
+                    title: "Welcome to Capture Pro",
+                    subtitle: AppStrings.heyEnterYourDetails,
+                  ),
                 ),
 
                 10.verticalSpace,
@@ -65,8 +68,6 @@ class LoginView extends StatelessWidget {
                     },
                   ),
                 ),
-
-                5.verticalSpace,
 
                 /// REMEMBER + FORGOT
                 Obx(
@@ -103,12 +104,12 @@ class LoginView extends StatelessWidget {
                 /// OR
                 orLoginWithWidget(),
 
-                15.verticalSpace,
+                20.verticalSpace,
 
                 /// SOCIAL
                 const SocialLoginWidget(),
 
-                20.verticalSpace,
+                40.verticalSpace,
 
                 /// SIGN UP
                 Row(

@@ -31,7 +31,7 @@ class BankDetailsSectionWidget extends StatelessWidget {
           10.verticalSpace,
           IconTitleWidget(icon: AppAssets.iconsUser2, title: accountHolderName),
           10.verticalSpace,
-          IconTitleWidget(icon: AppAssets.iconsIdCard, title: routingNumber),
+          IconTitleWidget(icon: AppAssets.iconsCard3, title: routingNumber),
           10.verticalSpace,
           IconTitleWidget(icon: AppAssets.iconsCard3, title: accountNumber),
 

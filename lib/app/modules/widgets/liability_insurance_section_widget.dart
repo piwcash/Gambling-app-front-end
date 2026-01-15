@@ -31,7 +31,7 @@ class LiabilityInsuranceSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SectionContainer(
-      title: AppStrings.licenseAndInsurance,
+      title: AppStrings.liabilityInsurance,
       onEdit: onEdit,
       child: Column(
         children: [

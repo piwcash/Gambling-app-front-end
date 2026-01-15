@@ -18,10 +18,6 @@ class ProSignupView extends StatefulWidget {
 }
 
 class _ProSignupViewState extends State<ProSignupView> {
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  bool rememberMe = true;
-
   @override
   Widget build(BuildContext context) {
     var controller = Get.put(ProSignupController());
@@ -43,7 +39,7 @@ class _ProSignupViewState extends State<ProSignupView> {
                 subtitle: AppStrings.enterDetailsToRegister,
               ),
 
-              10.verticalSpace,
+              20.verticalSpace,
 
               /// EMAIL
               CustomTitleTextfieldWidget(
@@ -73,7 +69,7 @@ class _ProSignupViewState extends State<ProSignupView> {
               Obx(
                 () => CustomTitleTextfieldWidget(
                   controller: controller.confirmPswdTextController,
-                  title: AppStrings.password,
+                  title: AppStrings.confirmPassword.sentenceCase(),
                   isVisible: controller.isConfirmPswdVisible.value,
                   suffixIcon: controller.isConfirmPswdVisible.value
                       ? AppAssets.iconsEyeVisible.svg()
@@ -85,7 +81,7 @@ class _ProSignupViewState extends State<ProSignupView> {
                 ),
               ),
 
-              15.verticalSpace,
+              10.verticalSpace,
 
               /// SIGN IN BUTTON
               CustomButton(
@@ -99,7 +95,7 @@ class _ProSignupViewState extends State<ProSignupView> {
               ),
 
               /// SOCIAL
-              20.verticalSpace,
+              SizedBox(height: Get.height * .1),
 
               /// SIGN UP
               Align(

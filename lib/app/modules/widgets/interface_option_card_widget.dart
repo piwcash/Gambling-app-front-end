@@ -24,10 +24,10 @@ class InterfaceOptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.greyD1D5DC),
       ),
       child: Column(
@@ -48,6 +48,7 @@ class InterfaceOptionCard extends StatelessWidget {
             textSize: 16.spMin,
             fontWeight: FontWeight.w400,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
+            lineHeight: 1.2,
           ),
           8.verticalSpace,
 

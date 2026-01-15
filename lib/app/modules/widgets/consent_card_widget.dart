@@ -1,7 +1,4 @@
-import 'dart:ui';
-
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/constants/app_colors.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 
@@ -74,12 +71,7 @@ class ConsentCardWidget extends StatelessWidget {
                     textSize: 16.spMin,
                     fontWeight: FontWeight.w500,
                     color: AppColors.black,
-
-                    // style: const TextStyle(
-                    //   fontSize: 14,
-                    //   fontWeight: FontWeight.w600,
-                    //   color: Color(0xFF1F1F1F),
-                    // ),
+                    lineHeight: 1.2,
                   ),
                   5.verticalSpace,
                   AppText(
@@ -87,6 +79,7 @@ class ConsentCardWidget extends StatelessWidget {
                     textSize: 14.spMin,
                     fontWeight: FontWeight.w400,
                     color: AppColors.blue4A5565,
+                    lineHeight: 1.2,
                   ),
                 ],
               ),

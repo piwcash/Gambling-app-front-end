@@ -1,6 +1,4 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/constants/app_colors.dart';
-import 'package:capturepro/app/constants/app_strings.dart';
 import 'package:capturepro/app/modules/widgets/custom_check_box_richtext.dart';
 import 'package:capturepro/app/modules/widgets/custom_check_box_tile.dart';
 import 'package:flutter/gestures.dart';
@@ -28,7 +26,7 @@ class _TermsSectionState extends State<TermsSection> {
           },
           textSpans: [
             TextSpan(
-              text: 'I accept the ',
+              text: AppStrings.iAcceptThe,
               style: TextStyle(
                 color: AppColors.blue101828,
                 fontWeight: FontWeight.w500,
@@ -37,8 +35,9 @@ class _TermsSectionState extends State<TermsSection> {
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
               ),
             ),
+
             TextSpan(
-              text: 'Terms and Conditions',
+              text: AppStrings.termsAndConditions,
               style: TextStyle(
                 color: AppColors.yellowA65F00,
                 fontWeight: FontWeight.w500,
@@ -56,13 +55,13 @@ class _TermsSectionState extends State<TermsSection> {
           ],
         ),
 
-        const SizedBox(height: 12),
+        10.verticalSpace,
         CustomCheckboxTile(
           value: receiveEmails,
           onChanged: (val) {
             setState(() => receiveEmails = val);
           },
-          text: 'I agree to receive email alerts and updates',
+          text: AppStrings.iAgreeToReceive,
         ),
       ],
     );

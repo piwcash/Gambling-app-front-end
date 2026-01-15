@@ -32,7 +32,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
         onBack: Get.back,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -111,12 +111,6 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
               20.verticalSpace,
 
-              // /// 🔹 IDENTITY
-              // IdentityVerificationSectionWidget(
-              //   isVerified: controller.isVerified,
-              // ),
-              // 20.verticalSpace,
-
               /// 🔹 BANK DETAILS
               BankDetailsSectionWidget(
                 bankName: "Chase Bank",
@@ -161,7 +155,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
               20.verticalSpace,
 
               CustomButton(
-                title: AppStrings.nextStep,
+                title: AppStrings.submit,
                 onTap: () {
                   // submit / next
                 },

@@ -16,7 +16,7 @@ class SecureInfoBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.yellowFFFBEB,
 
@@ -50,6 +50,7 @@ class SecureInfoBanner extends StatelessWidget {
                   textSize: 12.spMin,
                   color: AppColors.blue4A5565,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  lineHeight: 1.2,
                 ),
               ],
             ),

@@ -27,18 +27,19 @@ class NextStepsInfoCard extends StatelessWidget {
             TextSpan(
               text: '$title ',
               style: TextStyle(
-                fontSize: 14.spMin,
+                fontSize: 12.5.spMin,
                 fontWeight: FontWeight.w500,
                 color: AppColors.green0D542B,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
               ),
             ),
             TextSpan(
               text: description,
               style: TextStyle(
-                fontSize: 14.spMin,
+                fontSize: 12.5.spMin,
                 fontWeight: FontWeight.w400,
-
-                height: 1.4,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                height: 1.3,
                 color: AppColors.green0D542B,
               ),
             ),

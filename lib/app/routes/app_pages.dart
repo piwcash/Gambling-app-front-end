@@ -1,6 +1,8 @@
 import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
     hide HomeBinding;
 import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_view.dart';
 import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_binding.dart';
@@ -42,6 +44,11 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_BOTTOM_NAVBAR,
+      page: () => const ProBottomNavbarView(),
+      binding: ProBottomNavbarBinding(),
+    ),
     GetPage(
       name: Routes.CUSTOMER_BOTTOM_NAVBAR,
       page: () => const CustomerBottomNavbarView(),

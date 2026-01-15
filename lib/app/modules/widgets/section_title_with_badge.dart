@@ -21,16 +21,17 @@ class SectionTitleWithBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         icon,
-        const SizedBox(width: 6),
+        4.horizontalSpace,
         AppText(
           text: title,
           textSize: 16.spMin,
           fontWeight: FontWeight.w500,
           color: AppColors.black,
         ),
-        const SizedBox(width: 8),
+        4.horizontalSpace,
         Container(
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

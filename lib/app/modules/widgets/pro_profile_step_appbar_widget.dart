@@ -24,7 +24,7 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(120);
+  Size get preferredSize => const Size.fromHeight(140);
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +75,7 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
               valueColor: const AlwaysStoppedAnimation<Color>(Colors.green),
             ),
 
-            15.verticalSpace,
+            20.verticalSpace,
             // Title & Subtitle
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -90,7 +90,7 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
                     color: AppColors.blue030712,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                   ),
-                  const SizedBox(height: 4),
+                  5.verticalSpace,
                   AppText(
                     text: subtitle,
                     textAlign: TextAlign.center,
@@ -98,6 +98,7 @@ class ProfileStepAppBar extends StatelessWidget implements PreferredSizeWidget {
                     fontWeight: FontWeight.w400,
                     color: AppColors.grey6A7282,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    lineHeight: 1.1,
                   ),
                 ],
               ),

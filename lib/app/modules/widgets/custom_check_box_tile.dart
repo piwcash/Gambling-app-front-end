@@ -22,7 +22,7 @@ class CustomCheckboxTile extends StatelessWidget {
     return InkWell(
       onTap: () => onChanged(!value),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           GestureDetector(
             onTap: () => onChanged(!value),
@@ -30,16 +30,16 @@ class CustomCheckboxTile extends StatelessWidget {
               width: 20,
               height: 20,
               decoration: BoxDecoration(
-                color: value ? const Color(0xFFFFC107) : Colors.transparent,
+                color: value ? AppColors.yellowFDC700 : Colors.transparent,
                 borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: const Color(0xFFFFC107), width: 2),
+                border: Border.all(color: AppColors.yellowFDC700, width: 2),
               ),
               child: value
                   ? const Icon(Icons.check, size: 14, color: Colors.black)
                   : null,
             ),
           ),
-          const SizedBox(width: 10),
+          5.horizontalSpace,
           Expanded(
             child: GestureDetector(
               onTap: onTextTap,

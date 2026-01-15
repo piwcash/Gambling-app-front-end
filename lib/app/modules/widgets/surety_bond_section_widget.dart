@@ -26,11 +26,11 @@ class SuretyBondSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SectionContainer(
-      title: AppStrings.licenseAndInsurance,
+      title: AppStrings.suretyBond,
       onEdit: onEdit,
       child: Column(
         children: [
-          licenseWidget(img: img, title: AppStrings.suretyBond),
+          licenseWidget(img: img, title: AppStrings.bondCertificate),
           10.verticalSpace,
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

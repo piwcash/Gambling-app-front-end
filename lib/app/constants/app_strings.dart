@@ -161,6 +161,8 @@ abstract class AppStrings {
   static const accountNumber = 'Account Number';
   static const routingNumber = 'Routing Number';
   static const fanaca = 'fanaca';
+  static const selectFanaca = 'Select fanaca ';
+
   static const secureBankConnection = 'Secure Bank Connection via Stripe';
   static const yourBankingInfo =
       'Your banking information is encrypted and securely\nstored by Stripe. Capture Pro never stores your full\naccount details.';
@@ -183,6 +185,26 @@ abstract class AppStrings {
   static const whatNext = 'What happens next?';
   static const nextStepInfo =
       " Our verification team will review\nyour application and documents within 48 hours.\nOnce approved, you'll receive login credentials and\ncan start bidding on jobs immediately!";
+  static const iAcceptThe = 'I accept the ';
+  static const didntSignup = "Didn't receive OTP? ";
+  static const iAgreeToReceive = 'I agree to receive email alerts and updates';
+  static const termsAndConditions = 'Terms and Conditions';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
+  // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';

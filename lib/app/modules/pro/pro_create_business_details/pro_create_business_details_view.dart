@@ -33,7 +33,7 @@ class ProCreateBusinessDetailsView
         child: SingleChildScrollView(
           child: Column(
             children: [
-              20.verticalSpace,
+              // 10.verticalSpace,
               //Business NAME
               CustomTitleTextfieldWidget(
                 controller: controller.businessNameController,
@@ -88,7 +88,7 @@ class ProCreateBusinessDetailsView
                   Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
                 },
               ),
-              20.verticalSpace,
+              40.verticalSpace,
             ],
           ),
         ),

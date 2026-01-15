@@ -52,7 +52,6 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
             color: AppColors.blue101828,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
           ),
-          5.verticalSpace,
           CustomTextFieldWidget(
             onTap: onTapOnTextfield,
             readOnly: readOnly,

@@ -16,7 +16,7 @@ class ChooseInterfaceDialog extends StatelessWidget {
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 0),
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -53,7 +53,7 @@ class ChooseInterfaceDialog extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
 
-            15.verticalSpace,
+            20.verticalSpace,
 
             /// Find a Professional
             InterfaceOptionCard(
@@ -72,7 +72,7 @@ class ChooseInterfaceDialog extends StatelessWidget {
               },
             ),
 
-            10.verticalSpace,
+            20.verticalSpace,
 
             /// Offer Your Services
             InterfaceOptionCard(

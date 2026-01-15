@@ -21,6 +21,7 @@ class BackButtonScaffold extends StatelessWidget {
         title: const CustomBackButton(),
         backgroundColor: backgroundColor,
         elevation: 0,
+        centerTitle: false,
       ),
       body: SafeArea(
         top: false,

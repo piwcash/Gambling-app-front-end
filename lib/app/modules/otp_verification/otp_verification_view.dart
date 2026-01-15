@@ -1,5 +1,6 @@
 import 'package:capturepro/app/modules/otp_verification/otp_verification_controller.dart';
 import 'package:capturepro/app/modules/widgets/back_button_scaffold.dart';
+import 'package:capturepro/app/modules/widgets/custom_resend_otp_widget.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -54,6 +55,8 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
               onCompleted: controller.onOtpCompleted,
             ),
           ),
+          10.verticalSpace,
+          ResendOtpText(onTap: () {}),
           10.verticalSpace,
 
           CustomButton(

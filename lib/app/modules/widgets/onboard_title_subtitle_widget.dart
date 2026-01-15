@@ -22,6 +22,7 @@ class OnboardTitleSubtitleWidget extends StatelessWidget {
           textSize: 24.spMin,
           fontWeight: FontWeight.w600,
           color: AppColors.blue101828,
+          fontFamily: AppStrings.fontFamilySFPro,
         ),
         10.verticalSpace,
         AppText(

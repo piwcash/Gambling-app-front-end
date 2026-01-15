@@ -17,13 +17,27 @@ class RememberMeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Checkbox(
-          value: value,
-          onChanged: onChanged,
-          checkColor: AppColors.black,
-          fillColor: WidgetStateProperty.all(AppColors.yellowFDC700),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        Transform.translate(
+          offset: const Offset(-6, 0), // tweak -4 to -8 if needed
+          child: Theme(
+            data: Theme.of(context).copyWith(
+              checkboxTheme: const CheckboxThemeData(
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                visualDensity: VisualDensity.compact,
+              ),
+            ),
+            child: Checkbox(
+              value: value,
+              onChanged: onChanged,
+              checkColor: AppColors.black,
+              fillColor: WidgetStateProperty.all(AppColors.yellowFDC700),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          ),
         ),
         // const Text("Remember me"),
         AppText(
