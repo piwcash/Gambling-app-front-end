@@ -172,6 +172,8 @@ abstract class AppStrings {
   static const routingNumber = 'Routing Number';
   static const fanaca = 'fanaca';
   static const selectFanaca = 'Select fanaca ';
+  static const viewDetails = 'View Details';
+  static const bidNow = 'Bid Now';
 
   static const secureBankConnection = 'Secure Bank Connection via Stripe';
   static const yourBankingInfo =
@@ -200,7 +202,11 @@ abstract class AppStrings {
   static const iAgreeToReceive = 'I agree to receive email alerts and updates';
   static const termsAndConditions = 'Terms and Conditions';
   static const whatDoYouNeedHelp = "What do you need help with?";
-  // static const next = 'Next';
+  static const availableJob = 'Available Jobs';
+  static const seeAll = 'See All';
+  static const matchYourExpert =
+      'Browse and bid on jobs matching your expertise';
+
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';

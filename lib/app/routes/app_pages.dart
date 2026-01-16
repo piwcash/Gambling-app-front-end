@@ -30,8 +30,6 @@ import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_view.dart';
 import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
-import 'package:capturepro/app/modules/home/home_view.dart';
-import 'package:capturepro/app/modules/home/home_binding.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_binding.dart';
 import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_view.dart';
@@ -124,11 +122,7 @@ abstract class AppPages {
       page: () => const ViewBidsView(),
       binding: ViewBidsBinding(),
     ),
-    GetPage(
-      name: Routes.HOME,
-      page: () => const HomeView(),
-      binding: HomeBinding(),
-    ),
+
     GetPage(
       name: Routes.OTP_VERIFICATION,
       page: () => const OtpVerificationView(),
@@ -164,11 +158,6 @@ abstract class AppPages {
       name: Routes.SPLASH,
       page: () => const SplashView(),
       binding: SplashBinding(),
-    ),
-    GetPage(
-      name: _Paths.HOME,
-      page: () => const HomeView(),
-      binding: HomeBinding(),
     ),
   ];
 }

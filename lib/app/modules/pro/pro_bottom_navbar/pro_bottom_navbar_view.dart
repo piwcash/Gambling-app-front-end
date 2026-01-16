@@ -15,6 +15,7 @@ class ProBottomNavbarView extends GetView<ProBottomNavbarController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Obx(
         () => IndexedStack(
           index: controller.selectedIndex.value,
@@ -32,7 +33,6 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
   final items = const [
     ProBottomNavItem(
       activeIcon: AppAssets.iconsHouse,
-
       inactiveIcon: AppAssets.iconsUnselectedHome,
       label: 'Home',
     ),
@@ -42,13 +42,13 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
       label: 'Bids',
     ),
     ProBottomNavItem(
-      activeIcon: AppAssets.iconsSelectedChat,
-      inactiveIcon: AppAssets.iconsMessage,
+      activeIcon: AppAssets.iconsMessageActive,
+      inactiveIcon: AppAssets.iconsInbox,
       label: 'Messages',
     ),
     ProBottomNavItem(
-      activeIcon: AppAssets.iconsSelectedBid,
-      inactiveIcon: AppAssets.iconsUnselectedBid,
+      activeIcon: AppAssets.iconAgreement,
+      inactiveIcon: AppAssets.iconAgreement,
       label: 'Agreements',
     ),
     ProBottomNavItem(
@@ -79,9 +79,7 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(items.length, (index) {
               final isSelected = controller.selectedIndex.value == index;
-
               final item = items[index];
-
               return GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => controller.changeIndex(index),
@@ -93,24 +91,14 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
                       height: 24,
                     ),
                     4.verticalSpace,
-
                     AppText(
                       text: item.label,
                       textSize: 14.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-
                       fontWeight: FontWeight.w500,
                       color: isSelected
                           ? AppColors.yellowA65F00
                           : AppColors.grey6A7282,
-
-                      // TextStyle(
-                      //   fontSize: 12,
-                      //   fontWeight: isSelected
-                      //       ? FontWeight.w600
-                      //       : FontWeight.w400,
-
-                      // ),
                     ),
                   ],
                 ),

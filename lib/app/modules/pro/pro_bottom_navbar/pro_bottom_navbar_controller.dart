@@ -1,4 +1,5 @@
-import 'package:capturepro/app/modules/home/views/home_view.dart';
+import 'package:capturepro/app/modules/pro/pro_home/pro_home_view.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProBottomNavbarController extends GetxController {
@@ -8,16 +9,11 @@ class ProBottomNavbarController extends GetxController {
     selectedIndex.value = index;
   }
 
-  final pages = const [
-    HomeView(),
-    HomeView(),
-    HomeView(),
-    HomeView(),
-    HomeView(),
-
-    // BidsView(),
-    // MessagesView(),
-    // AgreementsView(),
-    // MoreView(),
+  final pages = [
+    ProHomeView(),
+    Text("Home"),
+    Text("Home"),
+    Text("Home"),
+    Text("Home"),
   ];
 }

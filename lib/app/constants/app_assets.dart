@@ -70,6 +70,8 @@ abstract class AppAssets {
   static const String iconsE = 'assets/icons/e.svg';
   static const String iconsVisibleEye = 'assets/icons/visible_eye.svg';
   static const String iconsMessage = 'assets/icons/message.svg';
+  static const String iconsMessageActive =
+      'assets/icons/icon_message_active.svg';
   static const String iconsCrown = 'assets/icons/crown.svg';
   static const String iconsArrowDown = 'assets/icons/arrow_down.svg';
   static const String iconsUploadPic = 'assets/icons/upload_pic.svg';
@@ -116,4 +118,8 @@ abstract class AppAssets {
   static const String iconsCard3 = 'assets/icons/card3.svg';
   static const String iconsCalendarDays = 'assets/icons/calendar-days.svg';
   static const String iconsSelectedMore = 'assets/icons/selected_more.svg';
+  static const String iconAgreement = 'assets/icons/icon_agreement.svg';
+  static const String iconsBudget = 'assets/icons/budget.svg';
+  static const String iconsMapLocation = 'assets/icons/map_location.svg';
+  static const String iconsTime = 'assets/icons/times.svg';
 }

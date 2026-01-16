@@ -30,7 +30,6 @@ class CustomerBottomNavbarView extends StatelessWidget {
     return Obx(
       () => Scaffold(
         body: pages[controller.currentIndex.value],
-
         bottomNavigationBar: _CustomBottomNavBar(
           currentIndex: controller.currentIndex.value,
           onTap: controller.changeTab,
