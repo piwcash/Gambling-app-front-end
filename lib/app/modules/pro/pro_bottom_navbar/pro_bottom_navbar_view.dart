@@ -42,13 +42,13 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
       label: 'Bids',
     ),
     ProBottomNavItem(
-      activeIcon: AppAssets.iconsMessageActive,
+      activeIcon: AppAssets.iconsIconMessageActive,
       inactiveIcon: AppAssets.iconsInbox,
       label: 'Messages',
     ),
     ProBottomNavItem(
-      activeIcon: AppAssets.iconAgreement,
-      inactiveIcon: AppAssets.iconAgreement,
+      activeIcon: AppAssets.iconsIconAgreement,
+      inactiveIcon: AppAssets.iconsIconAgreement,
       label: 'Agreements',
     ),
     ProBottomNavItem(

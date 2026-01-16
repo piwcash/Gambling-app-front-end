@@ -20,6 +20,7 @@ class IconTitleWidget extends StatelessWidget {
             fontWeight: FontWeight.w400,
             color: AppColors.blue4A5565,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
+            lineHeight: 0,
           ),
         ),
       ],

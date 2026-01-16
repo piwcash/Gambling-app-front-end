@@ -129,7 +129,7 @@ class JobAvailableWidget extends StatelessWidget {
         yHeight(8.h),
         _infoRow(icon: AppAssets.iconsMapLocation.svg(), text: "Los Angel, CA"),
         yHeight(8.h),
-        _infoRow(icon: AppAssets.iconsTime.svg(), text: "5 hours ago"),
+        _infoRow(icon: AppAssets.iconsTimes.svg(), text: "5 hours ago"),
       ],
     );
   }

@@ -14,7 +14,8 @@ class ProfileImagePicker extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Stack(
-        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        // alignment: Alignment.center,
         children: [
           // Avatar
           Container(
@@ -37,9 +38,23 @@ class ProfileImagePicker extends StatelessWidget {
 
           // Upload Icon
           Positioned(
-            bottom: -10,
-            right: -5,
-            child: AppAssets.iconsUploadPic.svg(),
+            bottom: 0,
+            right: 0,
+            child: Container(
+              padding: EdgeInsets.all(6.dm),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: AppAssets.iconsIcUpload.svg(),
+            ),
           ),
         ],
       ),

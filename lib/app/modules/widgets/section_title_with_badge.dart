@@ -7,7 +7,7 @@ class SectionTitleWithBadge extends StatelessWidget {
   final String title;
   final String badgeText;
   final Color iconColor;
-  final Color badgeColor;
+  final Color badgeColor, badgeTextColor;
 
   const SectionTitleWithBadge({
     super.key,
@@ -16,6 +16,7 @@ class SectionTitleWithBadge extends StatelessWidget {
     this.badgeText = 'Required',
     this.iconColor = Colors.orange,
     this.badgeColor = Colors.orange,
+    this.badgeTextColor = Colors.white,
   });
 
   @override
@@ -34,13 +35,14 @@ class SectionTitleWithBadge extends StatelessWidget {
         4.horizontalSpace,
         Container(
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
             color: badgeColor,
             borderRadius: BorderRadius.circular(6),
           ),
           child: AppText(
             text: badgeText,
+            color: badgeTextColor,
             textSize: 12.spMin,
             fontWeight: FontWeight.w500,
             fontFamily: AppStrings.fontFamilyRocGrotesk,

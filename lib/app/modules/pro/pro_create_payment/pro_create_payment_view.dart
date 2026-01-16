@@ -19,10 +19,9 @@ class ProCreatePaymentView extends GetView<ProCreatePaymentController> {
       backgroundColor: AppColors.white,
       appBar: ProfileStepAppBar(
         heading: AppStrings.paymentSetup,
-
         currentStep: 4,
-        subtitle: AppStrings.addYourBank,
         title: AppStrings.paymentInformation,
+        subtitle: AppStrings.addYourBank,
         totalSteps: 5,
         onBack: () {
           Get.back();
@@ -40,6 +39,7 @@ class ProCreatePaymentView extends GetView<ProCreatePaymentController> {
                 title: AppStrings.secureBankConnection,
                 description: AppStrings.yourBankingInfo,
               ),
+
               10.verticalSpace,
               //BANK NAME
               CustomTitleTextfieldWidget(
