@@ -4,6 +4,12 @@
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
 import 'package:get/get.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
@@ -52,6 +58,21 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_AGREEMENT,
+      page: () => const ProAgreementView(),
+      binding: ProAgreementBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_BIDS,
+      page: () => const ProBidsView(),
+      binding: ProBidsBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_SETTING,
+      page: () => const ProSettingView(),
+      binding: ProSettingBinding(),
+    ),
     GetPage(
       name: Routes.CUSTOMER_NEW_JOB,
       page: () => const CustomerNewJobView(),

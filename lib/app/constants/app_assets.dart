@@ -65,10 +65,12 @@ abstract class AppAssets {
   static const String iconsAdd = 'assets/icons/add.svg';
   static const String iconsCalender2 = 'assets/icons/calender2.svg';
   static const String iconsFileQuestionMark = 'assets/icons/file-question-mark.svg';
+  static const String iconsRuleAndWarning = 'assets/icons/ruleAndWarning.svg';
   static const String iconsMapLocation = 'assets/icons/map_location.svg';
   static const String iconsE = 'assets/icons/e.svg';
   static const String iconsVisibleEye = 'assets/icons/visible_eye.svg';
   static const String iconsMessage = 'assets/icons/message.svg';
+  static const String iconsPlateformFee = 'assets/icons/plateformFee.svg';
   static const String iconsCrown = 'assets/icons/crown.svg';
   static const String iconsArrowDown = 'assets/icons/arrow_down.svg';
   static const String iconsUploadPic = 'assets/icons/upload_pic.svg';
@@ -80,11 +82,13 @@ abstract class AppAssets {
   static const String iconsAttachment = 'assets/icons/attachment.svg';
   static const String iconsMapPinHouse = 'assets/icons/map-pin-house.svg';
   static const String iconsDollarSign = 'assets/icons/dollar-sign.svg';
+  static const String iconsPaymentScript = 'assets/icons/payment_script.svg';
   static const String iconsStar = 'assets/icons/star.svg';
   static const String iconsFileUser = 'assets/icons/file-user.svg';
   static const String iconsMessageSquare = 'assets/icons/message-square.svg';
   static const String iconsContactUs = 'assets/icons/contact_us.svg';
   static const String iconsOnline = 'assets/icons/online.svg';
+  static const String iconsCreditCard = 'assets/icons/credit-card.svg';
   static const String iconsUnselectedHome = 'assets/icons/unselected_home.svg';
   static const String iconsPencil = 'assets/icons/pencil.svg';
   static const String iconsIconMessageActive = 'assets/icons/icon_message_active.svg';
@@ -114,6 +118,7 @@ abstract class AppAssets {
   static const String iconsSelectedBid = 'assets/icons/selected_bid.svg';
   static const String iconsBuilding = 'assets/icons/building.svg';
   static const String iconsUser2 = 'assets/icons/user2.svg';
+  static const String iconsSuccessBid = 'assets/icons/successBid.svg';
   static const String iconsTimes = 'assets/icons/times.svg';
   static const String iconsCard3 = 'assets/icons/card3.svg';
   static const String iconsCalendarDays = 'assets/icons/calendar-days.svg';

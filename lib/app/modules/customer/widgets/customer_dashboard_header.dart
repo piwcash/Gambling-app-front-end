@@ -59,12 +59,10 @@ class CustomerDashboardHeader extends StatelessWidget {
 
             if (!isMoreView) ...{
               yHeight(15.h),
-
               // Search field
               CustomTextFieldWidget(
                 hintText: AppStrings.whatDoYouNeedHelp,
                 prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
-
                 padding: EdgeInsets.zero,
                 borderRadius: BorderRadius.circular(50.r),
               ),

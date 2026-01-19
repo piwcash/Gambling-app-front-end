@@ -88,6 +88,8 @@ abstract class AppStrings {
   static const enterDetailsToRegister =
       'Enter your details to register and start\nconnecting with vendors and attendees.';
   static const singUp = 'Sign Up';
+  static const changeOrder = 'Change order';
+
   static const alreadyHaveAccount = 'Already have an account? ';
   static const login = 'Login';
   static const submit = 'Submit';
@@ -173,6 +175,9 @@ abstract class AppStrings {
   static const fanaca = 'fanaca';
   static const selectFanaca = 'Select fanaca ';
   static const viewDetails = 'View Details';
+  static const cancel = 'Cancel';
+  static const submitBid = 'Submit Bid';
+
   static const bidNow = 'Bid Now';
 
   static const secureBankConnection = 'Secure Bank Connection via Stripe';
@@ -207,18 +212,32 @@ abstract class AppStrings {
   static const matchYourExpert =
       'Browse and bid on jobs matching your expertise';
 
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
-  // static const next = 'Next';
+  static const payementTransection = 'Payments & Transactions';
+  static const askQuestion = 'Frequently Asked Questions';
+  static const changePassword = 'Change password';
+  static const contactUs = 'Contact Us';
+  static const privacyPolicy = 'Privacy Policy';
+  static const logouts = 'Logout';
+  static const placeBid = 'Place a Bid';
+  static const agreementDetail = 'Agreements Details';
+
+  static const enterBidAmount = 'Enter your bid amount';
+  static const enterProposal = 'Enter your proposal';
+  static const suggestedBudget = 'Suggested Budget:';
+
+  static const projectRequirement =
+      'Enter a competitive bid based on the project requirements';
+  static const proposalIncrease =
+      'A detailed proposal increases your chances of winning the job';
+  static const previewAgreement = 'Preview Agreement';
+  static const digitalSignature = 'Digital Signature';
+  static const reviewAgreement =
+      'Review the agreement details and provide your digital signature';
+
+  static const professionalServices = 'Professional (Service Provider)';
+  static const customer = 'Customer (Client)';
+  static const PartiesAgreement = 'Parties to the Agreement';
+
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';

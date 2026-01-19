@@ -1,0 +1,116 @@
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../common/util/exports.dart';
+import '../../customer/widgets/customer_dashboard_header.dart';
+import '../../widgets/common_setting_card.dart';
+import 'pro_setting_controller.dart';
+
+class ProSettingView extends GetView<ProSettingController> {
+  const ProSettingView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            CustomerDashboardHeader(isMoreView: true),
+            yHeight(10.h),
+            // profiles screen
+            CommonMaterialCard(
+              child: Row(
+                children: [
+                  CustomCacheNetworkImage(
+                    img: AppStrings.userNetworkImg,
+                    shape: ImageShape.circle,
+                    size: 50.w,
+                  ),
+                  xWidth(10.spMin),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: "Sarah Johnson",
+                        textSize: 18.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue101828,
+                      ),
+                      yHeight(5.spMin),
+                      AppText(
+                        text: "sarahjohnson@gmail.com",
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.grey6A7282,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ).paddingSymmetric(horizontal: 15),
+            yHeight(30.h),
+            // setting listing
+            itemList(
+              icon: AppAssets.iconsCreditCard.svg(),
+              title: AppStrings.payementTransection,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsFileQuestionMark.svg(),
+              title: AppStrings.askQuestion,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsLockKeyhole.svg(),
+              title: AppStrings.changePassword,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsContact.svg(),
+              title: AppStrings.contactUs,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsShieldCheck.svg(),
+              title: AppStrings.privacyPolicy,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsFileText.svg(),
+              title: AppStrings.termsAndConditions,
+            ),
+            yHeight(10.h),
+            itemList(
+              icon: AppAssets.iconsLogOut.svg(),
+              title: AppStrings.logouts,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget itemList({String? title, Widget? icon}) {
+  return CommonMaterialCard(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        icon!,
+        const SizedBox(width: 8),
+        AppText(
+          text: title ?? "",
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.blue101828,
+        ),
+      ],
+    ),
+  ).paddingSymmetric(horizontal: 15);
+}

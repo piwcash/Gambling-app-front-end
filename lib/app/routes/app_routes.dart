@@ -1,6 +1,10 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
+  static const PRO_BIDS = _Paths.PRO_BIDS;
+  static const PRO_SETTING = _Paths.PRO_SETTING;
+  static const SETTINGPRO = _Paths.SETTINGPRO;
   static const CUSTOMER_NEW_JOB = _Paths.CUSTOMER_NEW_JOB;
   static const CUSTOMER_MORE = _Paths.CUSTOMER_MORE;
   static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
@@ -26,6 +30,10 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const PRO_AGREEMENT = '/pro_agreement';
+  static const PRO_BIDS = '/pro_bids';
+  static const PRO_SETTING = '/pro_setting';
+  static const SETTINGPRO = '/settingpro';
   static const CUSTOMER_NEW_JOB = '/customer_new_job';
   static const CUSTOMER_MORE = '/customer_more';
   static const CUSTOMER_INBOX = '/customer_inbox';

@@ -1,3 +1,5 @@
+// ignore_for_file: unused_element
+
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/icon_title_widget.dart';
