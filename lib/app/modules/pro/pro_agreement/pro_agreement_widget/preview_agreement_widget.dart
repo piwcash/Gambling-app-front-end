@@ -118,7 +118,7 @@ class PreviewAgreementWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: "1. Scope of work",
+                      text: AppStrings.scopeOfWork,
                       textSize: 20.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w500,
@@ -126,19 +126,22 @@ class PreviewAgreementWidget extends StatelessWidget {
                     ),
                     yHeight(20.h),
                     scopeOfWorkSub(
-                      title: "Project Title",
+                      title: AppStrings.projectTitle,
                       subtitle: "Bathroom Remodel",
                     ),
                     yHeight(20.h),
                     scopeOfWorkSub(
-                      title: "Category",
+                      title: AppStrings.category,
                       subtitle: "Construction & Renovation",
                     ),
                     yHeight(20.h),
-                    scopeOfWorkSub(title: "Location", subtitle: "Brooklyn, NY"),
+                    scopeOfWorkSub(
+                      title: AppStrings.location,
+                      subtitle: "Brooklyn, NY",
+                    ),
                     yHeight(20.h),
                     scopeOfWorkSub(
-                      title: "Description",
+                      title: AppStrings.description,
                       subtitle:
                           "Bathroom renovation with new fixtures and tiling",
                     ),
@@ -164,26 +167,30 @@ class PreviewAgreementWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: "2. Project Timeline",
+                      text: AppStrings.projectTimeLine,
                       textSize: 20.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w500,
                       color: AppColors.blue101828,
                     ),
                     yHeight(20.h),
-                    scopeOfWorkSub(title: "Start Date", subtitle: "2024-11-20"),
+                    scopeOfWorkSub(
+                      title: AppStrings.starDate,
+                      subtitle: "2024-11-20",
+                    ),
                     yHeight(20.h),
                     scopeOfWorkSub(
-                      title: "Expected Completion Date",
+                      title: AppStrings.completionDate,
                       subtitle: "2024-12-05",
                     ),
                     yHeight(20.h),
-                    scopeOfWorkSub(title: "Location", subtitle: "Brooklyn, NY"),
+                    scopeOfWorkSub(
+                      title: AppStrings.location,
+                      subtitle: "Brooklyn, NY",
+                    ),
                     yHeight(20.h),
                     AppText(
-                      text:
-                          "The service provider agrees to complete the work within the specified timeline. Any delays must be communicated and agreed upon by both parties.",
-                      textSize: 14.spMin,
+                      text: AppStrings.serviceProviderAgrees,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w400,
                       color: AppColors.darkGrey515D6C,
@@ -222,7 +229,7 @@ class PreviewAgreementWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         AppText(
-                          text: "Total Project Amount:",
+                          text: AppStrings.totalAmount,
                           textSize: 16.spMin,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
                           fontWeight: FontWeight.w400,
@@ -239,7 +246,7 @@ class PreviewAgreementWidget extends StatelessWidget {
                     ),
                     yHeight(20.h),
                     scopeOfWorkSub(
-                      title: "Payment Structure",
+                      title: AppStrings.paymentStructure,
                       subtitle: "50% upfront, 50% upon completion",
                     ),
                     yHeight(10.h),
@@ -284,13 +291,13 @@ class PreviewAgreementWidget extends StatelessWidget {
 
                     yHeight(15.h),
                     SignatureCard(
-                      title: "Customer Signature",
+                      title: AppStrings.customerSignature,
                       name: "John Deo",
                       signedDate: "11/18/2025",
                     ),
                     yHeight(15.h),
                     SignatureCard(
-                      title: "Professional Signature",
+                      title: AppStrings.professionalSignature,
                       name: "John Deo",
                       signedDate: "11/18/2025",
                     ),
@@ -299,6 +306,7 @@ class PreviewAgreementWidget extends StatelessWidget {
               ),
             ),
           ).paddingOnly(bottom: 15),
+          // Change order
           CustomButton(
             title: AppStrings.changeOrder,
             fontFamily: AppStrings.fontFamilyRocGrotesk,

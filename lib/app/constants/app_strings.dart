@@ -128,6 +128,7 @@ abstract class AppStrings {
   static const enterRole = 'Select role';
   static const category = 'Category';
   static const enterCategory = 'Select category';
+  static const location = 'Location';
 
   static const hourlyDailyRate = 'Hourly/ daily rate';
   static const selectCategory = 'Select category';
@@ -176,9 +177,26 @@ abstract class AppStrings {
   static const selectFanaca = 'Select fanaca ';
   static const viewDetails = 'View Details';
   static const cancel = 'Cancel';
+  static const customerSignature = 'Customer Signature';
+  static const professionalSignature = 'Professional Signature';
+
+  static const paymentStructure = 'Payment Structure';
+
+  static const totalAmount = 'Total Project Amount:';
+
+  static const description = 'Description';
+  static const starDate = 'Start Date';
+  static const completionDate = 'Expected Completion Date';
+  static const serviceProviderAgrees =
+      'The service provider agrees to complete the work within the specified timeline. Any delays must be communicated and agreed upon by both parties.';
+
+  static const projectTimeLine = '2. Project Timeline';
+
   static const submitBid = 'Submit Bid';
 
   static const bidNow = 'Bid Now';
+  static const scopeOfWork = '1. Scope of work';
+  static const projectTitle = 'Project Title';
 
   static const secureBankConnection = 'Secure Bank Connection via Stripe';
   static const yourBankingInfo =
