@@ -1,6 +1,7 @@
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/util/exports.dart';
@@ -58,6 +59,7 @@ class ProSettingView extends GetView<ProSettingController> {
             itemList(
               icon: AppAssets.iconsCreditCard.svg(),
               title: AppStrings.payementTransection,
+              onTap: () => Get.toNamed(Routes.PAYMENT_TRANSACTION),
             ),
             yHeight(10.h),
             itemList(
@@ -96,21 +98,24 @@ class ProSettingView extends GetView<ProSettingController> {
   }
 }
 
-Widget itemList({String? title, Widget? icon}) {
-  return CommonMaterialCard(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        icon!,
-        const SizedBox(width: 8),
-        AppText(
-          text: title ?? "",
-          textSize: 16.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.blue101828,
-        ),
-      ],
-    ),
-  ).paddingSymmetric(horizontal: 15);
+Widget itemList({String? title, Widget? icon, VoidCallback? onTap}) {
+  return GestureDetector(
+    onTap: onTap ?? () {},
+    child: CommonMaterialCard(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          icon!,
+          const SizedBox(width: 8),
+          AppText(
+            text: title ?? "",
+            textSize: 16.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.blue101828,
+          ),
+        ],
+      ),
+    ).paddingSymmetric(horizontal: 15),
+  );
 }

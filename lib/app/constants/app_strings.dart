@@ -195,6 +195,10 @@ abstract class AppStrings {
   static const submitBid = 'Submit Bid';
 
   static const bidNow = 'Bid Now';
+  static const signAgreement = 'Sign Agreement';
+  static const drawYourSignatrue = 'Draw Your Signature';
+  static const agreementConfirmation = 'Agreement Confirmation';
+
   static const scopeOfWork = '1. Scope of work';
   static const projectTitle = 'Project Title';
 
@@ -234,6 +238,15 @@ abstract class AppStrings {
   static const askQuestion = 'Frequently Asked Questions';
   static const changePassword = 'Change password';
   static const contactUs = 'Contact Us';
+  static const community = 'Community';
+  static const badges = 'Badges';
+  static const monitorYourStatus = 'Monitor Your Earnings And Payment Status';
+
+  static const paymentAndTracking = 'Payments & Tracking';
+
+  static const agreement = 'Agreements';
+  static const paymentHistory = 'Payment History';
+
   static const privacyPolicy = 'Privacy Policy';
   static const logouts = 'Logout';
   static const placeBid = 'Place a Bid';
@@ -255,6 +268,12 @@ abstract class AppStrings {
   static const professionalServices = 'Professional (Service Provider)';
   static const customer = 'Customer (Client)';
   static const PartiesAgreement = 'Parties to the Agreement';
+  static const agreementTerms = 'I have read and understood all ';
+  static const ofThisAgreement = ' of this agreement';
+  static const paymentTerm =
+      'I agree to the payment terms and project timeline as outlined';
+  static const legalTerms =
+      'I understand that this digital signature is legally binding';
 
   // static const next = 'Next';
   // static const next = 'Next';

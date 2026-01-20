@@ -15,12 +15,14 @@ abstract class AppAssets {
   static const String logoHippo = 'assets/logo/hippo.png';
   static const String iconsCalendarDays2 = 'assets/icons/calendar-days2.svg';
   static const String iconsSearch = 'assets/icons/search.svg';
+  static const String iconsClearSignature = 'assets/icons/clear_signature.svg';
   static const String iconsContact = 'assets/icons/contact.svg';
   static const String iconsUnselectedMore = 'assets/icons/unselected_more.svg';
   static const String iconsBriefcaseBusiness = 'assets/icons/briefcase-business.svg';
   static const String iconsHouse = 'assets/icons/house.svg';
   static const String iconsMilestoneCheck = 'assets/icons/milestone_check.svg';
   static const String iconsChecked = 'assets/icons/checked.svg';
+  static const String iconsPaymentTime = 'assets/icons/payment_time.svg';
   static const String iconsIcApple = 'assets/icons/ic-apple.svg';
   static const String iconsMilestoneInfo = 'assets/icons/milestone_info.svg';
   static const String iconsUser = 'assets/icons/user.svg';
@@ -38,6 +40,7 @@ abstract class AppAssets {
   static const String iconsIcUpload = 'assets/icons/ic-upload.svg';
   static const String iconsPhoneCall2 = 'assets/icons/phone-call2.svg';
   static const String iconsLockKeyhole = 'assets/icons/lock-keyhole.svg';
+  static const String iconsPaymentWork = 'assets/icons/payment_work.svg';
   static const String iconsFileText = 'assets/icons/file-text.svg';
   static const String iconsLock = 'assets/icons/lock.svg';
   static const String iconsSelectedBadge = 'assets/icons/selected_badge.svg';
@@ -47,6 +50,8 @@ abstract class AppAssets {
   static const String iconsArrowLeft = 'assets/icons/arrow_left.svg';
   static const String iconsLogOut = 'assets/icons/log-out.svg';
   static const String iconsEyeVisible = 'assets/icons/eye_visible.svg';
+  static const String iconsExportPdf = 'assets/icons/export_pdf.svg';
+  static const String iconsPaymentDollar = 'assets/icons/payment_dollar.svg';
   static const String iconsColoredClock = 'assets/icons/colored_clock.svg';
   static const String iconsShield = 'assets/icons/shield.svg';
   static const String iconsDownload = 'assets/icons/download.svg';
@@ -60,6 +65,7 @@ abstract class AppAssets {
   static const String iconsLandmark = 'assets/icons/landmark.svg';
   static const String iconsEmail = 'assets/icons/email.svg';
   static const String iconsCard = 'assets/icons/card.svg';
+  static const String iconsExportCsv = 'assets/icons/export_csv.svg';
   static const String iconsInfo = 'assets/icons/info.svg';
   static const String iconsBadgeDollarSign = 'assets/icons/badge-dollar-sign.svg';
   static const String iconsAdd = 'assets/icons/add.svg';
@@ -77,8 +83,10 @@ abstract class AppAssets {
   static const String iconsBudget = 'assets/icons/budget.svg';
   static const String iconsPhoneCall = 'assets/icons/phone-call.svg';
   static const String iconsFacebook = 'assets/icons/facebook.svg';
+  static const String iconsDigitalSignature = 'assets/icons/digital_signature.svg';
   static const String iconsGoogle = 'assets/icons/google.svg';
   static const String iconsEyeHide = 'assets/icons/eye_hide.svg';
+  static const String iconsLine = 'assets/icons/line.svg';
   static const String iconsAttachment = 'assets/icons/attachment.svg';
   static const String iconsMapPinHouse = 'assets/icons/map-pin-house.svg';
   static const String iconsDollarSign = 'assets/icons/dollar-sign.svg';
@@ -91,6 +99,7 @@ abstract class AppAssets {
   static const String iconsCreditCard = 'assets/icons/credit-card.svg';
   static const String iconsUnselectedHome = 'assets/icons/unselected_home.svg';
   static const String iconsPencil = 'assets/icons/pencil.svg';
+  static const String iconsDownloadPdf = 'assets/icons/download_pdf.svg';
   static const String iconsIconMessageActive = 'assets/icons/icon_message_active.svg';
   static const String iconsSelectedChat = 'assets/icons/selected_chat.svg';
   static const String iconsBuilding3 = 'assets/icons/building-3.svg';

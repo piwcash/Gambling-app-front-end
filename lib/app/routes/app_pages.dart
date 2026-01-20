@@ -3,6 +3,7 @@
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
@@ -58,6 +59,11 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PAYMENT_TRANSACTION,
+      page: () => const ProPaymentTransactionView(),
+      binding: ProSettingBinding(),
+    ),
     GetPage(
       name: Routes.PRO_AGREEMENT,
       page: () => const ProAgreementView(),

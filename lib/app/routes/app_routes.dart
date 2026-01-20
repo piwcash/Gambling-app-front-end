@@ -27,6 +27,7 @@ abstract class Routes {
   static const ONBOARDING = _Paths.ONBOARDING;
   static const SPLASH = _Paths.SPLASH;
   static const HOME = _Paths.HOME;
+  static const PAYMENT_TRANSACTION = _Paths.PAYMENT_TRANSACTION;
 }
 
 abstract class _Paths {
@@ -56,4 +57,5 @@ abstract class _Paths {
   static const ONBOARDING = '/onboarding';
   static const SPLASH = '/splash';
   static const HOME = '/home';
+  static const PAYMENT_TRANSACTION = '/payment_transaction';
 }

@@ -1,9 +1,10 @@
-import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_widget/digital_signature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/util/exports.dart';
 import '../../widgets/action_card_button.dart';
 import '../../widgets/app_text.dart';
+import '../../widgets/common_back_app_bar.dart';
 import 'pro_agreement_controller.dart';
 import 'pro_agreement_widget/preview_agreement_widget.dart';
 
@@ -14,21 +15,7 @@ class ProAgreementView extends GetView<ProAgreementController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppColors.white,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: AppAssets.iconsArrowLeft.svg(),
-        ),
-        title: AppText(
-          text: AppStrings.agreementDetail,
-          textSize: 22.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.blue030712,
-        ),
-      ),
+      appBar: CommonBackAppBar(title: AppStrings.agreementDetail),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -68,7 +55,13 @@ class ProAgreementView extends GetView<ProAgreementController> {
           ),
           yHeight(15.h),
           // Tab view
-          Expanded(child: PreviewAgreementWidget()),
+          Obx(() {
+            if (controller.selectedIndex.value == 0) {
+              return Expanded(child: PreviewAgreementWidget());
+            } else {
+              return Expanded(child: DigitalSignatureWidget());
+            }
+          }),
         ],
       ).paddingSymmetric(horizontal: 18, vertical: 20),
     );

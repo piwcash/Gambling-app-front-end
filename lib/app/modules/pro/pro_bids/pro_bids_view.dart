@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../widgets/app_text.dart';
@@ -14,21 +15,7 @@ class ProBidsView extends GetView<ProBidsController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppColors.white,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: AppAssets.iconsArrowLeft.svg(),
-        ),
-        title: AppText(
-          text: AppStrings.placeBid,
-          textSize: 23.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.blue030712,
-        ),
-      ),
+      appBar: CommonBackAppBar(title: AppStrings.placeBid),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
