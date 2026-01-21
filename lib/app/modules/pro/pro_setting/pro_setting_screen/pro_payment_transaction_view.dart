@@ -70,12 +70,9 @@ class ProPaymentTransactionView extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText(
+                SectionTitleText(
                   text: AppStrings.paymentHistory,
-                  textSize: 18.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.black,
+                  size: 18.spMin,
                 ),
                 yHeight(10.spMin),
                 CustomTextFieldWidget(
@@ -96,12 +93,9 @@ class ProPaymentTransactionView extends StatelessWidget {
                         children: [
                           AppAssets.iconsFileText.svg(),
                           xWidth(7.spMin),
-                          AppText(
+                          SectionTitleText(
                             text: "Bathroom Remodel",
-                            textSize: 18.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.black,
+                            size: 18.spMin,
                           ),
                           Spacer(),
                           status(),
@@ -121,21 +115,13 @@ class ProPaymentTransactionView extends StatelessWidget {
                             ),
                           ),
                           xWidth(5.spMin),
-                          AppText(
+                          SectionTitleText(
                             text: "Amount:",
-                            textSize: 14.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
+                            size: 14.spMin,
                             color: AppColors.grey6A7282,
                           ),
                           xWidth(5.spMin),
-                          AppText(
-                            text: "\$876",
-                            textSize: 14.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.black,
-                          ),
+                          SectionTitleText(text: "\$876", size: 14.spMin),
                         ],
                       ),
                       AppAssets.iconsLine.svg().paddingSymmetric(vertical: 15),
@@ -189,20 +175,15 @@ class ProPaymentTransactionView extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  AppText(
+                                  SectionTitleText(
                                     text: "Payment Date",
-                                    textSize: 10.spMin,
-                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                    fontWeight: FontWeight.w400,
+                                    size: 10.spMin,
                                     color: AppColors.darkGrey515D6C,
                                   ),
                                   yHeight(5.spMin),
-                                  AppText(
+                                  SectionTitleText(
                                     text: "2025-02-10",
-                                    textSize: 14.spMin,
-                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.black,
+                                    size: 14.spMin,
                                   ),
                                 ],
                               ),
@@ -216,20 +197,15 @@ class ProPaymentTransactionView extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  AppText(
+                                  SectionTitleText(
                                     text: "Release Date",
-                                    textSize: 10.spMin,
-                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                    fontWeight: FontWeight.w500,
+                                    size: 10.spMin,
                                     color: AppColors.darkGrey515D6C,
                                   ),
                                   yHeight(5.spMin),
-                                  AppText(
-                                    text: "2025-02-21",
-                                    textSize: 14.spMin,
-                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.black,
+                                  SectionTitleText(
+                                    text: "2025-02-23",
+                                    size: 14.spMin,
                                   ),
                                 ],
                               ),

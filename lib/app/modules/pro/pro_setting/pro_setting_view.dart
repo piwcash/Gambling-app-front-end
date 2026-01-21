@@ -65,16 +65,19 @@ class ProSettingView extends GetView<ProSettingController> {
             itemList(
               icon: AppAssets.iconsFileQuestionMark.svg(),
               title: AppStrings.askQuestion,
+              onTap: () => Get.toNamed(Routes.PRO_FAQ),
             ),
             yHeight(10.h),
             itemList(
               icon: AppAssets.iconsLockKeyhole.svg(),
               title: AppStrings.changePassword,
+              onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
             ),
             yHeight(10.h),
             itemList(
               icon: AppAssets.iconsContact.svg(),
               title: AppStrings.contactUs,
+              onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
             ),
             yHeight(10.h),
             itemList(

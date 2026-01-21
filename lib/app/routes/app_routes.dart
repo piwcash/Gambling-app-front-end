@@ -28,6 +28,10 @@ abstract class Routes {
   static const SPLASH = _Paths.SPLASH;
   static const HOME = _Paths.HOME;
   static const PAYMENT_TRANSACTION = _Paths.PAYMENT_TRANSACTION;
+  static const PRO_FAQ = _Paths.PRO_FAQ;
+  static const PRO_CHANGE_PASSWORD = _Paths.PRO_CHANGE_PASSWORD;
+  static const PRO_CONTACTUS = _Paths.PRO_CONTACTUS;
+  static const PRO_JOB_DETAILS = _Paths.PRO_JOB_DETAILS;
 }
 
 abstract class _Paths {
@@ -58,4 +62,8 @@ abstract class _Paths {
   static const SPLASH = '/splash';
   static const HOME = '/home';
   static const PAYMENT_TRANSACTION = '/payment_transaction';
+  static const PRO_FAQ = '/pro_faq';
+  static const PRO_CHANGE_PASSWORD = '/pro_change_password';
+  static const PRO_CONTACTUS = "/pro_contactus";
+  static const PRO_JOB_DETAILS = '/pro_job_detail';
 }

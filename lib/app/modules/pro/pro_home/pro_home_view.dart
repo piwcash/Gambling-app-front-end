@@ -4,7 +4,7 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/utils.dart';
 
-import 'pro_home_widget/job_available_widget.dart';
+import 'pro_home_screen/job_available_view.dart';
 
 class ProHomeView extends StatelessWidget {
   const ProHomeView({super.key});

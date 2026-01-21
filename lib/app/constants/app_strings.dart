@@ -31,6 +31,10 @@ abstract class AppStrings {
       "House Cleaners you viewed recently";
 
   static const emailAddress = 'Email Address';
+  static const oldPassword = 'Old Password';
+  static const newPassword = 'New Password';
+  static const confirmPasswords = 'Confirm Password';
+
   static const mobileNumber = 'Mobile Number';
   static const String emailOrMobile = '$emailAddress or $mobileNumber';
   static const String cantBeEmpty = "can't be empty.";
@@ -80,6 +84,10 @@ abstract class AppStrings {
       'Hey, Enter your details to get sign in to\nyour account';
   static const enterPswd = 'Enter password';
   static const exampleCom = 'example@gmail.com';
+
+  static const enterOldPassword = 'Enter old password';
+  static const enterConfirmPassword = 'Confirm new password';
+
   static const forgotPswd = 'Forgot Password?';
   static const orLoginWith = 'Or login with';
   static const dontHaveAccount = "Don’t have an account?";
@@ -89,6 +97,7 @@ abstract class AppStrings {
       'Enter your details to register and start\nconnecting with vendors and attendees.';
   static const singUp = 'Sign Up';
   static const changeOrder = 'Change order';
+  static const change = 'Change';
 
   static const alreadyHaveAccount = 'Already have an account? ';
   static const login = 'Login';
@@ -179,11 +188,8 @@ abstract class AppStrings {
   static const cancel = 'Cancel';
   static const customerSignature = 'Customer Signature';
   static const professionalSignature = 'Professional Signature';
-
   static const paymentStructure = 'Payment Structure';
-
   static const totalAmount = 'Total Project Amount:';
-
   static const description = 'Description';
   static const starDate = 'Start Date';
   static const completionDate = 'Expected Completion Date';
@@ -193,6 +199,12 @@ abstract class AppStrings {
   static const projectTimeLine = '2. Project Timeline';
 
   static const submitBid = 'Submit Bid';
+  static const email = 'Email address';
+  static const enterEmailAddress = 'Enter email address';
+  static const subject = 'Subject';
+  static const enterSubject = 'Enter subject';
+  static const message = 'Message';
+  static const enterMessage = 'Enter message';
 
   static const bidNow = 'Bid Now';
   static const signAgreement = 'Sign Agreement';
@@ -241,20 +253,40 @@ abstract class AppStrings {
   static const community = 'Community';
   static const badges = 'Badges';
   static const monitorYourStatus = 'Monitor Your Earnings And Payment Status';
+  static const fAQTitle =
+      'If you have questions about how the platform works, browse through our FAQs below for quick answers.';
 
   static const paymentAndTracking = 'Payments & Tracking';
+  static const frequentlyAskQuestion = 'Frequently Asked Questions';
 
   static const agreement = 'Agreements';
+  static const homeownerpost = 'How does a homeowner post a job?';
+  static const contractorMatch =
+      'How are contractors \nmatched with homeowners?';
+  static const chatContract = 'Can homeowners chat with \ncontractors?';
+  static const paymentSupport = 'Is payment supported through the \nplatform?';
+  static const contractorReceive = 'How do contractors receive payments?';
+  static const postJob = 'Is there any fee to post a job?';
+
   static const paymentHistory = 'Payment History';
+  static const plateformAbout = 'What is this platform about?';
+  static const plateformDescription =
+      'This platform helps homeowners post jobs and get matched with suitable contractors based on their skills, interests, and availability.';
 
   static const privacyPolicy = 'Privacy Policy';
   static const logouts = 'Logout';
   static const placeBid = 'Place a Bid';
+  static const jobDetails = 'Job Details';
+  static const jobDescription = 'Job Description';
+
   static const agreementDetail = 'Agreements Details';
 
   static const enterBidAmount = 'Enter your bid amount';
   static const enterProposal = 'Enter your proposal';
   static const suggestedBudget = 'Suggested Budget:';
+  static const budget = 'Budget';
+  static const timeLine = 'Timeline';
+  static const posted = 'Posted';
 
   static const projectRequirement =
       'Enter a competitive bid based on the project requirements';

@@ -25,6 +25,7 @@ class CommonBackAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       elevation: 0,
       backgroundColor: backgroundColor ?? AppColors.white,
+      centerTitle: true,
       leading: showBack
           ? IconButton(
               onPressed: onBack ?? () => Get.back(),

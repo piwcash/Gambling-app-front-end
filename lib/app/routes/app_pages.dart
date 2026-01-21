@@ -3,6 +3,11 @@
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
+import 'package:capturepro/app/modules/pro/pro_home/pro_home_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_home/pro_home_screen/job_details_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_change_passoword_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_contact_us_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
@@ -59,6 +64,26 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_JOB_DETAILS,
+      page: () => const JobDetailsView(),
+      binding: ProHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_CONTACTUS,
+      page: () => const ProContactUsView(),
+      binding: ProSettingBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_CHANGE_PASSWORD,
+      page: () => const ProChangePassowordView(),
+      binding: ProSettingBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_FAQ,
+      page: () => const ProFaqView(),
+      binding: ProSettingBinding(),
+    ),
     GetPage(
       name: Routes.PAYMENT_TRANSACTION,
       page: () => const ProPaymentTransactionView(),
