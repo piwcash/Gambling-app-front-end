@@ -70,6 +70,7 @@ abstract class AppAssets {
   static const String iconsInfo = 'assets/icons/info.svg';
   static const String iconsBadgeDollarSign = 'assets/icons/badge-dollar-sign.svg';
   static const String iconsAdd = 'assets/icons/add.svg';
+  static const String iconsRequirement = 'assets/icons/requirement.svg';
   static const String iconsCalender2 = 'assets/icons/calender2.svg';
   static const String iconsFileQuestionMark = 'assets/icons/file-question-mark.svg';
   static const String iconsRuleAndWarning = 'assets/icons/ruleAndWarning.svg';

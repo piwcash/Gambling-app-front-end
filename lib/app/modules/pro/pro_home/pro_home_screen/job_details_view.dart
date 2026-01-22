@@ -1,10 +1,14 @@
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_utils/get_utils.dart';
 import '../../../../common/util/exports.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
+import '../../../widgets/custom_button.dart';
 
 class JobDetailsView extends StatelessWidget {
   const JobDetailsView({super.key});
@@ -14,112 +18,205 @@ class JobDetailsView extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: AppStrings.jobDetails),
-      body: Column(
-        children: [
-          CommonMaterialCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    AppText(
-                      text: "Kitchen Sink Repair Needed",
-                      textSize: 18.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blue101828,
-                    ),
-                    status(),
-                  ],
-                ),
-                AppText(
-                  text: "Posted by Sarah M",
-                  textSize: 16.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey6A7282,
-                ),
-                yHeight(20.spMin),
-                // Budget || Location || Timeline
-                Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        infoRow(
-                          icon: AppAssets.iconsDollar.svg(),
-                          text: AppStrings.budget,
-                        ),
-                        yHeight(10.spMin),
-                        AppText(
-                          text: "\$898 - \$250",
-                          textSize: 16.spMin,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppText(
+                        text: "Kitchen Sink Repair Needed",
+                        textSize: 18.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue101828,
+                      ),
+                      status(),
+                    ],
+                  ),
+                  AppText(
+                    text: "Posted by Sarah M",
+                    textSize: 16.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                  yHeight(20.spMin),
+                  // Budget || Location || Timeline
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          infoRow(
+                            icon: AppAssets.iconsDollar.svg(),
+                            text: AppStrings.budget,
+                          ),
+                          yHeight(10.spMin),
+                          AppText(
+                            text: "\$898 - \$250",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blue101828,
+                          ),
+                          yHeight(25.spMin),
+                          infoRow(
+                            icon: AppAssets.iconsCalendar.svg(),
+                            text: AppStrings.timeLine,
+                          ),
+                          yHeight(10.spMin),
+                          AppText(
+                            text: "1-2 days",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blue101828,
+                          ),
+                        ],
+                      ),
+                      xWidth(40.spMin),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          infoRow(
+                            icon: AppAssets.iconsMapLocation.svg(),
+                            text: AppStrings.location,
+                          ),
+                          yHeight(10.spMin),
+                          AppText(
+                            text: "San Francisco, CA",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blue101828,
+                          ),
+                          yHeight(25.spMin),
+                          infoRow(
+                            icon: AppAssets.iconsTimes.svg(),
+                            text: AppStrings.posted,
+                          ),
+                          yHeight(10.spMin),
+                          AppText(
+                            text: "2 hours ago",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blue101828,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  AppAssets.iconsLine.svg().paddingSymmetric(vertical: 20),
+                  AppText(
+                    text: AppStrings.jobDescription,
+                    textSize: 18.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blue101828,
+                  ),
+                  yHeight(10.spMin),
+                  AppText(
+                    text: AppStrings.kitchenSink,
+                    lineHeight: 1.2,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                  yHeight(10.spMin),
+                  AppText(
+                    text: AppStrings.someOneto,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                  yHeight(13.spMin),
+                  AppText(
+                    text: AppStrings.inspect,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                  yHeight(13.spMin),
+                  AppText(
+                    text: AppStrings.doubleBasic,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                    lineHeight: 1.2,
+                  ),
+                  yHeight(13.spMin),
+                  AppAssets.iconsRequirement.svg(),
+                  yHeight(20.spMin),
+                  Row(
+                    children: [
+                      AppText(
+                        text: "03",
+                        textSize: 24.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue101828,
+                      ),
+                      Spacer(),
+                      AppText(
+                        text: AppStrings.currentBid,
+                        textSize: 18.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.darkGrey515D6C,
+                      ),
+                      xWidth(10.spMin),
+                      acceptBid(),
+                    ],
+                  ),
+                  yHeight(20.spMin),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: CustomButton(
+                          height: 43,
+                          title: AppStrings.messageCustomer,
+                          backGroundColor: AppColors.white,
+                          borderRadius: 12,
+                          borderWidth: 1,
+                          textSize: 15.spMin,
+                          textFontWeight: FontWeight.w500,
+                          borderColor: AppColors.greyD1D5DC,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blue101828,
                         ),
-                        yHeight(25.spMin),
-                        infoRow(
-                          icon: AppAssets.iconsCalendar.svg(),
-                          text: AppStrings.timeLine,
-                        ),
-                        yHeight(10.spMin),
-                        AppText(
-                          text: "1-2 days",
-                          textSize: 16.spMin,
+                      ),
+                      6.horizontalSpace,
+                      Expanded(
+                        child: CustomButton(
+                          height: 43,
+                          backGroundColor: AppColors.yellowFDC700,
+                          borderRadius: 12,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blue101828,
-                        ),
-                      ],
-                    ),
-                    xWidth(40.spMin),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        infoRow(
-                          icon: AppAssets.iconsMapLocation.svg(),
-                          text: AppStrings.location,
-                        ),
-                        yHeight(10.spMin),
-                        AppText(
-                          text: "San Francisco, CA",
+                          textFontWeight: FontWeight.w500,
                           textSize: 16.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blue101828,
+                          title: AppStrings.placeBid,
+                          onTap: () => Get.toNamed(Routes.PRO_BIDS),
                         ),
-                        yHeight(25.spMin),
-                        infoRow(
-                          icon: AppAssets.iconsTimes.svg(),
-                          text: AppStrings.posted,
-                        ),
-                        yHeight(10.spMin),
-                        AppText(
-                          text: "2 hours ago",
-                          textSize: 16.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blue101828,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                AppAssets.iconsLine.svg().paddingSymmetric(vertical: 20),
-                AppText(
-                  text: AppStrings.jobDescription,
-                  textSize: 18.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.blue101828,
-                ),
-              ],
+                      ),
+                    ],
+                  ),
+                  yHeight(20.spMin),
+                ],
+              ),
             ),
-          ),
-        ],
-      ).paddingAll(15),
+          ],
+        ).paddingAll(15),
+      ),
     );
   }
 }
@@ -155,5 +252,22 @@ Widget infoRow({required Widget icon, required String text}) {
         color: AppColors.grey6A7282,
       ),
     ],
+  );
+}
+
+Widget acceptBid() {
+  return Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: AppColors.greyD08700.withValues(alpha: .4)),
+    ),
+    padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
+    child: AppText(
+      text: AppStrings.acceptBids,
+      textSize: 12.spMin,
+      fontFamily: AppStrings.fontFamilyRocGrotesk,
+      fontWeight: FontWeight.w500,
+      color: AppColors.grey894B00,
+    ),
   );
 }

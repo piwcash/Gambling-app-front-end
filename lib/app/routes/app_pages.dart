@@ -1,6 +1,7 @@
 // import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
 //     hide HomeBinding;
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
 import 'package:capturepro/app/modules/pro/pro_home/pro_home_binding.dart';
@@ -10,6 +11,10 @@ import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_co
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:get/get.dart';
+import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_view.dart';
+import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_binding.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_view.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
@@ -64,6 +69,17 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_NOTIFICATION,
+      page: () => const ProNotificationView(),
+      binding: ProNotificationBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_CHAT,
+      page: () => const ProChatView(),
+      binding: ProChatBinding(),
+    ),
+    GetPage(name: Routes.FILTER, page: () => const FilterScreen()),
     GetPage(
       name: Routes.PRO_JOB_DETAILS,
       page: () => const JobDetailsView(),

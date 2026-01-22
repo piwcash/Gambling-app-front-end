@@ -54,6 +54,8 @@ abstract class AppColors {
   static const Color blue1447E6 = Color(0xFF1447E6);
   static const Color blue1447E633 = Color(0xFF1447E6);
   static const Color grey36454C = Color(0xFF36454C);
+  static const Color grey894B00 = Color(0xFF894B00);
+  static const Color greyD08700 = Color(0xFFD08700);
 
   // static const Color amaranth = Color(0xFFea435d);
   // static const Color amaranth = Color(0xFFea435d);

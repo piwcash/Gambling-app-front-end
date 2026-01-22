@@ -4,12 +4,16 @@ class CustomCheckboxRichText extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;
   final List<InlineSpan> textSpans;
+  final double? borderRadius;
+  final Color? borderColor;
 
   const CustomCheckboxRichText({
     super.key,
     required this.value,
     required this.onChanged,
     required this.textSpans,
+    this.borderRadius,
+    this.borderColor,
   });
 
   @override
@@ -26,8 +30,11 @@ class CustomCheckboxRichText extends StatelessWidget {
               height: 20,
               decoration: BoxDecoration(
                 color: value ? const Color(0xFFFFC107) : Colors.transparent,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: const Color(0xFFFFC107), width: 2),
+                borderRadius: BorderRadius.circular(borderRadius ?? 4),
+                border: Border.all(
+                  color: borderColor ?? const Color(0xFFFFC107),
+                  width: 2,
+                ),
               ),
               child: value
                   ? const Icon(Icons.check, size: 14, color: Colors.black)

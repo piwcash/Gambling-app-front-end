@@ -174,6 +174,8 @@ abstract class AppStrings {
   static const bondProvider = 'Bond Provider';
   static const bondAmount = 'Bond Amount';
   static const required = 'Required';
+  static const requirement = 'Requirements';
+
   static const recommended = 'Recommended';
   static const licenseDocument = 'License Document ';
   static const optional = 'Optional';
@@ -185,6 +187,27 @@ abstract class AppStrings {
   static const fanaca = 'fanaca';
   static const selectFanaca = 'Select fanaca ';
   static const viewDetails = 'View Details';
+  static const messageCustomer = 'Message Customer';
+  static const chooseCategory = 'Choose Category';
+  static const budgetRange = 'Budget Range';
+
+  static const filter = 'Filters';
+  static const plumbing = 'Plumbing';
+  static const electrical = 'Electrical';
+  static const painting = 'Painting';
+  static const landscaping = 'Landscaping';
+  static const carpentry = 'Carpentry';
+  static const cleaning = 'Cleaning';
+  static const zeroToHundred = '\$0 - \$100';
+  static const hundredToFiveHun = '\$100 - \$500';
+  static const fiveHunToOneThousand = '\$500 - \$1000';
+  static const onethousand = '\$1000';
+
+  static const anytime = 'Anytime';
+  static const Today = 'Today';
+  static const thisWeek = 'This Week';
+  static const thisMonth = 'This Month';
+
   static const cancel = 'Cancel';
   static const customerSignature = 'Customer Signature';
   static const professionalSignature = 'Professional Signature';
@@ -276,8 +299,19 @@ abstract class AppStrings {
   static const privacyPolicy = 'Privacy Policy';
   static const logouts = 'Logout';
   static const placeBid = 'Place a Bid';
+  static const applyFilter = 'Apply Filter';
+
   static const jobDetails = 'Job Details';
   static const jobDescription = 'Job Description';
+  static const someOneto = 'I need someone to:';
+  static const inspect =
+      '- Inspect the sink and identify the source of the leak \n\n- Fix or replace any damaged parts \n\n- Ensure there are no future leaks \n\n- Clean up any water damage if necessary';
+
+  static const doubleBasic =
+      "The sink is a standard double-basin stainless steel sink with a garbage disposal. I'm available most days after 3 PM and on weekends. \n\nPlease let me know your availability and estimated cost for the repair.";
+
+  static const kitchenSink =
+      'I have a kitchen sink that has been leaking for the past week. The leak appears to be coming from under the sink, possibly from the pipes or the garbage disposal connection.';
 
   static const agreementDetail = 'Agreements Details';
 
@@ -287,6 +321,8 @@ abstract class AppStrings {
   static const budget = 'Budget';
   static const timeLine = 'Timeline';
   static const posted = 'Posted';
+  static const currentBid = 'Current Bids';
+  static const acceptBids = 'Accepting Bids';
 
   static const projectRequirement =
       'Enter a competitive bid based on the project requirements';

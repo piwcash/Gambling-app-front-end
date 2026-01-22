@@ -3,8 +3,10 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/context_extensions.dart';
+import 'package:get/route_manager.dart';
+import 'package:get/utils.dart';
 
 class CustomerDashboardHeader extends StatelessWidget {
   final bool isMoreView;
@@ -38,7 +40,7 @@ class CustomerDashboardHeader extends StatelessWidget {
 
                     // Filters
                     InkWell(
-                      onTap: () {},
+                      onTap: () => Get.toNamed(Routes.FILTER),
                       child: AppAssets.iconsFilter.svg(width: 22.w),
                     ),
 

@@ -1,6 +1,8 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const PRO_NOTIFICATION = _Paths.PRO_NOTIFICATION;
+  static const PRO_CHAT = _Paths.PRO_CHAT;
   static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
   static const PRO_BIDS = _Paths.PRO_BIDS;
   static const PRO_SETTING = _Paths.PRO_SETTING;
@@ -32,9 +34,12 @@ abstract class Routes {
   static const PRO_CHANGE_PASSWORD = _Paths.PRO_CHANGE_PASSWORD;
   static const PRO_CONTACTUS = _Paths.PRO_CONTACTUS;
   static const PRO_JOB_DETAILS = _Paths.PRO_JOB_DETAILS;
+  static const FILTER = _Paths.FILTER;
 }
 
 abstract class _Paths {
+  static const PRO_NOTIFICATION = '/pro_notification';
+  static const PRO_CHAT = '/pro_chat';
   static const PRO_AGREEMENT = '/pro_agreement';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
@@ -66,4 +71,5 @@ abstract class _Paths {
   static const PRO_CHANGE_PASSWORD = '/pro_change_password';
   static const PRO_CONTACTUS = "/pro_contactus";
   static const PRO_JOB_DETAILS = '/pro_job_detail';
+  static const FILTER = "/filter";
 }
