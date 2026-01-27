@@ -32,7 +32,7 @@ class CustomerDashboardHeader extends StatelessWidget {
                   children: [
                     // Notification
                     InkWell(
-                      onTap: () {},
+                      onTap: () => Get.toNamed(Routes.PRO_NOTIFICATION),
                       child: AppAssets.iconsBell.svg(width: 22.w),
                     ),
 

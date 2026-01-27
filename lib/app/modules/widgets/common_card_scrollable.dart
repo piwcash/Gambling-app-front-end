@@ -21,14 +21,14 @@ class CommonCardScrollable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      elevation: 1,
+      elevation: 0.5,
       shadowColor: AppColors.black,
       borderRadius: BorderRadius.circular(15),
       child: Container(
         width: width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+          border: Border.all(color: AppColors.whiteE9ECED, width: 0),
         ),
         padding: const EdgeInsets.all(12),
         child: Row(

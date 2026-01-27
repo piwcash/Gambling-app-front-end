@@ -10,6 +10,7 @@ import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_ch
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_contact_us_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_profile_management.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_binding.dart';
@@ -69,6 +70,11 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_PROFILE_MANAGEMENT,
+      page: () => const ProProfileManagement(),
+      binding: ProSettingBinding(),
+    ),
     GetPage(
       name: Routes.PRO_NOTIFICATION,
       page: () => const ProNotificationView(),

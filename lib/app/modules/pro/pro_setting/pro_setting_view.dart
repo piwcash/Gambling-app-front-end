@@ -22,38 +22,41 @@ class ProSettingView extends GetView<ProSettingController> {
             CustomerDashboardHeader(isMoreView: true),
             yHeight(10.h),
             // profiles screen
-            CommonMaterialCard(
-              child: Row(
-                children: [
-                  CustomCacheNetworkImage(
-                    img: AppStrings.userNetworkImg,
-                    shape: ImageShape.circle,
-                    size: 50.w,
-                  ),
-                  xWidth(10.spMin),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppText(
-                        text: "Sarah Johnson",
-                        textSize: 18.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.blue101828,
-                      ),
-                      yHeight(5.spMin),
-                      AppText(
-                        text: "sarahjohnson@gmail.com",
-                        textSize: 14.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.grey6A7282,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ).paddingSymmetric(horizontal: 15),
+            InkWell(
+              onTap: () => Get.toNamed(Routes.PRO_PROFILE_MANAGEMENT),
+              child: CommonMaterialCard(
+                child: Row(
+                  children: [
+                    CustomCacheNetworkImage(
+                      img: AppStrings.userNetworkImg,
+                      shape: ImageShape.circle,
+                      size: 50.w,
+                    ),
+                    xWidth(10.spMin),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: "Sarah Johnson",
+                          textSize: 18.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.blue101828,
+                        ),
+                        yHeight(5.spMin),
+                        AppText(
+                          text: "sarahjohnson@gmail.com",
+                          textSize: 14.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey6A7282,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ).paddingSymmetric(horizontal: 15),
+            ),
             yHeight(30.h),
             // setting listing
             itemList(

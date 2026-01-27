@@ -14,7 +14,7 @@ class CommonMaterialCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(15),
     this.radius = 15,
-    this.elevation = 1,
+    this.elevation = 0.5,
   });
 
   @override
@@ -26,7 +26,7 @@ class CommonMaterialCard extends StatelessWidget {
         width: Get.width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+          border: Border.all(color: AppColors.whiteE9ECED, width: 0),
         ),
         padding: padding,
         child: child,

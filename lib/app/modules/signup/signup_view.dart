@@ -6,6 +6,7 @@ import 'package:capturepro/app/modules/widgets/back_button_scaffold.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/term_section_widget.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'signup_controller.dart';
@@ -92,6 +93,7 @@ class _SignupViewState extends State<SignupView> {
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 textSize: 18.spMin,
                 textFontWeight: FontWeight.w500,
+                onTap: () => Get.toNamed(Routes.PRO_COMPLETE_PROFILE),
               ),
 
               /// SOCIAL

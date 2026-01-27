@@ -35,6 +35,7 @@ abstract class Routes {
   static const PRO_CONTACTUS = _Paths.PRO_CONTACTUS;
   static const PRO_JOB_DETAILS = _Paths.PRO_JOB_DETAILS;
   static const FILTER = _Paths.FILTER;
+  static const PRO_PROFILE_MANAGEMENT = _Paths.PRO_PROFILE_MANAGEMENT;
 }
 
 abstract class _Paths {
@@ -72,4 +73,5 @@ abstract class _Paths {
   static const PRO_CONTACTUS = "/pro_contactus";
   static const PRO_JOB_DETAILS = '/pro_job_detail';
   static const FILTER = "/filter";
+  static const PRO_PROFILE_MANAGEMENT = "/pro_profile_management";
 }

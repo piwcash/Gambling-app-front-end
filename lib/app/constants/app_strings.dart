@@ -5,6 +5,8 @@ abstract class AppStrings {
   static const String userNetworkImg =
       "https://images.unsplash.com/photo-1701615004837-40d8573b6652?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHVzZXJ8ZW58MHx8MHx8fDA%3D";
 
+  static const String userImageUrl =
+      "https://media.istockphoto.com/id/1350701180/photo/woman-cleaning-floor-with-mop.jpg?s=612x612&w=0&k=20&c=xZBxsNd-qIFKOcyMywRGIV2u9bp-HuWZSAk_OaWwzKc=";
   static const unknownError = 'Unknow error! Please try again after some time.';
   static const connectionTimeout =
       'Connection timeout. Please try again after some time.';
@@ -26,6 +28,7 @@ abstract class AppStrings {
   static const String bids = 'Bids';
   static const String inbox = 'Inbox';
   static const String more = 'More';
+  static const String earningOverview = 'Earnings Overview';
 
   static const String houseCleanersViewRecently =
       "House Cleaners you viewed recently";
@@ -222,6 +225,8 @@ abstract class AppStrings {
   static const projectTimeLine = '2. Project Timeline';
 
   static const submitBid = 'Submit Bid';
+  static const portffolio = 'Portfolio';
+
   static const email = 'Email address';
   static const enterEmailAddress = 'Enter email address';
   static const subject = 'Subject';
@@ -230,6 +235,8 @@ abstract class AppStrings {
   static const enterMessage = 'Enter message';
 
   static const bidNow = 'Bid Now';
+  static const viewJob = 'View Job';
+
   static const signAgreement = 'Sign Agreement';
   static const drawYourSignatrue = 'Draw Your Signature';
   static const agreementConfirmation = 'Agreement Confirmation';
@@ -249,6 +256,8 @@ abstract class AppStrings {
   static const pleaseReviewYourInfo =
       'Please review your information and agree to\nour terms';
   static const edit = 'Edit';
+  static const editProfile = 'Edit Profile';
+
   static const iAgreeToTerms =
       'I agree to the Terms of Service and\nPrivacy Policy';
   static const consentToBackground = 'I consent to a background check';
@@ -266,6 +275,8 @@ abstract class AppStrings {
   static const whatDoYouNeedHelp = "What do you need help with?";
   static const availableJob = 'Available Jobs';
   static const seeAll = 'See All';
+  static const viewAll = 'View All';
+
   static const matchYourExpert =
       'Browse and bid on jobs matching your expertise';
 
@@ -274,6 +285,9 @@ abstract class AppStrings {
   static const changePassword = 'Change password';
   static const contactUs = 'Contact Us';
   static const community = 'Community';
+  static const notification = 'Notifications';
+  static const profileManagement = 'Profile Management';
+
   static const badges = 'Badges';
   static const monitorYourStatus = 'Monitor Your Earnings And Payment Status';
   static const fAQTitle =

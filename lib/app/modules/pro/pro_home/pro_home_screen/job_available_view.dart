@@ -23,11 +23,11 @@ class JobAvailableWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       borderRadius: BorderRadius.circular(15),
-      elevation: 1,
+      elevation: 0.5,
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+          border: Border.all(color: AppColors.whiteE9ECED, width: 0),
         ),
         child: Padding(
           padding: const EdgeInsets.all(15),
@@ -81,7 +81,7 @@ class JobAvailableWidget extends StatelessWidget {
           ),
         ),
       ),
-    ).paddingOnly(bottom: 10);
+    ).paddingOnly(bottom: 15);
   }
 
   ///  Top Row: Title + Category Badge

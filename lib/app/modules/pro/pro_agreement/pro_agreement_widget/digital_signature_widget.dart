@@ -24,15 +24,13 @@ class DigitalSignatureWidget extends GetView<ProAgreementController> {
             AppAssets.iconsDigitalSignature.svg(),
             yHeight(10.spMin),
             Material(
-              elevation: 1,
+              elevation: 0.5,
               shadowColor: AppColors.black,
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: BorderRadius.circular(18),
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: AppColors.white, width: 1),
+                  borderRadius: BorderRadius.circular(17),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +98,7 @@ class DigitalSignatureWidget extends GetView<ProAgreementController> {
                     ),
                     yHeight(10.spMin),
                   ],
-                ),
+                ).paddingSymmetric(horizontal: 15, vertical: 15),
               ),
             ),
           ],
@@ -168,7 +166,7 @@ List<TextSpan> _termsTextSpans() {
       text: AppStrings.ofThisAgreement,
       style: TextStyle(
         color: AppColors.blue101828,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w400,
         fontSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
       ),
