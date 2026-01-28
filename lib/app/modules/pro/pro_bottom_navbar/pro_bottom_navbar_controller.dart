@@ -1,4 +1,4 @@
-import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_view.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_recent_chat_view.dart';
 import 'package:capturepro/app/modules/pro/pro_home/pro_home_view.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +25,7 @@ class ProBottomNavbarController extends GetxController {
   final pages = [
     ProHomeView(),
     SizedBox(),
-    ProChatView(),
+    ProRecentChatView(),
     Text("Home"),
     ProSettingView(),
   ];

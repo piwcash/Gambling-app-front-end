@@ -87,6 +87,7 @@ abstract class AppStrings {
       'Hey, Enter your details to get sign in to\nyour account';
   static const enterPswd = 'Enter password';
   static const exampleCom = 'example@gmail.com';
+  static const writeMessage = "Write a message";
 
   static const enterOldPassword = 'Enter old password';
   static const enterConfirmPassword = 'Confirm new password';
@@ -235,6 +236,8 @@ abstract class AppStrings {
   static const enterMessage = 'Enter message';
 
   static const bidNow = 'Bid Now';
+  static const save = 'Save';
+
   static const viewJob = 'View Job';
 
   static const signAgreement = 'Sign Agreement';

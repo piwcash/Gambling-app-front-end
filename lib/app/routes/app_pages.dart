@@ -4,17 +4,18 @@
 import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_widget/pro_chat_view.dart';
 import 'package:capturepro/app/modules/pro/pro_home/pro_home_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_home/pro_home_screen/job_details_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_change_passoword_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_contact_us_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_edit_profiles_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_profile_management.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_view.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
@@ -70,6 +71,11 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.PRO_EDIT_PROFILE,
+      page: () => const ProEditProfilesView(),
+      binding: ProSettingBinding(),
+    ),
     GetPage(
       name: Routes.PRO_PROFILE_MANAGEMENT,
       page: () => const ProProfileManagement(),

@@ -73,8 +73,6 @@ class ProCompleteProfileView extends GetView<ProCompleteProfileController> {
           ),
         ),
       ),
-    )
-    
-    ;
+    );
   }
 }

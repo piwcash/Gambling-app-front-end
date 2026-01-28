@@ -3,13 +3,13 @@
 abstract class AppAssets {
   /// add app assets here
 
+  static const String imagesUserImg = 'assets/images/user_img.png';
   static const String imagesAuthBg3x = 'assets/images/auth_bg3x.png';
   static const String imagesBg = 'assets/images/bg.svg';
   static const String imagesOnboard4 = 'assets/images/onboard4.png';
   static const String imagesOnboard3 = 'assets/images/onboard3.png';
   static const String imagesOnboard2 = 'assets/images/onboard2.png';
   static const String imagesOnboard1 = 'assets/images/onboard1.png';
-  static const String userImg = 'assets/images/user_img.png';
   static const String imagesIcGallery = 'assets/images/ic_gallery.png';
   static const String logoAppLogo3 = 'assets/logo/app_logo3.png';
   static const String logoAppLogo2 = 'assets/logo/app_logo2.png';
@@ -30,6 +30,7 @@ abstract class AppAssets {
   static const String iconsNoteTime = 'assets/icons/note_time.svg';
   static const String iconsUser = 'assets/icons/user.svg';
   static const String iconsFileUser2 = 'assets/icons/file-user2.svg';
+  static const String iconsArrow = 'assets/icons/arrow.svg';
   static const String iconsGmail = 'assets/icons/gmail.svg';
   static const String iconsDollar = 'assets/icons/dollar.svg';
   static const String iconsHippo = 'assets/icons/hippo.svg';
@@ -68,6 +69,7 @@ abstract class AppAssets {
   static const String iconsDownload = 'assets/icons/download.svg';
   static const String iconsPlused = 'assets/icons/plused.svg';
   static const String iconsBriefcaseGrey = 'assets/icons/briefcase_grey.svg';
+  static const String iconsDoubleTick = 'assets/icons/double_tick.svg';
   static const String iconsCircleCheck = 'assets/icons/circle-check.svg';
   static const String iconsBell = 'assets/icons/bell.svg';
   static const String iconsMilestone = 'assets/icons/milestone.svg';
@@ -99,6 +101,7 @@ abstract class AppAssets {
   static const String iconsUploadPic = 'assets/icons/upload_pic.svg';
   static const String iconsBudget = 'assets/icons/budget.svg';
   static const String iconsVerify = 'assets/icons/verify.svg';
+  static const String iconsSend = 'assets/icons/send.svg';
   static const String iconsPhoneCall = 'assets/icons/phone-call.svg';
   static const String iconsFacebook = 'assets/icons/facebook.svg';
   static const String iconsDigitalSignature =

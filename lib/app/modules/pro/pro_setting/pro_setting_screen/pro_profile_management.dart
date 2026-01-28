@@ -4,6 +4,7 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -114,6 +115,7 @@ class ProProfileManagement extends StatelessWidget {
                         textFontWeight: FontWeight.w500,
                         textSize: 16.spMin,
                         title: AppStrings.editProfile,
+                        onTap: () => Get.toNamed(Routes.PRO_EDIT_PROFILE),
                       ),
                     ],
                   ),

@@ -10,11 +10,13 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final int? maxLines;
   final int? minLines;
   final double? borderRadius;
+  final bool? hideTitle;
   // ✅ NEW
   final String? Function(String?)? validator;
 
   final TextEditingController controller;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final bool? readOnly;
   final bool? isVisible;
 
@@ -26,7 +28,9 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     required this.controller,
     required this.title,
     this.suffixIcon,
+    this.hideTitle,
     this.onTapSuffixIcon,
+    this.prefixIcon,
     this.hintText,
     this.maxLines,
     this.minLines,
@@ -40,18 +44,25 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: context.height * .01),
+      padding: EdgeInsets.symmetric(
+        vertical: (hideTitle == true) ? 0 : context.height * .01,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppText(
-            text: title,
-            textSize: 16.spMin,
-            fontWeight: FontWeight.w500,
-            color: AppColors.blue101828,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-          ),
+          if (hideTitle == true)
+            ...{}
+          else ...{
+            AppText(
+              text: title,
+              textSize: 16.spMin,
+              fontWeight: FontWeight.w500,
+              color: AppColors.blue101828,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+            ),
+          },
+
           CustomTextFieldWidget(
             onTap: onTapOnTextfield,
             readOnly: readOnly,
@@ -60,7 +71,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
             maxLines: maxLines,
             isObscure: isVisible,
             suffixIcon: suffixIcon,
-
+            prefixIcon: prefixIcon,
             minLines: minLines,
             validator: validator,
             hintText: hintText,

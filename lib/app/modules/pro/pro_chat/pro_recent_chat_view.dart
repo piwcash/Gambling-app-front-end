@@ -1,12 +1,13 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../customer/widgets/customer_dashboard_header.dart';
 import 'pro_chat_controller.dart';
-import 'pro_chat_widget/pro_chat_list_item.dart';
+import 'pro_chat_widget/pro_recent_chat_list_item.dart';
 
-class ProChatView extends GetView<ProChatController> {
-  const ProChatView({super.key});
+class ProRecentChatView extends GetView<ProChatController> {
+  const ProRecentChatView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +43,7 @@ class ProChatView extends GetView<ProChatController> {
                     time: "5min",
                     unreadCount: index == 0 ? 2 : 0,
                     isOnline: true,
+                    onTap: () => Get.toNamed(Routes.PRO_CHAT),
                   );
                 },
               ),
