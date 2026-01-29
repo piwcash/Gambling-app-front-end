@@ -138,10 +138,17 @@ abstract class AppStrings {
   static const businessName = 'Business name';
   static const enterv = 'Enter business name';
   static const role = 'Role';
+  static const licenceContractor =
+      'Licensed contractor with portfolio of modern kitchen designs. Flexible schedule and competitive pricing.';
+
   static const enterRole = 'Select role';
   static const category = 'Category';
+  static const categories = 'Categories ';
+  static const offeredPrices = "Offered Prices";
+
   static const enterCategory = 'Select category';
   static const location = 'Location';
+  static const handyman = 'Handyman';
 
   static const hourlyDailyRate = 'Hourly/ daily rate';
   static const selectCategory = 'Select category';
@@ -236,7 +243,9 @@ abstract class AppStrings {
   static const enterMessage = 'Enter message';
 
   static const bidNow = 'Bid Now';
+  static const viewQuote = 'View Quotes';
   static const save = 'Save';
+  static const postDayAgo = 'posted 2 days ago';
 
   static const viewJob = 'View Job';
 
@@ -279,6 +288,8 @@ abstract class AppStrings {
   static const availableJob = 'Available Jobs';
   static const seeAll = 'See All';
   static const viewAll = 'View All';
+  static const activeJobs = 'Active Jobs';
+  static const ongoingProject = 'Track your ongoing projects';
 
   static const matchYourExpert =
       'Browse and bid on jobs matching your expertise';

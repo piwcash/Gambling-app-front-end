@@ -83,7 +83,6 @@ class ChooseInterfaceDialog extends StatelessWidget {
               buttonTextColor: AppColors.black,
               onTap: () {
                 Storage.saveValue(Constants.role, Roles.pro.name);
-
                 Navigator.pop(context);
                 Get.offAllNamed(Routes.LOGIN);
                 // Navigate as pro

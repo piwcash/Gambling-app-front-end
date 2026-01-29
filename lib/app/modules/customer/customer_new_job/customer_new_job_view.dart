@@ -10,7 +10,7 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: const Center(child: Text('CustomerNewJob View')),
+      body: SafeArea(child: const Center(child: Text('CustomerNewJob View'))),
     );
   }
 }

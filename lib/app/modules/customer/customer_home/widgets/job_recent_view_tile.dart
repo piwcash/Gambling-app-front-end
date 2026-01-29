@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -11,31 +12,96 @@ class JobRecentViewTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: context.width * 0.85,
+      width: context.width * 0.86,
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Column(
         children: [
-          CommonPaddingContainer(
-            padding: EdgeInsets.all(15.w),
-            child: Row(
-              children: [
-                CustomCacheNetworkImage(
-                  img: AppStrings.userNetworkImg,
-                  size: 70.w,
-                  shape: ImageShape.circle,
+          Stack(
+            children: [
+              CommonPaddingContainer(
+                padding: EdgeInsets.all(15.w),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CustomCacheNetworkImage(
+                      img: AppStrings.userNetworkImg,
+                      size: 55.w,
+                      shape: ImageShape.circle,
+                    ),
+                    xWidth(10.w),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: "DivineThyme Cleaning",
+                          textSize: 18.spMin,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        ),
+                        yHeight(5.spMin),
+                        Row(
+                          children: [
+                            AppAssets.iconsLocation.svg(
+                              width: 15,
+                              color: AppColors.black,
+                            ),
+                            xWidth(5.spMin),
+                            AppText(
+                              text: "Serves Shippenville, PA",
+                              textSize: 16.spMin,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              color: AppColors.blue4A5565,
+                            ),
+                          ],
+                        ),
+                        yHeight(5.spMin),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            AppAssets.iconsStar.svg(width: 18),
+                            AppText(
+                              text: " 5",
+                              textSize: 16.spMin,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              color: AppColors.black,
+                            ),
+                            AppText(
+                              text: " (120 reviews)",
+                              textSize: 16.spMin,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              color: AppColors.blue4A5565,
+                            ),
+                            xWidth(17.spMin),
+                            AppAssets.iconsTrophy.svg(),
+                            AppText(
+                              text: " 25 hire",
+                              textSize: 16.spMin,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              color: AppColors.blue4A5565,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-
-                xWidth(15.w),
-
-                AppText(text: "DivineThyme Cleaning", textSize: 18.spMin),
-              ],
-            ),
+              ),
+              Positioned(right: 5, top: 5, child: Icon(Icons.close, size: 15)),
+            ],
           ),
-
-          Row(children: []),
+          Row(
+            children: [
+              Expanded(child: AppAssets.iconsViewProfile.svg()),
+              Expanded(child: AppAssets.iconsContactPros.svg()),
+            ],
+          ),
         ],
       ),
     );
