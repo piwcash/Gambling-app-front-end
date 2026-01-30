@@ -29,7 +29,7 @@ class CustomerPostSuccessView extends StatelessWidget {
                 AppAssets.iconsSuccess.svg(),
                 yHeight(15.h),
                 AppText(
-                  text: "Your job has been posted \nsuccessfully!",
+                  text: AppStrings.yourJobSuccess,
                   textAlign: TextAlign.center,
                   textSize: 20.spMin,
                   fontWeight: FontWeight.w500,
@@ -38,8 +38,7 @@ class CustomerPostSuccessView extends StatelessWidget {
                 ),
                 yHeight(10.h),
                 AppText(
-                  text:
-                      "We'll notify you when professionals start showing interest in your job. You can manage your posting from your dashboard.",
+                  text: AppStrings.dashboardText,
                   textAlign: TextAlign.center,
                   textSize: 14.spMin,
                   fontWeight: FontWeight.w400,

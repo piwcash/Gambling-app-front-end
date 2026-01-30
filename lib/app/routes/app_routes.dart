@@ -40,6 +40,8 @@ abstract class Routes {
   static const PRO_PROFILE_MANAGEMENT = _Paths.PRO_PROFILE_MANAGEMENT;
   static const PRO_EDIT_PROFILE = _Paths.PRO_EDIT_PROFILE;
   static const CUSTOMER_POST_SUCCESS = _Paths.CUSTOMER_POST_SUCCESS;
+  static const CUSTOMER_TASK_LOCATION = _Paths.CUSTOMER_TASK_LOCATION;
+  static const CUSTOMER_ROOM_CLEAN_TASK = _Paths.CUSTOMER_ROOM_CLEAN_TASK;
 }
 
 abstract class _Paths {
@@ -81,4 +83,6 @@ abstract class _Paths {
   static const PRO_EDIT_PROFILE = "/pro_edit_profile";
   static const CUSTOMER_JOB_DETAIL = "/customer_job_detail";
   static const CUSTOMER_POST_SUCCESS = "/cusomer_post_success";
+  static const CUSTOMER_TASK_LOCATION = "/cusomer_task_location";
+  static const CUSTOMER_ROOM_CLEAN_TASK = "/customer_room_clean_task";
 }

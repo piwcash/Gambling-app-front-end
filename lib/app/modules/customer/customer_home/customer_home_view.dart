@@ -1,13 +1,14 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/customer/customer_home/widgets/active_job_widget.dart';
-import 'package:capturepro/app/modules/customer/customer_home/widgets/job_recent_view_tile.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/active_job_widget.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/job_recent_view_tile.dart';
 import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'customer_home_controller.dart';
-import 'widgets/cagetory_item.dart';
+import 'customer_home_widgets/cagetory_item.dart';
 
 class CustomerHomeView extends GetView<CustomerHomeController> {
   const CustomerHomeView({super.key});
@@ -80,6 +81,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                   ),
                   yHeight(10..spMin),
+
                   //Category items
                   GridView.builder(
                     padding: EdgeInsets.zero,
@@ -94,7 +96,10 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         ),
                     itemCount: 6,
                     itemBuilder: (context, index) {
-                      return CategoryItem();
+                      return InkWell(
+                        onTap: () => Get.toNamed(Routes.CUSTOMER_TASK_LOCATION),
+                        child: CategoryItem(),
+                      );
                     },
                   ),
 

@@ -64,6 +64,8 @@ abstract class AppStrings {
   static const success = 'Success';
   static const getStarted = 'Get Stated';
   static const next = 'Next';
+  static const continues = 'Continue';
+
   static const skip = 'Skip';
   static const signin = 'Sign In';
   static const rememberMe = 'Remember me';
@@ -226,9 +228,12 @@ abstract class AppStrings {
   static const Today = 'Today';
   static const thisWeek = 'This Week';
   static const thisMonth = 'This Month';
+  static const describeYourTask = 'Describe your task';
 
   static const cancel = 'Cancel';
   static const back = 'Back';
+  static const yourJobSuccess = 'Your job has been posted \nsuccessfully!';
+
   static const postAnotherJob = 'Post Another Job';
   static const viewDashboard = 'View Dashboard';
 
@@ -271,6 +276,8 @@ abstract class AppStrings {
   static const postDayAgo = 'posted 2 days ago';
 
   static const viewJob = 'View Job';
+  static const streetAddress = 'Street Address';
+  static const optionalUnit = 'Optional unit or apt #';
 
   static const signAgreement = 'Sign Agreement';
   static const drawYourSignatrue = 'Draw Your Signature';
@@ -350,12 +357,17 @@ abstract class AppStrings {
   static const privacyPolicy = 'Privacy Policy';
   static const logouts = 'Logout';
   static const placeBid = 'Place a Bid';
+
   static const postNewJob = 'Post a new Job';
   static const letsStartBasic = "Let's start with the basics";
   static const tellUsWhatjob = "Tell us what job you need to get done.";
 
   static const applyFilter = 'Apply Filter';
   static const jobDetail = 'Job details';
+  static const taskLocation = 'What is the task location ?';
+  static const howManyRoomClean = 'How many rooms would you like cleaned ?';
+  static const bathroomNext = 'We’ll ask about bathrooms next.';
+
   static const jobInfo = 'Provide more information about your job.';
 
   static const jobDetails = 'Job Details';
@@ -380,6 +392,8 @@ abstract class AppStrings {
   static const posted = 'Posted';
   static const currentBid = 'Current Bids';
   static const acceptBids = 'Accepting Bids';
+  static const dashboardText =
+      "We'll notify you when professionals start showing interest in your job. You can manage your posting from your dashboard.";
 
   static const projectRequirement =
       'Enter a competitive bid based on the project requirements';
