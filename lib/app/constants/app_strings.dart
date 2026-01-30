@@ -149,6 +149,10 @@ abstract class AppStrings {
   static const enterCategory = 'Select category';
   static const location = 'Location';
   static const handyman = 'Handyman';
+  static const min = 'Minimum';
+  static const max = 'Maximum *';
+  static const deadline = 'Deadline/Timeline *';
+  static const pickDeadline = 'Pick a deadline';
 
   static const hourlyDailyRate = 'Hourly/ daily rate';
   static const selectCategory = 'Select category';
@@ -185,6 +189,10 @@ abstract class AppStrings {
   static const bondProvider = 'Bond Provider';
   static const bondAmount = 'Bond Amount';
   static const required = 'Required';
+
+  static const amount = 'Amount';
+  static const uploadImage = 'Upload image';
+
   static const requirement = 'Requirements';
 
   static const recommended = 'Recommended';
@@ -220,6 +228,10 @@ abstract class AppStrings {
   static const thisMonth = 'This Month';
 
   static const cancel = 'Cancel';
+  static const back = 'Back';
+  static const postAnotherJob = 'Post Another Job';
+  static const viewDashboard = 'View Dashboard';
+
   static const customerSignature = 'Customer Signature';
   static const professionalSignature = 'Professional Signature';
   static const paymentStructure = 'Payment Structure';
@@ -239,12 +251,23 @@ abstract class AppStrings {
   static const enterEmailAddress = 'Enter email address';
   static const subject = 'Subject';
   static const enterSubject = 'Enter subject';
+  static const enterLocation = 'Enter address or city';
+
+  static const jobDetailDescription =
+      'Describe the work you need done in detail...';
+
   static const message = 'Message';
   static const enterMessage = 'Enter message';
 
   static const bidNow = 'Bid Now';
   static const viewQuote = 'View Quotes';
   static const save = 'Save';
+  static const jobTitle = 'Job Title *';
+  static const categoryTag = 'Category *';
+  static const subCategoryTag = 'Subcategory *';
+  static const startDate = 'Start date';
+  static const endDate = 'End date';
+
   static const postDayAgo = 'posted 2 days ago';
 
   static const viewJob = 'View Job';
@@ -327,7 +350,13 @@ abstract class AppStrings {
   static const privacyPolicy = 'Privacy Policy';
   static const logouts = 'Logout';
   static const placeBid = 'Place a Bid';
+  static const postNewJob = 'Post a new Job';
+  static const letsStartBasic = "Let's start with the basics";
+  static const tellUsWhatjob = "Tell us what job you need to get done.";
+
   static const applyFilter = 'Apply Filter';
+  static const jobDetail = 'Job details';
+  static const jobInfo = 'Provide more information about your job.';
 
   static const jobDetails = 'Job Details';
   static const jobDescription = 'Job Description';

@@ -1,9 +1,15 @@
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class CustomerBottomNavbarController extends GetxController {
   var currentIndex = 0.obs;
 
-  void changeTab(int index) {
+  void changeTab(int index) async {
+    if (index == 2) {
+      await Get.toNamed(Routes.CUSTOMER_NEW_JOB);
+      currentIndex.value = 0;
+      return;
+    }
     currentIndex.value = index;
   }
 

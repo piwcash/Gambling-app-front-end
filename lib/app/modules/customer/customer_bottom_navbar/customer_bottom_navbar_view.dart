@@ -4,7 +4,6 @@ import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,7 +21,7 @@ class CustomerBottomNavbarView extends StatelessWidget {
     final pages = [
       const CustomerHomeView(),
       const CustomerBidsView(),
-      const CustomerNewJobView(),
+      const SizedBox(),
       const CustomerInboxView(),
       const CustomerMoreView(),
     ];
@@ -103,7 +102,7 @@ class _CustomBottomNavBar extends StatelessWidget {
               icon: AppAssets.iconsUnselectedMore,
               label: AppStrings.more.tr,
               index: 4,
-              isActive: currentIndex == 4,
+              isActive: (currentIndex == 4),
               onTap: onTap,
             ),
           ],
@@ -121,7 +120,6 @@ class _CustomBottomNavBar extends StatelessWidget {
     required Function(int) onTap,
   }) {
     final color = isActive ? AppColors.yellowA65F00 : AppColors.grey6A7282;
-
     return InkWell(
       onTap: () => onTap(index),
       splashColor: AppColors.yellowA65F00.withValues(alpha: 0.4),
@@ -135,9 +133,7 @@ class _CustomBottomNavBar extends StatelessWidget {
             width: 18.w,
             height: 18.h,
           ),
-
           yHeight(5.h),
-
           AppText(text: label, textSize: 14.spMin, color: color),
         ],
       ),

@@ -1,6 +1,8 @@
 // import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
 //     hide HomeBinding;
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
 import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
@@ -135,6 +137,16 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_NEW_JOB,
       page: () => const CustomerNewJobView(),
+      binding: CustomerNewJobBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_JOB_DETAIL,
+      page: () => const CustomerJobDetailView(),
+      binding: CustomerNewJobBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_POST_SUCCESS,
+      page: () => const CustomerPostSuccessView(),
       binding: CustomerNewJobBinding(),
     ),
     GetPage(

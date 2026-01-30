@@ -8,6 +8,8 @@ abstract class Routes {
   static const PRO_SETTING = _Paths.PRO_SETTING;
   static const SETTINGPRO = _Paths.SETTINGPRO;
   static const CUSTOMER_NEW_JOB = _Paths.CUSTOMER_NEW_JOB;
+  static const CUSTOMER_JOB_DETAIL = _Paths.CUSTOMER_JOB_DETAIL;
+
   static const CUSTOMER_MORE = _Paths.CUSTOMER_MORE;
   static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
   static const CUSTOMER_BIDS = _Paths.CUSTOMER_BIDS;
@@ -37,6 +39,7 @@ abstract class Routes {
   static const FILTER = _Paths.FILTER;
   static const PRO_PROFILE_MANAGEMENT = _Paths.PRO_PROFILE_MANAGEMENT;
   static const PRO_EDIT_PROFILE = _Paths.PRO_EDIT_PROFILE;
+  static const CUSTOMER_POST_SUCCESS = _Paths.CUSTOMER_POST_SUCCESS;
 }
 
 abstract class _Paths {
@@ -76,4 +79,6 @@ abstract class _Paths {
   static const FILTER = "/filter";
   static const PRO_PROFILE_MANAGEMENT = "/pro_profile_management";
   static const PRO_EDIT_PROFILE = "/pro_edit_profile";
+  static const CUSTOMER_JOB_DETAIL = "/customer_job_detail";
+  static const CUSTOMER_POST_SUCCESS = "/cusomer_post_success";
 }
