@@ -1,5 +1,11 @@
 import 'package:get/get.dart';
 
 class CustomerHomeController extends GetxController {
-  // TODO: Implement CustomerHome logic
+  List describesSpaceList = [
+    'Cleaned regularly',
+    "Needs a deep clean",
+    "Post-construction",
+  ];
+
+  List petList = ['None', "Dogs", "Cats", "Dogs & Cats"];
 }

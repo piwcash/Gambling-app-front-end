@@ -1,0 +1,70 @@
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
+import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:get/get.dart';
+
+class CustomerPetLiveView extends GetView<CustomerHomeController> {
+  const CustomerPetLiveView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(CustomerHomeController());
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: CommonBackAppBar(title: AppStrings.describeYourTask),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            text: AppStrings.petLive,
+            textSize: 20.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+          ),
+          yHeight(15.h),
+          AppText(
+            text: AppStrings.petDescription,
+            textSize: 16.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.blue101828,
+          ),
+          yHeight(20.h),
+          // bathroom listing
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: controller.petList.length,
+            itemBuilder: (context, index) => Container(
+              width: context.width,
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.greyE5E7EB),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: AppText(
+                  text: controller.petList[index],
+                  textSize: 16.spMin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey6A7282,
+                ),
+              ),
+            ).paddingOnly(bottom: 12),
+          ),
+        ],
+      ).paddingSymmetric(horizontal: 18, vertical: 20),
+      bottomNavigationBar: CustomButton(
+        backGroundColor: AppColors.yellowFDC700,
+        borderRadius: 12,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        textFontWeight: FontWeight.w500,
+        textSize: 16.spMin,
+        title: AppStrings.continues,
+      ).paddingSymmetric(horizontal: 18, vertical: 30),
+    );
+  }
+}

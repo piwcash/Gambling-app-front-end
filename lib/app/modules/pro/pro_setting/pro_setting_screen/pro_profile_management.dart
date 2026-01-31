@@ -60,26 +60,31 @@ class ProProfileManagement extends StatelessWidget {
                               ),
                               yHeight(4.spMin),
                               Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   AppAssets.iconsLocationMag.svg(),
                                   xWidth(4.spMin),
-                                  textTitle(
-                                    title: 'San Francisco, CA',
-                                    fontWeight: FontWeight.w400,
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 3),
+                                    child: textTitle(
+                                      title: 'San Francisco, CA',
+                                      fontWeight: FontWeight.w400,
+                                    ),
                                   ),
                                 ],
                               ),
-                              yHeight(5.spMin),
+                              yHeight(3.spMin),
                               Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   AppAssets.iconsBriefcaseGrey.svg(),
                                   xWidth(4.spMin),
-                                  textTitle(
-                                    title: 'Experience:  10 years',
-                                    fontWeight: FontWeight.w400,
+                                  Padding(
+                                    padding: EdgeInsets.only(top: 5),
+                                    child: textTitle(
+                                      title: 'Experience:  10 years',
+                                      fontWeight: FontWeight.w400,
+                                    ),
                                   ),
                                 ],
                               ),

@@ -58,33 +58,42 @@ class JobRecentViewTile extends StatelessWidget {
                             ),
                           ],
                         ),
-                        yHeight(5.spMin),
+                        yHeight(2.spMin),
                         Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             AppAssets.iconsStar.svg(width: 18),
-                            AppText(
-                              text: " 5",
-                              textSize: 16.spMin,
-                              fontWeight: FontWeight.w500,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              color: AppColors.black,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5),
+                              child: AppText(
+                                text: " 5",
+                                textSize: 16.spMin,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.black,
+                              ),
                             ),
-                            AppText(
-                              text: " (120 reviews)",
-                              textSize: 16.spMin,
-                              fontWeight: FontWeight.w400,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              color: AppColors.blue4A5565,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5),
+                              child: AppText(
+                                text: " (120 reviews)",
+                                textSize: 16.spMin,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue4A5565,
+                              ),
                             ),
                             xWidth(17.spMin),
                             AppAssets.iconsTrophy.svg(),
-                            AppText(
-                              text: " 25 hire",
-                              textSize: 16.spMin,
-                              fontWeight: FontWeight.w400,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              color: AppColors.blue4A5565,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: AppText(
+                                text: " 25 hire",
+                                textSize: 16.spMin,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue4A5565,
+                              ),
                             ),
                           ],
                         ),

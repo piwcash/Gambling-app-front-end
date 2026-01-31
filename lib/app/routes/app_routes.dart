@@ -42,6 +42,10 @@ abstract class Routes {
   static const CUSTOMER_POST_SUCCESS = _Paths.CUSTOMER_POST_SUCCESS;
   static const CUSTOMER_TASK_LOCATION = _Paths.CUSTOMER_TASK_LOCATION;
   static const CUSTOMER_ROOM_CLEAN_TASK = _Paths.CUSTOMER_ROOM_CLEAN_TASK;
+  static const CUSTOMER_BATHROOM_CLEAN_TASK =
+      _Paths.CUSTOMER_BATHROOM_CLEAN_TASK;
+  static const CUSTOMER_DESCRIBE_SPACE = _Paths.CUSTOMER_DESCRIBE_SPACE;
+  static const CUSTOMER_PET_LIVE = _Paths.CUSTOMER_PET_LIVE;
 }
 
 abstract class _Paths {
@@ -85,4 +89,7 @@ abstract class _Paths {
   static const CUSTOMER_POST_SUCCESS = "/cusomer_post_success";
   static const CUSTOMER_TASK_LOCATION = "/cusomer_task_location";
   static const CUSTOMER_ROOM_CLEAN_TASK = "/customer_room_clean_task";
+  static const CUSTOMER_BATHROOM_CLEAN_TASK = "/customer_bathroom_clean_task";
+  static const CUSTOMER_DESCRIBE_SPACE = "/customer_describe_spaces";
+  static const CUSTOMER_PET_LIVE = "/cutomer_pet_live";
 }

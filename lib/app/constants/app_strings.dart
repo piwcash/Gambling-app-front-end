@@ -288,15 +288,15 @@ abstract class AppStrings {
 
   static const secureBankConnection = 'Secure Bank Connection via Stripe';
   static const yourBankingInfo =
-      'Your banking information is encrypted and securely\nstored by Stripe. Capture Pro never stores your full\naccount details.';
+      'Your banking information is encrypted and securely stored by Stripe. Capture Pro never stores your full account details.';
   static const paymentSetup = 'Payment Setup';
   static const paymentInformation = 'Payment Information';
   static const addYourBank =
-      'Add your bank account to receive payments\nfrom completed jobs';
+      'Add your bank account to receive payments from completed jobs';
   static const finalStep = 'Final Step';
   static const reviewAndSubmit = 'Review & Submit';
   static const pleaseReviewYourInfo =
-      'Please review your information and agree to\nour terms';
+      'Please review your information and agree to our terms';
   static const edit = 'Edit';
   static const editProfile = 'Edit Profile';
 
@@ -369,10 +369,18 @@ abstract class AppStrings {
   static const bathroomNext = 'We’ll ask about bathrooms next.';
 
   static const jobInfo = 'Provide more information about your job.';
-
   static const jobDetails = 'Job Details';
+  static const fullPartialBathroom = 'Include full and partial bathrooms.';
+
+  static const bathroomClean = 'How many bathrooms would you like cleaned?';
   static const jobDescription = 'Job Description';
   static const someOneto = 'I need someone to:';
+  static const describeSpace = 'What best describes your space ?';
+  static const judgementHere = 'No judgements here.';
+  static const petLive = 'Do any pets live  in your space?';
+  static const petDescription =
+      'This helps your Tasker bring the right tools for the job.';
+
   static const inspect =
       '- Inspect the sink and identify the source of the leak \n\n- Fix or replace any damaged parts \n\n- Ensure there are no future leaks \n\n- Clean up any water damage if necessary';
 

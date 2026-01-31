@@ -30,7 +30,10 @@ class CommonChatBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isSender
                     ? AppColors.yellowA65F00
-                    : AppColors.transparent,
+                    : AppColors.whiteFFFFFF,
+                border: Border.all(
+                  color: AppColors.white99ABC6.withValues(alpha: .2),
+                ),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(13),
                   topRight: Radius.circular(13),

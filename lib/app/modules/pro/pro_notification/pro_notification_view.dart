@@ -9,7 +9,6 @@ import '../../../constants/app_colors.dart';
 import '../../../constants/app_strings.dart';
 import '../../widgets/app_text.dart';
 import '../../widgets/common_back_app_bar.dart';
-import '../../widgets/custom_button.dart';
 import 'pro_notification_controller.dart';
 
 class ProNotificationView extends GetView<ProNotificationController> {
@@ -57,19 +56,22 @@ class ProNotificationView extends GetView<ProNotificationController> {
                                   fontWeight: FontWeight.w500,
                                   color: AppColors.black,
                                 ),
-                                yHeight(3.spMin),
+                                yHeight(2.spMin),
                                 Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     AppAssets.iconsNoteTime.svg(),
                                     xWidth(7.spMin),
-                                    AppText(
-                                      text: "10 min ago",
-                                      textSize: 15.spMin,
-                                      fontFamily:
-                                          AppStrings.fontFamilyRocGrotesk,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.darkGrey515D6C,
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 6),
+                                      child: AppText(
+                                        text: "10 min ago",
+                                        textSize: 15.spMin,
+                                        fontFamily:
+                                            AppStrings.fontFamilyRocGrotesk,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.darkGrey515D6C,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -94,18 +96,26 @@ class ProNotificationView extends GetView<ProNotificationController> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: CustomButton(
-                              height: 38,
-                              backGroundColor: AppColors.yellowFDC700,
-                              borderRadius: 12,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              textFontWeight: FontWeight.w500,
-                              textSize: 15.spMin,
-                              title: AppStrings.viewJob,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.yellowFDC700,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Center(
+                                child: AppText(
+                                  text: AppStrings.viewJob,
+                                  textSize: 15.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.black,
+                                ).paddingAll(12),
+                              ),
                             ),
                           ),
                           15.horizontalSpace,
-                          Expanded(child: AppAssets.iconsMarkAsRead.svg()),
+                          Expanded(
+                            child: AppAssets.iconsMarkAsRead.svg(height: 45),
+                          ),
                         ],
                       ),
                     ],

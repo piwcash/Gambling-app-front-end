@@ -1,3 +1,4 @@
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -30,8 +31,29 @@ class CustomerRoomCleanView extends StatelessWidget {
             fontWeight: FontWeight.w500,
             color: AppColors.blue101828,
           ),
-
+          yHeight(15.h),
           // Room listing
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: 4,
+            itemBuilder: (context, index) => Container(
+              width: context.width,
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.greyE5E7EB),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: AppText(
+                  text: "${index + 1} room",
+                  textSize: 16.spMin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey6A7282,
+                ),
+              ),
+            ).paddingOnly(bottom: 12),
+          ),
         ],
       ).paddingSymmetric(horizontal: 18, vertical: 20),
       bottomNavigationBar: CustomButton(
@@ -41,6 +63,7 @@ class CustomerRoomCleanView extends StatelessWidget {
         textFontWeight: FontWeight.w500,
         textSize: 16.spMin,
         title: AppStrings.continues,
+        onTap: () => Get.toNamed(Routes.CUSTOMER_BATHROOM_CLEAN_TASK),
       ).paddingSymmetric(horizontal: 18, vertical: 30),
     );
   }

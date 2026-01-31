@@ -1,6 +1,9 @@
 // import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
 //     hide HomeBinding;
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_bathroom_clean_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_describe_space_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pet_live_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_room_clean_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_task_location_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
@@ -179,6 +182,21 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_ROOM_CLEAN_TASK,
       page: () => const CustomerRoomCleanView(),
+      binding: CustomerHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_BATHROOM_CLEAN_TASK,
+      page: () => const CustomerBathroomCleanView(),
+      binding: CustomerHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_PET_LIVE,
+      page: () => const CustomerPetLiveView(),
+      binding: CustomerHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_DESCRIBE_SPACE,
+      page: () => const CustomerDescribeSpaceView(),
       binding: CustomerHomeBinding(),
     ),
     GetPage(

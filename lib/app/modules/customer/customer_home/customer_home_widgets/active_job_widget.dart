@@ -147,6 +147,7 @@ class ActiveJobWidget extends StatelessWidget {
 
 Widget _infoRow({required Widget icon, required String text}) {
   return Row(
+    crossAxisAlignment: CrossAxisAlignment.end,
     children: [
       icon,
       xWidth(8.w),
