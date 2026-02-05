@@ -135,7 +135,10 @@ abstract class AppStrings {
   static const aboutDescription = 'About / Description';
   static const tellUsAboutYourself = 'Tell us about yourself and your work...';
   static const nextStep = 'Next Step';
+
   static const accountInfo = 'Account Info';
+  static const messageRequest = "Message Requests";
+
   static const businessDetails = 'Business Details';
   static const businessInformation = 'Business Information';
   static const tellUsAboutYourBusiness = 'Tell us about your business';
@@ -234,6 +237,8 @@ abstract class AppStrings {
 
   static const cancel = 'Cancel';
   static const back = 'Back';
+  static const selectTasker = 'Select a Tasker';
+
   static const yourJobSuccess = 'Your job has been posted \nsuccessfully!';
 
   static const postAnotherJob = 'Post Another Job';
@@ -399,6 +404,14 @@ abstract class AppStrings {
   static const enterProposal = 'Enter your proposal';
   static const suggestedBudget = 'Suggested Budget:';
   static const budget = 'Budget';
+  static const withAWeek = 'With A Week';
+  static const flexible = 'Flexible';
+  static const price = 'Price';
+
+  static const sortedBy = 'Sorted By: Recommended';
+  static const minimunRequired = '2 hour minimum required';
+  static const taskOverall = '40 Cleaning taks overall';
+
   static const timeLine = 'Timeline';
   static const posted = 'Posted';
   static const currentBid = 'Current Bids';

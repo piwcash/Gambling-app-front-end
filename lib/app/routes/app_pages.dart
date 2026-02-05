@@ -7,6 +7,7 @@ import 'package:capturepro/app/modules/customer/customer_home/customer_home_scre
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_describe_space_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pet_live_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_room_clean_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_select_tasker_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_task_location_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
@@ -184,6 +185,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_ROOM_CLEAN_TASK,
       page: () => const CustomerRoomCleanView(),
+      binding: CustomerHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_SELECT_TASKER,
+      page: () => const CustomerSelectTaskerView(),
       binding: CustomerHomeBinding(),
     ),
     GetPage(
