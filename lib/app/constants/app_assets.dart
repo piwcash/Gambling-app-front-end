@@ -42,6 +42,7 @@ abstract class AppAssets {
   static const String iconsBriefcase = 'assets/icons/briefcase.svg';
   static const String iconsFb = 'assets/icons/fb.svg';
   static const String iconsInbox = 'assets/icons/inbox.svg';
+  static const String iconsCommunity = 'assets/icons/community.svg';
   static const String iconsVerified = 'assets/icons/verified.svg';
   static const String iconsIcUpload = 'assets/icons/ic-upload.svg';
   static const String iconsPhoneCall2 = 'assets/icons/phone-call2.svg';
@@ -70,6 +71,7 @@ abstract class AppAssets {
   static const String iconsDownload = 'assets/icons/download.svg';
   static const String iconsPlused = 'assets/icons/plused.svg';
   static const String iconsBriefcaseGrey = 'assets/icons/briefcase_grey.svg';
+  static const String iconsDecline = 'assets/icons/decline.svg';
   static const String iconsContactPros = 'assets/icons/contact_pros.svg';
   static const String iconsDoubleTick = 'assets/icons/double_tick.svg';
   static const String iconsCircleCheck = 'assets/icons/circle-check.svg';
@@ -99,6 +101,7 @@ abstract class AppAssets {
   static const String iconsE = 'assets/icons/e.svg';
   static const String iconsVisibleEye = 'assets/icons/visible_eye.svg';
   static const String iconsMessage = 'assets/icons/message.svg';
+  static const String iconsAward = 'assets/icons/award.svg';
   static const String iconsPaymentRelease = 'assets/icons/payment_release.svg';
   static const String iconsPlateformFee = 'assets/icons/plateformFee.svg';
   static const String iconsCrown = 'assets/icons/crown.svg';
@@ -108,6 +111,7 @@ abstract class AppAssets {
   static const String iconsBudget = 'assets/icons/budget.svg';
   static const String iconsVerify = 'assets/icons/verify.svg';
   static const String iconsSend = 'assets/icons/send.svg';
+  static const String iconsAccepted = 'assets/icons/accepted.svg';
   static const String iconsPhoneCall = 'assets/icons/phone-call.svg';
   static const String iconsFacebook = 'assets/icons/facebook.svg';
   static const String iconsDigitalSignature =
