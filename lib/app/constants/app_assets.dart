@@ -4,6 +4,7 @@ abstract class AppAssets {
   /// add app assets here
 
   static const String imagesUserImg = 'assets/images/user_img.png';
+  static const String iconsShineStar = 'assets/icons/shine_Star.png';
   static const String imagesAuthBg3x = 'assets/images/auth_bg3x.png';
   static const String imagesBg = 'assets/images/bg.svg';
   static const String imagesOnboard4 = 'assets/images/onboard4.png';

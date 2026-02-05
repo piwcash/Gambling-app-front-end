@@ -62,7 +62,7 @@ class JobRecentViewTile extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            AppAssets.iconsStar.svg(width: 18),
+                            AppAssets.iconsShineStar.png(width: 18),
                             Padding(
                               padding: const EdgeInsets.only(top: 5),
                               child: AppText(
@@ -104,6 +104,10 @@ class JobRecentViewTile extends StatelessWidget {
               ),
               Positioned(right: 5, top: 5, child: Icon(Icons.close, size: 15)),
             ],
+          ),
+          Divider(height: 1,
+            thickness: 1,
+            color: AppColors.greyD1D5DC,
           ),
           Row(
             children: [

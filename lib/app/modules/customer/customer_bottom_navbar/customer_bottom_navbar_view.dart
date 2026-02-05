@@ -2,7 +2,8 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
-import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_view.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/Customer_recent_inbox_view.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class CustomerBottomNavbarView extends StatelessWidget {
       const CustomerHomeView(),
       const CustomerBidsView(),
       const SizedBox(),
-      const CustomerInboxView(),
+      const CustomerRecentInboxView(),
       const CustomerMoreView(),
     ];
 
