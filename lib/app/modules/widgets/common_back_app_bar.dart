@@ -40,6 +40,7 @@ class CommonBackAppBar extends StatelessWidget implements PreferredSizeWidget {
         fontWeight: FontWeight.w500,
         color: AppColors.blue030712,
       ),
+
       actions: actions,
     );
   }

@@ -1,6 +1,8 @@
 // import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
 //     hide HomeBinding;
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/community/community_binding.dart';
+import 'package:capturepro/app/modules/community/community_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_bathroom_clean_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_describe_space_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pet_live_view.dart';
@@ -75,7 +77,7 @@ part 'app_routes.dart';
 abstract class AppPages {
   const AppPages._();
 
-  static const INITIAL = Routes.SPLASH;
+  static const INITIAL = Routes.COMMUNITY;
 
   static final routes = [
     GetPage(
@@ -193,6 +195,12 @@ abstract class AppPages {
       name: Routes.CUSTOMER_PET_LIVE,
       page: () => const CustomerPetLiveView(),
       binding: CustomerHomeBinding(),
+    ),
+
+    GetPage(
+      name: Routes.COMMUNITY,
+      page: () =>  CommunityView(),
+      binding: CommunityBinding(),
     ),
     GetPage(
       name: Routes.CUSTOMER_DESCRIBE_SPACE,
