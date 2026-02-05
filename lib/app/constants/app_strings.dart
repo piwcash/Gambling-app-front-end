@@ -406,6 +406,8 @@ abstract class AppStrings {
   static const price = 'Price';
 
   static const sortedBy = 'Sorted By: Recommended';
+  static const minimunRequired = '2 hour minimum required';
+  static const taskOverall = '40 Cleaning taks overall';
 
   static const timeLine = 'Timeline';
   static const posted = 'Posted';
