@@ -30,7 +30,7 @@ class CustomerJobDetailView extends StatelessWidget {
                 width: context.width * .75,
               ),
             ),
-            yHeight(15.spMin),
+            yHeight(20.h),
             AppText(
               text: AppStrings.jobDetail,
               textSize: 20.spMin,
@@ -109,6 +109,7 @@ class CustomerJobDetailView extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
             AppAssets.iconsDragDrop.svg(),
+            yHeight(5.h),
 
             // Next
             Row(
@@ -135,11 +136,14 @@ class CustomerJobDetailView extends StatelessWidget {
                     textFontWeight: FontWeight.w500,
                     textSize: 16.spMin,
                     title: AppStrings.next,
-                    onTap: () => Get.toNamed(Routes.CUSTOMER_POST_SUCCESS),
+                    onTap: () => Get.toNamed(Routes.CUSTOMER_REVIEW_AND_SUBMIT),
+
+                    // onTap: () => Get.toNamed(Routes.CUSTOMER_POST_SUCCESS),
                   ),
                 ),
               ],
             ),
+            yHeight(10.h),
           ],
         ).paddingSymmetric(horizontal: 18, vertical: 10),
       ),

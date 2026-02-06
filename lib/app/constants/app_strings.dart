@@ -108,6 +108,8 @@ abstract class AppStrings {
   static const alreadyHaveAccount = 'Already have an account? ';
   static const login = 'Login';
   static const submit = 'Submit';
+  static const submitJobs = 'Submit Job';
+
   static const forgotPswd2 = 'Forgot password?';
   static const enterRegisterEmail =
       'Enter your registered email address to\nrecover your password.';
@@ -158,6 +160,7 @@ abstract class AppStrings {
   static const max = 'Maximum *';
   static const deadline = 'Deadline/Timeline *';
   static const pickDeadline = 'Pick a deadline';
+  static const deadlined = 'Deadline';
 
   static const hourlyDailyRate = 'Hourly/ daily rate';
   static const selectCategory = 'Select category';
@@ -197,6 +200,7 @@ abstract class AppStrings {
 
   static const amount = 'Amount';
   static const uploadImage = 'Upload image';
+  static const uploadedImage = 'Uploaded Images';
 
   static const requirement = 'Requirements';
 
@@ -248,6 +252,8 @@ abstract class AppStrings {
   static const totalAmount = 'Total Project Amount:';
   static const description = 'Description';
   static const starDate = 'Start Date';
+  static const uploadIMag = 'Start Date';
+
   static const completionDate = 'Expected Completion Date';
   static const serviceProviderAgrees =
       'The service provider agrees to complete the work within the specified timeline. Any delays must be communicated and agreed upon by both parties.';
@@ -372,10 +378,13 @@ abstract class AppStrings {
   static const taskLocation = 'What is the task location ?';
   static const howManyRoomClean = 'How many rooms would you like cleaned ?';
   static const bathroomNext = 'We’ll ask about bathrooms next.';
+  static const submitJob =
+      'Please review all details before submitting your job.';
 
   static const jobInfo = 'Provide more information about your job.';
   static const jobDetails = 'Job Details';
   static const fullPartialBathroom = 'Include full and partial bathrooms.';
+  static const reviewYourJob = 'Review your job posting';
 
   static const bathroomClean = 'How many bathrooms would you like cleaned?';
   static const jobDescription = 'Job Description';
@@ -404,6 +413,10 @@ abstract class AppStrings {
   static const withAWeek = 'With A Week';
   static const flexible = 'Flexible';
   static const price = 'Price';
+  static const jobtitle = 'Job Title';
+  static const basicInfo = 'Basic Information';
+  static const newJobDescription =
+      "The Electrical & Plumbing Technician is responsible for installing, maintaining, repairing, and troubleshooting electrical systems and plumbing networks across residential, commercial, or industrial sites. The role requires strong technical knowledge, attention to detail, and adherence to safety standards.";
 
   static const sortedBy = 'Sorted By: Recommended';
   static const minimunRequired = '2 hour minimum required';

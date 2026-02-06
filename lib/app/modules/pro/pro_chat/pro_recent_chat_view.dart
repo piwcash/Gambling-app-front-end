@@ -37,6 +37,7 @@ class ProRecentChatView extends GetView<ProChatController> {
             ),
             // Checking CUSTOMER INTERFACES
             if (Storage.getValue(Constants.role) == Roles.customer.name) ...{
+              yHeight(10.h),
               AppText(
                 text: AppStrings.messageRequest,
                 textSize: 18.spMin,

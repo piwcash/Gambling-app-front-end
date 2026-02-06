@@ -47,6 +47,7 @@ abstract class Routes {
   static const CUSTOMER_DESCRIBE_SPACE = _Paths.CUSTOMER_DESCRIBE_SPACE;
   static const CUSTOMER_PET_LIVE = _Paths.CUSTOMER_PET_LIVE;
   static const CUSTOMER_SELECT_TASKER = _Paths.CUSTOMER_SELECT_TASKER;
+  static const CUSTOMER_REVIEW_AND_SUBMIT = _Paths.CUSTOMER_REVIEW_AND_SUBMIT;
 }
 
 abstract class _Paths {
@@ -94,4 +95,5 @@ abstract class _Paths {
   static const CUSTOMER_DESCRIBE_SPACE = "/customer_describe_spaces";
   static const CUSTOMER_PET_LIVE = "/cutomer_pet_live";
   static const CUSTOMER_SELECT_TASKER = "/customer_select_tasker";
+  static const CUSTOMER_REVIEW_AND_SUBMIT = "/customer_review_view";
 }

@@ -9,6 +9,7 @@ import 'package:capturepro/app/modules/customer/customer_home/customer_home_scre
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_task_location_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_review_and_submit_view.dart';
 import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
@@ -143,6 +144,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_NEW_JOB,
       page: () => const CustomerNewJobView(),
+      binding: CustomerNewJobBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_REVIEW_AND_SUBMIT,
+      page: () => const CustomerReviewAndSubmitView(),
       binding: CustomerNewJobBinding(),
     ),
     GetPage(

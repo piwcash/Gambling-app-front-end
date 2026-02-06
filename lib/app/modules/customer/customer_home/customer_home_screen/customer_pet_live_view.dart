@@ -51,6 +51,7 @@ class CustomerPetLiveView extends GetView<CustomerHomeController> {
                   textSize: 16.spMin,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w400,
+                  lineHeight: 0,
                   color: AppColors.grey6A7282,
                 ),
               ),
