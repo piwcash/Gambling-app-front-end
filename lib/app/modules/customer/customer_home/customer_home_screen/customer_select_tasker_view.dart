@@ -1,12 +1,15 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/sort_by_bottom_sheet.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
+import 'package:capturepro/app/modules/widgets/custom_bottom_sheet.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/custome_read_more.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/utils.dart';
 
 class CustomerSelectTaskerView extends StatelessWidget {
@@ -19,9 +22,15 @@ class CustomerSelectTaskerView extends StatelessWidget {
       appBar: CommonBackAppBar(
         title: AppStrings.selectTasker,
         actions: [
-          AppAssets.iconsFilter
-              .svg(width: 20.w)
-              .paddingOnly(bottom: 8.h, right: 10.w),
+          InkWell(
+            onTap: () => BottomSheetCommon.showSheet(
+              SortByBottomSheet(),
+              context: context,
+            ),
+            child: AppAssets.iconsFilter
+                .svg(width: 20.w)
+                .paddingOnly(bottom: 8.h, right: 10.w),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -43,6 +52,7 @@ class CustomerSelectTaskerView extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyRocGrotesk,
               fontWeight: FontWeight.w500,
             ),
+            yHeight(10.h),
             ListView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
@@ -51,7 +61,6 @@ class CustomerSelectTaskerView extends StatelessWidget {
                 return CommonMaterialCard(
                   child: Column(
                     children: [
-                      // User section
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +146,7 @@ class CustomerSelectTaskerView extends StatelessWidget {
                       ),
                     ],
                   ),
-                ).paddingSymmetric(vertical: 12);
+                ).paddingSymmetric(vertical: 8);
               },
             ),
           ],

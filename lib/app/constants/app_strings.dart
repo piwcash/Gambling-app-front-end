@@ -172,7 +172,7 @@ abstract class AppStrings {
   static const selectSubCategory = 'Select sub category';
   static const bsunessDescription = 'Business Description';
   static const describeYourServices =
-      'Describe your services, specializations, and\nwhat makes your business unique...';
+      'Describe your services, specializations, and what makes your business unique...';
   static const licenseAndInsuranceVerification =
       'License & Insurance Verification';
   static const licenseAndInsurance = 'License & Insurance';
@@ -422,6 +422,9 @@ abstract class AppStrings {
       "The Electrical & Plumbing Technician is responsible for installing, maintaining, repairing, and troubleshooting electrical systems and plumbing networks across residential, commercial, or industrial sites. The role requires strong technical knowledge, attention to detail, and adherence to safety standards.";
 
   static const sortedBy = 'Sorted By: Recommended';
+  static const sortedby = 'Sorted by:';
+  static const projectType = 'ProjectType:';
+
   static const minimunRequired = '2 hour minimum required';
   static const taskOverall = '40 Cleaning taks overall';
 

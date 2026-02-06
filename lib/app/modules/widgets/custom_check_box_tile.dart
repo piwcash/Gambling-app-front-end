@@ -58,3 +58,45 @@ class CustomCheckboxTile extends StatelessWidget {
     );
   }
 }
+
+class CustomCheckbox extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  final VoidCallback? onTextTap;
+
+  const CustomCheckbox({
+    super.key,
+    required this.value,
+    required this.onChanged,
+
+    this.onTextTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => onChanged(!value),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () => onChanged(!value),
+            child: Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                color: value ? AppColors.white : Colors.transparent,
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: AppColors.greyD1D5DC, width: 1),
+              ),
+              child: value
+                  ? const Icon(Icons.check, size: 14, color: Colors.black)
+                  : null,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

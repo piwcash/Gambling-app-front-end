@@ -34,6 +34,7 @@ abstract class AppAssets {
   static const String iconsGmail = 'assets/icons/gmail.svg';
   static const String iconsDollar = 'assets/icons/dollar.svg';
   static const String iconsHippo = 'assets/icons/hippo.svg';
+  static const String iconsFilterLine = 'assets/icons/filter_line.svg';
   static const String iconsLocationMag = 'assets/icons/location_mag.svg';
   static const String iconsOtp = 'assets/icons/otp.svg';
   static const String iconsUploadImg = 'assets/icons/upload_img.svg';
@@ -152,7 +153,6 @@ abstract class AppAssets {
   static const String iconsLocation = 'assets/icons/location.svg';
   static const String iconsBuilding2 = 'assets/icons/building-2.svg';
   static const String iconsIconAgreement = 'assets/icons/icon_agreement.svg';
-
   static const String iconsBgBriefcase = 'assets/icons/bg_briefcase.svg';
   static const String iconsIcFacebook = 'assets/icons/ic-facebook.svg';
   static const String iconsChatText = 'assets/icons/chat_text.svg';
