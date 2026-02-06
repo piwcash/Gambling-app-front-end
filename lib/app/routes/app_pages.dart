@@ -23,6 +23,8 @@ import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_fa
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_profile_management.dart';
 import 'package:get/get.dart';
+
+
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_binding.dart';
@@ -72,8 +74,10 @@ import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view
 import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
 import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/splash/splash_binding.dart';
-
-import '../modules/customer/customer_inbox/customer_recent_inbox_view.dart';
+import '../modules/customer/customer_more/customer_badge/customer_badge_binding.dart';
+import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
+import '../modules/customer/customer_more/subscription_plan/subscription_plan_binding.dart';
+import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
 part 'app_routes.dart';
 
 abstract class AppPages {
@@ -82,6 +86,16 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.SUBSCRIPTION_PLAN,
+      page: () => const SubscriptionPlanView(),
+      binding: SubscriptionPlanBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_BADGE,
+      page: () => const CustomerBadgeView(),
+      binding: CustomerBadgeBinding(),
+    ),
     GetPage(
       name: Routes.PRO_EDIT_PROFILE,
       page: () => const ProEditProfilesView(),
@@ -108,19 +122,6 @@ abstract class AppPages {
       page: () => const CustomerInboxView(),
       binding: CustomerInboxBinding(),
     ),
-
-    // GetPage(
-    //   name: Routes.CUSTOMER_CHAT,
-    //   page: () => const CustomerRecentInboxView(),
-    //   binding: ProChatBinding(),
-    //
-    // ),
-
-    // GetPage(
-    //   name: Routes.CUSTOMER_CHAT,
-    //   page: () => const CustomerInboxView(),
-    //   binding: CustomerInboxBinding(),
-    // ),
     GetPage(name: Routes.FILTER, page: () => const FilterScreen()),
     GetPage(
       name: Routes.PRO_JOB_DETAILS,

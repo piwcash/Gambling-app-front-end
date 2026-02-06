@@ -39,6 +39,7 @@ abstract class AppStrings {
   static const confirmPasswords = 'Confirm Password';
 
   static const mobileNumber = 'Mobile Number';
+  static const SubsciptionPlan = 'Subscription Plan';
   static const String emailOrMobile = '$emailAddress or $mobileNumber';
   static const String cantBeEmpty = "can't be empty.";
   static const String fieldCantBeEmpty = 'Field $cantBeEmpty';
@@ -331,8 +332,16 @@ abstract class AppStrings {
   static const community = 'Community';
   static const notification = 'Notifications';
   static const profileManagement = 'Profile Management';
+  static const  coreTrustBadges = ' Core Trust Badges';
+  static const   professionalCredibilityBadges = ' Professional Credibility Badges';
+  static const  specialQualificationBadges = 'Special Qualification Badges';
+  static const  customerReliabilityBadges= 'Customer Reliability Badges';
 
   static const badges = 'Badges';
+  static const Subscription = 'Subscription';
+  static const ChooseaPlan = 'Choose a Plan';
+
+  static const SubscriptionText = 'Post jobs, connect with contractors, and \nmanage payments easily.';
   static const monitorYourStatus = 'Monitor Your Earnings And Payment Status';
   static const fAQTitle =
       'If you have questions about how the platform works, browse through our FAQs below for quick answers.';
@@ -431,6 +440,17 @@ abstract class AppStrings {
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
+
+
+  static const verifiedProfile = 'Verified\n Profile';
+  static const licensedContractor = 'Licensed \nContractor';
+  static const insured = 'Insured';
+  static const Bonded = 'Bonded';
+  static const BackgroundChecked = 'Background \nChecked';
+
+
+
+
 
   static const checkboxValidation = 'Dummy Checkbox Validation Message';
 

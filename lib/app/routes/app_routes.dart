@@ -1,6 +1,8 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const SUBSCRIPTION_PLAN = _Paths.SUBSCRIPTION_PLAN;
+  static const CUSTOMER_BADGE = _Paths.CUSTOMER_BADGE;
   static const PRO_NOTIFICATION = _Paths.PRO_NOTIFICATION;
   static const PRO_CHAT = _Paths.PRO_CHAT;
   // static const CUSTOMER_CHAT = _Paths.CUSTOMER_CHAT;
@@ -52,6 +54,8 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const SUBSCRIPTION_PLAN = '/subscription_plan';
+  static const CUSTOMER_BADGE = '/customer_badge';
   static const PRO_NOTIFICATION = '/pro_notification';
   static const PRO_CHAT = '/pro_chat';
   // static const CUSTOMER_CHAT = '/customer_inbox';

@@ -18,87 +18,101 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Column(
-          children: [
-            CustomerDashboardHeader(isMoreView: true),
-            yHeight(10.h),
-            // profiles screen
-            InkWell(
-              onTap: () => Get.toNamed(Routes.PRO_PROFILE_MANAGEMENT),
-              child: CommonMaterialCard(
-                child: Row(
-                  children: [
-                    CustomCacheNetworkImage(
-                      img: AppStrings.userNetworkImg,
-                      shape: ImageShape.circle,
-                      size: 50.w,
-                    ),
-                    xWidth(10.spMin),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: "Sarah Johnson",
-                          textSize: 18.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.blue101828,
-                        ),
-                        yHeight(5.spMin),
-                        AppText(
-                          text: "sarahjohnson@gmail.com",
-                          textSize: 14.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.grey6A7282,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ).paddingSymmetric(horizontal: 15),
-            ),
-            yHeight(30.h),
-            // setting listing
-            itemList(
-              icon: AppAssets.iconsCreditCard.svg(),
-              title: AppStrings.payementTransection,
-              onTap: () => Get.toNamed(Routes.PAYMENT_TRANSACTION),
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsFileQuestionMark.svg(),
-              title: AppStrings.askQuestion,
-              onTap: () => Get.toNamed(Routes.PRO_FAQ),
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsLockKeyhole.svg(),
-              title: AppStrings.changePassword,
-              onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsContact.svg(),
-              title: AppStrings.contactUs,
-              onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsShieldCheck.svg(),
-              title: AppStrings.privacyPolicy,
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsFileText.svg(),
-              title: AppStrings.termsAndConditions,
-            ),
-            yHeight(10.h),
-            itemList(
-              icon: AppAssets.iconsLogOut.svg(),
-              title: AppStrings.logouts,
-            ),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              CustomerDashboardHeader(isMoreView: true),
+              yHeight(10.h),
+              // profiles screen
+              InkWell(
+                onTap: () => Get.toNamed(Routes.PRO_PROFILE_MANAGEMENT),
+                child: CommonMaterialCard(
+                  child: Row(
+                    children: [
+                      CustomCacheNetworkImage(
+                        img: AppStrings.userNetworkImg,
+                        shape: ImageShape.circle,
+                        size: 50.w,
+                      ),
+                      xWidth(10.spMin),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: "Sarah Johnson",
+                            textSize: 18.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.blue101828,
+                          ),
+                          yHeight(5.spMin),
+                          AppText(
+                            text: "sarahjohnson@gmail.com",
+                            textSize: 14.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ).paddingSymmetric(horizontal: 15),
+              ),
+              yHeight(30.h),
+              // setting listing
+              itemList(
+                icon: AppAssets.iconsCreditCard.svg(),
+                title: AppStrings.payementTransection,
+                onTap: () => Get.toNamed(Routes.PAYMENT_TRANSACTION),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsFileQuestionMark.svg(),
+                title: AppStrings.askQuestion,
+                onTap: () => Get.toNamed(Routes.PRO_FAQ),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsLockKeyhole.svg(),
+                title: AppStrings.changePassword,
+                onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsContact.svg(),
+                title: AppStrings.contactUs,
+                onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsShieldCheck.svg(),
+                title: AppStrings.privacyPolicy,
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsFileText.svg(),
+                title: AppStrings.termsAndConditions,
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsFileText.svg(),
+                title: AppStrings.Subscription,
+                onTap: () => Get.toNamed(Routes.SUBSCRIPTION_PLAN),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsAwards.svg(),
+                title: AppStrings.badges,
+                onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsLogOut.svg(),
+                title: AppStrings.logouts,
+              ),
+            ],
+          ),
         ),
       ),
     );
