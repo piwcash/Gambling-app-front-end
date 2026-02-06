@@ -52,6 +52,11 @@ class AppText extends StatelessWidget {
       maxLines: maxlines,
       overflow: maxlines != null ? TextOverflow.ellipsis : null,
       textAlign: textAlign,
+      // 👇 THIS removes font padding
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
       style: getStyle(color ?? AppColors.black0A0A0A, textSize ?? 16.sp),
     );
   }
@@ -59,6 +64,7 @@ class AppText extends StatelessWidget {
   TextStyle getStyle(Color color, double textSize) {
     return TextStyle(
       overflow: overflow,
+
       color: color,
       letterSpacing: letterSpacing,
       fontWeight: fontWeight ?? FontWeight.w500,

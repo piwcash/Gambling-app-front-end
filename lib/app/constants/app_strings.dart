@@ -15,7 +15,9 @@ abstract class AppStrings {
 
   static const String appName = 'Capture Pro';
   static const String fontFamilyRocGrotesk = 'RocGrotesk';
+  static const String askTheCommunity = 'Ask the Community';
   static const String fontFamilySFPro = 'SFPro';
+  static const String askHere = 'Ask here...';
   static const String fontFamilyUrbanist = 'Urbanist';
 
   static const String ok = 'Ok';
@@ -359,6 +361,7 @@ abstract class AppStrings {
   static const paymentSupport = 'Is payment supported through the \nplatform?';
   static const contractorReceive = 'How do contractors receive payments?';
   static const postJob = 'Is there any fee to post a job?';
+  static const post = 'Post';
 
   static const paymentHistory = 'Payment History';
   static const plateformAbout = 'What is this platform about?';
