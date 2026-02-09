@@ -75,7 +75,7 @@ class ProSettingView extends GetView<ProSettingController> {
                 itemList(
                   icon: AppAssets.iconsCommunity.svg(),
                   title: AppStrings.community,
-                  onTap: () => Get.toNamed(Routes.PRO_FAQ),
+                  onTap: () => Get.toNamed(Routes.COMMUNITY),
                 ),
                 yHeight(10.h),
                 // AGREEMENT

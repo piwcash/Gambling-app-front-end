@@ -31,7 +31,7 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
                 width: context.width * .75,
               ),
             ).paddingSymmetric(vertical: 10),
-            yHeight(15.spMin),
+            yHeight(15.h),
             AppText(
               text: AppStrings.letsStartBasic,
               textSize: 20.spMin,

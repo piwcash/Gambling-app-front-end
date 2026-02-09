@@ -31,6 +31,7 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
               ),
               child: CustomerDashboardHeader(),
             ),
+            yHeight(10.h),
             AppText(
               text: "Received Bids",
               textSize: 20.spMin,

@@ -52,6 +52,7 @@ class CustomerDescribeSpaceView extends GetView<CustomerHomeController> {
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey6A7282,
+                  lineHeight: 0,
                 ),
               ),
             ).paddingOnly(bottom: 12),
