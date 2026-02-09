@@ -29,7 +29,7 @@ class CommunityView extends GetView<CommunityController> {
         children: [
           _customTabs(),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
+            padding: const EdgeInsets.symmetric(vertical: 11,horizontal: 16),
             child: Row(
               children: [
                 AppText(
@@ -51,10 +51,7 @@ class CommunityView extends GetView<CommunityController> {
                 GestureDetector(
                   onTap: null,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.yellowFDC700,
 
@@ -73,34 +70,49 @@ class CommunityView extends GetView<CommunityController> {
               ],
             ),
           ),
-
-          // ListView.builder(
-          //   shrinkWrap: true,
-          //   itemCount: 2,
-          //   itemBuilder: (context, index) => GestureDetector(
-          //     onTap: null,
-          //     child: Container(
-          //       padding: const EdgeInsets.symmetric(
-          //         horizontal: 16,
-          //         vertical: 6,
-          //       ),
-          //       decoration: BoxDecoration(
-          //         color: AppColors.yellowFDC700,
-
-          //         borderRadius: BorderRadius.circular(6),
-          //       ),
-          //       alignment: Alignment.center,
-          //       child: AppText(
-          //         text: AppStrings.post,
-          //         textSize: 14.spMin,
-          //         fontFamily: AppStrings.fontFamilyRocGrotesk,
-          //         fontWeight: FontWeight.w500,
-          //         color: AppColors.black,
-          //       ),
-          //     ),
-          //   ),
-          // ),
           const Divider(),
+          yHeight(8.h),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
+            child: SizedBox(
+              height: 24.h,
+              child: ListView.builder(itemBuilder: (context, index) {
+                return  SizedBox(
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 6),
+                          decoration: BoxDecoration(
+                            color: AppColors.yellowFDC700,
+
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          alignment: Alignment.center,
+                          child: AppText(
+                            text: controller.subTabs[index],
+                            textSize: 14.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 14.w,)
+                    ],
+                  ),
+                );
+              },itemCount:controller.subTabs.length,scrollDirection: Axis.horizontal,),
+            ),
+          ),
+          Expanded(child: ListView.builder(itemBuilder: (context, index) {
+
+            return projectCard(context);
+          },itemCount: 5,))
+
+
+
         ],
       ),
     );
@@ -172,6 +184,110 @@ class CommunityView extends GetView<CommunityController> {
       );
     });
   }
+  Widget projectCard(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// TITLE
+
+          AppText(
+            text: "New kitchen Remodel",
+            textSize: 16.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.blue101828,
+          ),
+
+          const SizedBox(height: 12),
+
+          /// IMAGE (Before / After)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child:
+              AppAssets.imagesSample.png(height: 150.h),
+          ),
+
+          const SizedBox(height: 12),
+
+          /// PRICE + TIME
+          Row(
+            children:  [
+
+              AppText(
+                text: "\$45k",
+                textSize: 16.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w500,
+                color: AppColors.blue101828,
+              ),
+              SizedBox(width: 6),
+              AppText(
+                text:  "- Completed in 3 Weeks",
+                textSize: 14.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w400,
+                color: AppColors.blue4A5565,
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          /// LOCATION + LIKE + ACTION
+          Row(
+            children: [
+              const Icon(Icons.location_on_outlined, size: 18),
+              const SizedBox(width: 4),
+              const Text("Visst, CA"),
+
+              const Spacer(),
+
+              Row(
+                children: const [
+                  Icon(Icons.thumb_up_alt_outlined, size: 18),
+                  SizedBox(width: 4),
+                  Text("24 Like"),
+                ],
+              ),
+
+              const SizedBox(width: 12),
+
+              Container(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.orange),
+                ),
+                child: const Text(
+                  "Ask About This",
+                  style: TextStyle(
+                    color: Colors.orange,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
 
   Widget _tabIndicator(bool isSelected) {
     return AnimatedOpacity(
