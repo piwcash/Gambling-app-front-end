@@ -74,6 +74,8 @@ import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view
 import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
 import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/splash/splash_binding.dart';
+
+import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 part 'app_routes.dart';
 
 abstract class AppPages {
@@ -217,6 +219,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_DESCRIBE_SPACE,
       page: () => const CustomerDescribeSpaceView(),
+      binding: CustomerHomeBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_PROS_DETAIL,
+      page: () => const CustomerProsDetailView(),
       binding: CustomerHomeBinding(),
     ),
     GetPage(

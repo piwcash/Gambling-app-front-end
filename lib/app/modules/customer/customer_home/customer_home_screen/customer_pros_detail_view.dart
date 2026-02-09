@@ -1,0 +1,230 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
+import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
+import '../../../widgets/custom_button.dart';
+import '../customer_home_widgets/pros_details_header.dart';
+
+class CustomerProsDetailView extends StatelessWidget {
+  const CustomerProsDetailView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: CommonBackAppBar(title: AppStrings.proDetails),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // user card
+            ProsDetailHeader().paddingSymmetric(vertical: 20.h),
+            // Request bookng and contact, share
+            Row(
+              children: [
+                selecterList(
+                  title: "Request Booking",
+                  color: AppColors.yellowFDC700,
+                  widths: 128,
+                ),
+                selecterList(title: "Contact", widths: 90),
+                selecterList(title: "Share", widths: 80),
+              ],
+            ),
+            yHeight(15.h),
+            // About
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.about,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  yHeight(10.h),
+                  AppText(
+                    text: AppStrings.aboutDescriptionPros,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.black364153,
+                    lineHeight: 1.4,
+                  ),
+                  yHeight(10.h),
+                  AppAssets.iconsProsDescription.svg(),
+                  yHeight(10.h),
+
+                  // Year experience and happy client, satisfaction
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      userExperience(
+                        count: "8+",
+                        title: AppStrings.yearExperience,
+                      ),
+                      xWidth(15.w),
+                      userExperience(
+                        count: "500+",
+                        title: AppStrings.happyClient,
+                      ),
+                      xWidth(15.w),
+                      userExperience(
+                        count: "90%",
+                        title: AppStrings.satisfactionRate,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            yHeight(15.h),
+            // Services offered
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.serviceOffer,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  yHeight(15.h),
+                  // Service type
+                  CommonMaterialCard(
+                    padding: EdgeInsetsGeometry.all(10),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: "Deep cleaning",
+                              textSize: 18.spMin,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            xWidth(7.w),
+                            statusServices("Popular"),
+                            Spacer(),
+                            Column(
+                              children: [
+                                AppText(
+                                  text: "\$90",
+                                  textSize: 18.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                AppText(
+                                  text: "2-3 hours",
+                                  textSize: 12.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        yHeight(10.h),
+                        AppText(
+                          text:
+                              "Specialized cleaning after renovation or construction work.",
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.black364153,
+                          lineHeight: 1.3,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            yHeight(15.h),
+            // Reviews
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.reviews,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ).paddingSymmetric(horizontal: 18),
+      ),
+    );
+  }
+}
+
+Widget selecterList({String? title, Color? color, double? widths}) {
+  return CustomButton(
+    height: 35.h,
+    width: widths?.w,
+    borderColor: AppColors.greyDFDADA,
+    backGroundColor: color ?? AppColors.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    fontFamily: AppStrings.fontFamilyRocGrotesk,
+    textFontWeight: FontWeight.w500,
+    textSize: 14.spMin,
+    title: title,
+  ).paddingOnly(right: 4.w);
+}
+
+Widget userExperience({String? count, String? title}) {
+  return Expanded(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        AppText(
+          text: count!,
+          textSize: 22.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+        ),
+        yHeight(8.h),
+        AppText(
+          text: title!,
+          textSize: 14.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w400,
+          color: AppColors.black364153,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    ),
+  );
+}
+
+///  Services status
+Widget statusServices(String? title) {
+  return Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: AppColors.greyD08700.withValues(alpha: .07),
+      border: Border.all(color: AppColors.greyD08700.withValues(alpha: .4)),
+    ),
+    padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
+    child: AppText(
+      text: title!,
+      textSize: 12.spMin,
+      fontFamily: AppStrings.fontFamilyRocGrotesk,
+      fontWeight: FontWeight.w500,
+      color: AppColors.grey894B00,
+    ),
+  );
+}

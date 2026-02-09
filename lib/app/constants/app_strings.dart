@@ -238,6 +238,7 @@ abstract class AppStrings {
   static const thisWeek = 'This Week';
   static const thisMonth = 'This Month';
   static const describeYourTask = 'Describe your task';
+  static const proDetails = 'Pros Detail';
 
   static const cancel = 'Cancel';
   static const back = 'Back';
@@ -413,10 +414,19 @@ abstract class AppStrings {
   static const enterProposal = 'Enter your proposal';
   static const suggestedBudget = 'Suggested Budget:';
   static const budget = 'Budget';
+  static const about = 'About';
+  static const aboutDescriptionPros =
+      "Welcome! I'm Alicia and I've been providing professional cleaning services for over 8 years. My goal is to make your home sparkle while giving you more time to focus on what matters most. I take pride in my attention to detail and use only eco-friendly cleaning products that are safe for your family and pets.";
+
   static const withAWeek = 'With A Week';
   static const flexible = 'Flexible';
   static const price = 'Price';
+  static const yearExperience = 'Years \nExperience';
+  static const happyClient = 'Happy \nClients';
+  static const satisfactionRate = 'Satisfaction \nRate';
   static const jobtitle = 'Job Title';
+
+  static const serviceOffer = 'Services Offered';
   static const basicInfo = 'Basic Information';
   static const newJobDescription =
       "The Electrical & Plumbing Technician is responsible for installing, maintaining, repairing, and troubleshooting electrical systems and plumbing networks across residential, commercial, or industrial sites. The role requires strong technical knowledge, attention to detail, and adherence to safety standards.";
@@ -430,6 +440,8 @@ abstract class AppStrings {
 
   static const timeLine = 'Timeline';
   static const posted = 'Posted';
+  static const reviews = 'Reviews';
+
   static const currentBid = 'Current Bids';
   static const acceptBids = 'Accepting Bids';
   static const dashboardText =
