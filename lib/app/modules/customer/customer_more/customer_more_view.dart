@@ -9,7 +9,6 @@ import '../../customer/widgets/customer_dashboard_header.dart';
 import '../../widgets/common_setting_card.dart';
 import 'customer_more_controller.dart';
 
-
 class CustomerMoreView extends GetView<CustomerMoreController> {
   const CustomerMoreView({super.key});
 
@@ -104,7 +103,15 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
               itemList(
                 icon: AppAssets.iconsAwards.svg(),
                 title: AppStrings.badges,
-                onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
+                onTap: () => {Get.toNamed(Routes.CUSTOMER_BADGE)},
+              ),
+              yHeight(10.h),
+              itemList(
+                icon: AppAssets.iconsAwards.svg(),
+                title: AppStrings.badges,
+                onTap: () => {
+                  Get.toNamed(Routes.CUSTOMER_BADGE)
+                },
               ),
               yHeight(10.h),
               itemList(
