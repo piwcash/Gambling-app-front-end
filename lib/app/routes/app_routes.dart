@@ -1,8 +1,12 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const SUBSCRIPTION_PLAN = _Paths.SUBSCRIPTION_PLAN;
+  static const CUSTOMER_BADGE = _Paths.CUSTOMER_BADGE;
   static const PRO_NOTIFICATION = _Paths.PRO_NOTIFICATION;
   static const PRO_CHAT = _Paths.PRO_CHAT;
+  // static const CUSTOMER_CHAT = _Paths.CUSTOMER_CHAT;
+  static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
   static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
   static const PRO_BIDS = _Paths.PRO_BIDS;
   static const PRO_SETTING = _Paths.PRO_SETTING;
@@ -11,7 +15,8 @@ abstract class Routes {
   static const CUSTOMER_JOB_DETAIL = _Paths.CUSTOMER_JOB_DETAIL;
 
   static const CUSTOMER_MORE = _Paths.CUSTOMER_MORE;
-  static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
+  // static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
+  static const CUSTOMER_ACTIVE_JOB_VIEW = _Paths.CUSTOMER_ACTIVE_JOB_VIEW;
   static const CUSTOMER_BIDS = _Paths.CUSTOMER_BIDS;
   static const CUSTOMER_HOME = _Paths.CUSTOMER_HOME;
   static const PRO_BOTTOM_NAVBAR = _Paths.PRO_BOTTOM_NAVBAR;
@@ -53,15 +58,20 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const SUBSCRIPTION_PLAN = '/subscription_plan';
+  static const CUSTOMER_BADGE = '/customer_badge';
   static const PRO_NOTIFICATION = '/pro_notification';
   static const PRO_CHAT = '/pro_chat';
+  // static const CUSTOMER_CHAT = '/customer_inbox';
+  static const  CUSTOMER_INBOX = '/customer_inbox_view';
   static const PRO_AGREEMENT = '/pro_agreement';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
   static const SETTINGPRO = '/settingpro';
   static const CUSTOMER_NEW_JOB = '/customer_new_job';
   static const CUSTOMER_MORE = '/customer_more';
-  static const CUSTOMER_INBOX = '/customer_inbox';
+  // static const CUSTOMER_INBOX = '/customer_inbox';
+  static const CUSTOMER_ACTIVE_JOB_VIEW = '/customer_active_job_view';
   static const CUSTOMER_BIDS = '/customer_bids';
   static const CUSTOMER_HOME = '/customer_home';
   static const PRO_BOTTOM_NAVBAR = '/pro_bottom_navbar';

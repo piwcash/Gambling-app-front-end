@@ -41,6 +41,7 @@ class AppText extends StatelessWidget {
     this.capitalise,
     this.letterSpacing,
     this.overflow,
+    int? fontSize,
   });
 
   @override
@@ -68,7 +69,7 @@ class AppText extends StatelessWidget {
       color: color,
       letterSpacing: letterSpacing,
       fontWeight: fontWeight ?? FontWeight.w500,
-      fontSize: textSize,
+      fontSize: textSize ?? 12,
       fontStyle: fontStyle ?? FontStyle.normal,
       height: lineHeight ?? 1.0,
       fontFamily: fontFamily ?? AppStrings.fontFamilyRocGrotesk,

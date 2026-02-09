@@ -179,7 +179,7 @@ extension SvgAssetExtension on String {
     double? width,
     double? height,
     BoxFit fit = BoxFit.contain,
-    Color? color,
+    Color? color,  ColorFilter? colorFilter,
   }) {
     return SvgPicture.asset(
       this,

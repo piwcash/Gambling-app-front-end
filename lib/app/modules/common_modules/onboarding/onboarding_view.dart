@@ -97,9 +97,10 @@ class OnboardingView extends GetView<OnboardingController> {
                             AppStrings.onboardingList.length - 1)
                         ? controller.nextPage
                         : () {
-                            showDialog(
+                            showModalBottomSheet(
                               context: context,
-                              barrierDismissible: true,
+                              backgroundColor: Colors.transparent,
+                              isScrollControlled: true,
                               builder: (_) => const ChooseInterfaceDialog(),
                             );
                           },
@@ -123,9 +124,10 @@ class OnboardingView extends GetView<OnboardingController> {
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         // onTap: controller.skip,
                         onTap: () {
-                          showDialog(
+                          showModalBottomSheet(
                             context: context,
-                            barrierDismissible: true,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
                             builder: (_) => const ChooseInterfaceDialog(),
                           );
                         },

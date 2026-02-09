@@ -1,6 +1,8 @@
 // import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
 //     hide HomeBinding;
 // import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/Customer_Active_job_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_binding.dart';
 import 'package:capturepro/app/modules/community/community_binding.dart';
 import 'package:capturepro/app/modules/community/community_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_bathroom_clean_view.dart';
@@ -25,6 +27,8 @@ import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_fa
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_profile_management.dart';
 import 'package:get/get.dart';
+
+
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_notification/pro_notification_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_binding.dart';
@@ -38,7 +42,7 @@ import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_jo
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_view.dart';
+import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_binding.dart';
@@ -74,6 +78,10 @@ import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view
 import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
 import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/splash/splash_binding.dart';
+import '../modules/customer/customer_more/customer_badge/customer_badge_binding.dart';
+import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
+import '../modules/customer/customer_more/subscription_plan/subscription_plan_binding.dart';
+import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
 
 import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 part 'app_routes.dart';
@@ -84,6 +92,16 @@ abstract class AppPages {
   static const INITIAL = Routes.SPLASH;
 
   static final routes = [
+    GetPage(
+      name: Routes.SUBSCRIPTION_PLAN,
+      page: () => const SubscriptionPlanView(),
+      binding: SubscriptionPlanBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_BADGE,
+      page: () => const CustomerBadgeView(),
+      binding: CustomerBadgeBinding(),
+    ),
     GetPage(
       name: Routes.PRO_EDIT_PROFILE,
       page: () => const ProEditProfilesView(),
@@ -103,6 +121,12 @@ abstract class AppPages {
       name: Routes.PRO_CHAT,
       page: () => const ProChatView(),
       binding: ProChatBinding(),
+
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_INBOX,
+      page: () => const CustomerInboxView(),
+      binding: CustomerInboxBinding(),
     ),
     GetPage(name: Routes.FILTER, page: () => const FilterScreen()),
     GetPage(
@@ -169,12 +193,12 @@ abstract class AppPages {
       name: Routes.CUSTOMER_MORE,
       page: () => const CustomerMoreView(),
       binding: CustomerMoreBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_ACTIVE_JOB_VIEW,
+      page: () => const CustomerActiveJobView(),
+      binding: CustomerActiveJobBinding(),
     ),
-    GetPage(
-      name: Routes.CUSTOMER_INBOX,
-      page: () => const CustomerInboxView(),
-      binding: CustomerInboxBinding(),
-    ),
+
     GetPage(
       name: Routes.CUSTOMER_BIDS,
       page: () => const CustomerBidsView(),

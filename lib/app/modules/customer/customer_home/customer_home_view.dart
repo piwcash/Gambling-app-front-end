@@ -29,48 +29,52 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     bottom: Radius.circular(20.r),
                   ),
                 ),
-                child: Column(
-                  children: [
-                    // Header
-                    CustomerDashboardHeader(),
-                    yHeight(10.h),
-                    CommonPaddingContainer(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: AppText(
-                          text: AppStrings.houseCleanersViewRecently,
-                          textSize: 18.spMin,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    children: [
+                      // Header
+                      CustomerDashboardHeader(),
+                      yHeight(10.h),
+                      CommonPaddingContainer(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: AppText(
+                            text: AppStrings.houseCleanersViewRecently,
+                            textSize: 18.spMin,
+                          ),
                         ),
                       ),
-                    ),
-                    yHeight(13.h),
-                    // Recently job viewed
-                    SizedBox(
-                      width: context.width,
-                      height: context.height * 0.2,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: ListView.separated(
-                              itemCount: 5,
-                              shrinkWrap: true,
-                              physics: BouncingScrollPhysics(),
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.symmetric(horizontal: 13.w),
-                              itemBuilder: (context, index) {
-                                return JobRecentViewTile();
-                              },
-                              separatorBuilder: (context, index) {
-                                return xWidth(10.w);
-                              },
+                      yHeight(13.h),
+                      // Recently job viewed
+                      SizedBox(
+                        width: context.width,
+                        height: context.height * 0.163,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: ListView.separated(
+                                itemCount: 5,
+                                shrinkWrap: true,
+                                physics: BouncingScrollPhysics(),
+                                scrollDirection: Axis.horizontal,
+                                padding: EdgeInsets.symmetric(horizontal: 13.w),
+                                itemBuilder: (context, index) {
+                                  return JobRecentViewTile();
+                                },
+                                separatorBuilder: (context, index) {
+                                  return xWidth(10.w);
+                                },
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
+              yHeight(10.spMin),
 
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,14 +118,18 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,
                       ),
-                      AppText(
-                        text: AppStrings.seeAll,
-                        textSize: 16.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.yellowA65F00,
-                        underline: true,
-                        underlineColor: AppColors.yellowA65F00,
+                      GestureDetector(
+                        onTap: () => Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
+                        child: AppText(
+                          text: AppStrings.seeAll,
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.yellowA65F00,
+                          underline: true,
+                          underlineColor: AppColors.yellowA65F00,
+
+                        ),
                       ),
                     ],
                   ),
