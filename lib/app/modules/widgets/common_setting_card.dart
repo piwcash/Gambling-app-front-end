@@ -24,6 +24,7 @@ class CommonMaterialCard extends StatelessWidget {
       elevation: elevation,
       child: Container(
         width: Get.width,
+        
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(color: AppColors.whiteE9ECED, width: 0),

@@ -1,4 +1,5 @@
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -50,6 +51,7 @@ class CustomerPetLiveView extends GetView<CustomerHomeController> {
                   textSize: 16.spMin,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w400,
+                  lineHeight: 0,
                   color: AppColors.grey6A7282,
                 ),
               ),
@@ -64,6 +66,7 @@ class CustomerPetLiveView extends GetView<CustomerHomeController> {
         textFontWeight: FontWeight.w500,
         textSize: 16.spMin,
         title: AppStrings.continues,
+        onTap: () => Get.toNamed(Routes.CUSTOMER_SELECT_TASKER),
       ).paddingSymmetric(horizontal: 18, vertical: 30),
     );
   }
