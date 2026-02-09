@@ -84,9 +84,7 @@ class ProCreateBusinessDetailsView
 
               CustomButton(
                 title: AppStrings.nextStep,
-                onTap: () {
-                  Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
-                },
+                onTap: () => Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE),
               ),
               40.verticalSpace,
             ],
