@@ -52,6 +52,7 @@ abstract class Initializer {
       DeviceOrientation.portraitDown,
     ]);
 
+    
     // Transparent status bar
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(statusBarColor: AppColors.transparent),
