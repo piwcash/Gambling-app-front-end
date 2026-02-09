@@ -76,6 +76,17 @@ flutter:
         - asset: assets/fonts/SFPRODISPLAYBOLD.OTF
           weight: 700
 
+    - family: Chivo
+      fonts:
+        - asset: assets/fonts/Chivo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Chivo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Chivo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Chivo-Bold.ttf
+          weight: 700
+
     - family: Urbanist
       fonts:
         - asset: assets/fonts/Urbanist-Thin.ttf

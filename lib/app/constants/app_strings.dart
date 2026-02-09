@@ -17,6 +17,7 @@ abstract class AppStrings {
   static const String fontFamilyRocGrotesk = 'RocGrotesk';
   static const String fontFamilySFPro = 'SFPro';
   static const String fontFamilyUrbanist = 'Urbanist';
+  static const String fontFamilyChivo = 'Chivo';
 
   static const String ok = 'Ok';
   static const String error = 'Error';

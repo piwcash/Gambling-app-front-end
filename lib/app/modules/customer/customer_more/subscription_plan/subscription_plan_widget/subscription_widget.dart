@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart'; // Add this import
 import '../../../../../common/util/exports.dart';
 import '../../../../../constants/app_assets.dart';
 import '../../../../../constants/app_strings.dart';
@@ -18,13 +19,15 @@ class SubscriptionWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+            SizedBox(height: 24.h),
+
               // Title
               AppText(
                 text: AppStrings.ChooseaPlan,
                 style: AppTextStyle.title,
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 5.h),
 
               // Subtitle with border
               AppText(
@@ -37,6 +40,7 @@ class SubscriptionWidget extends StatelessWidget {
 
               // Standard Plan - Monthly (Golden/Orange)
               _buildPlanCard(
+
                 planName: 'Standard Plan',
                 price: '\$299',
                 period: '/Month',
@@ -45,7 +49,7 @@ class SubscriptionWidget extends StatelessWidget {
                   'Priority matching',
                   'In-app chat & payments',
                 ],
-                backgroundColor: AppColors.orangeF9A200,
+                backgroundColor: AppColors.yellowD08700 ,
                 isHighlighted: true,
               ),
               SizedBox(height: 16.h),
@@ -64,24 +68,22 @@ class SubscriptionWidget extends StatelessWidget {
                 backgroundColor: AppColors.white,
                 isHighlighted: false,
               ),
-              SizedBox(height: 14.h),
+              SizedBox(height: 30 .h),
 
               // Buy Now Button
               SizedBox(
-                width: double.infinity,
-                height: 26.h,
-                child: CustomButton(
-                  title: 'Buy Now',
-                  backGroundColor: AppColors.yellowFDC700,
-                  borderRadius: 12,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  textFontWeight: FontWeight.w500,
-                  onTap: () {
-                    // Handle buy now button tap
-                  },
-                )
-
-
+                  width: double.infinity,
+                  height: 34.h,
+                  child: CustomButton(
+                    title: 'Buy Now',
+                    backGroundColor: AppColors.yellowFDC700,
+                    borderRadius: 12,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    textFontWeight: FontWeight.w500,
+                    onTap: () {
+                      // Handle buy now button tap
+                    },
+                  )
               ),
             ],
           ),
@@ -115,9 +117,11 @@ class SubscriptionWidget extends StatelessWidget {
         children: [
           // Plan Name
           AppText(
+
             text: planName,
             textSize: 20.spMin,
-            fontWeight: FontWeight.w600,
+            fontFamily: AppStrings.fontFamilyChivo,
+            fontWeight: FontWeight.w300,
             color: textColor,
           ),
           SizedBox(height: 8.h),
@@ -129,12 +133,14 @@ class SubscriptionWidget extends StatelessWidget {
               AppText(
                 text: price,
                 textSize: 38.spMin,
+                fontFamily: AppStrings.fontFamilyChivo,
                 fontWeight: FontWeight.w700,
                 color: textColor,
               ),
               AppText(
                 text: period,
                 textSize: 32.spMin,
+                fontFamily: AppStrings.fontFamilyChivo,
                 fontWeight: FontWeight.w700,
                 color: textColor,
               ),
@@ -144,31 +150,36 @@ class SubscriptionWidget extends StatelessWidget {
 
           // Features List
           ...features.map((feature) => Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
+            padding: EdgeInsets.only(bottom: 7.h),
             child: Row(
               children: [
-                // Checkmark Icon
+                // Custom Checkmark Icon from AppAssets
                 Container(
-                  width: 14.w,
-                  height: 12.w,
+                  width: 20.w,
+                  height: 20.w,
                   decoration: BoxDecoration(
-                    color: isHighlighted
-                        ? AppColors.white.withOpacity(0.3)
-                        : AppColors.green0D542B.withOpacity(0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Icons.check,
-                    size: 16.sp,
-                    color: isHighlighted ? AppColors.white : AppColors.green0D542B,
+                  child: Center(
+                    child: SvgPicture.asset(
+                      AppAssets.iconsCircleCheck, // Your custom check icon
+                      width: 22.w,
+                      height: 22.w,
+                      colorFilter: ColorFilter.mode(
+                        isHighlighted ? AppColors.white : AppColors.green0D542B,
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(width: 12.w),
                 AppText(
                   text: feature,
                   textSize: 16.spMin,
+                  fontFamily: AppStrings.fontFamilyChivo,
                   fontWeight: FontWeight.w500,
-                  color: textColor,
+                  color:
+                    isHighlighted ? AppColors.white : AppColors.grey5F5F5F,
                 ),
               ],
             ),
