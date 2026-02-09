@@ -63,7 +63,7 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
               itemList(
                 icon: AppAssets.iconsCreditCard.svg(),
                 title: AppStrings.payementTransection,
-                onTap: () => Get.toNamed(Routes.PAYMENT_TRANSACTION),
+                onTap: () => Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
               ),
               yHeight(10.h),
               itemList(

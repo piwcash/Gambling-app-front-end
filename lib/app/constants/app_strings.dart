@@ -375,6 +375,8 @@ abstract class AppStrings {
   static const post = 'Post';
 
   static const paymentHistory = 'Payment History';
+  static const transactionHistory = 'Transaction History';
+  static const manageCards = 'Manage Cards';
   static const plateformAbout = 'What is this platform about?';
   static const plateformDescription =
       'This platform helps homeowners post jobs and get matched with suitable contractors based on their skills, interests, and availability.';
