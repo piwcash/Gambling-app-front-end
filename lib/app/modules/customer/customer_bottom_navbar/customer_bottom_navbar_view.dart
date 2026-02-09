@@ -4,7 +4,6 @@ import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_recent_chat_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';

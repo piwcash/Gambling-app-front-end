@@ -1,16 +1,11 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../constants/app_assets.dart';
-import '../../../../routes/app_pages.dart';
-import '../../../pro/pro_chat/pro_chat_widget/pro_recent_chat_list_item.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/chat_message_bubble.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import '../../../widgets/title_textfield_widget.dart';
-import '../customer_inbox_controller.dart';
-import 'customer_recent_inbox_list_item.dart';
 
 class CustomerInboxView extends StatelessWidget {
   const CustomerInboxView({super.key});

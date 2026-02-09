@@ -49,7 +49,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                       // Recently job viewed
                       SizedBox(
                         width: context.width,
-                        height: context.height * 0.163,
+                        height: context.height * 0.170,
                         child: Row(
                           children: [
                             Expanded(
@@ -119,7 +119,8 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         fontWeight: FontWeight.w500,
                       ),
                       GestureDetector(
-                        onTap: () => Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
+                        onTap: () =>
+                            Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
                         child: AppText(
                           text: AppStrings.seeAll,
                           textSize: 16.spMin,
@@ -128,7 +129,6 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                           color: AppColors.yellowA65F00,
                           underline: true,
                           underlineColor: AppColors.yellowA65F00,
-
                         ),
                       ),
                     ],
