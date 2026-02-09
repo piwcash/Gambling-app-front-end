@@ -68,12 +68,12 @@ class SubscriptionWidget extends StatelessWidget {
                 backgroundColor: AppColors.white,
                 isHighlighted: false,
               ),
-              SizedBox(height: 30 .h),
+              SizedBox(height: 3 .h),
 
               // Buy Now Button
               SizedBox(
                   width: double.infinity,
-                  height: 34.h,
+                  height: 24.h,
                   child: CustomButton(
                     title: 'Buy Now',
                     backGroundColor: AppColors.yellowFDC700,

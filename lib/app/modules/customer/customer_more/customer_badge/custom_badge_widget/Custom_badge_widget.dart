@@ -101,8 +101,8 @@ class CustomerBadgeWidget extends StatelessWidget {
       opacity: isActive ? 1.0 : 0.4, // Dull when inactive
       child: Container(
 
-        height: 120.w,
-        padding: EdgeInsets.symmetric(vertical: 10.h, ),
+        height: 135.w,
+        padding: EdgeInsets.symmetric(vertical: 15.h, ),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(12.r),

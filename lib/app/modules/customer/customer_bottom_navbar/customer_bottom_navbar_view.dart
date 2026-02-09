@@ -2,6 +2,7 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_recent_chat_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -25,7 +26,7 @@ class CustomerBottomNavbarView extends StatelessWidget {
       // Common recent chat view
       const ProRecentChatView(),
       // Common setting view
-      const ProSettingView(),
+      const CustomerMoreView(),
     ];
 
     return Obx(

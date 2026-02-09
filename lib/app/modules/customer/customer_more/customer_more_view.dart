@@ -73,6 +73,12 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
               ),
               yHeight(10.h),
               itemList(
+                icon: AppAssets.iconsCommunity.svg(),
+                title: AppStrings.community,
+                onTap: () => Get.toNamed(Routes.COMMUNITY),
+              ),
+              yHeight(10.h),
+              itemList(
                 icon: AppAssets.iconsLockKeyhole.svg(),
                 title: AppStrings.changePassword,
                 onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
@@ -103,16 +109,9 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
               itemList(
                 icon: AppAssets.iconsAwards.svg(),
                 title: AppStrings.badges,
-                onTap: () => {Get.toNamed(Routes.CUSTOMER_BADGE)},
+                onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
               ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsAwards.svg(),
-                title: AppStrings.badges,
-                onTap: () => {
-                  Get.toNamed(Routes.CUSTOMER_BADGE)
-                },
-              ),
+
               yHeight(10.h),
               itemList(
                 icon: AppAssets.iconsLogOut.svg(),
