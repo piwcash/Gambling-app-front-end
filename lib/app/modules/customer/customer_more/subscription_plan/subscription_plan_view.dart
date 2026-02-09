@@ -12,16 +12,17 @@ class SubscriptionPlanView extends GetView<SubscriptionPlanController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body:SafeArea(
+      body: SafeArea(
         top: false,
+        child: SingleChildScrollView(
           child: Column(
-        children: [
-          CommonBackAppBar(title: AppStrings.Subscription),
-         SubscriptionWidget()
-         ]
-
-      )
-
-      ) );
+            children: [
+              CommonBackAppBar(title: AppStrings.Subscription),
+              SubscriptionWidget(),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
