@@ -3,6 +3,7 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -111,7 +112,12 @@ class JobRecentViewTile extends StatelessWidget {
           ),
           Row(
             children: [
-              Expanded(child: AppAssets.iconsViewProfile.svg()),
+              Expanded(
+                child: GestureDetector(
+                  onTap: () => Get.toNamed(Routes.CUSTOMER_PROS_DETAIL),
+                  child: AppAssets.iconsViewProfile.svg(),
+                ),
+              ),
               Expanded(child: AppAssets.iconsContactPros.svg()),
             ],
           ),
