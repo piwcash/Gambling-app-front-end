@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../../common/util/exports.dart';
-import '../../../../../constants/app_colors.dart';
-import '../../../../widgets/app_text.dart';
 import '../../../widgets/customer_dashboard_header.dart';
 import '../../customer_home_widgets/active_job_widget.dart';
 

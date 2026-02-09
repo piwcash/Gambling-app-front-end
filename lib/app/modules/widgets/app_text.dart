@@ -69,7 +69,7 @@ class AppText extends StatelessWidget {
       color: color,
       letterSpacing: letterSpacing,
       fontWeight: fontWeight ?? FontWeight.w500,
-      fontSize: textSize ?? 12,
+      fontSize: textSize,
       fontStyle: fontStyle ?? FontStyle.normal,
       height: lineHeight ?? 1.0,
       fontFamily: fontFamily ?? AppStrings.fontFamilyRocGrotesk,
