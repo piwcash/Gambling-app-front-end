@@ -257,6 +257,9 @@ abstract class AppStrings {
   static const totalAmount = 'Total Project Amount:';
   static const description = 'Description';
   static const starDate = 'Start Date';
+  static const date = 'Date';
+  static const selectTime = 'Select time';
+
   static const uploadIMag = 'Start Date';
 
   static const completionDate = 'Expected Completion Date';
@@ -267,6 +270,12 @@ abstract class AppStrings {
 
   static const submitBid = 'Submit Bid';
   static const portffolio = 'Portfolio';
+  static const bookServices = 'Book a Service';
+  static const service = 'Service';
+  static const serviceFee = 'Service fee';
+  static const total = 'Total';
+
+  static const selectService = 'Select Service';
 
   static const email = 'Email address';
   static const enterEmailAddress = 'Enter email address';
@@ -347,16 +356,18 @@ abstract class AppStrings {
   static const community = 'Community';
   static const notification = 'Notifications';
   static const profileManagement = 'Profile Management';
-  static const  coreTrustBadges = ' Core Trust Badges';
-  static const   professionalCredibilityBadges = ' Professional Credibility Badges';
-  static const  specialQualificationBadges = 'Special Qualification Badges';
-  static const  customerReliabilityBadges= 'Customer Reliability Badges';
+  static const coreTrustBadges = ' Core Trust Badges';
+  static const professionalCredibilityBadges =
+      ' Professional Credibility Badges';
+  static const specialQualificationBadges = 'Special Qualification Badges';
+  static const customerReliabilityBadges = 'Customer Reliability Badges';
 
   static const badges = 'Badges';
   static const Subscription = 'Subscription';
   static const ChooseaPlan = 'Choose a Plan';
 
-  static const SubscriptionText = 'Post jobs, connect with contractors, and \nmanage payments easily.';
+  static const SubscriptionText =
+      'Post jobs, connect with contractors, and \nmanage payments easily.';
   static const monitorYourStatus = 'Monitor Your Earnings And Payment Status';
   static const fAQTitle =
       'If you have questions about how the platform works, browse through our FAQs below for quick answers.';
@@ -449,6 +460,8 @@ abstract class AppStrings {
   static const taskOverall = '40 Cleaning taks overall';
 
   static const timeLine = 'Timeline';
+  static const time = 'Time';
+
   static const posted = 'Posted';
   static const reviews = 'Reviews';
 
@@ -486,16 +499,11 @@ abstract class AppStrings {
   // static const next = 'Next';
   // static const next = 'Next';
 
-
   static const verifiedProfile = 'Verified\n Profile';
   static const licensedContractor = 'Licensed \nContractor';
   static const insured = 'Insured';
   static const Bonded = 'Bonded';
   static const BackgroundChecked = 'Background \nChecked';
-
-
-
-
 
   static const checkboxValidation = 'Dummy Checkbox Validation Message';
 
