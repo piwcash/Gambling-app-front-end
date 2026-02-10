@@ -6,7 +6,10 @@ import 'package:get/get.dart';
 import '../../constants/app_assets.dart';
 import '../widgets/app_text.dart';
 import '../widgets/common_back_app_bar.dart';
-import 'community_widget/community_projects_widget.dart';
+import 'Community_screens/cost_guide_view.dart';
+import 'Community_screens/QAQuestion.dart';
+import 'Community_screens/Spotlight.dart';
+import 'Community_screens/project_view.dart';
 
 class CommunityView extends GetView<CommunityController> {
   const CommunityView({super.key});
@@ -18,9 +21,17 @@ class CommunityView extends GetView<CommunityController> {
       appBar: CommonBackAppBar(
         title: AppStrings.community,
         actions: [
-          InkWell(child: AppAssets.iconsBell.svg()),
+          InkWell(
+            onTap: () {
+              // TODO: Navigate to notifications
+            },
+            child: AppAssets.iconsBell.svg(),
+          ),
           xWidth(14.w),
           InkWell(
+            onTap: () {
+              // TODO: Navigate to messages
+            },
             child: AppAssets.iconsIconMessageActive.svg(color: Colors.black),
           ),
           xWidth(12.w),
@@ -29,181 +40,92 @@ class CommunityView extends GetView<CommunityController> {
       body: Column(
         children: [
           _customTabs(),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
-            child: Row(
-              children: [
-                AppText(
-                  text: AppStrings.askTheCommunity,
-                  textSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.black,
-                ),
-                xWidth(8.w),
-                AppText(
-                  text: AppStrings.askHere,
-                  textSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey6A7282,
-                ),
-                Spacer(),
-                GestureDetector(
-                  onTap: null,
-                  child: Container(
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: AppColors.yellowFDC700,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    alignment: Alignment.center,
-                    child: AppText(
-                      text: AppStrings.post,
-                      textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Divider(),
-          yHeight(8.h),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
-            child: SizedBox(
-              height: 24.h,
-              child: ListView.builder(
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    child: Row(
-                      children: [
-                        GestureDetector(
-                          onTap: null,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.yellowFDC700,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            alignment: Alignment.center,
-                            child: AppText(
-                              text: controller.subTabs[index],
-                              textSize: 14.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.black,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 14.w,
-                        )
-                      ],
-                    ),
-                  );
-                },
-                itemCount: controller.subTabs.length,
-                scrollDirection: Axis.horizontal,
-              ),
-            ),
-          ),
           Expanded(
-            child: ListView.builder(
-              itemBuilder: (context, index) {
-                // USE THE EXTRACTED WIDGET
-                return ProjectCard(
-                  title: "New kitchen Remodel",
-                  imageAsset: "assets/images/sample.png",
-                  price: "\$45k",
-                  completionTime: "3 Weeks",
-                  location: "Visst, CA",
-                  likes: 24,
-                  onAskAboutThis: () {
-                    // Handle ask about this action
-                    print("Ask about project $index");
-                  },
-                  onLike: () {
-                    // Handle like action
-                    print("Liked project $index");
-                  },
+            child: GetBuilder<CommunityController>(
+              id: 'mainTabs',
+              builder: (ctrl) {
+                return IndexedStack(
+                  index: ctrl.selectedTab.value,
+                  children: const [
+                    ProjectsTabView(),
+                    QnATabView(),
+                    ProSpotlightTabView(),
+                    CostGuideView(),
+                  ],
                 );
               },
-              itemCount: 5,
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
   Widget _customTabs() {
-    return Obx(() {
-      return Column(
-        children: [
-          Divider(height: 1),
-          Row(
-            children: List.generate(controller.tabs.length, (index) {
-              final isSelected = controller.selectedTab.value == index;
+    return Column(
+      children: [
+        const Divider(height: 1),
+        GetBuilder<CommunityController>(
+          id: 'mainTabs',
+          builder: (ctrl) {
+            return Row(
+              children: List.generate(ctrl.tabs.length, (index) {
+                final isSelected = ctrl.selectedTab.value == index;
 
-              return Expanded(
-                child: Row(
-                  children: [
-                    // TAB
-                    Expanded(
-                      child: InkWell(
-                        onTap: () {
-                          controller.selectedTab.value = index;
-                        },
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const SizedBox(height: 12),
-                            AppText(
-                              text: controller.tabs[index],
-                              textSize: 14.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.black,
-                            ),
-                            const SizedBox(height: 8),
-                            Stack(
-                              children: [
-                                const Divider(height: 1),
-                                SizedBox(
-                                  height: 10,
-                                  width: double.infinity,
-                                  child: _tabIndicator(isSelected),
-                                ),
-                              ],
-                            ),
-                          ],
+                return Expanded(
+                  child: Row(
+                    children: [
+                      // TAB
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            ctrl.changeTab(index);
+                          },
+                          splashColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const SizedBox(height: 12),
+                              AppText(
+                                text: ctrl.tabs[index],
+                                textSize: 14.spMin,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.black,
+                              ),
+                              const SizedBox(height: 8),
+                              Stack(
+                                children: [
+                                  const Divider(height: 1),
+                                  SizedBox(
+                                    height: 10,
+                                    width: double.infinity,
+                                    child: _tabIndicator(isSelected),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
 
-                    // VERTICAL BAR (not for last tab)
-                    if (index != controller.tabs.length - 1)
-                      Container(
-                        width: 1,
-                        height: 16,
-                        color: AppColors.greyE5E7EB,
-                      ),
-                  ],
-                ),
-              );
-            }),
-          ),
-        ],
-      );
-    });
+                      // VERTICAL BAR (not for last tab)
+                      if (index != ctrl.tabs.length - 1)
+                        Container(
+                          width: 1,
+                          height: 16,
+                          color: AppColors.greyE5E7EB,
+                        ),
+                    ],
+                  ),
+                );
+              }),
+            );
+          },
+        ),
+      ],
+    );
   }
 
   Widget _tabIndicator(bool isSelected) {

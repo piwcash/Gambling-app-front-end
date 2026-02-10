@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-
 import 'community_controller.dart';
 
 class CommunityBinding extends Bindings {

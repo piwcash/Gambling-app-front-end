@@ -50,6 +50,7 @@ abstract class AppAssets {
   static const String iconsPhoneCall2 = 'assets/icons/phone-call2.svg';
   static const String iconsDummy = 'assets/icons/dummy.svg';
   static const String iconsNewMessage = 'assets/icons/new_message.svg';
+  static const String iconsPaymentStrip = 'assets/icons/payment_strip.svg';
   static const String iconsLockKeyhole = 'assets/icons/lock-keyhole.svg';
   static const String iconsPaymentWork = 'assets/icons/payment_work.svg';
   static const String iconsFileText = 'assets/icons/file-text.svg';
@@ -78,6 +79,7 @@ abstract class AppAssets {
   static const String iconsDecline = 'assets/icons/decline.svg';
   static const String iconsContactPros = 'assets/icons/contact_pros.svg';
   static const String iconsDoubleTick = 'assets/icons/double_tick.svg';
+  static const String iconsCostPic = 'assets/icons/cost_pic.svg';
   static const String iconsBell = 'assets/icons/bell.svg';
   static const String iconsMilestone = 'assets/icons/milestone.svg';
   static const String iconsClock3 = 'assets/icons/clock3.svg';
