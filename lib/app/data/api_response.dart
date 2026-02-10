@@ -23,46 +23,51 @@ abstract class ApiResponse {
       String result = response.bodyString!;
       final res = jsonDecode(result);
 
+      // ✅ Successful response
       if (response.isOk) {
-        if (res is Map) {
-          if (res['errorcode'] != null &&
-              res['errorcode'].toString().isNotEmpty) {
-            if (res['errorcode'].toString() == 'invalidtoken') {
-              throw const ApiError(
-                type: ErrorType.response,
-                error: AppStrings.unauthorize,
-              );
-            } else {
-              throw ApiError(
-                type: ErrorType.response,
-                error:
-                    res['msg']?.toString() ??
-                    (res['message']?.toString() ?? AppStrings.unknownError),
-              );
-            }
+        if (res is Map && res['errorcode'] != null) {
+          if (res['errorcode'].toString() == 'invalidtoken') {
+            throw const ApiError(
+              type: ErrorType.response,
+              error: AppStrings.unauthorize,
+            );
+          } else {
+            throw ApiError(
+              type: ErrorType.response,
+              error:
+                  res['msg']?.toString() ??
+                  res['message']?.toString() ??
+                  AppStrings.unknownError,
+            );
           }
         }
-
         return response.body;
+      }
+
+      // ✅ Handle 400 specifically
+      if (response.statusCode == 400 && res is Map) {
+        final message = res['message']?.toString() ?? "Something went wrong.";
+        throw ApiError(type: ErrorType.response, error: message);
+      }
+
+      // Other errors
+      if (status.isServerError) {
+        throw const ApiError();
+      } else if (status.code == HttpStatus.requestTimeout) {
+        throw const ApiError(
+          type: ErrorType.connectTimeout,
+          error: AppStrings.connectionTimeout,
+        );
+      } else if (response.unauthorized) {
+        throw ApiError(
+          type: ErrorType.unauthorize,
+          error: res['msg']?.toString() ?? AppStrings.unauthorize,
+        );
       } else {
-        if (status.isServerError) {
-          throw const ApiError();
-        } else if (status.code == HttpStatus.requestTimeout) {
-          throw const ApiError(
-            type: ErrorType.connectTimeout,
-            error: AppStrings.connectionTimeout,
-          );
-        } else if (response.unauthorized) {
-          throw ApiError(
-            type: ErrorType.unauthorize,
-            error: res['msg']?.toString() ?? AppStrings.unauthorize,
-          );
-        } else {
-          throw ApiError(
-            type: ErrorType.response,
-            error: res['msg']?.toString() ?? AppStrings.unknownError,
-          );
-        }
+        throw ApiError(
+          type: ErrorType.response,
+          error: res['msg']?.toString() ?? AppStrings.unknownError,
+        );
       }
     } on FormatException {
       throw const ApiError(

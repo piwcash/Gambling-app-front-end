@@ -6,7 +6,6 @@ import 'package:capturepro/app/modules/widgets/back_button_scaffold.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/term_section_widget.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'signup_controller.dart';
@@ -30,107 +29,137 @@ class _SignupViewState extends State<SignupView> {
       // backgroundColor: AppColors.white,
       child: SafeArea(
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              AppAssets.logoHippo.png(height: context.width * .2),
+          child: Form(
+            key: controller.formKey,
+            child: Column(
+              children: [
+                AppAssets.logoHippo.png(height: context.width * .2),
+                20.verticalSpace,
 
-              20.verticalSpace,
+                /// TITLE
+                AuthTitleWidget2(
+                  title: AppStrings.letGetStarted,
+                  subtitle: AppStrings.enterDetailsToRegister,
+                ),
+                10.verticalSpace,
 
-              /// TITLE
-              AuthTitleWidget2(
-                title: AppStrings.letGetStarted,
-                subtitle: AppStrings.enterDetailsToRegister,
-              ),
-
-              10.verticalSpace,
-
-              /// EMAIL
-              CustomTitleTextfieldWidget(
-                controller: controller.emailTextController,
-                title: AppStrings.emailAddress,
-                hintText: AppStrings.exampleCom,
-              ),
-
-              /// PASSWORD
-              /// PASSWORD
-              Obx(
-                () => CustomTitleTextfieldWidget(
-                  controller: controller.pswdTextController,
-                  title: AppStrings.password,
-                  isVisible: controller.isPswdVisible.value,
-                  suffixIcon: controller.isPswdVisible.value
-                      ? AppAssets.iconsEyeVisible.svg()
-                      : AppAssets.iconsEyeHide.svg(),
-                  hintText: AppStrings.enterPswd,
-                  onTapSuffixIcon: () {
-                    controller.updatePasswordVisibility();
+                /// EMAIL
+                CustomTitleTextfieldWidget(
+                  controller: controller.emailTextController,
+                  title: AppStrings.emailAddress,
+                  hintText: AppStrings.exampleCom,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Email is required';
+                    }
+                    if (!GetUtils.isEmail(value)) {
+                      return 'Enter a valid email';
+                    }
+                    return null;
                   },
                 ),
-              ),
 
-              ///CONFIRM PASSWORD
-              Obx(
-                () => CustomTitleTextfieldWidget(
-                  controller: controller.confirmPswdTextController,
-                  title: AppStrings.confirmPassword.sentenceCase(),
-                  isVisible: controller.isConfirmPswdVisible.value,
-                  suffixIcon: controller.isConfirmPswdVisible.value
-                      ? AppAssets.iconsEyeVisible.svg()
-                      : AppAssets.iconsEyeHide.svg(),
-                  hintText: AppStrings.confirmPassword.sentenceCase(),
-                  onTapSuffixIcon: () {
-                    controller.updateConfirmPasswordVisibility();
-                  },
-                ),
-              ),
-              15.verticalSpace,
-              TermsSection(),
-              15.verticalSpace,
-
-              /// SIGN IN BUTTON
-              CustomButton(
-                title: AppStrings.singUp,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                textSize: 18.spMin,
-                textFontWeight: FontWeight.w500,
-                onTap: () => Get.toNamed(Routes.PRO_COMPLETE_PROFILE),
-              ),
-
-              /// SOCIAL
-              40.verticalSpace,
-
-              /// SIGN UP
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppText(
-                    text: AppStrings.alreadyHaveAccount,
-                    textSize: 16.spMin,
-                    lineHeight: 1.5,
-
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.blue1E2939,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Get.back();
+                /// PASSWORD
+                Obx(
+                  () => CustomTitleTextfieldWidget(
+                    controller: controller.pswdTextController,
+                    title: AppStrings.password,
+                    isVisible: controller.isPswdVisible.value,
+                    suffixIcon: controller.isPswdVisible.value
+                        ? AppAssets.iconsEyeVisible.svg()
+                        : AppAssets.iconsEyeHide.svg(),
+                    hintText: AppStrings.enterPswd,
+                    onTapSuffixIcon: () {
+                      controller.updatePasswordVisibility();
                     },
-                    child: AppText(
-                      text: AppStrings.login,
-                      lineHeight: 1.5,
-                      textSize: 16.spMin,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.yellowA65F00,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      underline: true,
-                      underlineColor: AppColors.yellowA65F00,
-                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Password is required';
+                      }
+                      if (value.length < 8) {
+                        return 'Password must be at least 8 characters';
+                      }
+                      return null;
+                    },
                   ),
-                ],
-              ),
-              10.verticalSpace,
-            ],
+                ),
+
+                ///CONFIRM PASSWORD
+                Obx(
+                  () => CustomTitleTextfieldWidget(
+                    controller: controller.confirmPswdTextController,
+                    title: AppStrings.confirmPassword.sentenceCase(),
+                    isVisible: controller.isConfirmPswdVisible.value,
+                    suffixIcon: controller.isConfirmPswdVisible.value
+                        ? AppAssets.iconsEyeVisible.svg()
+                        : AppAssets.iconsEyeHide.svg(),
+                    hintText: AppStrings.confirmPassword.sentenceCase(),
+                    onTapSuffixIcon: () {
+                      controller.updateConfirmPasswordVisibility();
+                    },
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Confirm password is required';
+                      }
+                      if (value != controller.pswdTextController.text) {
+                        return 'Passwords do not match';
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+                15.verticalSpace,
+                TermsSection(),
+                15.verticalSpace,
+
+                /// SIGN IN BUTTON
+                CustomButton(
+                  title: AppStrings.singUp,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  textSize: 18.spMin,
+                  textFontWeight: FontWeight.w500,
+                  onTap: () {
+                    if (controller.validateSignup()) {
+                      controller.signupUser();
+                    }
+                  },
+                ),
+
+                /// SOCIAL
+                40.verticalSpace,
+
+                /// SIGN UP
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AppText(
+                      text: AppStrings.alreadyHaveAccount,
+                      textSize: 16.spMin,
+                      lineHeight: 1.5,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blue1E2939,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Get.back();
+                      },
+                      child: AppText(
+                        text: AppStrings.login,
+                        lineHeight: 1.5,
+                        textSize: 16.spMin,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.yellowA65F00,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        underline: true,
+                        underlineColor: AppColors.yellowA65F00,
+                      ),
+                    ),
+                  ],
+                ),
+                10.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),

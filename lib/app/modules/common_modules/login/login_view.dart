@@ -25,124 +25,142 @@ class LoginView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
-            child: Column(
-              children: [
-                10.verticalSpace,
+            child: Form(
+              key: controller.formKey,
+              child: Column(
+                children: [
+                  10.verticalSpace,
+                  AppAssets.logoHippo.png(height: context.width * .2),
+                  20.verticalSpace,
 
-                AppAssets.logoHippo.png(height: context.width * .2),
-
-                20.verticalSpace,
-
-                /// TITLE
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: AuthTitleWidget(
-                    title: "Welcome to Capture Pro",
-                    subtitle: AppStrings.heyEnterYourDetails,
-                  ),
-                ),
-
-                10.verticalSpace,
-
-                /// EMAIL
-                CustomTitleTextfieldWidget(
-                  controller: controller.emailTextController,
-                  title: AppStrings.emailAddress,
-                  hintText: AppStrings.exampleCom,
-                ),
-
-                5.verticalSpace,
-
-                /// PASSWORD
-                Obx(
-                  () => CustomTitleTextfieldWidget(
-                    controller: controller.pswdTextController,
-                    title: AppStrings.password,
-                    isVisible: controller.isPswdVisible.value,
-                    suffixIcon: controller.isPswdVisible.value
-                        ? AppAssets.iconsEyeVisible.svg()
-                        : AppAssets.iconsEyeHide.svg(),
-                    hintText: AppStrings.enterPswd,
-                    onTapSuffixIcon: () {
-                      controller.updatePasswordVisibility();
-                    },
-                  ),
-                ),
-
-                /// REMEMBER + FORGOT
-                Obx(
-                  () => RememberMeWidget(
-                    value: controller.rememberMe.value,
-                    onChanged: (val) {
-                      controller.updateRememberMe(val ?? false);
-                    },
-                    onForgot: () {
-                      Get.toNamed(Routes.FORGOT_PASSWORD);
-                      // navigate to forgot password
-                    },
-                  ),
-                ),
-
-                15.verticalSpace,
-
-                /// SIGN IN BUTTON
-                CustomButton(
-                  title: AppStrings.signin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  textSize: 18.spMin,
-                  textFontWeight: FontWeight.w500,
-                  onTap: () {
-                    Storage.getValue(Constants.role) == Roles.pro.name
-                        ? Get.toNamed(Routes.PRO_BOTTOM_NAVBAR)
-                        : Get.toNamed(Routes.CUSTOMER_BOTTOM_NAVBAR);
-                  },
-                ),
-
-                35.verticalSpace,
-
-                /// OR
-                orLoginWithWidget(),
-
-                20.verticalSpace,
-
-                /// SOCIAL
-                const SocialLoginWidget(),
-
-                40.verticalSpace,
-
-                /// SIGN UP
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AppText(
-                      text: AppStrings.dontHaveAccount,
-                      textSize: 16.spMin,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.blue1E2939,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  /// TITLE
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: AuthTitleWidget(
+                      title: "Welcome to Capture Pro",
+                      subtitle: AppStrings.heyEnterYourDetails,
                     ),
-                    InkWell(
-                      onTap: () {
-                        var role = Storage.getValue(Constants.role);
+                  ),
+                  10.verticalSpace,
 
-                        printLog("role: $role");
-                        Storage.getValue(Constants.role) == Roles.pro.name
-                            ? Get.toNamed(Routes.PRO_SIGNUP)
-                            : Get.toNamed(Routes.SIGNUP);
+                  /// EMAIL
+                  CustomTitleTextfieldWidget(
+                    controller: controller.emailTextController,
+                    title: AppStrings.emailAddress,
+                    hintText: AppStrings.exampleCom,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Email is required';
+                      }
+                      if (!GetUtils.isEmail(value)) {
+                        return 'Enter a valid email';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  5.verticalSpace,
+
+                  /// PASSWORD
+                  Obx(
+                    () => CustomTitleTextfieldWidget(
+                      controller: controller.pswdTextController,
+                      title: AppStrings.password,
+                      isVisible: controller.isPswdVisible.value,
+                      suffixIcon: controller.isPswdVisible.value
+                          ? AppAssets.iconsEyeVisible.svg()
+                          : AppAssets.iconsEyeHide.svg(),
+                      hintText: AppStrings.enterPswd,
+                      onTapSuffixIcon: () {
+                        controller.updatePasswordVisibility();
                       },
-                      child: AppText(
-                        text: AppStrings.createNow,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Password is required';
+                        }
+                        if (value.length < 8) {
+                          return 'Password must be at least 8 characters';
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+
+                  /// REMEMBER + FORGOT
+                  Obx(
+                    () => RememberMeWidget(
+                      value: controller.rememberMe.value,
+                      onChanged: (val) {
+                        controller.updateRememberMe(val ?? false);
+                      },
+                      onForgot: () {
+                        Get.toNamed(Routes.FORGOT_PASSWORD);
+                        // navigate to forgot password
+                      },
+                    ),
+                  ),
+
+                  15.verticalSpace,
+
+                  /// SIGN IN BUTTON
+                  CustomButton(
+                    title: AppStrings.signin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    textSize: 18.spMin,
+                    textFontWeight: FontWeight.w500,
+                    onTap: () {
+                      if (controller.validateForm()) {
+                        controller.loginCall();
+                      }
+                    },
+                  ),
+
+                  35.verticalSpace,
+
+                  /// OR
+                  orLoginWithWidget(),
+
+                  20.verticalSpace,
+
+                  /// SOCIAL
+                  const SocialLoginWidget(),
+
+                  40.verticalSpace,
+
+                  /// SIGN UP
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppText(
+                        text: AppStrings.dontHaveAccount,
                         textSize: 16.spMin,
                         fontWeight: FontWeight.w400,
-                        color: AppColors.yellowA65F00,
+                        color: AppColors.blue1E2939,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        underline: true,
-                        underlineColor: AppColors.yellowA65F00,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      InkWell(
+                        onTap: () {
+                          var role = Storage.getValue(Constants.role);
+
+                          printLog("role: $role");
+                          Storage.getValue(Constants.role) == Roles.pro.name
+                              ? Get.toNamed(Routes.PRO_SIGNUP)
+                              : Get.toNamed(Routes.SIGNUP);
+                        },
+                        child: AppText(
+                          text: AppStrings.createNow,
+                          textSize: 16.spMin,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.yellowA65F00,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          underline: true,
+                          underlineColor: AppColors.yellowA65F00,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

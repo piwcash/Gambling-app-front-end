@@ -128,6 +128,11 @@ class CustomTextFieldWidget extends StatelessWidget {
             fillColor: fillColor ?? AppColors.white,
             filled: true,
             isDense: isDense,
+            errorStyle: TextStyle(
+              fontSize: 13.spMin,
+              fontWeight: FontWeight.w400,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+            ),
             border:
                 border ??
                 OutlineInputBorder(
