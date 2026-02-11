@@ -51,6 +51,8 @@ class ProSignupController extends GetxController {
       final data = ApiResponse.getResponse(response);
       // Save user model
       final signupModel = SignupModel.fromJson(data);
+      Storage.saveValue(Constants.token, signupModel.token ?? '');
+
       await Storage.saveValue('signup_data', signupModel.toJson());
       // Close loader BEFORE navigation
       CustomLoaders.closeDialog();

@@ -17,4 +17,12 @@ abstract class Constants {
   static const String signupUrl = "api/signup";
 
   static const String loginUrl = "api/login";
+
+  static const String contactUsUrl = "api/contactUs";
+
+  static const String changePasswordUrl = "api/changePassword";
+
+  static const String logoutUrl = "api/logout";
+
+  static const String getProfileUrl = "api/getProfile";
 }
