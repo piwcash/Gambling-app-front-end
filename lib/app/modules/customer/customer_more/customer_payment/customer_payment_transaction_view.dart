@@ -1,12 +1,15 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_payment/payment_milestone_view.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/common_card_scrollable.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../common/util/exports.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/custom_cache_network_image_widget.dart';
+import '../../../widgets/manage_card_sheet.dart';
 
 class CustomerPaymentTransactionView extends StatelessWidget {
   const CustomerPaymentTransactionView({super.key});
@@ -22,7 +25,9 @@ class CustomerPaymentTransactionView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SectionTitleText(text: AppStrings.monitorYourStatus).paddingAll(18),
+              SectionTitleText(
+                text: AppStrings.monitorYourStatus,
+              ).paddingAll(18),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Padding(
@@ -57,8 +62,7 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                 ),
               ),
               //  Export CSV && PDF
-        
-        
+
               // Payment history
               yHeight(35.spMin),
               Column(
@@ -69,28 +73,45 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                       SectionTitleText(
                         text: AppStrings.transactionHistory,
                         size: 18.spMin,
-                      ),   Spacer(),
-                      AppText(text: AppStrings.manageCards,underline: true,underlineColor: AppColors.yellowA65F00, textSize: 14.spMin, color: AppColors.yellowA65F00 ),
-        
+                      ),
+                      Spacer(),
+                      GestureDetector(
+                        onTap:
+                            () {
+                          showModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
+                            builder: (_) => const ManageCardSheet(),
+                          );
+                        },
+                        child: AppText(
+                          text: AppStrings.manageCards,
+                          underline: true,
+                          underlineColor: AppColors.yellowA65F00,
+                          textSize: 14.spMin,
+                          color: AppColors.yellowA65F00,
+                        ),
+                      ),
                     ],
                   ),
-        
-        
+
                   // History listing
                   ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: 2,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: CommonMaterialCard(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: 2,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: CommonMaterialCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.end,
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   AppAssets.iconsFileText.svg(),
                                   xWidth(7.spMin),
@@ -122,9 +143,13 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                     color: AppColors.grey6A7282,
                                   ),
                                   xWidth(5.spMin),
-                                  SectionTitleText(text: "\$876", size: 14.spMin),
+                                  SectionTitleText(
+                                    text: "\$876",
+                                    size: 14.spMin,
+                                  ),
                                 ],
-                              ),yHeight(10.spMin),
+                              ),
+                              yHeight(10.spMin),
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -144,10 +169,15 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                     color: AppColors.grey6A7282,
                                   ),
                                   xWidth(5.spMin),
-                                  SectionTitleText(text: "Kitchen Renovation", size: 12.spMin),
+                                  SectionTitleText(
+                                    text: "Kitchen Renovation",
+                                    size: 12.spMin,
+                                  ),
                                 ],
                               ),
-                              AppAssets.iconsLine.svg().paddingSymmetric(vertical: 15),
+                              AppAssets.iconsLine.svg().paddingSymmetric(
+                                vertical: 15,
+                              ),
                               // User data
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -159,7 +189,8 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                   ),
                                   xWidth(10.spMin),
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
                                     children: [
                                       RichText(
                                         text: TextSpan(
@@ -170,7 +201,8 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                         ),
                                       ),
                                       Row(
-                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                         children: [
                                           AppAssets.iconsStar.svg(width: 15),
                                           RichText(
@@ -196,7 +228,8 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                       AppAssets.iconsCalender2.svg(),
                                       xWidth(20.spMin),
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                         children: [
                                           SectionTitleText(
                                             text: "Payment Date",
@@ -218,7 +251,8 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                                       AppAssets.iconsCalender2.svg(),
                                       xWidth(20.spMin),
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                         children: [
                                           SectionTitleText(
                                             text: "Release Date",
@@ -238,26 +272,31 @@ class CustomerPaymentTransactionView extends StatelessWidget {
                               ),
                               yHeight(20.spMin),
 
-        
                               Row(
                                 children: [
                                   AppAssets.iconsDetail.svg(width: 150),
                                   Spacer(),
 
-
                                   AppAssets.iconsDownloadpdf.svg(width: 150),
                                 ],
                               ),
                               yHeight(10.spMin),
-                              AppAssets.iconsPaymentMilestone.svg(),
-
+                              GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PaymentMilestonesPage()));
+                                  },
+                                  child: AppAssets.iconsPaymentMilestone.svg()),
                             ],
                           ),
-                                              ),
-                        );
-                    }
+                        ),
+                      );
+                    },
                   ),
-        
+
                   AppAssets.iconsPaymentStrip.svg(),
                 ],
               ).paddingSymmetric(horizontal: 18),

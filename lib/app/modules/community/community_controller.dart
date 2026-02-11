@@ -6,12 +6,35 @@ class CommunityController extends GetxController {
   final selectedTab = 0.obs;
 
   // Sub tabs for Projects
-  final List<String> projectSubTabs = ['near you', 'Kitchen', 'Roofing', 'Pavers', 'Solar'];
+  final List<String> projectSubTabs = [
+    'near you',
+    'Kitchen',
+    'Roofing',
+    'Pavers',
+    'Solar',
+  ];
   final selectedProjectTabIndex = 0.obs;
 
   // Sub tabs for Q&A
-  final List<String> qnaSubTabs = ['All', 'Kitchen', 'Roofing', 'Pavers', 'Solar', 'General'];
+  final List<String> qnaSubTabs = [
+    'All',
+    'Kitchen',
+    'Roofing',
+    'Pavers',
+    'Solar',
+    'General',
+  ];
   final selectedQnaTabIndex = 0.obs;
+
+  // Sub tabs for Pro Spotlight (NEW)
+  final List<String> spotlightSubTabs = [
+    'Near You',
+    'Kitchen',
+    'Roofing',
+    'Pavers',
+    'Solar',
+  ];
+  final selectedSpotlightTabIndex = 0.obs;
 
   // Sample projects data
   List<Map<String, dynamic>> _allProjects = [
@@ -140,7 +163,8 @@ class CommunityController extends GetxController {
       'isTrending': false,
       'answerAuthor': 'Mike Johnson',
       'isPro': true,
-      'answerText': 'Quartz is the best option for durability and low maintenance. It\'s non-porous, resists stains, and doesn\'t require sealing.',
+      'answerText':
+      'Quartz is the best option for durability and low maintenance. It\'s non-porous, resists stains, and doesn\'t require sealing.',
       'upvotes': 24,
       'likes': 45,
       'answersCount': 12,
@@ -157,7 +181,8 @@ class CommunityController extends GetxController {
       'isTrending': true,
       'answerAuthor': 'Roofing Pro Inc.',
       'isPro': true,
-      'answerText': 'Most residential roof replacements take 1-3 days depending on size and weather. Larger homes may take up to a week.',
+      'answerText':
+      'Most residential roof replacements take 1-3 days depending on size and weather. Larger homes may take up to a week.',
       'upvotes': 18,
       'likes': 32,
       'answersCount': 8,
@@ -174,7 +199,8 @@ class CommunityController extends GetxController {
       'isTrending': true,
       'answerAuthor': 'David Stone',
       'isPro': true,
-      'answerText': 'Pavers offer better flexibility and easier repairs. They can handle freeze-thaw cycles better and individual pavers can be replaced if damaged.',
+      'answerText':
+      'Pavers offer better flexibility and easier repairs. They can handle freeze-thaw cycles better and individual pavers can be replaced if damaged.',
       'upvotes': 31,
       'likes': 67,
       'answersCount': 15,
@@ -191,7 +217,8 @@ class CommunityController extends GetxController {
       'isTrending': false,
       'answerAuthor': 'Solar Expert Team',
       'isPro': true,
-      'answerText': 'Yes! Solar panels still work on cloudy days, producing 10-25% of their normal output. Modern panels are quite efficient even in diffused light.',
+      'answerText':
+      'Yes! Solar panels still work on cloudy days, producing 10-25% of their normal output. Modern panels are quite efficient even in diffused light.',
       'upvotes': 42,
       'likes': 89,
       'answersCount': 20,
@@ -208,7 +235,8 @@ class CommunityController extends GetxController {
       'isTrending': false,
       'answerAuthor': 'Construction Advisor',
       'isPro': false,
-      'answerText': 'Typically you\'ll need permits for electrical, plumbing, and structural changes. Minor cosmetic updates usually don\'t require permits. Check with your local building department.',
+      'answerText':
+      'Typically you\'ll need permits for electrical, plumbing, and structural changes. Minor cosmetic updates usually don\'t require permits. Check with your local building department.',
       'upvotes': 15,
       'likes': 28,
       'answersCount': 6,
@@ -225,7 +253,8 @@ class CommunityController extends GetxController {
       'isTrending': false,
       'answerAuthor': 'Roof Masters',
       'isPro': true,
-      'answerText': 'Quality asphalt shingles typically last 20-30 years with proper maintenance. Premium architectural shingles can last even longer, up to 50 years.',
+      'answerText':
+      'Quality asphalt shingles typically last 20-30 years with proper maintenance. Premium architectural shingles can last even longer, up to 50 years.',
       'upvotes': 27,
       'likes': 51,
       'answersCount': 11,
@@ -242,7 +271,8 @@ class CommunityController extends GetxController {
       'isTrending': true,
       'answerAuthor': 'Expert Advisor',
       'isPro': true,
-      'answerText': 'Check licenses, insurance, references, and online reviews. Get multiple quotes and ensure everything is in writing before starting work.',
+      'answerText':
+      'Check licenses, insurance, references, and online reviews. Get multiple quotes and ensure everything is in writing before starting work.',
       'upvotes': 38,
       'likes': 72,
       'answersCount': 18,
@@ -259,11 +289,48 @@ class CommunityController extends GetxController {
       'isTrending': false,
       'answerAuthor': 'Solar Finance Expert',
       'isPro': true,
-      'answerText': 'Most homeowners see ROI within 6-10 years. With federal tax credits and local incentives, payback can be even faster. Panels typically last 25-30 years.',
+      'answerText':
+      'Most homeowners see ROI within 6-10 years. With federal tax credits and local incentives, payback can be even faster. Panels typically last 25-30 years.',
       'upvotes': 33,
       'likes': 58,
       'answersCount': 14,
       'isLiked': false,
+    },
+  ];
+
+  // Pro Spotlight data (NEW)
+  final List<Map<String, dynamic>> _allPros = [
+    {
+      'id': 1,
+      'name': 'Daniel M, Builders',
+      'category': 'Kitchen & Bath Remodeling',
+      'rating': 4.5,
+      'reviews': 89,
+      'location': 'Los Angeles, CA',
+      'isFeatured': true,
+      'badges': ['Fast Response', 'Fair Pricing'],
+      'avatar': 'assets/images/sample.png',
+      'recentWork': [
+        'assets/images/sample.png',
+        'assets/images/sample.png',
+        'assets/images/sample.png',
+      ],
+    },
+    {
+      'id': 2,
+      'name': 'Apex Roofing Solutions',
+      'category': 'Roofing & Exterior',
+      'rating': 4.5,
+      'reviews': 89,
+      'location': 'Los Angeles, CA',
+      'isFeatured': false,
+      'badges': [],
+      'avatar': 'assets/images/sample.png',
+      'recentWork': [
+        'assets/images/sample.png',
+        'assets/images/sample.png',
+        'assets/images/sample.png',
+      ],
     },
   ];
 
@@ -318,8 +385,11 @@ class CommunityController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    // ignore: avoid_print
     print('CommunityController initialized');
+    // ignore: avoid_print
     print('Total projects: ${_allProjects.length}');
+    // ignore: avoid_print
     print('Total questions: ${_allQuestions.length}');
   }
 
@@ -336,6 +406,12 @@ class CommunityController extends GetxController {
   void setSelectedQnaTab(int index) {
     selectedQnaTabIndex.value = index;
     update(['qnaSubTabs', 'questionsList']);
+  }
+
+  // Spotlight tab selection (NEW)
+  void setSelectedSpotlightTab(int index) {
+    selectedSpotlightTabIndex.value = index;
+    update(['spotlightSubTabs', 'prosList']);
   }
 
   List<Map<String, dynamic>> getFilteredProjects() {
@@ -366,6 +442,22 @@ class CommunityController extends GetxController {
         .toList();
   }
 
+  // Filter pros for Spotlight (NEW)
+  List<Map<String, dynamic>> getFilteredPros() {
+    final selectedCategory = spotlightSubTabs[selectedSpotlightTabIndex.value];
+
+    // "Near You" = show all (since we don't have geo in mock data)
+    if (selectedCategory == 'Near You') {
+      return _allPros;
+    }
+
+    // Very basic match based on category string
+    return _allPros.where((pro) {
+      final proCategory = (pro['category'] ?? '').toString();
+      return proCategory.toLowerCase().contains(selectedCategory.toLowerCase());
+    }).toList();
+  }
+
   void toggleProjectLike(dynamic projectId) {
     final projectIndex = _allProjects.indexWhere((p) => p['id'] == projectId);
 
@@ -373,17 +465,14 @@ class CommunityController extends GetxController {
       final project = _allProjects[projectIndex];
       final isCurrentlyLiked = project['isLiked'] ?? false;
 
-      // Toggle like status
       _allProjects[projectIndex]['isLiked'] = !isCurrentlyLiked;
 
-      // Update like count
       if (isCurrentlyLiked) {
         _allProjects[projectIndex]['likes'] = (project['likes'] ?? 0) - 1;
       } else {
         _allProjects[projectIndex]['likes'] = (project['likes'] ?? 0) + 1;
       }
 
-      // Update UI
       update(['projectsList']);
     }
   }
@@ -395,17 +484,14 @@ class CommunityController extends GetxController {
       final question = _allQuestions[questionIndex];
       final isCurrentlyLiked = question['isLiked'] ?? false;
 
-      // Toggle like status
       _allQuestions[questionIndex]['isLiked'] = !isCurrentlyLiked;
 
-      // Update like count
       if (isCurrentlyLiked) {
         _allQuestions[questionIndex]['likes'] = (question['likes'] ?? 0) - 1;
       } else {
         _allQuestions[questionIndex]['likes'] = (question['likes'] ?? 0) + 1;
       }
 
-      // Update UI
       update(['questionsList']);
     }
   }

@@ -1,0 +1,357 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:flutter/material.dart';
+
+import '../../widgets/app_text.dart';
+
+class ProSpotlightCard extends StatelessWidget {
+  const ProSpotlightCard({
+    super.key,
+    required this.name,
+    required this.category,
+    required this.rating,
+    required this.reviews,
+    required this.location,
+    required this.recentWorkImages,
+    required this.onContact,
+    required this.onViewProfile,
+    this.isFeatured = false,
+    this.showBadges = false,
+    this.badges = const [],
+    this.avatarUrl,
+    this.isVerified = false,
+  });
+
+  final String name;
+  final String category;
+  final double rating;
+  final int reviews;
+  final String location;
+  final List<String> recentWorkImages;
+  final VoidCallback onContact;
+  final VoidCallback onViewProfile;
+  final bool isFeatured;
+  final bool showBadges;
+  final List<BadgeData> badges;
+  final String? avatarUrl;
+  final bool isVerified;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.greyE5E7EB),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+            color: Colors.black.withOpacity(0.06),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isFeatured) _featuredRibbon(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _avatar(),
+                xWidth(12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: AppText(
+                              text: name,
+                              textSize: 15.spMin,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.black,
+                            ),
+                          ),
+                          if (isVerified)
+                            const Icon(
+                              Icons.verified,
+                              size: 18,
+                              color: Colors.teal,
+                            ),
+                        ],
+                      ),
+                      yHeight(4.h),
+                      AppText(
+                        text: category,
+                        textSize: 13.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.grey6A7282,
+                      ),
+                      yHeight(8.h),
+                      Wrap(
+                        spacing: 14,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [_ratingRow(), _locationRow()],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (showBadges && badges.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: badges
+                    .map((badge) => _badgeChip(badge.icon, badge.label))
+                    .toList(),
+              ),
+            ),
+            yHeight(12.h),
+          ],
+          if (recentWorkImages.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: AppText(
+                text: "Recent Work",
+                textSize: 13.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w600,
+                color: AppColors.black,
+              ),
+            ),
+            yHeight(10.h),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: SizedBox(
+                height: 92,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: recentWorkImages.length,
+                  separatorBuilder: (_, __) => xWidth(10.w),
+                  itemBuilder: (context, index) {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.asset(
+                        recentWorkImages[index],
+                        width: 120,
+                        height: 92,
+                        fit: BoxFit.cover,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            yHeight(14.h),
+          ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: onContact,
+                    child: Container(
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.yellowFDC700,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      alignment: Alignment.center,
+                      child: AppText(
+                        text: "Contact Pro",
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.black,
+                      ),
+                    ),
+                  ),
+                ),
+                xWidth(12.w),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: onViewProfile,
+                    child: Container(
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: AppColors.grey6A7282.withOpacity(0.25),
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: AppText(
+                        text: "View profile",
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.black,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _featuredRibbon() {
+    return ClipRRect(
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(14),
+        topRight: Radius.circular(14),
+      ),
+      child: Container(
+        height: 38,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFE3A600), Color(0xFF00C853)],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+        ),
+        child: AppText(
+          text: "🏆 Featured Professional",
+          textSize: 14.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w600,
+          color: AppColors.white,
+        ),
+        alignment: Alignment.center,
+      ),
+    );
+  }
+
+  Widget _avatar() {
+    return SizedBox(
+      width: 60,
+      height: 70,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Avatar image
+          Align(
+            alignment: Alignment.center,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: avatarUrl != null
+                  ? Image.network(
+                      avatarUrl!,
+                      width: 52,
+                      height: 52,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _defaultAvatar();
+                      },
+                    )
+                  : _defaultAvatar(),
+            ),
+          ),
+          // Medal overlay
+          Align(
+            alignment: Alignment.bottomRight,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 5, right: 10),
+              child: AppAssets.iconsMedal.svg(width: 0, height: 20),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _defaultAvatar() {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        color: AppColors.greyE5E7EB,
+      ),
+      child: AppAssets.iconsGuideuser.png(width: 60, height: 60),
+    );
+  }
+
+  Widget _ratingRow() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF5A623)),
+        xWidth(4.w),
+        AppText(
+          text: "$rating ($reviews reviews)",
+          textSize: 13.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.grey6A7282,
+        ),
+      ],
+    );
+  }
+
+  Widget _locationRow() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.location_on_outlined, size: 18),
+        xWidth(4.w),
+        AppText(
+          text: location,
+          textSize: 13.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.grey6A7282,
+        ),
+      ],
+    );
+  }
+
+  Widget _badgeChip(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.18)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: AppColors.black),
+          xWidth(6.w),
+          AppText(
+            text: label,
+            textSize: 12.5.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.black,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Data class for badge information
+class BadgeData {
+  final IconData icon;
+  final String label;
+
+  const BadgeData({required this.icon, required this.label});
+}

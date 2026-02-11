@@ -1,9 +1,9 @@
-import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../common/util/exports.dart';
 import '../community_controller.dart';
-import '../../widgets/app_text.dart';
+import '../community_cost_guide_card.dart';
 
 class CostGuideContent extends GetView<CommunityController> {
   const CostGuideContent({super.key});
@@ -18,179 +18,74 @@ class CostGuideContent extends GetView<CommunityController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// Community Guidelines Header
-          Container(
-            padding: EdgeInsets.all(16.w),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: AppColors.greyE5E7EB),
-            ),
-            child: Column(
-              children: [
-                CircleAvatar(
-                  radius: 28.r,
-                  backgroundColor: AppColors.greyE5E7EB.withOpacity(0.1),
-                  child:
-                  AppAssets.iconsUser.svg(color: AppColors.grey6A7282),
-                ),
-                SizedBox(height: 12.h),
-                AppText(
-                  text: data['title'],
-                  fontWeight: FontWeight.w600,
-                  textSize: 16.spMin,
-                ),
-                SizedBox(height: 6.h),
-                AppText(
-                  text: data['subtitle'],
-                  textAlign: TextAlign.center,
-                  color: AppColors.grey6A7282,
-                ),
-              ],
-            ),
+          GuidelinesHeaderCard(
+            title: data['title'],
+            subtitle: data['subtitle'],
           ),
+          SizedBox(height: 14.h),
 
-          SizedBox(height: 16.h),
-
-          /// Strictly Prohibited
-          _infoCard(
+          /// Strictly Prohibited (red tinted)
+          RulesCard(
             title: 'Strictly Prohibited',
-            icon: AppAssets.iconsMilestoneCheck.svg(),
-            color: Colors.red,
-            items: data['strictlyProhibited'],
-            isProhibited: true,
+            toneColor: const Color(0xFFE24646),
+            icon: Icons.report_gmailerrorred_outlined,
+            headerNote:
+                'The following actions will result in warnings or account suspension:',
+            items: _mapToRuleItems(data['strictlyProhibited']),
+            bulletType: BulletType.cross,
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
 
-          /// Encouraged Behavior
-
-          _infoCard(
+          /// Encouraged Behavior (green tinted)
+          RulesCard(
             title: 'Encouraged Behavior',
-            icon: AppAssets.iconsMilestoneCheck.svg(),
-            color: Colors.green,
-            items: data['encouraged'],
-            isProhibited: false,
-          ),
-
-          SizedBox(height: 16.h),
-
-          /// Auto Moderation
-          _autoModerationCard(data['autoModeration']),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoCard({
-    required String title,
-    required Widget icon,
-    required Color color,
-    required List items,
-    required bool isProhibited,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        color: color.withOpacity(0.06),
-        border: Border.all(
-          color: color.withOpacity(0.25),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              isProhibited
-                  ? AppAssets.iconsMilestoneCheck.svg()
-                  : Icon(Icons.check, color: color),
-              SizedBox(width: 8.w),
-              AppText(
-                text: title,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
+            toneColor: const Color(0xFF1E9E62),
+            icon: Icons.favorite_border,
+            headerNote: 'Help make the community better by:',
+            items: _mapToRuleItems(data['encouraged']),
+            bulletType: BulletType.check,
           ),
           SizedBox(height: 12.h),
-          ...items.map(
-                (e) => Padding(
-              padding: EdgeInsets.only(bottom: 10.h),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    isProhibited ? Icons.close : Icons.check,
-                    size: 18,
-                    color: color,
-                  ),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: e['title'],
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(height: 2.h),
-                        AppText(
-                          text: e['description'],
-                          textSize: 12.spMin,
-                          color: AppColors.grey6A7282,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _autoModerationCard(List<String> items) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        color: Colors.orange.withOpacity(0.08),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.smart_toy_outlined, color: Colors.orange),
-              SizedBox(width: 8.w),
-              AppText(
-                text: 'Auto-Moderation Active',
-                fontWeight: FontWeight.w600,
-              ),
-            ],
-          ),
-          SizedBox(height: 12.h),
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 8.h,
-            children: items
-                .map(
-                  (e) => Chip(
-                label: Text(e),
-                backgroundColor: Colors.orange.withOpacity(0.15),
-              ),
-            )
+          /// Auto-Moderation
+          AutoModerationCard(
+            items: (data['autoModeration'] as List)
+                .map((e) => e.toString())
                 .toList(),
           ),
           SizedBox(height: 12.h),
-          AppText(
-            text:
-            'First violation: Warning · Repeated violations: Temporary suspension · Serious violations: Permanent ban',
-            textSize: 12.spMin,
-            color: AppColors.grey6A7282,
+
+          /// Why These Rules Matter
+          const WhyRulesMatterCard(
+            title: 'Why These Rules Matter',
+            paragraphs: [
+              'For Homeowners:\nPayment protection, verified pros, dispute resolution, and quality outcomes.',
+              'For Pros:\nSecure payments, milestone protection, reputation building, and credibility.',
+              'For Everyone:\nTrust, transparency, and a professional environment for construction decisions.',
+            ],
           ),
+          SizedBox(height: 12.h),
+
+          /// Report Violations
+          const ReportViolationsCard(),
+          SizedBox(height: 12.h),
+
+          /// Cost Transparency Policy
+          const CostTransparencyCard(),
+          SizedBox(height: 18.h),
         ],
       ),
     );
+  }
+
+  List<RuleItem> _mapToRuleItems(List items) {
+    return items
+        .map<RuleItem>(
+          (e) => RuleItem(
+            title: (e['title'] ?? '').toString(),
+            description: (e['description'] ?? '').toString(),
+          ),
+        )
+        .toList();
   }
 }

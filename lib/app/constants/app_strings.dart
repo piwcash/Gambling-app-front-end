@@ -478,6 +478,7 @@ abstract class AppStrings {
   static const legalTerms =
       'I understand that this digital signature is legally binding';
 
+  static const paymentMilestone = 'Payment Milestone';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
@@ -490,6 +491,7 @@ abstract class AppStrings {
 
 
   static const verifiedProfile = 'Verified\n Profile';
+
   static const licensedContractor = 'Licensed \nContractor';
   static const insured = 'Insured';
   static const Bonded = 'Bonded';

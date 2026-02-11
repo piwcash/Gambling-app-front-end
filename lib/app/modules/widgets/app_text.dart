@@ -42,6 +42,8 @@ class AppText extends StatelessWidget {
     this.letterSpacing,
     this.overflow,
     int? fontSize,
+    double? height,
+    onClose,
   });
 
   @override
