@@ -65,8 +65,8 @@ class ProChangePassowordView extends StatelessWidget {
                     if (value == null || value.isEmpty) {
                       return 'New Password is required';
                     }
-                    if (value.length < 8) {
-                      return 'New Password must be at least 8 characters';
+                    if (!passwordRegex.hasMatch(value)) {
+                      return 'Password must be at least 8 characters and include uppercase, Lowercase, Number, and Special character.';
                     }
                     return null;
                   },
