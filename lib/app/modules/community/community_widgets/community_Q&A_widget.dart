@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:flutter/material.dart';
+
 import '../../../constants/app_assets.dart';
 import '../../widgets/app_text.dart';
 
@@ -119,7 +120,7 @@ class QAQuestionCard extends StatelessWidget {
               const Icon(Icons.check_circle, color: Colors.green, size: 16),
               const SizedBox(width: 6),
               AppText(
-                text: "Top Answer",
+                text: AppStrings.topAnswer,
                 textSize: 12.spMin,
                 color: Colors.green,
                 fontWeight: FontWeight.w500,
@@ -202,7 +203,7 @@ class QAQuestionCard extends StatelessWidget {
               GestureDetector(
                 onTap: onViewAll,
                 child: AppText(
-                  text: "View All Answers",
+                  text: AppStrings.viewAllAnswers,
                   textSize: 14,
                   fontWeight: FontWeight.w600,
                 ),

@@ -130,8 +130,7 @@ class ProjectsTabView extends GetView<CommunityController> {
 
         if (projects.isEmpty) {
           return Center(
-            child: AppText(
-              text: 'No projects found',
+            child: AppText(text: AppStrings.noProjectFound,
               textSize: 16.spMin,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
               fontWeight: FontWeight.w400,

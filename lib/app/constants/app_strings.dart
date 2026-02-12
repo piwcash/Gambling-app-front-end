@@ -345,6 +345,14 @@ abstract class AppStrings {
   static const changePassword = 'Change password';
   static const contactUs = 'Contact Us';
   static const community = 'Community';
+  static const askAboutThis = 'Ask About This';
+  static const noProjectFound = 'No projects found';
+  static const topAnswer = 'Top Answer';
+  static const viewAllAnswers = 'View All Answers';
+  static const recentWork = 'Recent Work';
+  static const featuredProfessional = '🏆 Featured Professional';
+  static const contactPro = 'Contact Pro';
+  static const viewProfile = 'View profile';
   static const notification = 'Notifications';
   static const profileManagement = 'Profile Management';
   static const  coreTrustBadges = ' Core Trust Badges';

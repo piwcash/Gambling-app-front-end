@@ -146,8 +146,7 @@ class ProjectCard extends StatelessWidget {
                         height: 18,
                       ),
                       const SizedBox(width: 4),
-                      const Text(
-                        "Ask About This",
+                      const Text(AppStrings.askAboutThis,
                         style: TextStyle(
                           color: AppColors.grey733E0A,
                           fontWeight: FontWeight.w500,

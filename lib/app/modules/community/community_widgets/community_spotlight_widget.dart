@@ -123,7 +123,7 @@ class ProSpotlightCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: AppText(
-                text: "Recent Work",
+                text: AppStrings.recentWork,
                 textSize: 13.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w600,
@@ -170,7 +170,7 @@ class ProSpotlightCard extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: AppText(
-                        text: "Contact Pro",
+                        text: AppStrings.contactPro,
                         textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w600,
@@ -194,7 +194,7 @@ class ProSpotlightCard extends StatelessWidget {
                       ),
                       alignment: Alignment.center,
                       child: AppText(
-                        text: "View profile",
+                        text: AppStrings.viewProfile,
                         textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w600,
@@ -229,7 +229,7 @@ class ProSpotlightCard extends StatelessWidget {
           ),
         ),
         child: AppText(
-          text: "🏆 Featured Professional",
+          text: AppStrings.featuredProfessional,
           textSize: 14.spMin,
           fontFamily: AppStrings.fontFamilyRocGrotesk,
           fontWeight: FontWeight.w600,
