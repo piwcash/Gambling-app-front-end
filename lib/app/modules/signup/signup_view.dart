@@ -76,9 +76,10 @@ class _SignupViewState extends State<SignupView> {
                       if (value == null || value.isEmpty) {
                         return 'Password is required';
                       }
-                      if (value.length < 8) {
+                      if (!passwordRegex.hasMatch(value)) {
                         return 'Password must be at least 8 characters';
                       }
+
                       return null;
                     },
                   ),

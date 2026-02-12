@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
 import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/data/api_helper.dart';
@@ -36,6 +37,11 @@ class ProSettingController extends GetxController {
   void onInit() {
     super.onInit();
     getProfileApi();
+    final user = UserStorage.getUser();
+    if (user != null) {
+      emaiCtr.text = user.data!.email ?? '';
+      update();
+    }
   }
 
   void oldPasswordVisibility() {

@@ -32,6 +32,7 @@ class ProContactUsView extends StatelessWidget {
               CustomTitleTextfieldWidget(
                 controller: controller.emaiCtr,
                 title: AppStrings.email,
+                readOnly: true,
                 hintText: AppStrings.enterEmailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -48,6 +49,7 @@ class ProContactUsView extends StatelessWidget {
                 controller: controller.subjectCtr,
                 title: AppStrings.subject,
                 hintText: AppStrings.enterSubject,
+                maxLength: 50,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Subject is required';
@@ -60,6 +62,7 @@ class ProContactUsView extends StatelessWidget {
                 controller: controller.messageCtr,
                 title: AppStrings.message,
                 hintText: AppStrings.enterMessage,
+                maxLength: 200,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'Message is required';

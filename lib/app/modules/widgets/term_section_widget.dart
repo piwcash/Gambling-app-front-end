@@ -45,7 +45,6 @@ class _TermsSectionState extends State<TermsSection> {
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.yellowA65F00,
                 fontSize: 16.spMin,
-
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
               ),
               recognizer: TapGestureRecognizer()

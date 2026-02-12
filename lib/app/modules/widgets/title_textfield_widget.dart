@@ -11,6 +11,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final int? minLines;
   final double? borderRadius;
   final bool? hideTitle;
+  final int? maxLength;
   // ✅ NEW
   final String? Function(String?)? validator;
 
@@ -31,6 +32,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.hideTitle,
     this.onTapSuffixIcon,
     this.prefixIcon,
+    this.maxLength,
     this.hintText,
     this.maxLines,
     this.minLines,
@@ -69,8 +71,11 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
             // enableBorderRadius: borderRadius,
             controller: controller,
             maxLines: maxLines,
+
             isObscure: isVisible,
             suffixIcon: suffixIcon,
+            maxLength: maxLength,
+
             prefixIcon: prefixIcon,
             minLines: minLines,
             validator: validator,

@@ -25,3 +25,7 @@ SizedBox yHeight(double height) {
 SizedBox xWidth(double width) {
   return SizedBox(width: width);
 }
+
+final passwordRegex = RegExp(
+  r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#()_\-+=<>/|{}\[\]~`]).{8,}$',
+);
