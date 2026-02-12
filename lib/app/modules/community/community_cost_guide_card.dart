@@ -1,3 +1,5 @@
+// ignore_for_file: unused_element_parameter
+
 import 'package:flutter/material.dart';
 
 import '../../common/util/exports.dart';
@@ -48,11 +50,7 @@ class GuidelinesHeaderCard extends StatelessWidget {
                 child: AppAssets.iconsGuideuser.png(height: 60, width: 60),
               ),
           SizedBox(height: 12.h),
-          AppText(
-            text: title,
-            fontWeight: FontWeight.w600,
-            textSize: 16.spMin,
-          ),
+          AppText(text: title, fontWeight: FontWeight.w600, textSize: 16.spMin),
           SizedBox(height: 6.h),
           AppText(
             text: subtitle,
@@ -101,10 +99,7 @@ class RulesCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              _SectionIcon(
-                backgroundColor: AppColors.transparent,
-                icon: icon,
-              ),
+              _SectionIcon(backgroundColor: AppColors.transparent, icon: icon),
               SizedBox(width: 3.w),
               AppText(
                 text: title,
@@ -121,8 +116,7 @@ class RulesCard extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           ...items.map(
-                (item) =>
-                Padding(
+            (item) => Padding(
               padding: EdgeInsets.only(bottom: 12.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +185,8 @@ class AutoModerationCard extends StatelessWidget {
             children: [
               _SectionIcon(
                 backgroundColor: toneColor,
-                icon: icon ??
+                icon:
+                    icon ??
                     AppAssets.iconsInfo.svg(
                       width: 18,
                       height: 18,
@@ -235,13 +230,13 @@ class AutoModerationCard extends StatelessWidget {
                       color: AppColors.grey894B00,
                     ),
                   ),
-            )
+                )
                 .toList(),
           ),
           SizedBox(height: 10.h),
           AppText(
             text:
-            'First violation: Warning · Repeated violations: Temporary suspension · Serious violations: Permanent ban',
+                'First violation: Warning · Repeated violations: Temporary suspension · Serious violations: Permanent ban',
             textSize: 11.5.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -284,11 +279,8 @@ class WhyRulesMatterCard extends StatelessWidget {
             children: [
               _SectionIcon(
                 backgroundColor: AppColors.transparent,
-                icon: icon ??
-                    AppAssets.iconsLightbulb.png(
-                      width: 18,
-                      height: 18,
-                    ),
+                icon:
+                    icon ?? AppAssets.iconsLightbulb.png(width: 18, height: 18),
               ),
               SizedBox(width: 3.w),
               AppText(
@@ -300,8 +292,7 @@ class WhyRulesMatterCard extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           ...paragraphs.map(
-                (p) =>
-                Padding(
+            (p) => Padding(
               padding: EdgeInsets.only(bottom: 10.h),
               child: AppText(
                 text: p,
@@ -340,11 +331,7 @@ class ReportViolationsCard extends StatelessWidget {
             children: [
               _SectionIcon(
                 backgroundColor: AppColors.transparent,
-                icon: icon ??
-                    AppAssets.iconsRedflag.png(
-                      width: 18,
-                      height: 18,
-                    ),
+                icon: icon ?? AppAssets.iconsRedflag.png(width: 18, height: 18),
               ),
               SizedBox(width: 3.w),
               AppText(
@@ -357,7 +344,7 @@ class ReportViolationsCard extends StatelessWidget {
           SizedBox(height: 10.h),
           AppText(
             text:
-            'See something that violates our guidelines? Help us keep the community safe.',
+                'See something that violates our guidelines? Help us keep the community safe.',
             textSize: 12.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -401,12 +388,8 @@ class CostTransparencyCard extends StatelessWidget {
             children: [
               _SectionIcon(
                 backgroundColor: AppColors.transparent,
-                icon: icon ??
-                    AppAssets.iconsMoneybag.png(
-                      width: 18,
-                      height: 18,
-
-                    ),
+                icon:
+                    icon ?? AppAssets.iconsMoneybag.png(width: 18, height: 18),
               ),
               SizedBox(width: 3.w),
               AppText(
@@ -419,7 +402,7 @@ class CostTransparencyCard extends StatelessWidget {
           SizedBox(height: 10.h),
           AppText(
             text:
-            'Sharing pricing information is encouraged to help homeowners:',
+                'Sharing pricing information is encouraged to help homeowners:',
             textSize: 12.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -484,18 +467,16 @@ class _BulletIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconWidget = switch (type) {
-      BulletType.check =>
-          AppAssets.iconsCircleCheck.svg(
-            width: 18,
-            height: 18,
-            color: color,
-          ),
-      BulletType.cross =>
-          AppAssets.iconsCross.svg(
-            width: 18,
-            height: 18,
-            color: color,
-          ),
+      BulletType.check => AppAssets.iconsCircleCheck.svg(
+        width: 18,
+        height: 18,
+        color: color,
+      ),
+      BulletType.cross => AppAssets.iconsCross.svg(
+        width: 18,
+        height: 18,
+        color: color,
+      ),
     };
 
     return iconWidget;
@@ -544,7 +525,6 @@ class _PolicyLine extends StatelessWidget {
 
   const _PolicyLine({required this.isGood, required this.text});
 
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -554,16 +534,16 @@ class _PolicyLine extends StatelessWidget {
         children: [
           isGood
               ? AppAssets.iconsCircleCheck.svg(
-            width: 18,
-            height: 18,
+                  width: 18,
+                  height: 18,
 
-            color: const Color(0xFF1E9E62),
-          )
+                  color: const Color(0xFF1E9E62),
+                )
               : AppAssets.iconsCircleX.svg(
-            width: 20,
-            height: 20,
-            color: const Color(0xFFE24646),
-          ),
+                  width: 20,
+                  height: 20,
+                  color: const Color(0xFFE24646),
+                ),
           SizedBox(width: 10.w),
           Expanded(
             child: AppText(

@@ -178,11 +178,11 @@ class PaymentMilestonesPage extends StatelessWidget {
   }
 }
 
-class _TopBar extends StatelessWidget {
+class TopBar extends StatelessWidget {
   final String title;
   final VoidCallback onClose;
 
-  const _TopBar({required this.title, required this.onClose});
+  const TopBar({super.key, required this.title, required this.onClose});
 
   @override
   Widget build(BuildContext context) {

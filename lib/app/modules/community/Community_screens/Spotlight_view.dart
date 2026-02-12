@@ -86,6 +86,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
       ),
     );
   }
+
   Widget _subTabsWidget() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
@@ -95,10 +96,9 @@ class ProSpotlightTabView extends GetView<CommunityController> {
           id: 'spotlightSubTabs',
           builder: (ctrl) {
             // Fallback list if controller doesn't have spotlight tabs yet.
-            final tabs = ctrl.spotlightSubTabs ??
-                const ["Near You", "Kitchen", "Roofing", "Pavers", "Solar"];
+            final tabs = ctrl.spotlightSubTabs;
 
-            final selectedIndex = ctrl.selectedSpotlightTabIndex?.value ?? 0;
+            final selectedIndex = ctrl.selectedSpotlightTabIndex.value;
 
             return ListView.separated(
               itemCount: tabs.length,
@@ -109,9 +109,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
                 final isActive = selectedIndex == index;
                 return GestureDetector(
                   onTap: () {
-                    if (ctrl.setSelectedSpotlightTab != null) {
-                      ctrl.setSelectedSpotlightTab!(index);
-                    }
+                    ctrl.setSelectedSpotlightTab(index);
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -119,8 +117,9 @@ class ProSpotlightTabView extends GetView<CommunityController> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: isActive ? AppColors.yellowFDC700 : AppColors
-                          .white,
+                      color: isActive
+                          ? AppColors.yellowFDC700
+                          : AppColors.white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: isActive
@@ -174,8 +173,9 @@ class ProSpotlightTabView extends GetView<CommunityController> {
         return ProSpotlightCard(
           isFeatured: index == 0,
           name: index == 0 ? "Daniel M, Builders" : "Apex Roofing Solutions",
-          category:
-          index == 0 ? "Kitchen & Bath Remodeling" : "Roofing & Exterior",
+          category: index == 0
+              ? "Kitchen & Bath Remodeling"
+              : "Roofing & Exterior",
           rating: 4.5,
           reviews: 89,
           location: "Los Angeles, CA",
@@ -183,15 +183,12 @@ class ProSpotlightTabView extends GetView<CommunityController> {
           isVerified: true,
           badges: index == 0
               ? const [
-            BadgeData(
-              icon: Icons.flash_on_outlined,
-              label: "Fast Response",
-            ),
-            BadgeData(
-              icon: Icons.attach_money,
-              label: "Fair Pricing",
-            ),
-          ]
+                  BadgeData(
+                    icon: Icons.flash_on_outlined,
+                    label: "Fast Response",
+                  ),
+                  BadgeData(icon: Icons.attach_money, label: "Fair Pricing"),
+                ]
               : [],
           onContact: () {
             // TODO: Handle contact action

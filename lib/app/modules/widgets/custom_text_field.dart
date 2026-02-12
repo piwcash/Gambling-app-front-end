@@ -119,6 +119,7 @@ class CustomTextFieldWidget extends StatelessWidget {
                         FilteringTextInputFormatter.digitsOnly,
                     ]),
           decoration: InputDecoration(
+            errorMaxLines: 2,
             contentPadding:
                 contentPadding ??
                 const EdgeInsets.symmetric(
@@ -129,7 +130,7 @@ class CustomTextFieldWidget extends StatelessWidget {
             filled: true,
             isDense: isDense,
             errorStyle: TextStyle(
-              fontSize: 13.spMin,
+              fontSize: 12.spMin,
               fontWeight: FontWeight.w400,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),

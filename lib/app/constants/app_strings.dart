@@ -337,7 +337,7 @@ abstract class AppStrings {
       " Our verification team will review\nyour application and documents within 48 hours.\nOnce approved, you'll receive login credentials and\ncan start bidding on jobs immediately!";
   static const iAcceptThe = 'I accept the ';
   static const didntSignup = "Didn't receive OTP? ";
-  static const iAgreeToReceive = 'I agree to receive email alerts and updates';
+  static const iAgreeToReceive = ' I agree to receive email alerts and updates';
   static const termsAndConditions = 'Terms and Conditions';
   static const whatDoYouNeedHelp = "What do you need help with?";
   static const availableJob = 'Available Jobs';

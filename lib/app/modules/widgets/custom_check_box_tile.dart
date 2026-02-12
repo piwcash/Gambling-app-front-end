@@ -46,7 +46,7 @@ class CustomCheckboxTile extends StatelessWidget {
               child: AppText(
                 text: text,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                textSize: 16.spMin,
+                textSize: 14.spMin,
                 fontWeight: FontWeight.w500,
                 color: AppColors.blue101828,
               ),
