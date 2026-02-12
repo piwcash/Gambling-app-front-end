@@ -6,6 +6,6 @@ abstract final class ApiEndpoints {
   static const String _baseUrl = "$_stagingUrl/api";
 
   // AUTH
-  static const String registerUser = "$_baseUrl/user/register";
+  static const String registxerUser = "$_baseUrl/user/register";
   static const String loginUser = "$_baseUrl/user/login";
 }
