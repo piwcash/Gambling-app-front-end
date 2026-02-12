@@ -114,62 +114,62 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                     icon: AppAssets.iconsAwards.svg(),
                     title: AppStrings.badges,
                     onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
+                  ).paddingSymmetric(horizontal: 15),
+
+                  yHeight(30.h),
+                  // setting listing
+                  itemList(
+                    icon: AppAssets.iconsCreditCard.svg(),
+                    title: AppStrings.payementTransection,
+                    onTap: () =>
+                        Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
                   ),
-                ).paddingSymmetric(horizontal: 15),
-              ),
-              yHeight(30.h),
-              // setting listing
-              itemList(
-                icon: AppAssets.iconsCreditCard.svg(),
-                title: AppStrings.payementTransection,
-                onTap: () => Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsFileQuestionMark.svg(),
-                title: AppStrings.askQuestion,
-                onTap: () => Get.toNamed(Routes.PRO_FAQ),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsCommunity.svg(),
-                title: AppStrings.community,
-                onTap: () => Get.toNamed(Routes.COMMUNITY),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsLockKeyhole.svg(),
-                title: AppStrings.changePassword,
-                onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsContact.svg(),
-                title: AppStrings.contactUs,
-                onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsShieldCheck.svg(),
-                title: AppStrings.privacyPolicy,
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsFileText.svg(),
-                title: AppStrings.termsAndConditions,
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsFileText.svg(),
-                title: AppStrings.Subscription,
-                onTap: () => Get.toNamed(Routes.SUBSCRIPTION_PLAN),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsAwards.svg(),
-                title: AppStrings.badges,
-                onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
-              ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsFileQuestionMark.svg(),
+                    title: AppStrings.askQuestion,
+                    onTap: () => Get.toNamed(Routes.PRO_FAQ),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsCommunity.svg(),
+                    title: AppStrings.community,
+                    onTap: () => Get.toNamed(Routes.COMMUNITY),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsLockKeyhole.svg(),
+                    title: AppStrings.changePassword,
+                    onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsContact.svg(),
+                    title: AppStrings.contactUs,
+                    onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsShieldCheck.svg(),
+                    title: AppStrings.privacyPolicy,
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsFileText.svg(),
+                    title: AppStrings.termsAndConditions,
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsFileText.svg(),
+                    title: AppStrings.Subscription,
+                    onTap: () => Get.toNamed(Routes.SUBSCRIPTION_PLAN),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsAwards.svg(),
+                    title: AppStrings.badges,
+                    onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
+                  ),
 
                   yHeight(10.h),
                   itemList(
