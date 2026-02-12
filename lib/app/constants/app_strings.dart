@@ -354,6 +354,14 @@ abstract class AppStrings {
   static const changePassword = 'Change password';
   static const contactUs = 'Contact Us';
   static const community = 'Community';
+  static const askAboutThis = 'Ask About This';
+  static const noProjectFound = 'No projects found';
+  static const topAnswer = 'Top Answer';
+  static const viewAllAnswers = 'View All Answers';
+  static const recentWork = 'Recent Work';
+  static const featuredProfessional = '🏆 Featured Professional';
+  static const contactPro = 'Contact Pro';
+  static const viewProfile = 'View profile';
   static const notification = 'Notifications';
   static const profileManagement = 'Profile Management';
   static const coreTrustBadges = ' Core Trust Badges';
@@ -386,6 +394,8 @@ abstract class AppStrings {
   static const post = 'Post';
 
   static const paymentHistory = 'Payment History';
+  static const transactionHistory = 'Transaction History';
+  static const manageCards = 'Manage Cards';
   static const plateformAbout = 'What is this platform about?';
   static const plateformDescription =
       'This platform helps homeowners post jobs and get matched with suitable contractors based on their skills, interests, and availability.';
@@ -489,6 +499,7 @@ abstract class AppStrings {
   static const legalTerms =
       'I understand that this digital signature is legally binding';
 
+  static const paymentMilestone = 'Payment Milestone';
   // static const next = 'Next';
   // static const next = 'Next';
   // static const next = 'Next';
@@ -500,6 +511,7 @@ abstract class AppStrings {
   // static const next = 'Next';
 
   static const verifiedProfile = 'Verified\n Profile';
+
   static const licensedContractor = 'Licensed \nContractor';
   static const insured = 'Insured';
   static const Bonded = 'Bonded';

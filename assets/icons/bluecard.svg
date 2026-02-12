@@ -1,0 +1,6 @@
+<svg fill="none" height="68" viewBox="0 0 68 68" width="68" xmlns="http://www.w3.org/2000/svg">
+    <rect fill="#DBEAFE" height="68" rx="16" width="68" />
+    <path
+        d="M20.666 31.3337H47.3327M23.3327 24.667H44.666C46.1388 24.667 47.3327 25.8609 47.3327 27.3337V40.667C47.3327 42.1398 46.1388 43.3337 44.666 43.3337H23.3327C21.8599 43.3337 20.666 42.1398 20.666 40.667V27.3337C20.666 25.8609 21.8599 24.667 23.3327 24.667Z"
+        stroke="#155DFC" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" />
+</svg>

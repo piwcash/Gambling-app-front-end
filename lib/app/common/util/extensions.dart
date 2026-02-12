@@ -179,7 +179,8 @@ extension SvgAssetExtension on String {
     double? width,
     double? height,
     BoxFit fit = BoxFit.contain,
-    Color? color,  ColorFilter? colorFilter,
+    Color? color,
+    ColorFilter? colorFilter,
   }) {
     return SvgPicture.asset(
       this,
@@ -192,8 +193,6 @@ extension SvgAssetExtension on String {
     );
   }
 }
-
-
 
 extension PngAssestExtension on String {
   Widget png({

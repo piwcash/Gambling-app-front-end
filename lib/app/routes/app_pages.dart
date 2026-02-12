@@ -11,6 +11,7 @@ import 'package:capturepro/app/modules/customer/customer_home/customer_home_scre
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_room_clean_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_select_tasker_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_task_location_view.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_payment/customer_payment_transaction_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_review_and_submit_view.dart';
@@ -78,9 +79,7 @@ import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view
 import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
 import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/splash/splash_binding.dart';
-import '../modules/customer/customer_more/customer_badge/customer_badge_binding.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
-import '../modules/customer/customer_more/subscription_plan/subscription_plan_binding.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
 
 import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
@@ -93,14 +92,19 @@ abstract class AppPages {
 
   static final routes = [
     GetPage(
+      name: Routes.CUSTOMER_PAYMENT_TRANSACTION,
+      page: () => const CustomerPaymentTransactionView(),
+      binding: CustomerMoreBinding(),
+    ),
+    GetPage(
       name: Routes.SUBSCRIPTION_PLAN,
       page: () => const SubscriptionPlanView(),
-      binding: SubscriptionPlanBinding(),
+      binding: CustomerMoreBinding(),
     ),
     GetPage(
       name: Routes.CUSTOMER_BADGE,
       page: () => const CustomerBadgeView(),
-      binding: CustomerBadgeBinding(),
+      binding: CustomerMoreBinding(),
     ),
     GetPage(
       name: Routes.PRO_EDIT_PROFILE,

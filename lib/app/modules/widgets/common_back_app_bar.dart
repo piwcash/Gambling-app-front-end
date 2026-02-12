@@ -1,6 +1,7 @@
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../common/util/exports.dart';
 import '../../constants/app_assets.dart';
 import 'custom_cache_network_image_widget.dart';
@@ -19,6 +20,7 @@ class CommonBackAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
     this.backgroundColor,
     this.showBack = true,
+    bool? centerTitle,
   });
 
   @override

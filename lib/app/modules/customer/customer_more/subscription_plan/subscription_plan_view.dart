@@ -2,10 +2,8 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/customer/customer_more/subscription_plan/subscription_plan_widget/subscription_widget.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'subscription_plan_controller.dart';
 
-class SubscriptionPlanView extends GetView<SubscriptionPlanController> {
+class SubscriptionPlanView extends StatelessWidget {
   const SubscriptionPlanView({super.key});
 
   @override
