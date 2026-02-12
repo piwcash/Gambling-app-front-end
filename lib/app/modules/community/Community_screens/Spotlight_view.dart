@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/community/community_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -85,20 +86,11 @@ class ProSpotlightTabView extends GetView<CommunityController> {
       ),
     );
   }
-
-  /// Chips row UI.
-  ///
-  /// NOTE:
-  /// Your controller currently has QnA sub tabs (`qnaSubTabs`, `selectedQnaTabIndex`).
-  /// For Spotlight, either:
-  /// - create `spotlightSubTabs` + `selectedSpotlightTabIndex` + `setSelectedSpotlightTab()`
-  /// OR
-  /// - temporarily reuse QnA's ones (not recommended long-term).
   Widget _subTabsWidget() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
-        height: 32.h,
+        height: 28.h,
         child: GetBuilder<CommunityController>(
           id: 'spotlightSubTabs',
           builder: (ctrl) {
@@ -159,7 +151,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          const Icon(Icons.star_border_rounded, size: 20),
+          AppAssets.iconsShineStar.png(width: 15, height: 15),
           xWidth(6.w),
           AppText(
             text: "Featured Pros This Week",
@@ -208,9 +200,9 @@ class ProSpotlightTabView extends GetView<CommunityController> {
             // TODO: Handle view profile action
           },
           recentWorkImages: const [
-            "assets/images/sample.png",
-            "assets/images/sample.png",
-            "assets/images/sample.png",
+            AppAssets.imagesSample,
+            AppAssets.imagesSample,
+            AppAssets.imagesSample,
           ],
         );
       },

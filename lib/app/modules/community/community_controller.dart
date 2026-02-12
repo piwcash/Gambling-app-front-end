@@ -86,7 +86,7 @@ class CommunityController extends GetxController {
       'id': 5,
       'title': 'Backyard Paver Patio',
       'imageAsset': 'assets/images/sample.png',
-      'price': '\$18,000',
+      'price': '\$18K',
       'completionTime': '3 weeks',
       'location': 'Miami, FL',
       'likes': 201,
@@ -157,10 +157,10 @@ class CommunityController extends GetxController {
       'userName': 'Sarah Mitchell',
       'userImage': 'assets/images/sample.png',
       'timeAgo': '2 hours ago',
-      'question': 'What\'s the best material for kitchen countertops?',
+      'question': 'Is \$28,000 a fair price for a complete roof replacement on a 2,500 sq ft home?',
       'category': 'Kitchen',
       'isFastResponse': true,
-      'isTrending': false,
+      'isTrending': true,
       'answerAuthor': 'Mike Johnson',
       'isPro': true,
       'answerText':
@@ -380,7 +380,21 @@ class CommunityController extends GetxController {
       '"Text me" / "Call me"',
       'External payment links',
     ],
+//     'rulesMatter': [
+//   {
+//     'title': 'For Homeowner ',
+//     'description': 'Payment protection, verified pros, dispute resolution, and quality guarantees',
+//   },
+//       {
+//   'title': 'For Pros:',
+//   'description':'Secure payments, milestone protection, reputation building, and lead quality',
+// },
+// {
+// 'title': 'For Everyone:',
+// 'description': 'Trust, transparency, and a professional environment for construction decisions',
+// }]
   };
+
 
   @override
   void onInit() {

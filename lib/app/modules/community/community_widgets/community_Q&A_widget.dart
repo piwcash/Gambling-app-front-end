@@ -59,46 +59,52 @@ class QAQuestionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           /// USER HEADER
           Row(
             children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundImage: AssetImage(userImage),
+              ClipRRect(
+                child: AppAssets.iconsGuideuser.png(width: 50, height: 50),
               ),
               const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: userName,
-                      fontWeight: FontWeight.w600,
-                      textSize: 14.spMin,
-                    ),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        Icon(Icons.access_time,
-                            size: 14, color: AppColors.grey733E0A),
-                        const SizedBox(width: 4),
-                        AppText(
-                          text: timeAgo,
-                          textSize: 12.spMin,
-                          color: AppColors.grey733E0A,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      AppText(
+                        text: userName,
+                        fontWeight: FontWeight.w500,
+                        textSize: 18.spMin,
+                      ),
+                      xWidth(3.w),
 
-              if (isFastResponse) _badge("Fast Response", Colors.blue),
-              if (isTrending) ...[
-                const SizedBox(width: 6),
-                _badge("Trending", Colors.orange),
-              ],
+                      if (isFastResponse) _badge("Fast Response", Colors.blue),
+                      if (isTrending) ...[
+                        const SizedBox(width: 3),
+                        _badge("Trending", Colors.orange),
+                      ],
+                    ],
+                  ),
+
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.access_time,
+                        size: 14,
+                        color: AppColors.blue4A5565,
+                      ),
+
+                      const SizedBox(width: 4),
+                      AppText(
+                        text: timeAgo,
+                        textSize: 12.spMin,
+                        color: AppColors.blue4A5565,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ],
           ),
 
@@ -108,7 +114,7 @@ class QAQuestionCard extends StatelessWidget {
           AppText(
             text: question,
             textSize: 16.spMin,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: AppColors.blue101828,
           ),
 
@@ -117,12 +123,17 @@ class QAQuestionCard extends StatelessWidget {
           /// TOP ANSWER
           Row(
             children: [
-              const Icon(Icons.check_circle, color: Colors.green, size: 16),
+              AppAssets.iconsCircleCheck.svg(
+                color: AppColors.green00C951,
+                width: 16,
+                height: 16,
+              ),
+              // color: Colors.green, size: 16),
               const SizedBox(width: 6),
               AppText(
                 text: AppStrings.topAnswer,
                 textSize: 12.spMin,
-                color: Colors.green,
+                color: AppColors.green00C951,
                 fontWeight: FontWeight.w500,
               ),
             ],
@@ -137,32 +148,52 @@ class QAQuestionCard extends StatelessWidget {
               color: AppColors.white,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    AppText(
-                      text: answerAuthor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    if (isPro) ...[
-                      const SizedBox(width: 6),
-                      _badge("Pro", Colors.blue),
+                // Avatar/Icon stays on the left
+                AppAssets.iconsGuideuser.png(width: 25, height: 25),
+
+                SizedBox(width: 10.w),
+
+                // Everything on the right is aligned to the author text start
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Author name
+                      AppText(
+                        text: answerAuthor,
+                        textSize: 14.spMin,
+                        fontWeight: FontWeight.w500,
+                      ),
+
+                      // Pro badge directly under author, aligned to same start
+                      if (isPro) ...[
+                        SizedBox(height: 6.h),
+                        _badge("Pro", Colors.blue),
+                      ],
+
+                      SizedBox(height: 8.h),
+
+                      // Answer text aligned with author start
+                      AppText(
+                        text: answerText,
+                        textSize: 14.spMin,
+                        color: AppColors.blue4A5565,
+                        height: 1.35,
+                      ),
+
+                      SizedBox(height: 10.h),
+
+                      // Upvotes aligned with author start
+                      AppText(
+                        text: "$upvotes upvotes",
+                        textSize: 12.spMin,
+                        color: AppColors.blue4A5565,
+                      ),
                     ],
-                  ],
-                ),
-                const SizedBox(height: 6),
-                AppText(
-                  text: answerText,
-                  textSize: 14.spMin,
-                  color: AppColors.blue4A5565,
-                ),
-                const SizedBox(height: 8),
-                AppText(
-                  text: "$upvotes upvotes",
-                  textSize: 12.spMin,
-                  color: AppColors.grey733E0A,
+                  ),
                 ),
               ],
             ),
@@ -200,12 +231,23 @@ class QAQuestionCard extends StatelessWidget {
                 ],
               ),
               const Spacer(),
-              GestureDetector(
-                onTap: onViewAll,
-                child: AppText(
-                  text: AppStrings.viewAllAnswers,
-                  textSize: 14,
-                  fontWeight: FontWeight.w600,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.greyE5E7EB),
+                  color: AppColors.transparent,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: GestureDetector(
+                  onTap: onViewAll,
+                  child: AppText(
+                    text: AppStrings.viewAllAnswers,
+                    textSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -216,17 +258,82 @@ class QAQuestionCard extends StatelessWidget {
   }
 
   Widget _badge(String text, Color color) {
+    final t = text.toLowerCase();
+    final isTrending = t.contains('trending');
+    final isPro = t.contains('pro');
+    final isFast = t.contains('fast');
+
+    // Defaults (Fast Response look: outlined)
+    Color bgColor = AppColors.white;
+    Color borderColor = AppColors.greyE5E7EB;
+    Color textColor = AppColors.blue101828;
+
+    // Size defaults
+    double vPad = 6.h;
+    double hPad = 12.w;
+    double radius = 8.r;
+    double fontSize = 12.spMin;
+    FontWeight fontWeight = FontWeight.w600;
+
+    // Trending: orange filled, a bit wider
+    if (isTrending) {
+      bgColor = const Color(0xFFF97316);
+      borderColor = const Color(0xFFF97316);
+      textColor = AppColors.white;
+
+      vPad = 6.h;
+      hPad = 7.w;
+      radius = 8.r;
+      fontSize = 12.spMin;
+    }
+    // Pro: blue filled, slightly taller + tick
+    else if (isPro) {
+      bgColor = const Color(0xFF2563EB);
+      borderColor = const Color(0xFF2563EB);
+      textColor = AppColors.white;
+
+      vPad = 3.h;
+      hPad = 3.w;
+      radius = 10.r;
+      fontSize = 12.spMin;
+      fontWeight = FontWeight.w700;
+    }
+    // Fast Response: outlined, slightly smaller
+    else if (isFast) {
+      bgColor = AppColors.white;
+      borderColor = AppColors.greyE5E7EB;
+      textColor = AppColors.blue101828;
+
+      vPad = 5.h;
+      hPad = 7.w;
+      radius = 8.r;
+      fontSize = 12.spMin;
+    }
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(20),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(radius),
+        border: (isTrending || isPro)
+            ? null
+            : Border.all(color: borderColor, width: 1),
       ),
-      child: AppText(
-        text: text,
-        textSize: 11.spMin,
-        color: color,
-        fontWeight: FontWeight.w600,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isPro) ...[
+            AppAssets.iconsQAtick.svg(color: textColor, width: 9, height: 9),
+            SizedBox(width: 2.w),
+          ],
+          AppText(
+            text: text,
+            textSize: fontSize,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: fontWeight,
+            color: textColor,
+          ),
+        ],
       ),
     );
   }

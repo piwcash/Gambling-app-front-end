@@ -48,7 +48,11 @@ class GuidelinesHeaderCard extends StatelessWidget {
                 child: AppAssets.iconsGuideuser.png(height: 60, width: 60),
               ),
           SizedBox(height: 12.h),
-          AppText(text: title, fontWeight: FontWeight.w600, textSize: 16.spMin),
+          AppText(
+            text: title,
+            fontWeight: FontWeight.w600,
+            textSize: 16.spMin,
+          ),
           SizedBox(height: 6.h),
           AppText(
             text: subtitle,
@@ -68,7 +72,7 @@ class GuidelinesHeaderCard extends StatelessWidget {
 class RulesCard extends StatelessWidget {
   final String title;
   final Color toneColor;
-  final IconData icon;
+  final Widget icon; // Changed to Widget for custom icons
   final String headerNote;
   final List<RuleItem> items;
   final BulletType bulletType;
@@ -98,11 +102,10 @@ class RulesCard extends StatelessWidget {
           Row(
             children: [
               _SectionIcon(
-                backgroundColor: toneColor.withOpacity(0.18),
+                backgroundColor: AppColors.transparent,
                 icon: icon,
-                iconColor: toneColor,
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 3.w),
               AppText(
                 text: title,
                 fontWeight: FontWeight.w700,
@@ -118,7 +121,8 @@ class RulesCard extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           ...items.map(
-            (item) => Padding(
+                (item) =>
+                Padding(
               padding: EdgeInsets.only(bottom: 12.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,11 +166,13 @@ class RulesCard extends StatelessWidget {
 class AutoModerationCard extends StatelessWidget {
   final List<String> items;
   final Color toneColor;
+  final Widget? icon; // Custom icon support
 
   const AutoModerationCard({
     super.key,
     required this.items,
-    this.toneColor = const Color(0xFFF2B705),
+    this.toneColor = const Color(0xFFFEFCE8),
+    this.icon,
   });
 
   @override
@@ -175,8 +181,8 @@ class AutoModerationCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: toneColor.withOpacity(0.10),
-        border: Border.all(color: toneColor.withOpacity(0.35)),
+        color: toneColor,
+        border: Border.all(color: toneColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,15 +190,19 @@ class AutoModerationCard extends StatelessWidget {
           Row(
             children: [
               _SectionIcon(
-                backgroundColor: toneColor.withOpacity(0.18),
-                icon: Icons.smart_toy_outlined,
-                iconColor: toneColor,
+                backgroundColor: toneColor,
+                icon: icon ??
+                    AppAssets.iconsInfo.svg(
+                      width: 18,
+                      height: 18,
+                      color: AppColors.grey894B00,
+                    ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 3.w),
               AppText(
                 text: 'Auto-Moderation Active',
                 fontWeight: FontWeight.w700,
-                color: toneColor,
+                color: AppColors.grey894B00,
               ),
             ],
           ),
@@ -200,7 +210,7 @@ class AutoModerationCard extends StatelessWidget {
           AppText(
             text: 'Our system automatically detects and flags:',
             textSize: 12.spMin,
-            color: AppColors.grey6A7282,
+            color: AppColors.grey894B00,
           ),
           SizedBox(height: 10.h),
           Wrap(
@@ -216,22 +226,22 @@ class AutoModerationCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: toneColor.withOpacity(0.16),
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: toneColor.withOpacity(0.35)),
+                      border: Border.all(color: AppColors.grey894B00),
                     ),
                     child: AppText(
                       text: e,
                       textSize: 11.5.spMin,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.black0A0A0A,
+                      color: AppColors.grey894B00,
                     ),
                   ),
-                )
+            )
                 .toList(),
           ),
           SizedBox(height: 10.h),
           AppText(
             text:
-                'First violation: Warning · Repeated violations: Temporary suspension · Serious violations: Permanent ban',
+            'First violation: Warning · Repeated violations: Temporary suspension · Serious violations: Permanent ban',
             textSize: 11.5.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -248,12 +258,14 @@ class WhyRulesMatterCard extends StatelessWidget {
   final String title;
   final List<String> paragraphs;
   final Color toneColor;
+  final Widget? icon;
 
   const WhyRulesMatterCard({
     super.key,
     required this.title,
     required this.paragraphs,
     this.toneColor = const Color(0xFF2F6BFF),
+    this.icon,
   });
 
   @override
@@ -271,21 +283,25 @@ class WhyRulesMatterCard extends StatelessWidget {
           Row(
             children: [
               _SectionIcon(
-                backgroundColor: toneColor.withOpacity(0.18),
-                icon: Icons.help_outline,
-                iconColor: toneColor,
+                backgroundColor: AppColors.transparent,
+                icon: icon ??
+                    AppAssets.iconsLightbulb.png(
+                      width: 18,
+                      height: 18,
+                    ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 3.w),
               AppText(
                 text: title,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: toneColor,
               ),
             ],
           ),
           SizedBox(height: 12.h),
           ...paragraphs.map(
-            (p) => Padding(
+                (p) =>
+                Padding(
               padding: EdgeInsets.only(bottom: 10.h),
               child: AppText(
                 text: p,
@@ -304,7 +320,9 @@ class WhyRulesMatterCard extends StatelessWidget {
 // Report Violations Card
 // -------------------------
 class ReportViolationsCard extends StatelessWidget {
-  const ReportViolationsCard({super.key});
+  final Widget? icon;
+
+  const ReportViolationsCard({super.key, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -321,11 +339,14 @@ class ReportViolationsCard extends StatelessWidget {
           Row(
             children: [
               _SectionIcon(
-                backgroundColor: AppColors.greyE5E7EB.withOpacity(0.35),
-                icon: Icons.flag_outlined,
-                iconColor: AppColors.grey6A7282,
+                backgroundColor: AppColors.transparent,
+                icon: icon ??
+                    AppAssets.iconsRedflag.png(
+                      width: 18,
+                      height: 18,
+                    ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 3.w),
               AppText(
                 text: 'Report Violations',
                 fontWeight: FontWeight.w700,
@@ -336,7 +357,7 @@ class ReportViolationsCard extends StatelessWidget {
           SizedBox(height: 10.h),
           AppText(
             text:
-                'See something that violates our guidelines? Help us keep the community safe.',
+            'See something that violates our guidelines? Help us keep the community safe.',
             textSize: 12.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -356,10 +377,12 @@ class ReportViolationsCard extends StatelessWidget {
 // -------------------------
 class CostTransparencyCard extends StatelessWidget {
   final Color toneColor;
+  final Widget? icon;
 
   const CostTransparencyCard({
     super.key,
     this.toneColor = const Color(0xFF8B5CF6),
+    this.icon,
   });
 
   @override
@@ -377,11 +400,15 @@ class CostTransparencyCard extends StatelessWidget {
           Row(
             children: [
               _SectionIcon(
-                backgroundColor: toneColor.withOpacity(0.16),
-                icon: Icons.receipt_long_outlined,
-                iconColor: toneColor,
+                backgroundColor: AppColors.transparent,
+                icon: icon ??
+                    AppAssets.iconsMoneybag.png(
+                      width: 18,
+                      height: 18,
+
+                    ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 3.w),
               AppText(
                 text: 'Cost Transparency Policy',
                 fontWeight: FontWeight.w700,
@@ -392,7 +419,7 @@ class CostTransparencyCard extends StatelessWidget {
           SizedBox(height: 10.h),
           AppText(
             text:
-                'Sharing pricing information is encouraged to help homeowners:',
+            'Sharing pricing information is encouraged to help homeowners:',
             textSize: 12.spMin,
             color: AppColors.grey6A7282,
           ),
@@ -424,14 +451,12 @@ class CostTransparencyCard extends StatelessWidget {
 // -------------------------
 class _SectionIcon extends StatelessWidget {
   final Color backgroundColor;
-  final IconData icon;
-  final Color iconColor;
+  final Widget icon;
   final double size;
 
   const _SectionIcon({
     required this.backgroundColor,
     required this.icon,
-    required this.iconColor,
     this.size = 30,
   });
 
@@ -445,7 +470,7 @@ class _SectionIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
-      child: Icon(icon, size: 18, color: iconColor),
+      child: icon,
     );
   }
 }
@@ -458,12 +483,22 @@ class _BulletIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = switch (type) {
-      BulletType.check => Icons.check_circle_outline,
-      BulletType.cross => Icons.cancel_outlined,
+    final iconWidget = switch (type) {
+      BulletType.check =>
+          AppAssets.iconsCircleCheck.svg(
+            width: 18,
+            height: 18,
+            color: color,
+          ),
+      BulletType.cross =>
+          AppAssets.iconsCross.svg(
+            width: 18,
+            height: 18,
+            color: color,
+          ),
     };
 
-    return Icon(icon, size: 18, color: color);
+    return iconWidget;
   }
 }
 
@@ -479,9 +514,18 @@ class _StepItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.circle, size: 6, color: AppColors.grey6A7282),
+          Container(
+            margin: EdgeInsets.only(top: 5.h),
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.grey6A7282,
+            ),
+          ),
           SizedBox(width: 10.w),
-          Expanded(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
             child: AppText(
               text: text,
               textSize: 12.spMin,
@@ -500,6 +544,7 @@ class _PolicyLine extends StatelessWidget {
 
   const _PolicyLine({required this.isGood, required this.text});
 
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -507,17 +552,24 @@ class _PolicyLine extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            isGood ? Icons.check_circle_outline : Icons.cancel_outlined,
-            size: 18,
-            color: isGood ? const Color(0xFF1E9E62) : const Color(0xFFE24646),
+          isGood
+              ? AppAssets.iconsCircleCheck.svg(
+            width: 18,
+            height: 18,
+
+            color: const Color(0xFF1E9E62),
+          )
+              : AppAssets.iconsCircleX.svg(
+            width: 20,
+            height: 20,
+            color: const Color(0xFFE24646),
           ),
           SizedBox(width: 10.w),
           Expanded(
             child: AppText(
               text: text,
               textSize: 12.spMin,
-              color: AppColors.black,
+              color: Color(0xFF8B5CF6),
             ),
           ),
         ],

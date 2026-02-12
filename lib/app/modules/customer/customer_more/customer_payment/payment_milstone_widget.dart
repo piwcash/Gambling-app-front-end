@@ -4,12 +4,7 @@ import '../../../../common/util/exports.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/custom_button.dart';
 
-/// Page/widget version of the "Payment Milestones" screen.
-/// Uses AppText, AppColors, AppStrings font families, and AppAssets.
-///
-/// Note:
-/// - This is written as a widget so you can show it in a bottom sheet or as a page.
-/// - Hook up onTap callbacks as needed.
+
 class PaymentMilestonesWidget extends StatelessWidget {
   const PaymentMilestonesWidget({super.key});
 
@@ -65,21 +60,19 @@ class PaymentMilestonesWidget extends StatelessWidget {
     return SafeArea(
       top: false,
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 12.h),
-
             // Header row
             Row(
               children: [
                 Expanded(
                   child: AppText(
                     text: 'Payment Milestones',
-                    textSize: 20.spMin,
+                    textSize: 18.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.black,
                   ),
                 ),
@@ -87,22 +80,22 @@ class PaymentMilestonesWidget extends StatelessWidget {
                   onTap: () => Navigator.maybePop(context),
                   borderRadius: BorderRadius.circular(999.r),
                   child: Padding(
-                    padding: EdgeInsets.all(8.w),
+                    padding: EdgeInsets.all(6.w),
                     child: Icon(
                       Icons.close,
                       size: 20.spMin,
-                      color: AppColors.black,
+                      color: AppColors.blue1E2939,
                     ),
                   ),
                 ),
               ],
             ),
 
-            SizedBox(height: 8.h),
+            SizedBox(height: 6.h),
             AppText(
               text:
-                  'Adjust dates, payment milestones, and add\nspecific terms for this project',
-              textSize: 14.spMin,
+              'Adjust dates, payment milestones, and add\nspecific terms for this project',
+              textSize: 12.spMin,
               fontFamily: AppStrings.fontFamilyChivo,
               fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
@@ -116,7 +109,7 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 Expanded(
                   child: AppText(
                     text: 'Payment Milestones',
-                    textSize: 15.spMin,
+                    textSize: 14.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w700,
                     color: AppColors.black,
@@ -124,7 +117,7 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 ),
                 AppText(
                   text: '\$950',
-                  textSize: 15.spMin,
+                  textSize: 14.spMin,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w800,
                   color: AppColors.black,
@@ -132,22 +125,22 @@ class PaymentMilestonesWidget extends StatelessWidget {
               ],
             ),
 
+            SizedBox(height: 8.h),
+            Divider(height: 1, color: AppColors.grey6A7282.withOpacity(0.2)),
             SizedBox(height: 10.h),
-            Divider(height: 1, color: AppColors.grey6A7282.withOpacity(0.25)),
-            SizedBox(height: 12.h),
 
             AppText(
               text: 'Payment Milestones',
-              textSize: 14.spMin,
+              textSize: 13.spMin,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
               fontWeight: FontWeight.w700,
               color: AppColors.black,
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: 4.h),
             AppText(
               text:
-                  'Define payment stages with "due upon completion\nof..." for each milestone',
-              textSize: 13.spMin,
+              'Define payment stages with "due upon completion\nof..." for each milestone',
+              textSize: 11.5.spMin,
               fontFamily: AppStrings.fontFamilyChivo,
               fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
@@ -163,7 +156,7 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: AppColors.grey6A7282.withOpacity(0.25),
+                  color: AppColors.grey6A7282.withOpacity(0.2),
                 ),
               ),
               child: Column(
@@ -171,18 +164,24 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 children: [
                   AppText(
                     text: 'Payment Stages',
-                    textSize: 13.spMin,
+                    textSize: 12.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w700,
                     color: AppColors.black,
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 12.h),
 
-                  ...milestones.map(
-                    (m) => Padding(
-                      padding: EdgeInsets.only(bottom: 10.h),
-                      child: MilestoneCardWidget(data: m),
-                    ),
+                  ...milestones
+                      .asMap()
+                      .entries
+                      .map(
+                        (entry) {
+                      final isLast = entry.key == milestones.length - 1;
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: isLast ? 0 : 12.h),
+                        child: MilestoneCardWidget(data: entry.value),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -196,7 +195,6 @@ class PaymentMilestonesWidget extends StatelessWidget {
               padding: EdgeInsets.all(12.w),
               decoration: BoxDecoration(
                 color: const Color(0xFFEFF6FF),
-                // can map to AppColors if exists
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(color: const Color(0xFFBFDBFE)),
               ),
@@ -205,29 +203,35 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 children: [
                   AppText(
                     text: 'How milestone payments work:',
-                    textSize: 13.spMin,
+                    textSize: 12.5.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w800,
                     color: const Color(0xFF1D4ED8),
                   ),
-                  SizedBox(height: 10.h),
-                  _Bullet(
-                    text:
-                        'Payments are held in escrow until you approve each milestone',
-                  ),
                   SizedBox(height: 8.h),
                   _Bullet(
                     text:
-                        'The professional can request payment release when work is completed',
+                    'Payments are held in escrow until you approve each milestone',
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 6.h),
                   _Bullet(
                     text:
-                        'Review completed work before releasing each milestone',
+                    'The professional can request payment release when work is completed',
+                  ),
+                  SizedBox(height: 6.h),
+                  _Bullet(
+                    text:
+                    'Review completed work before releasing each milestone',
+                  ),
+                  SizedBox(height: 6.h),
+                  _Bullet(
+                    text: 'All transactions are secured through Stripe',
                   ),
                 ],
               ),
             ),
+
+            SizedBox(height: 16.h),
           ],
         ),
       ),
@@ -246,21 +250,21 @@ class _Bullet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(top: 4.h),
+          padding: EdgeInsets.only(top: 5.h),
           child: Container(
-            width: 6.w,
-            height: 6.w,
+            width: 5.w,
+            height: 5.w,
             decoration: const BoxDecoration(
               color: Color(0xFF2563EB),
               shape: BoxShape.circle,
             ),
           ),
         ),
-        SizedBox(width: 10.w),
+        SizedBox(width: 8.w),
         Expanded(
           child: AppText(
             text: text,
-            textSize: 12.5.spMin,
+            textSize: 11.5.spMin,
             fontFamily: AppStrings.fontFamilyChivo,
             fontWeight: FontWeight.w400,
             color: const Color(0xFF1E40AF),
@@ -339,27 +343,27 @@ class MilestoneCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.25)),
+        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // If you have status icons in AppAssets, swap to Image.asset/SvgPicture.asset here.
               _StatusIcon(status: data.status, color: theme.iconColor),
-              SizedBox(width: 10.w),
+              SizedBox(width: 8.w),
               Expanded(
                 child: Row(
                   children: [
                     AppText(
                       text: 'Milestone ${data.number}',
-                      textSize: 13.spMin,
+                      textSize: 12.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.black,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.grey6A7282,
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 6.w),
                     _StatusChip(
                       label: theme.chipLabel,
                       bg: theme.chipBg,
@@ -373,7 +377,7 @@ class MilestoneCardWidget extends StatelessWidget {
                 text: data.amountText,
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w800,
                 color: AppColors.black,
               ),
             ],
@@ -384,10 +388,10 @@ class MilestoneCardWidget extends StatelessWidget {
           // Due box
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(10.w),
             decoration: BoxDecoration(
               color: const Color(0xFFF9FAFB),
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.circular(10.r),
               border: Border.all(color: const Color(0xFFE5E7EB)),
             ),
             child: Column(
@@ -395,17 +399,17 @@ class MilestoneCardWidget extends StatelessWidget {
               children: [
                 AppText(
                   text: data.dueTitle,
-                  textSize: 12.5.spMin,
+                  textSize: 11.spMin,
                   fontFamily: AppStrings.fontFamilyChivo,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.grey6A7282,
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: 4.h),
                 AppText(
                   text: data.dueDescription,
-                  textSize: 13.5.spMin,
+                  textSize: 13.spMin,
                   fontFamily: AppStrings.fontFamilyChivo,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.black,
                 ),
               ],
@@ -413,43 +417,59 @@ class MilestoneCardWidget extends StatelessWidget {
           ),
 
           if (data.footerText != null) ...[
-            SizedBox(height: 10.h),
+            SizedBox(height: 8.h),
             AppText(
               text: data.footerText!,
-              textSize: 12.spMin,
+              textSize: 11.spMin,
               fontFamily: AppStrings.fontFamilyChivo,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
               color: AppColors.grey6A7282,
             ),
           ],
 
           if (data.requestInfo != null) ...[
-            SizedBox(height: 10.h),
+            SizedBox(height: 8.h),
             Container(
               width: double.infinity,
-              padding: EdgeInsets.all(12.w),
+              padding: EdgeInsets.all(10.w),
               decoration: BoxDecoration(
                 color: const Color(0xFFFFFBEB),
-                borderRadius: BorderRadius.circular(12.r),
+                borderRadius: BorderRadius.circular(10.r),
                 border: Border.all(color: const Color(0xFFFDE68A)),
               ),
-              child: Column(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AppText(
-                    text: data.requestInfo!.title,
-                    textSize: 12.5.spMin,
-                    fontFamily: AppStrings.fontFamilyChivo,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF92400E),
+                  Padding(
+                    padding: EdgeInsets.only(top: 2.h),
+                    child: Icon(
+                      Icons.info_outline,
+                      size: 14.spMin,
+                      color: const Color(0xFFB45309),
+                    ),
                   ),
-                  SizedBox(height: 6.h),
-                  AppText(
-                    text: data.requestInfo!.subtitle,
-                    textSize: 12.spMin,
-                    fontFamily: AppStrings.fontFamilyChivo,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFB45309),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          text: data.requestInfo!.title,
+                          textSize: 11.5.spMin,
+                          fontFamily: AppStrings.fontFamilyChivo,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF92400E),
+                        ),
+                        SizedBox(height: 3.h),
+                        AppText(
+                          text: data.requestInfo!.subtitle,
+                          textSize: 10.5.spMin,
+                          fontFamily: AppStrings.fontFamilyChivo,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFFB45309),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -457,7 +477,7 @@ class MilestoneCardWidget extends StatelessWidget {
           ],
 
           if (data.primaryAction != null || data.secondaryAction != null) ...[
-            SizedBox(height: 12.h),
+            SizedBox(height: 10.h),
             Row(
               children: [
                 if (data.primaryAction != null)
@@ -465,7 +485,7 @@ class MilestoneCardWidget extends StatelessWidget {
                     child: _MilestoneActionButton(action: data.primaryAction!),
                   ),
                 if (data.primaryAction != null && data.secondaryAction != null)
-                  SizedBox(width: 10.w),
+                  SizedBox(width: 8.w),
                 if (data.secondaryAction != null)
                   Expanded(
                     child: _MilestoneActionButton(
@@ -497,17 +517,17 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(999.r),
-        border: Border.all(color: border),
+        borderRadius: BorderRadius.circular(6.r),
+        border: Border.all(color: border, width: 0.8),
       ),
       child: AppText(
         text: label,
-        textSize: 11.spMin,
+        textSize: 9.5.spMin,
         fontFamily: AppStrings.fontFamilyChivo,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: fg,
       ),
     );
@@ -522,8 +542,6 @@ class _StatusIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // If you have icons in AppAssets, replace this with Image/SVG usage:
-    // return SvgPicture.asset(AppAssets.someIcon, colorFilter: ColorFilter.mode(color, BlendMode.srcIn));
     IconData icon;
     switch (status) {
       case MilestoneStatus.released:
@@ -540,7 +558,7 @@ class _StatusIcon extends StatelessWidget {
         break;
     }
 
-    return Icon(icon, size: 20.spMin, color: color);
+    return Icon(icon, size: 18.spMin, color: color);
   }
 }
 
@@ -551,37 +569,39 @@ class _MilestoneActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Uses your CustomButton for filled, and OutlinedButton for outlines.
-    // If you have a custom outline button widget, tell me and I’ll swap it in.
     switch (action.type) {
       case MilestoneActionType.filledPrimary:
         return SizedBox(
-          height: 44.h,
+          height: 28.h,
           child: CustomButton(
             title: action.label,
             backGroundColor: AppColors.yellowFDC700,
-            borderRadius: 12,
+            borderRadius: 10,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
-            textFontWeight: FontWeight.w600,
-            textSize: 14,
+            textFontWeight: FontWeight.w700,
+            textSize: 12.5,
             onTap: action.onTap,
           ),
         );
 
       case MilestoneActionType.outlineNeutral:
         return SizedBox(
-          height: 44.h,
+          height: 28.h,
           child: OutlinedButton(
             onPressed: action.onTap,
             style: OutlinedButton.styleFrom(
-              side: BorderSide(color: AppColors.grey6A7282.withOpacity(0.25)),
+              padding: EdgeInsets.zero,
+              side: BorderSide(
+                color: AppColors.grey6A7282.withOpacity(0.3),
+                width: 1.2,
+              ),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
+                borderRadius: BorderRadius.circular(10.r),
               ),
             ),
             child: AppText(
               text: action.label,
-              textSize: 14.spMin,
+              textSize: 12.5.spMin,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
               fontWeight: FontWeight.w700,
               color: AppColors.black,
@@ -590,22 +610,27 @@ class _MilestoneActionButton extends StatelessWidget {
         );
 
       case MilestoneActionType.outlineWarning:
-        return SizedBox(
-          height: 44.h,
-          child: OutlinedButton(
-            onPressed: action.onTap,
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFFF97316)),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: SizedBox(
+            width: 100.h,
+            height: 33.h,
+            child: OutlinedButton(
+              onPressed: action.onTap,
+              style: OutlinedButton.styleFrom(
+
+                side: const BorderSide(color: Color(0xFFF97316), width: 1.2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
               ),
-            ),
-            child: AppText(
-              text: action.label,
-              textSize: 14.spMin,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFFF97316),
+              child: AppText(
+                text: action.label,
+                textSize: 12.5.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w700,
+                color: const Color(0xFFF97316),
+              ),
             ),
           ),
         );
@@ -658,9 +683,9 @@ class _MilestoneUiTheme {
         return _MilestoneUiTheme(
           chipLabel: 'Pending',
           chipBg: const Color(0xFFF3F4F6),
-          chipFg: const Color(0xFF374151),
+          chipFg: const Color(0xFF6B7280),
           chipBorder: const Color(0xFFE5E7EB),
-          iconColor: AppColors.grey6A7282,
+          iconColor: const Color(0xFF9CA3AF),
         );
     }
   }

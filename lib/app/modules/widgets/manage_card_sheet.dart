@@ -224,13 +224,42 @@ class _PaymentMethodTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText(
-                  text: brandText,
-                  color: AppColors.blue101828,
-                  textSize: 12.spMin,
-                  fontWeight: FontWeight.w500,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  overflow: TextOverflow.ellipsis,
+                // Brand text with default badge
+                Row(
+                  children: [
+                    AppText(
+                      text: brandText,
+                      color: AppColors.blue101828,
+                      textSize: 12.spMin,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (isDefault) ...[
+                      SizedBox(width: 8.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 3.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF4C4),
+                          borderRadius: BorderRadius.circular(6.r),
+                          border: Border.all(
+                            color: const Color(0xFFE8C97A),
+                            width: 1,
+                          ),
+                        ),
+                        child: AppText(
+                          text: 'Default',
+                          textSize: 10.spMin,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF8A5A00),
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
                 SizedBox(height: 4.h),
                 AppText(
@@ -244,35 +273,32 @@ class _PaymentMethodTile extends StatelessWidget {
             ),
           ),
           SizedBox(width: 10.w),
-          GestureDetector(
-            onTap: onActionTap,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-              decoration: BoxDecoration(
-                color: isDefault
-                    ? const Color(0xFFFFF4C4)
-                    : const Color(0xFFF3F4F6),
-                borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(
-                  color: isDefault
-                      ? const Color(0xFFE8C97A)
-                      : const Color(0xFFD1D5DB),
-                  width: 1,
+          // Show "Set Default" button only when NOT default
+          if (!isDefault) ...[
+            GestureDetector(
+              onTap: onActionTap,
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3F4F6),
+                  borderRadius: BorderRadius.circular(10.r),
+                  border: Border.all(
+                    color: const Color(0xFFD1D5DB),
+                    width: 1,
+                  ),
+                ),
+                child: AppText(
+                  text: actionText,
+                  textSize: 12.spMin,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.blue4A5565,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
                 ),
               ),
-              child: AppText(
-                text: actionText,
-                textSize: 12.spMin,
-                fontWeight: FontWeight.w600,
-                color: isDefault
-                    ? const Color(0xFF8A5A00)
-                    : AppColors.blue4A5565,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-              ),
             ),
-          ),
-          SizedBox(width: 10.w),
+            SizedBox(width: 10.w),
+          ],
           GestureDetector(
             onTap: onDeleteTap,
             behavior: HitTestBehavior.opaque,
@@ -317,7 +343,9 @@ class _BottomButton extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h),
+        width: 188,
+        height: 56,
+        padding: EdgeInsets.symmetric(vertical: 12.h),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: background,
@@ -325,12 +353,12 @@ class _BottomButton extends StatelessWidget {
           border: Border.all(color: borderColor, width: 1.5),
           boxShadow: background != Colors.white
               ? [
-                  BoxShadow(
-                    color: background.withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
+            BoxShadow(
+              color: background.withOpacity(0.3),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ]
               : null,
         ),
         child: AppText(

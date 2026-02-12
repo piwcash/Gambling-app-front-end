@@ -68,15 +68,14 @@ class ProSpotlightCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Expanded(
-                            child: AppText(
-                              text: name,
-                              textSize: 15.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.black,
-                            ),
+                          AppText(
+                            text: name,
+                            textSize: 15.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.black,
                           ),
+                          xWidth(1.w),
                           if (isVerified)
                             const Icon(
                               Icons.verified,
@@ -124,9 +123,9 @@ class ProSpotlightCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: AppText(
                 text: AppStrings.recentWork,
-                textSize: 13.spMin,
+                textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: AppColors.black,
               ),
             ),
@@ -134,7 +133,7 @@ class ProSpotlightCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: SizedBox(
-                height: 92,
+                height: 119,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: recentWorkImages.length,
@@ -144,8 +143,7 @@ class ProSpotlightCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: Image.asset(
                         recentWorkImages[index],
-                        width: 120,
-                        height: 92,
+                        width: 122,
                         fit: BoxFit.cover,
                       ),
                     );
@@ -163,7 +161,7 @@ class ProSpotlightCard extends StatelessWidget {
                   child: GestureDetector(
                     onTap: onContact,
                     child: Container(
-                      height: 44,
+                      height: 28,
                       decoration: BoxDecoration(
                         color: AppColors.yellowFDC700,
                         borderRadius: BorderRadius.circular(10),
@@ -173,7 +171,7 @@ class ProSpotlightCard extends StatelessWidget {
                         text: AppStrings.contactPro,
                         textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.black,
                       ),
                     ),
@@ -184,7 +182,7 @@ class ProSpotlightCard extends StatelessWidget {
                   child: GestureDetector(
                     onTap: onViewProfile,
                     child: Container(
-                      height: 44,
+                      height: 28,
                       decoration: BoxDecoration(
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(10),
@@ -197,7 +195,7 @@ class ProSpotlightCard extends StatelessWidget {
                         text: AppStrings.viewProfile,
                         textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.black,
                       ),
                     ),
@@ -292,7 +290,7 @@ class ProSpotlightCard extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF5A623)),
+        AppAssets.iconsShineStar.png(width: 14, height: 14),
         xWidth(4.w),
         AppText(
           text: "$rating ($reviews reviews)",

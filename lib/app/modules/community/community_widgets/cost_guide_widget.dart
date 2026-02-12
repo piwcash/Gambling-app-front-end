@@ -1,3 +1,4 @@
+import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -28,7 +29,7 @@ class CostGuideContent extends GetView<CommunityController> {
           RulesCard(
             title: 'Strictly Prohibited',
             toneColor: const Color(0xFFE24646),
-            icon: Icons.report_gmailerrorred_outlined,
+            icon: AppAssets.iconsShieldAlert.svg(),
             headerNote:
                 'The following actions will result in warnings or account suspension:',
             items: _mapToRuleItems(data['strictlyProhibited']),
@@ -40,7 +41,7 @@ class CostGuideContent extends GetView<CommunityController> {
           RulesCard(
             title: 'Encouraged Behavior',
             toneColor: const Color(0xFF1E9E62),
-            icon: Icons.favorite_border,
+            icon: AppAssets.iconsHeart.svg(),
             headerNote: 'Help make the community better by:',
             items: _mapToRuleItems(data['encouraged']),
             bulletType: BulletType.check,

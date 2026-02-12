@@ -75,7 +75,7 @@ class ProjectsTabView extends GetView<CommunityController> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
-        height: 32.h,
+        height: 28.h,
         child: GetBuilder<CommunityController>(
           id: 'projectSubTabs',
           builder: (ctrl) {

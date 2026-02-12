@@ -6,9 +6,9 @@ import 'package:get/get.dart';
 import '../../constants/app_assets.dart';
 import '../widgets/app_text.dart';
 import '../widgets/common_back_app_bar.dart';
+import 'Community_screens/QAQuestion_view.dart';
+import 'Community_screens/Spotlight_view.dart';
 import 'Community_screens/cost_guide_view.dart';
-import 'Community_screens/QAQuestion.dart';
-import 'Community_screens/Spotlight.dart';
 import 'Community_screens/project_view.dart';
 
 class CommunityView extends GetView<CommunityController> {
