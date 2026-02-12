@@ -156,11 +156,8 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
               CustomButton(
                 title: AppStrings.submit,
-                onTap: () {
-                  // submit / next
-                },
+                onTap: () => Get.toNamed(Routes.PRO_BOTTOM_NAVBAR),
               ),
-
               20.verticalSpace,
             ],
           ),

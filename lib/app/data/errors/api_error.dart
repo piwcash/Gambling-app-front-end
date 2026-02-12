@@ -21,10 +21,7 @@ enum ErrorType {
 
 /// ApiError describes the error info  when request failed.
 class ApiError implements Exception {
-  const ApiError({
-    this.type = ErrorType.unknownError,
-    this.error,
-  });
+  const ApiError({this.type = ErrorType.unknownError, this.error});
 
   final ErrorType type;
 

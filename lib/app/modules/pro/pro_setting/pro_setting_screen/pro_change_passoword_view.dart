@@ -20,57 +20,94 @@ class ProChangePassowordView extends StatelessWidget {
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: ""),
       body: GetBuilder<ProSettingController>(
-        builder: (controller) => Column(
-          children: [
-            Align(
-              alignment: AlignmentGeometry.center,
-              child: AppAssets.iconsChangePassword.svg(),
-            ),
-            yHeight(15.spMin),
-            // Old password
-            CustomTitleTextfieldWidget(
-              isVisible: controller.oldPasswordVisible.value,
-              controller: controller.oldPasswordCtr,
-              title: AppStrings.oldPassword,
-              hintText: AppStrings.enterOldPassword,
-              suffixIcon: controller.oldPasswordVisible.value
-                  ? AppAssets.iconsEyeVisible.svg()
-                  : AppAssets.iconsEyeHide.svg(),
-              onTapSuffixIcon: () => controller.oldPasswordVisibility(),
-            ),
+        builder: (controller) => SingleChildScrollView(
+          child: Form(
+            key: controller.changePasswordKey,
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentGeometry.center,
+                  child: AppAssets.iconsChangePassword.svg(),
+                ),
+                yHeight(15.spMin),
+                // Old password
+                CustomTitleTextfieldWidget(
+                  isVisible: controller.oldPasswordVisible.value,
+                  controller: controller.oldPasswordCtr,
+                  title: AppStrings.oldPassword,
+                  hintText: AppStrings.enterOldPassword,
+                  suffixIcon: controller.oldPasswordVisible.value
+                      ? AppAssets.iconsEyeVisible.svg()
+                      : AppAssets.iconsEyeHide.svg(),
+                  onTapSuffixIcon: () => controller.oldPasswordVisibility(),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Old Password is required';
+                    }
+                    if (value.length < 8) {
+                      return 'Old Password must be at least 8 characters';
+                    }
+                    return null;
+                  },
+                ),
 
-            // New password
-            CustomTitleTextfieldWidget(
-              isVisible: controller.newPasswordVisible.value,
-              controller: controller.newPasswordCtr,
-              title: AppStrings.newPassword,
-              hintText: AppStrings.enterConfirmPassword,
-              suffixIcon: controller.newPasswordVisible.value
-                  ? AppAssets.iconsEyeVisible.svg()
-                  : AppAssets.iconsEyeHide.svg(),
-              onTapSuffixIcon: () => controller.newPasswordVisibility(),
-            ),
-            // Confirmed password
-            CustomTitleTextfieldWidget(
-              isVisible: controller.confirmPasswordVisible.value,
-              controller: controller.confirmPasswordCtr,
-              title: AppStrings.confirmPassword,
-              hintText: AppStrings.confirmPasswords,
-              suffixIcon: controller.confirmPasswordVisible.value
-                  ? AppAssets.iconsEyeVisible.svg()
-                  : AppAssets.iconsEyeHide.svg(),
-              onTapSuffixIcon: () => controller.confirmPasswordVisibility(),
-            ),
-            yHeight(5.spMin),
-            // Change
-            CustomButton(
-              title: AppStrings.change,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              textSize: 18.spMin,
-              textFontWeight: FontWeight.w500,
-            ),
-          ],
-        ).paddingSymmetric(horizontal: 18),
+                // New password
+                CustomTitleTextfieldWidget(
+                  isVisible: controller.newPasswordVisible.value,
+                  controller: controller.newPasswordCtr,
+                  title: AppStrings.newPassword,
+                  hintText: AppStrings.enterConfirmPassword,
+                  suffixIcon: controller.newPasswordVisible.value
+                      ? AppAssets.iconsEyeVisible.svg()
+                      : AppAssets.iconsEyeHide.svg(),
+                  onTapSuffixIcon: () => controller.newPasswordVisibility(),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'New Password is required';
+                    }
+                    if (value.length < 8) {
+                      return 'New Password must be at least 8 characters';
+                    }
+                    return null;
+                  },
+                ),
+                // Confirmed password
+                CustomTitleTextfieldWidget(
+                  isVisible: controller.confirmPasswordVisible.value,
+                  controller: controller.confirmPasswordCtr,
+                  title: AppStrings.confirmPassword,
+                  hintText: AppStrings.confirmPasswords,
+                  suffixIcon: controller.confirmPasswordVisible.value
+                      ? AppAssets.iconsEyeVisible.svg()
+                      : AppAssets.iconsEyeHide.svg(),
+                  onTapSuffixIcon: () => controller.confirmPasswordVisibility(),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Confirm password is required';
+                    }
+                    if (value != controller.newPasswordCtr.text) {
+                      return 'Passwords do not match';
+                    }
+                    return null;
+                  },
+                ),
+                yHeight(5.spMin),
+                // Change
+                CustomButton(
+                  title: AppStrings.change,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  textSize: 18.spMin,
+                  textFontWeight: FontWeight.w500,
+                  onTap: () {
+                    if (controller.changePasswordValidation()) {
+                      controller.changePasswordCall();
+                    }
+                  },
+                ),
+              ],
+            ).paddingSymmetric(horizontal: 18),
+          ),
+        ),
       ),
     );
   }

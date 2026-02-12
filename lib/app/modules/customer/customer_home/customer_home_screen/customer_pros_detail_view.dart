@@ -3,6 +3,8 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
 import '../../../widgets/custom_button.dart';
@@ -148,7 +150,7 @@ class CustomerProsDetailView extends StatelessWidget {
               ),
             ),
             yHeight(15.h),
-            // Reviews
+            // Reviews and Rating section
             CommonMaterialCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,6 +160,216 @@ class CustomerProsDetailView extends StatelessWidget {
                     textSize: 20.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
+                  ),
+
+                  AppAssets.iconsRatingImg.svg(),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomCacheNetworkImage(
+                        img: AppStrings.userNetworkImg,
+                        size: 55.w,
+                        shape: ImageShape.circle,
+                      ),
+                      xWidth(10.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppText(
+                              text: "Alice Mark",
+                              textSize: 18.spMin,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            yHeight(2.h),
+                            Row(
+                              children: [
+                                for (var i = 0; i < 4; i++)
+                                  AppAssets.iconsStar.svg(width: 20.w),
+                              ],
+                            ),
+                            yHeight(5.h),
+                            AppText(
+                              text: "December 15, 2025 price",
+                              textSize: 15.spMin,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.darkBlue,
+                            ),
+                            yHeight(5.h),
+                            AppText(
+                              text:
+                                  "Alicia did an amazing job! My house has never been cleaner. She was professional, thorough, and respectful of my belongings. I'll definitely be hiring her again!",
+                              textSize: 14.spMin,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.black364153,
+                              lineHeight: 1.3,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            yHeight(15.h),
+            //  Portfolio
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.portffolio,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  yHeight(15.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CustomCacheNetworkImage(
+                          img: AppStrings.userNetworkImg,
+                          width: 170.w,
+                          height: 120.h,
+                        ),
+                      ),
+                      xWidth(10.w),
+                      Expanded(
+                        child: CustomCacheNetworkImage(
+                          img: AppStrings.userNetworkImg,
+                          width: 170.w,
+                          height: 120.h,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            yHeight(15.h),
+            // Book a services
+            CommonMaterialCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.bookServices,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  yHeight(15.h),
+
+                  CustomTitleTextfieldWidget(
+                    controller: TextEditingController(),
+                    title: AppStrings.selectService,
+                    hintText: AppStrings.selectSubCategory,
+                    suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  ),
+
+                  CustomTitleTextfieldWidget(
+                    controller: TextEditingController(),
+                    title: AppStrings.date,
+                    hintText: AppStrings.mmddyyyy,
+                    suffixIcon: AppAssets.iconsCalendar.svg(width: 18),
+                  ),
+
+                  CustomTitleTextfieldWidget(
+                    controller: TextEditingController(),
+                    title: AppStrings.time,
+                    hintText: AppStrings.selectTime,
+                    suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  ),
+
+                  // Total calculation
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: AppStrings.service,
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                          yHeight(5.h),
+                          AppText(
+                            text: AppStrings.serviceFee,
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          AppText(
+                            text: "\$90.00 ",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                          yHeight(5.h),
+                          AppText(
+                            text: "\$5.00 ",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  AppAssets.iconsFilterLine
+                      .svg(color: AppColors.greyD9D9D9)
+                      .paddingSymmetric(vertical: 10.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: AppStrings.total,
+                            textSize: 18.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          AppText(
+                            text: "\$5.00 ",
+                            textSize: 18.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  yHeight(15.h),
+                  CustomButton(
+                    height: 43,
+                    backGroundColor: AppColors.yellowFDC700,
+                    borderRadius: 12,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    textFontWeight: FontWeight.w500,
+                    textSize: 14.spMin,
+                    title: AppStrings.requestBooking,
                   ),
                 ],
               ),

@@ -52,7 +52,6 @@ abstract class Initializer {
       DeviceOrientation.portraitDown,
     ]);
 
-
     // Transparent status bar
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(statusBarColor: AppColors.transparent),
@@ -63,7 +62,7 @@ abstract class Initializer {
 class InitialBindings extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<ApiHelper>(() => ApiHelperImpl());
+    Get.put<ApiHelper>(ApiHelperImpl(), permanent: true);
 
     Get.lazyPut<ApiInterfaceController>(() => ApiInterfaceController());
   }

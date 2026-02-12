@@ -25,6 +25,7 @@ dependencies:
   dotted_border: ^3.1.0
   cached_network_image: ^3.4.1
   syncfusion_flutter_signaturepad: ^32.1.24
+  shimmer: ^3.0.0
 
 
 dev_dependencies:

@@ -1,3 +1,4 @@
+// ignore_for_file: prefer_interpolation_to_compose_strings
 import 'dart:async';
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/network_helper.dart';
@@ -36,7 +37,8 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
   void addRequestModifier() {
     httpClient.addRequestModifier<dynamic>((request) {
       if (Storage.hasData(Constants.token)) {
-        request.headers['Authorization'] = Storage.getValue(Constants.token);
+        request.headers['Authorization'] =
+            "Bearer " + Storage.getValue(Constants.token);
       }
 
       printInfo(
@@ -44,7 +46,8 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
             'REQUEST ║ ${request.method.toUpperCase()}\n'
             'url: ${request.url}\n'
             'Headers: ${request.headers}\n'
-            'Body: ${request.files?.toString() ?? ''}\n',
+            'Body: ${request.files?.toString() ?? ''}\n'
+            'token: ${request.headers['Authorization']}\n',
       );
 
       return request;

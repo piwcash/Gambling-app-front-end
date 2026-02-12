@@ -84,4 +84,3 @@ class ProHomeView extends StatelessWidget {
     );
   }
 }
-

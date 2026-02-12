@@ -1,8 +1,10 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/signup/signup_controller.dart';
 import 'package:capturepro/app/modules/widgets/custom_check_box_richtext.dart';
 import 'package:capturepro/app/modules/widgets/custom_check_box_tile.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 
 class TermsSection extends StatefulWidget {
   const TermsSection({super.key});
@@ -12,17 +14,16 @@ class TermsSection extends StatefulWidget {
 }
 
 class _TermsSectionState extends State<TermsSection> {
-  bool acceptTerms = false;
-  bool receiveEmails = false;
+  final SignupController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         CustomCheckboxRichText(
-          value: acceptTerms,
+          value: controller.acceptTerms,
           onChanged: (val) {
-            setState(() => acceptTerms = val);
+            setState(() => controller.acceptTerms = val);
           },
           textSpans: [
             TextSpan(
@@ -44,7 +45,6 @@ class _TermsSectionState extends State<TermsSection> {
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.yellowA65F00,
                 fontSize: 16.spMin,
-
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
               ),
               recognizer: TapGestureRecognizer()
@@ -57,9 +57,9 @@ class _TermsSectionState extends State<TermsSection> {
 
         10.verticalSpace,
         CustomCheckboxTile(
-          value: receiveEmails,
+          value: controller.receiveEmails,
           onChanged: (val) {
-            setState(() => receiveEmails = val);
+            setState(() => controller.receiveEmails = val);
           },
           text: AppStrings.iAgreeToReceive,
         ),
