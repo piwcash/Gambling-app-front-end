@@ -15,12 +15,12 @@ class ProSettingView extends GetView<ProSettingController> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(ProSettingController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: GetBuilder<ProSettingController>(
+            init: ProSettingController(),
             builder: (controller) {
               return Column(
                 children: [

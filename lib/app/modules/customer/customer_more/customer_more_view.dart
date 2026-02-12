@@ -15,12 +15,12 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(CustomerMoreController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: GetBuilder<CustomerMoreController>(
+            init: CustomerMoreController(),
             builder: (controller) {
               return Column(
                 children: [
