@@ -1,8 +1,8 @@
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../../common/util/exports.dart';
 import '../../../../../constants/app_assets.dart';
-import '../../../../../constants/app_strings.dart';
 
 class CustomerBadgeWidget extends StatelessWidget {
   final String title;
@@ -108,7 +108,7 @@ class CustomerBadgeWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.r),
           boxShadow: [
             BoxShadow(
-              color: AppColors.grey6A7282.withOpacity(0.5),
+              color: AppColors.grey6A7282.withValues(alpha: 0.5),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),

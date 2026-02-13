@@ -1,4 +1,5 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/profile_shimmer.dart';
@@ -71,54 +72,6 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                   },
 
                   yHeight(30.h),
-              // setting listing
-              itemList(
-                icon: AppAssets.iconsCreditCard.svg(),
-                title: AppStrings.payementTransection,
-                onTap: () => Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
-              ),
-
-                  yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsCommunity.svg(),
-                title: AppStrings.community,
-                onTap: () => Get.toNamed(Routes.COMMUNITY),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsLockKeyhole.svg(),
-                title: AppStrings.changePassword,
-                onTap: () => Get.toNamed(Routes.PRO_CHANGE_PASSWORD),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsContact.svg(),
-                title: AppStrings.contactUs,
-                onTap: () => Get.toNamed(Routes.PRO_CONTACTUS),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsShieldCheck.svg(),
-                title: AppStrings.privacyPolicy,
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsFileText.svg(),
-                title: AppStrings.termsAndConditions,
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsFileText.svg(),
-                title: AppStrings.Subscription,
-                onTap: () => Get.toNamed(Routes.SUBSCRIPTION_PLAN),
-              ),
-              yHeight(10.h),
-              itemList(
-                icon: AppAssets.iconsAwards.svg(),
-                title: AppStrings.badges,
-                onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
-              ),
-
                   // setting listing
                   itemList(
                     icon: AppAssets.iconsCreditCard.svg(),
@@ -126,12 +79,20 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                     onTap: () =>
                         Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
                   ),
-                  yHeight(10.h),
 
+                  yHeight(10.h),
                   itemList(
                     icon: AppAssets.iconsCommunity.svg(),
                     title: AppStrings.community,
                     onTap: () => Get.toNamed(Routes.COMMUNITY),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsFileText.svg(),
+                    title: AppStrings.agreement,
+                    onTap: () {
+                      Get.to(() => CustomerAgreementView());
+                    },
                   ),
                   yHeight(10.h),
                   itemList(

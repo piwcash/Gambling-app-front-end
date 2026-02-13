@@ -93,7 +93,8 @@ class PaymentMilestonesPage extends StatelessWidget {
               ),
 
               SizedBox(height: 10.h),
-              Divider(height: 1, color: AppColors.grey6A7282.withOpacity(0.25)),
+              Divider(height: 1,
+                  color: AppColors.grey6A7282.withValues(alpha: 0.25)),
               SizedBox(height: 12.h),
               Row(
                 children: [
@@ -134,7 +135,7 @@ class PaymentMilestonesPage extends StatelessWidget {
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
-                    color: AppColors.grey6A7282.withOpacity(0.25),
+                    color: AppColors.grey6A7282.withValues(alpha: 0.25),
                   ),
                 ),
                 padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),

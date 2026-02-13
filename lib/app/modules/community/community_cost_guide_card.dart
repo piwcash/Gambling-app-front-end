@@ -91,8 +91,8 @@ class RulesCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: toneColor.withOpacity(0.08),
-        border: Border.all(color: toneColor.withOpacity(0.28)),
+        color: toneColor.withValues(alpha: 0.08),
+        border: Border.all(color: toneColor.withValues(alpha: 0.28)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +112,7 @@ class RulesCard extends StatelessWidget {
           AppText(
             text: headerNote,
             textSize: 12.spMin,
-            color: toneColor.withOpacity(0.95),
+            color: toneColor.withValues(alpha: .95),
           ),
           SizedBox(height: 12.h),
           ...items.map(
@@ -131,14 +131,14 @@ class RulesCard extends StatelessWidget {
                           text: item.title,
                           fontWeight: FontWeight.w600,
                           textSize: 13.spMin,
-                          color: toneColor.withOpacity(0.95),
+                          color: toneColor.withValues(alpha: 0.95),
                         ),
                         if (item.description.trim().isNotEmpty) ...[
                           SizedBox(height: 2.h),
                           AppText(
                             text: item.description,
                             textSize: 12.spMin,
-                            color: toneColor.withOpacity(0.95),
+                            color: toneColor.withValues(alpha: 0.95),
                           ),
                         ],
                       ],
@@ -219,7 +219,7 @@ class AutoModerationCard extends StatelessWidget {
                       vertical: 7.h,
                     ),
                     decoration: BoxDecoration(
-                      color: toneColor.withOpacity(0.16),
+                      color: toneColor.withValues(alpha: 0.16),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: AppColors.grey894B00),
                     ),
@@ -269,8 +269,8 @@ class WhyRulesMatterCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: toneColor.withOpacity(0.18),
-        border: Border.all(color: toneColor.withOpacity(0.28)),
+        color: toneColor.withValues(alpha: 0.18),
+        border: Border.all(color: toneColor.withValues(alpha: 0.28)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,7 +297,7 @@ class WhyRulesMatterCard extends StatelessWidget {
               child: AppText(
                 text: p,
                 textSize: 12.spMin,
-                color: toneColor.withOpacity(0.95),
+                color: toneColor.withValues(alpha: 0.95),
               ),
             ),
           ),
@@ -378,8 +378,8 @@ class CostTransparencyCard extends StatelessWidget {
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: toneColor.withOpacity(0.10),
-        border: Border.all(color: toneColor.withOpacity(0.22)),
+        color: toneColor.withValues(alpha: 0.10),
+        border: Border.all(color: toneColor.withValues(alpha: 0.22)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

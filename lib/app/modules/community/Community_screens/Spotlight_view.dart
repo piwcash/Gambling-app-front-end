@@ -124,7 +124,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
                       border: Border.all(
                         color: isActive
                             ? AppColors.yellowFDC700
-                            : AppColors.grey6A7282.withOpacity(0.3),
+                            : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
                     alignment: Alignment.center,

@@ -1,8 +1,8 @@
-import 'package:capturepro/app/modules/customer/customer_more/customer_badge/custom_badge_widget/Custom_badge_widget.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_badge/custom_badge_widget/custom_badge_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileShimmer extends StatelessWidget {
   const ProfileShimmer({super.key});

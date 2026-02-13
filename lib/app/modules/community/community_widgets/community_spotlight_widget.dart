@@ -47,7 +47,7 @@ class ProSpotlightCard extends StatelessWidget {
           BoxShadow(
             blurRadius: 12,
             offset: const Offset(0, 6),
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
           ),
         ],
       ),
@@ -187,7 +187,7 @@ class ProSpotlightCard extends StatelessWidget {
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.grey6A7282.withOpacity(0.25),
+                          color: AppColors.grey6A7282.withValues(alpha: 0.25),
                         ),
                       ),
                       alignment: Alignment.center,
@@ -326,7 +326,7 @@ class ProSpotlightCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.18)),
+        border: Border.all(color: AppColors.grey6A7282.withValues(alpha: 0.18)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

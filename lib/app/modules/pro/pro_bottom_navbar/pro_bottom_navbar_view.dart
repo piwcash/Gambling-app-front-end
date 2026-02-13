@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+
 import 'pro_bottom_navbar_controller.dart';
 
 class ProBottomNavbarView extends GetView<ProBottomNavbarController> {
@@ -70,7 +71,8 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
             topRight: Radius.circular(20),
           ),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(.08), blurRadius: 10),
+            BoxShadow(
+                color: Colors.black.withValues(alpha: .08), blurRadius: 10),
           ],
         ),
         child: SafeArea(

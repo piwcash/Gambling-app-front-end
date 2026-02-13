@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart'; // Add this import
+
 import '../../../../../common/util/exports.dart';
 import '../../../../../constants/app_assets.dart';
 import '../../../../widgets/app_text.dart';
@@ -108,7 +109,7 @@ class SubscriptionWidget extends StatelessWidget {
         border: isHighlighted
             ? null
             : Border.all(
-                color: AppColors.grey6A7282.withOpacity(0.3),
+                color: AppColors.grey6A7282.withValues(alpha: 0.3),
                 width: 2,
               ),
       ),
