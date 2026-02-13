@@ -50,7 +50,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: AppColors.grey6A7282.withOpacity(0.25),
+                  color: AppColors.grey6A7282.withValues(alpha: 0.25),
                 ),
               ),
               child: AppText(
