@@ -44,6 +44,9 @@ abstract class Routes {
   static const PRO_JOB_DETAILS = _Paths.PRO_JOB_DETAILS;
   static const FILTER = _Paths.FILTER;
   static const PRO_PROFILE_MANAGEMENT = _Paths.PRO_PROFILE_MANAGEMENT;
+  static const CUSTOMER_PROFILE_MANAGEMENT = _Paths.CUSTOMER_PROFILE_MANAGEMENT;
+  static const SPOTLIGHT_PROFILE_MANAGEMENT =
+      _Paths.SPOTLIGHT_PROFILE_MANAGEMENT;
   static const PRO_EDIT_PROFILE = _Paths.PRO_EDIT_PROFILE;
   static const CUSTOMER_POST_SUCCESS = _Paths.CUSTOMER_POST_SUCCESS;
   static const CUSTOMER_TASK_LOCATION = _Paths.CUSTOMER_TASK_LOCATION;
@@ -99,10 +102,12 @@ abstract class _Paths {
   static const PRO_JOB_DETAILS = '/pro_job_detail';
   static const FILTER = "/filter";
   static const PRO_PROFILE_MANAGEMENT = "/pro_profile_management";
+  static const CUSTOMER_PROFILE_MANAGEMENT = "/customer_profile_management";
+  static const SPOTLIGHT_PROFILE_MANAGEMENT = "/spotlight_profile_management";
   static const PRO_EDIT_PROFILE = "/pro_edit_profile";
   static const CUSTOMER_JOB_DETAIL = "/customer_job_detail";
   static const CUSTOMER_PAYMENT_TRANSACTION = "/customer_payment";
-  static const CUSTOMER_POST_SUCCESS = "/cusomer_post_success";
+  static const CUSTOMER_POST_SUCCESS = "/customer_post_success";
   static const CUSTOMER_TASK_LOCATION = "/cusomer_task_location";
   static const CUSTOMER_ROOM_CLEAN_TASK = "/customer_room_clean_task";
   static const CUSTOMER_BATHROOM_CLEAN_TASK = "/customer_bathroom_clean_task";

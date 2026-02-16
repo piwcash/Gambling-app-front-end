@@ -73,6 +73,7 @@ abstract class AppAssets {
   static const String iconsExportPdf = 'assets/icons/export_pdf.svg';
   static const String iconsPaymentDollar = 'assets/icons/payment_dollar.svg';
   static const String iconsColoredClock = 'assets/icons/colored_clock.svg';
+  static const String iconsMail = 'assets/icons/mail.svg';
   static const String iconsShield = 'assets/icons/shield.svg';
   static const String iconsDownload = 'assets/icons/download.svg';
   static const String iconsPlused = 'assets/icons/plused.svg';

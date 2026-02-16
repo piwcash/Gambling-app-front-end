@@ -37,28 +37,31 @@ class ProSpotlightTabView extends GetView<CommunityController> {
             text: "Ask the Community",
             textSize: 14.spMin,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: AppColors.black,
           ),
           xWidth(12.w),
           Expanded(
-            child: Container(
-              height: 38,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: AppColors.grey6A7282.withValues(alpha: 0.25),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "Ask here...",
+                hintStyle: TextStyle(
+                  fontSize: 14.spMin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey6A7282,
                 ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                isDense: true,
               ),
-              child: AppText(
-                text: "Ask here...",
-                textSize: 14.spMin,
+              style: TextStyle(
+                fontSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
-                color: AppColors.grey6A7282,
+                color: AppColors.black,
               ),
             ),
           ),
@@ -68,7 +71,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
               // TODO: open post/ask flow
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: AppColors.yellowFDC700,
                 borderRadius: BorderRadius.circular(6),
@@ -77,7 +80,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
                 text: "Post",
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: AppColors.black,
               ),
             ),
@@ -91,7 +94,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
-        height: 28.h,
+        height: 28,
         child: GetBuilder<CommunityController>(
           id: 'spotlightSubTabs',
           builder: (ctrl) {
@@ -150,7 +153,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          AppAssets.iconsShineStar.png(width: 15, height: 15),
+
           xWidth(6.w),
           AppText(
             text: "Featured Pros This Week",
@@ -182,13 +185,26 @@ class ProSpotlightTabView extends GetView<CommunityController> {
           showBadges: index == 0,
           isVerified: true,
           badges: index == 0
-              ? const [
-                  BadgeData(
-                    icon: Icons.flash_on_outlined,
-                    label: "Fast Response",
-                  ),
-                  BadgeData(icon: Icons.attach_money, label: "Fair Pricing"),
-                ]
+              ? [
+            BadgeData(
+              icon: SizedBox(
+                width: 14,
+                height: 14,
+                child: AppAssets.iconsZap.png(
+                    width: 16, height: 16, color: AppColors.grey6A7282),
+              ),
+              label: "Fast Response",
+            ),
+            BadgeData(
+              icon: SizedBox(
+                width: 14,
+                height: 14,
+                child: AppAssets.iconsDollarSign.svg(
+                    width: 16, height: 16, color: AppColors.grey6A7282),
+              ),
+              label: "Fair Pricing",
+            ),
+          ]
               : [],
           onContact: () {
             // TODO: Handle contact action

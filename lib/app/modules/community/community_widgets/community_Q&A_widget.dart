@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
 import 'package:flutter/material.dart';
 
 import '../../../constants/app_assets.dart';
@@ -242,7 +243,14 @@ class QAQuestionCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: GestureDetector(
-                  onTap: onViewAll,
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (_) => AllCommunityAnswer(),
+                    );
+                  },
                   child: AppText(
                     text: AppStrings.viewAllAnswers,
                     textSize: 14,

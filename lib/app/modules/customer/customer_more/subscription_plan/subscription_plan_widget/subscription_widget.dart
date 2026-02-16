@@ -34,6 +34,7 @@ class SubscriptionWidget extends StatelessWidget {
                 text: AppStrings.SubscriptionText,
                 textAlign: TextAlign.center,
                 textSize: 16.spMin,
+                fontWeight: FontWeight.w400,
                 color: AppColors.grey6A7282,
               ),
               SizedBox(height: 24.h),
@@ -72,7 +73,7 @@ class SubscriptionWidget extends StatelessWidget {
               // Buy Now Button
               SizedBox(
                 width: double.infinity,
-                height: 50.h,
+                height: 52.h,
                 child: CustomButton(
                   title: 'Buy Now',
                   backGroundColor: AppColors.yellowFDC700,
@@ -124,7 +125,7 @@ class SubscriptionWidget extends StatelessWidget {
             fontWeight: FontWeight.w300,
             color: textColor,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 3.h),
 
           // Price
           Row(
@@ -146,18 +147,18 @@ class SubscriptionWidget extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 16.h),
 
           // Features List
           ...features.map(
             (feature) => Padding(
-              padding: EdgeInsets.only(bottom: 7.h),
+              padding: EdgeInsets.symmetric(vertical: 2),
               child: Row(
                 children: [
                   // Custom Checkmark Icon from AppAssets
                   Container(
-                    width: 20.w,
-                    height: 20.w,
+                    width: 18.w,
+                    height: 18.w,
                     decoration: BoxDecoration(shape: BoxShape.circle),
                     child: Center(
                       child: SvgPicture.asset(

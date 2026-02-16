@@ -33,7 +33,8 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                   } else ...{
                     // profiles screen
                     InkWell(
-                      onTap: () => Get.toNamed(Routes.PRO_PROFILE_MANAGEMENT),
+                      onTap: () =>
+                          Get.toNamed(Routes.CUSTOMER_PROFILE_MANAGEMENT),
                       child: CommonMaterialCard(
                         child: Row(
                           children: [

@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/community/community_controller.dart';
+import 'package:capturepro/app/modules/widgets/ask_community_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -9,14 +10,17 @@ import '../community_widgets/community_Q&A_widget.dart';
 class QnATabView extends GetView<CommunityController> {
   const QnATabView({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _askQuestionSection(),
+        _askQuestionSection(context),
         const Divider(),
-        yHeight(8.h),
+        yHeight(4.h),
         _subTabsWidget(),
+        yHeight(8.h),
+        _askCommunityButton(context),
         yHeight(8.h),
         Expanded(
           child: _questionsList(),
@@ -25,7 +29,7 @@ class QnATabView extends GetView<CommunityController> {
     );
   }
 
-  Widget _askQuestionSection() {
+  Widget _askQuestionSection(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
       child: Row(
@@ -38,17 +42,36 @@ class QnATabView extends GetView<CommunityController> {
             color: AppColors.black,
           ),
           xWidth(8.w),
-          AppText(
-            text: "Ask the community",
-            textSize: 14.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w400,
-            color: AppColors.grey6A7282,
+          Expanded(
+
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "Ask the community",
+                hintStyle: TextStyle(
+                  fontSize: 14.spMin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey6A7282,
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+                isDense: true,
+              ),
+            ),
           ),
-          const Spacer(),
+
+          xWidth(8.w),
           GestureDetector(
             onTap: () {
-              // TODO: Handle ask question action
+              showModalBottomSheet(
+                context: context,
+                backgroundColor: Colors.transparent,
+                isScrollControlled: true,
+                builder: (_) => const AskCommunitySheet(),
+              );
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -70,12 +93,11 @@ class QnATabView extends GetView<CommunityController> {
       ),
     );
   }
-
   Widget _subTabsWidget() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
+      padding: const EdgeInsets.fromLTRB(9, 4, 9, 4),
       child: SizedBox(
-        height: 28.h,
+        height: 28,
         child: GetBuilder<CommunityController>(
           id: 'qnaSubTabs',
           builder: (ctrl) {
@@ -96,12 +118,13 @@ class QnATabView extends GetView<CommunityController> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: isActive ? AppColors.yellowFDC700 : AppColors.white,
+                      color: isActive ? AppColors.yellowFDC700 : AppColors
+                          .white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: isActive
                             ? AppColors.yellowFDC700
-                            : AppColors.grey6A7282.withOpacity(0.3),
+                            : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
                     alignment: Alignment.center,
@@ -117,6 +140,54 @@ class QnATabView extends GetView<CommunityController> {
               },
             );
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _askCommunityButton(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: GestureDetector(
+        onTap:
+            () {
+          showModalBottomSheet(
+            context: context,
+            backgroundColor: Colors.transparent,
+            isScrollControlled: true,
+            builder: (_) => AskCommunitySheet(),
+          );
+        },
+        child: Container(
+          width: double.infinity,
+          height: 40,
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppColors.greyD1D5DC,
+              width: 1,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.add,
+                size: 20,
+                color: AppColors.black,
+              ),
+              xWidth(6.spMin),
+              AppText(
+                text: 'Ask the Community',
+                textSize: 15.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w500,
+                color: AppColors.black,
+              ),
+            ],
+          ),
         ),
       ),
     );
