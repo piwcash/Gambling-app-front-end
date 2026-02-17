@@ -249,11 +249,17 @@ class CustomerProfileManagement extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    textTitle(
-                      title: name,
-                      size: 20,
-                      color: AppColors.black0A0A0A,
-                      fontWeight: FontWeight.w500,
+                    Row(
+                      children: [
+                        textTitle(
+                          title: name,
+                          size: 20,
+                          color: AppColors.black0A0A0A,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        Spacer(),
+                        AppAssets.iconsBookmark.svg(width: 14, height: 18),
+                      ],
                     ),
                     yHeight(4.spMin),
                     Row(
@@ -293,7 +299,6 @@ class CustomerProfileManagement extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.bookmark, color: AppColors.black0A0A0A, size: 24),
             ],
           ),
           yHeight(12.spMin),

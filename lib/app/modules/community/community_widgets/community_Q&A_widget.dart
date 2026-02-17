@@ -74,6 +74,7 @@ class QAQuestionCard extends StatelessWidget {
                     children: [
                       AppText(
                         text: userName,
+                        maxLength: 10,
                         fontWeight: FontWeight.w500,
                         textSize: 18.spMin,
                       ),

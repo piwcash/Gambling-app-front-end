@@ -110,7 +110,7 @@ class SubscriptionWidget extends StatelessWidget {
         border: isHighlighted
             ? null
             : Border.all(
-                color: AppColors.grey6A7282.withValues(alpha: 0.3),
+          color: AppColors.grey5F5F5F,
                 width: 2,
               ),
       ),
@@ -125,7 +125,7 @@ class SubscriptionWidget extends StatelessWidget {
             fontWeight: FontWeight.w300,
             color: textColor,
           ),
-          SizedBox(height: 3.h),
+          SizedBox(height: 6.h),
 
           // Price
           Row(
@@ -147,12 +147,12 @@ class SubscriptionWidget extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
 
           // Features List
           ...features.map(
             (feature) => Padding(
-              padding: EdgeInsets.symmetric(vertical: 2),
+              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 1),
               child: Row(
                 children: [
                   // Custom Checkmark Icon from AppAssets
@@ -168,13 +168,13 @@ class SubscriptionWidget extends StatelessWidget {
                         colorFilter: ColorFilter.mode(
                           isHighlighted
                               ? AppColors.white
-                              : AppColors.green0D542B,
+                              : AppColors.grey5F5F5F,
                           BlendMode.srcIn,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 6.w),
                   AppText(
                     text: feature,
                     textSize: 16.spMin,
