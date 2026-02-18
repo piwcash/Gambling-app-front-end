@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart'; // Add this import
+
 import '../../../../../common/util/exports.dart';
 import '../../../../../constants/app_assets.dart';
 import '../../../../widgets/app_text.dart';
@@ -33,6 +34,7 @@ class SubscriptionWidget extends StatelessWidget {
                 text: AppStrings.SubscriptionText,
                 textAlign: TextAlign.center,
                 textSize: 16.spMin,
+                fontWeight: FontWeight.w400,
                 color: AppColors.grey6A7282,
               ),
               SizedBox(height: 24.h),
@@ -71,7 +73,7 @@ class SubscriptionWidget extends StatelessWidget {
               // Buy Now Button
               SizedBox(
                 width: double.infinity,
-                height: 50.h,
+                height: 52.h,
                 child: CustomButton(
                   title: 'Buy Now',
                   backGroundColor: AppColors.yellowFDC700,
@@ -108,7 +110,7 @@ class SubscriptionWidget extends StatelessWidget {
         border: isHighlighted
             ? null
             : Border.all(
-                color: AppColors.grey6A7282.withOpacity(0.3),
+          color: AppColors.grey5F5F5F,
                 width: 2,
               ),
       ),
@@ -123,7 +125,7 @@ class SubscriptionWidget extends StatelessWidget {
             fontWeight: FontWeight.w300,
             color: textColor,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
 
           // Price
           Row(
@@ -145,18 +147,18 @@ class SubscriptionWidget extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 12.h),
 
           // Features List
           ...features.map(
             (feature) => Padding(
-              padding: EdgeInsets.only(bottom: 7.h),
+              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 1),
               child: Row(
                 children: [
                   // Custom Checkmark Icon from AppAssets
                   Container(
-                    width: 20.w,
-                    height: 20.w,
+                    width: 18.w,
+                    height: 18.w,
                     decoration: BoxDecoration(shape: BoxShape.circle),
                     child: Center(
                       child: SvgPicture.asset(
@@ -166,13 +168,13 @@ class SubscriptionWidget extends StatelessWidget {
                         colorFilter: ColorFilter.mode(
                           isHighlighted
                               ? AppColors.white
-                              : AppColors.green0D542B,
+                              : AppColors.grey5F5F5F,
                           BlendMode.srcIn,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 6.w),
                   AppText(
                     text: feature,
                     textSize: 16.spMin,

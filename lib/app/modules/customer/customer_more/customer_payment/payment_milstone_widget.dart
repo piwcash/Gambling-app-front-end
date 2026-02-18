@@ -126,7 +126,8 @@ class PaymentMilestonesWidget extends StatelessWidget {
             ),
 
             SizedBox(height: 8.h),
-            Divider(height: 1, color: AppColors.grey6A7282.withOpacity(0.2)),
+            Divider(
+                height: 1, color: AppColors.grey6A7282.withValues(alpha: 0.2)),
             SizedBox(height: 10.h),
 
             AppText(
@@ -156,7 +157,7 @@ class PaymentMilestonesWidget extends StatelessWidget {
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: AppColors.grey6A7282.withOpacity(0.2),
+                  color: AppColors.grey6A7282.withValues(alpha: 0.2),
                 ),
               ),
               child: Column(
@@ -343,7 +344,7 @@ class MilestoneCardWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.2)),
+        border: Border.all(color: AppColors.grey6A7282.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -377,7 +378,7 @@ class MilestoneCardWidget extends StatelessWidget {
                 text: data.amountText,
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: AppColors.black,
               ),
             ],
@@ -592,7 +593,7 @@ class _MilestoneActionButton extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               padding: EdgeInsets.zero,
               side: BorderSide(
-                color: AppColors.grey6A7282.withOpacity(0.3),
+                color: AppColors.grey6A7282.withValues(alpha: 0.3),
                 width: 1.2,
               ),
               shape: RoundedRectangleBorder(

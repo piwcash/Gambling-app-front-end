@@ -38,12 +38,25 @@ class ProjectsTabView extends GetView<CommunityController> {
             color: AppColors.black,
           ),
           xWidth(8.w),
-          AppText(
-            text: AppStrings.askHere,
-            textSize: 14.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w400,
-            color: AppColors.grey6A7282,
+          Expanded(
+
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: "Ask here",
+                hintStyle: TextStyle(
+                  fontSize: 14.spMin,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey6A7282,
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+                isDense: true,
+              ),
+            ),
           ),
           const Spacer(),
           GestureDetector(
@@ -101,7 +114,7 @@ class ProjectsTabView extends GetView<CommunityController> {
                       border: Border.all(
                         color: isActive
                             ? AppColors.yellowFDC700
-                            : AppColors.grey6A7282.withOpacity(0.3),
+                            : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
                     alignment: Alignment.center,

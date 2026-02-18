@@ -216,7 +216,8 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                               onPressed: () => Navigator.pop(context),
                               style: OutlinedButton.styleFrom(
                                 side: BorderSide(
-                                  color: AppColors.grey6A7282.withOpacity(0.25),
+                                  color: AppColors.grey6A7282.withValues(
+                                      alpha: 0.25),
                                 ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12.r),

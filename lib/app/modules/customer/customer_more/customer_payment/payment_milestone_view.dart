@@ -1,9 +1,11 @@
 import 'package:capturepro/app/modules/customer/customer_more/customer_payment/payment_milstone_widget.dart';
+import 'package:capturepro/app/modules/widgets/release_payment_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
 import '../../../../common/util/exports.dart';
+import '../../../../constants/app_assets.dart';
 import '../../../widgets/app_text.dart';
 
 class PaymentMilestonesPage extends StatelessWidget {
@@ -27,7 +29,15 @@ class PaymentMilestonesPage extends StatelessWidget {
         primaryAction: MilestoneActionData(
           label: 'Release Payment',
           type: MilestoneActionType.outlineWarning,
-          onTap: () {},
+          onTap:
+              () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.transparent,
+              isScrollControlled: true,
+              builder: (_) => const ReleasePaymentSheet(),
+            );
+          },
         ),
       ),
       MilestoneData(
@@ -42,7 +52,15 @@ class PaymentMilestonesPage extends StatelessWidget {
         primaryAction: MilestoneActionData(
           label: 'Approve & Release',
           type: MilestoneActionType.filledPrimary,
-          onTap: () {},
+          onTap:
+              () {
+            showModalBottomSheet(
+              context: context,
+              backgroundColor: Colors.transparent,
+              isScrollControlled: true,
+              builder: (_) => const ReleasePaymentSheet(),
+            );
+          },
         ),
         secondaryAction: MilestoneActionData(
           label: 'Decline',
@@ -93,7 +111,8 @@ class PaymentMilestonesPage extends StatelessWidget {
               ),
 
               SizedBox(height: 10.h),
-              Divider(height: 1, color: AppColors.grey6A7282.withOpacity(0.25)),
+              Divider(height: 1,
+                  color: AppColors.grey6A7282.withValues(alpha: 0.25)),
               SizedBox(height: 12.h),
               Row(
                 children: [
@@ -134,7 +153,7 @@ class PaymentMilestonesPage extends StatelessWidget {
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
-                    color: AppColors.grey6A7282.withOpacity(0.25),
+                    color: AppColors.grey6A7282.withValues(alpha: 0.25),
                   ),
                 ),
                 padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
@@ -209,19 +228,19 @@ class TopBar extends StatelessWidget {
           ),
         ),
 
-        // Example if you have an asset:
-        // InkWell(
-        //   onTap: onClose,
-        //   borderRadius: BorderRadius.circular(999.r),
-        //   child: Padding(
-        //     padding: EdgeInsets.all(8.w),
-        //     child: Image.asset(
-        //       AppAssets.iconsClose, // <-- replace with your actual asset key
-        //       width: 20.w,
-        //       height: 20.w,
-        //     ),
-        //   ),
-        // ),
+
+        InkWell(
+          onTap: onClose,
+          borderRadius: BorderRadius.circular(999.r),
+          child: Padding(
+            padding: EdgeInsets.all(8.w),
+            child:
+            AppAssets.iconsCross.svg( // <-- replace with your actual asset key
+
+              color: AppColors.black0A0A0A,
+            ),
+          ),
+        ),
       ],
     );
   }

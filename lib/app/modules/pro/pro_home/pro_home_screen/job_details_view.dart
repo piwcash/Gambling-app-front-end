@@ -3,8 +3,7 @@ import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_utils/get_utils.dart';
+
 import '../../../../common/util/exports.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';

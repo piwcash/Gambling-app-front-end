@@ -1,4 +1,5 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/profile_shimmer.dart';
@@ -32,7 +33,8 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                   } else ...{
                     // profiles screen
                     InkWell(
-                      onTap: () => Get.toNamed(Routes.PRO_PROFILE_MANAGEMENT),
+                      onTap: () =>
+                          Get.toNamed(Routes.CUSTOMER_PROFILE_MANAGEMENT),
                       child: CommonMaterialCard(
                         child: Row(
                           children: [
@@ -79,12 +81,20 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                     onTap: () =>
                         Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
                   ),
-                  yHeight(10.h),
 
+                  yHeight(10.h),
                   itemList(
                     icon: AppAssets.iconsCommunity.svg(),
                     title: AppStrings.community,
                     onTap: () => Get.toNamed(Routes.COMMUNITY),
+                  ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsFileText.svg(),
+                    title: AppStrings.agreement,
+                    onTap: () {
+                      Get.to(() => CustomerAgreementView());
+                    },
                   ),
                   yHeight(10.h),
                   itemList(

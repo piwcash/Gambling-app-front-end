@@ -1,8 +1,9 @@
-import 'package:capturepro/app/modules/customer/customer_more/customer_badge/custom_badge_widget/Custom_badge_widget.dart' hide yHeight;
+import 'package:capturepro/app/modules/customer/customer_more/customer_badge/custom_badge_widget/custom_badge_widget.dart'
+    hide yHeight;
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../common/util/exports.dart';
-import '../../../../constants/app_colors.dart';
 
 class CustomerBadgeView extends StatelessWidget {
   const CustomerBadgeView({super.key});

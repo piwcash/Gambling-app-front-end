@@ -1,0 +1,158 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_screen%20/customer_agreement_contract_view.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class RecentAgreementViewTile extends StatelessWidget {
+  const RecentAgreementViewTile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: context.width * 0.86,
+
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Column(
+        children: [
+          Stack(
+            children: [
+              CommonPaddingContainer(
+                padding: EdgeInsets.all(15.w),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 0, left: 0),
+                      child: CustomCacheNetworkImage(
+                        img: AppStrings.userNetworkImg,
+                        width: 62,
+                        height: 62,
+                        shape: ImageShape.circle,
+                      ),
+                    ),
+                    xWidth(10.w),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 13),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              AppText(
+                                text: "sarah johson",
+                                textSize: 18.spMin,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                              ),
+                              xWidth(5.spMin),
+                              AppText(
+                                text: '(Pro)',
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                fontWeight: FontWeight.w300,
+                                color: AppColors.blue4A5565,
+                                textSize: 12.spMin,
+                              ),
+                            ],
+                          ),
+                          yHeight(2.spMin),
+                          Row(
+                            children: [
+                              AppAssets.iconsShineStar.png(width: 14),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: AppText(
+                                  text: " 5",
+                                  textSize: 14.spMin,
+                                  fontWeight: FontWeight.w500,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  color: AppColors.black,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: AppText(
+                                  text: " (84 reviews)",
+                                  textSize: 14.spMin,
+                                  fontWeight: FontWeight.w400,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  color: AppColors.blue4A5565,
+                                ),
+                              ),
+                              xWidth(
+                                10.spMin,
+                              ), // Add spacing between star and trophy sections
+                            ],
+                          ),
+                          yHeight(5.spMin),
+
+                          Row(
+                            children: [
+                              AppAssets.iconsDot.svg(width: 4),
+                              xWidth(5.spMin),
+                              AppText(
+                                text: "Agreed Amount:",
+                                textSize: 14.spMin,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue4A5565,
+                              ),
+                              AppText(
+                                text: " \$950",
+                                textSize: 14.spMin,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue101828,
+                              ),
+                            ],
+                          ),
+                          yHeight(4.spMin),
+
+                          Row(
+                            children: [
+                              AppAssets.iconsDot.svg(),
+                              xWidth(5.spMin),
+                              AppText(
+                                text: "Category:",
+                                textSize: 14.spMin,
+                                fontWeight: FontWeight.w400,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue4A5565,
+                              ),
+                              AppText(
+                                text: " Electrical & Plumbing",
+                                textSize: 14.spMin,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                color: AppColors.blue101828,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(right: 6, top: 5, child: Icon(Icons.close, size: 15)),
+            ],
+          ),
+          Container(
+            width: 330,
+            height: 43,
+            child: GestureDetector(
+              onTap: () => Get.to(CustomerAgreementContractView()),
+              child: AppAssets.iconsAgreementButton.svg(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

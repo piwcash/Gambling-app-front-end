@@ -22,6 +22,7 @@ class AppText extends StatelessWidget {
   final FontStyle? fontStyle;
   final double? letterSpacing;
   final TextOverflow? overflow;
+  final int? maxLength;
 
   const AppText({
     super.key,
@@ -44,14 +45,21 @@ class AppText extends StatelessWidget {
     int? fontSize,
     double? height,
     onClose,
+    this.maxLength,
   });
 
   @override
   Widget build(BuildContext context) {
+    String displayText = capitalise != null && capitalise!
+        ? text.toString().toUpperCase()
+        : text.toString();
+
+    bool shouldTruncate = maxLength != null && displayText.length > maxLength!;
     return Text(
-      capitalise != null && capitalise!
-          ? text.toString().toUpperCase()
-          : text.toString(),
+      shouldTruncate
+          ? '${displayText.substring(0, maxLength)}...'
+          : displayText,
+
       maxLines: maxlines,
       overflow: maxlines != null ? TextOverflow.ellipsis : null,
       textAlign: textAlign,

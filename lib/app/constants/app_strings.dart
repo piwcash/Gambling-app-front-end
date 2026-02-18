@@ -384,6 +384,7 @@ abstract class AppStrings {
   static const frequentlyAskQuestion = 'Frequently Asked Questions';
 
   static const agreement = 'Agreements';
+  static const agreementContract = 'Agreements & Contracts';
   static const homeownerpost = 'How does a homeowner post a job?';
   static const contractorMatch =
       'How are contractors \nmatched with homeowners?';
@@ -395,6 +396,7 @@ abstract class AppStrings {
 
   static const paymentHistory = 'Payment History';
   static const transactionHistory = 'Transaction History';
+  static const allAgreement = 'All Agreement';
   static const manageCards = 'Manage Cards';
   static const plateformAbout = 'What is this platform about?';
   static const plateformDescription =

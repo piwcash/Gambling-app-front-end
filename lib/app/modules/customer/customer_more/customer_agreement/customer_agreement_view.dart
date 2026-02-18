@@ -1,0 +1,129 @@
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/customer_agreement_card_widget.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/recent_agreement_view_tile.dart';
+import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_utils/src/extensions/context_extensions.dart';
+
+import '../../../../constants/app_assets.dart';
+import '../../../pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
+import '../../../widgets/app_text.dart';
+import '../../../widgets/common_back_app_bar.dart';
+
+class CustomerAgreementView extends StatelessWidget {
+  const CustomerAgreementView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.greyF9FAFB,
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            CommonBackAppBar(
+              title: AppStrings.agreement,
+              backgroundColor: AppColors.greyF9FAFB,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: CustomTextFieldWidget(
+                        hintText: AppStrings.whatDoYouNeedHelp,
+                        prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
+                        padding: EdgeInsets.zero,
+                        borderRadius: BorderRadius.circular(50.r),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: 'Ready to Generate Agreement',
+                            textSize: 14,
+                          ),
+                          Spacer(),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.blue1447E633.withValues(
+                                alpha: 0.1,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: AppColors.blue1447E633),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(8, 4, 9, 4),
+                              child: AppText(
+                                text: '2 Accepted Bids',
+                                textSize: 12,
+                                color: AppColors.blue1447E6,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Horizontal ListView for agreements
+                    SizedBox(
+                      width: context.width,
+                      height: context.height * 0.170,
+                      child: ListView.separated(
+                        itemCount: 5,
+                        shrinkWrap: true,
+                        physics: BouncingScrollPhysics(),
+                        scrollDirection: Axis.horizontal,
+                        padding: EdgeInsets.symmetric(horizontal: 13.w),
+                        itemBuilder: (context, index) {
+                          return RecentAgreementViewTile();
+                        },
+                        separatorBuilder: (context, index) {
+                          return xWidth(10.w);
+                        },
+                      ),
+                    ),
+                    yHeight(20.w),
+
+                    // Transaction History Section
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 13.w,
+                            vertical: 10,
+                          ),
+                          child: SectionTitleText(
+                            text: AppStrings.allAgreement,
+                            size: 20.spMin,
+                          ),
+                        ),
+
+                        // History listing
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          padding: EdgeInsets.symmetric(horizontal: 13.w),
+                          itemCount: 2,
+                          itemBuilder: (context, index) {
+                            return CustomerAgreementCardWidget();
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,7 +1,10 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 
+import '../../../routes/app_pages.dart';
 import '../../widgets/app_text.dart';
 
 class ProSpotlightCard extends StatelessWidget {
@@ -47,7 +50,7 @@ class ProSpotlightCard extends StatelessWidget {
           BoxShadow(
             blurRadius: 12,
             offset: const Offset(0, 6),
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
           ),
         ],
       ),
@@ -70,9 +73,9 @@ class ProSpotlightCard extends StatelessWidget {
                         children: [
                           AppText(
                             text: name,
-                            textSize: 15.spMin,
+                            textSize: 18.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.black,
                           ),
                           xWidth(1.w),
@@ -87,7 +90,7 @@ class ProSpotlightCard extends StatelessWidget {
                       yHeight(4.h),
                       AppText(
                         text: category,
-                        textSize: 13.spMin,
+                        textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w400,
                         color: AppColors.grey6A7282,
@@ -180,14 +183,16 @@ class ProSpotlightCard extends StatelessWidget {
                 xWidth(12.w),
                 Expanded(
                   child: GestureDetector(
-                    onTap: onViewProfile,
+                    onTap: () {
+                      Get.toNamed(Routes.SPOTLIGHT_PROFILE_MANAGEMENT);
+                    },
                     child: Container(
                       height: 28,
                       decoration: BoxDecoration(
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.grey6A7282.withOpacity(0.25),
+                          color: AppColors.grey6A7282.withValues(alpha: 0.25),
                         ),
                       ),
                       alignment: Alignment.center,
@@ -293,11 +298,18 @@ class ProSpotlightCard extends StatelessWidget {
         AppAssets.iconsShineStar.png(width: 14, height: 14),
         xWidth(4.w),
         AppText(
-          text: "$rating ($reviews reviews)",
-          textSize: 13.spMin,
+          text: "$rating ",
+          textSize: 14.spMin,
           fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.grey6A7282,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black0A0A0A,
+        ),
+        AppText(
+          text: "($reviews reviews)",
+          textSize: 14.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w400,
+          color: AppColors.black0A0A0A,
         ),
       ],
     );
@@ -307,11 +319,11 @@ class ProSpotlightCard extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.location_on_outlined, size: 18),
+        AppAssets.iconsLocation.svg(width: 14, height: 14),
         xWidth(4.w),
         AppText(
           text: location,
-          textSize: 13.spMin,
+          textSize: 14.spMin,
           fontFamily: AppStrings.fontFamilyRocGrotesk,
           fontWeight: FontWeight.w500,
           color: AppColors.grey6A7282,
@@ -320,18 +332,18 @@ class ProSpotlightCard extends StatelessWidget {
     );
   }
 
-  Widget _badgeChip(IconData icon, String label) {
+  Widget _badgeChip(Widget icon, String label) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.grey6A7282.withOpacity(0.18)),
+        border: Border.all(color: AppColors.grey6A7282.withValues(alpha: 0.18)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: AppColors.black),
+          icon,
           xWidth(6.w),
           AppText(
             text: label,
@@ -348,7 +360,7 @@ class ProSpotlightCard extends StatelessWidget {
 
 /// Data class for badge information
 class BadgeData {
-  final IconData icon;
+  final Widget icon;
   final String label;
 
   const BadgeData({required this.icon, required this.label});

@@ -10,9 +10,12 @@ abstract class AppColors {
   static const Color amaranth = Color(0xFFea435d);
   static const Color black = Colors.black;
   static const Color white = Colors.white;
+  static const Color pinkFCF9FA = Color(0xFFFCF9FA);
   static const Color grey676D73 = Color(0xFF676D73);
   static const Color grey733E0A = Color(0xFF733E0A);
   static const Color blue101828 = Color(0xFF101828);
+  static const Color blueEFF6FF = Color(0xFFEFF6FF);
+  static const Color blueBEDBFF = Color(0xFFBEDBFF);
   static const Color black0A0A0A = Color(0xFF0A0A0A);
   static const Color blue4A5565 = Color(0xFF4A5565);
   static const Color yellowFDC700 = Color(0xFFFDC700);
@@ -41,11 +44,13 @@ abstract class AppColors {
   static const Color yellowFFFBEB = Color(0xFFFFFBEB);
   static const Color yellowFEE685 = Color(0xFFFEE685);
   static const Color greyF9FAFB = Color(0xFFF9FAFB);
+  static const Color grey000000 = Color(0xFF000000);
   static const Color yellowC49000 = Color(0xFFC49000);
   static const Color greenB9F8CF = Color(0xFFB9F8CF);
   static const Color greenF0FDF4 = Color(0xFFF0FDF4);
   static const Color green0D542B = Color(0xFF0D542B);
   static const Color darkBlue = Color(0xFF718096);
+  static const Color darkBlue171D20 = Color(0xFF171D20);
   static const Color darkGreen008236 = Color(0xFF008236);
   static const Color darkGrey515D6C = Color(0xFF515D6C);
   static const Color whiteE9ECED = Color(0xFFE9ECED);

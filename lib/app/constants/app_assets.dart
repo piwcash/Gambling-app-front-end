@@ -56,6 +56,7 @@ abstract class AppAssets {
   static const String iconsPaymentWork = 'assets/icons/payment_work.svg';
   static const String iconsFileText = 'assets/icons/file-text.svg';
   static const String iconsX = 'assets/icons/x.svg';
+  static const String iconsDot = 'assets/icons/dot.svg';
   static const String iconsLock = 'assets/icons/lock.svg';
   static const String iconsSelectedBadge = 'assets/icons/selected_badge.svg';
   static const String iconsCircleCheck = 'assets/icons/circle_check.svg';
@@ -72,6 +73,7 @@ abstract class AppAssets {
   static const String iconsExportPdf = 'assets/icons/export_pdf.svg';
   static const String iconsPaymentDollar = 'assets/icons/payment_dollar.svg';
   static const String iconsColoredClock = 'assets/icons/colored_clock.svg';
+  static const String iconsMail = 'assets/icons/mail.svg';
   static const String iconsShield = 'assets/icons/shield.svg';
   static const String iconsDownload = 'assets/icons/download.svg';
   static const String iconsPlused = 'assets/icons/plused.svg';
@@ -159,6 +161,7 @@ abstract class AppAssets {
   static const String iconsSelectedChat = 'assets/icons/selected_chat.svg';
   static const String iconsBuilding3 = 'assets/icons/building-3.svg';
   static const String iconsCheckShield = 'assets/icons/check_shield.svg';
+  static const String iconsUncheckedCircle = 'assets/icons/uncheckedCircle.svg';
   static const String iconsDelete = 'assets/icons/delete.svg';
   static const String iconsClock = 'assets/icons/clock.svg';
   static const String iconsDollars = 'assets/icons/dollars.png';
@@ -168,6 +171,8 @@ abstract class AppAssets {
   static const String iconsCircleCheck2 = 'assets/icons/circle-check2.svg';
   static const String iconsPaymentMilestone = 'assets/icons/payment_milestone.svg';
   static const String iconsJobAvailable = 'assets/icons/job_available.svg';
+  static const String iconsAgreementButton =
+      'assets/icons/agreement_button.svg';
   static const String iconsLocation = 'assets/icons/location.svg';
   static const String iconsMessageCirclePlus = 'assets/icons/message-circle-plus.svg';
   static const String iconsBuilding2 = 'assets/icons/building-2.svg';

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../constants/app_assets.dart';
+import '../../routes/app_pages.dart';
 import '../widgets/app_text.dart';
 import '../widgets/common_back_app_bar.dart';
 import 'Community_screens/QAQuestion_view.dart';
@@ -23,14 +24,14 @@ class CommunityView extends GetView<CommunityController> {
         actions: [
           InkWell(
             onTap: () {
-              // TODO: Navigate to notifications
+              Get.toNamed(Routes.PRO_NOTIFICATION);
             },
             child: AppAssets.iconsBell.svg(),
           ),
           xWidth(14.w),
           InkWell(
             onTap: () {
-              // TODO: Navigate to messages
+              Get.toNamed(Routes.PRO_CHAT);
             },
             child: AppAssets.iconsIconMessageActive.svg(color: Colors.black),
           ),

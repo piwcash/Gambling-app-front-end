@@ -5,6 +5,7 @@ import 'package:capturepro/app/modules/widgets/profile_shimmer.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../common/util/exports.dart';
 import '../../customer/widgets/customer_dashboard_header.dart';
 import '../../widgets/common_setting_card.dart';
