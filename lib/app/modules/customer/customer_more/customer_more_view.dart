@@ -73,6 +73,7 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                   },
 
                   yHeight(30.h),
+
                   // setting listing
                   itemList(
                     icon: AppAssets.iconsCreditCard.svg(),

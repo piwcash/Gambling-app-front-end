@@ -4,6 +4,8 @@ abstract class Constants {
 
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
+  static const String email = 'email';
+
   static const String dummyImageUrl =
       'https://i.picsum.photos/id/1084/536/354.jpg'
       '?grayscale&hmac=Ux7nzg19e1q35mlUVZjhCLxqkR30cC-CarVg-nlIf60';
@@ -12,7 +14,7 @@ abstract class Constants {
   static const String pro = 'pro';
   static const String role = 'role';
 
-  /* ------ SUB URL  ----- */
+  /* ------ SUB URL ----- */
 
   static const String signupUrl = "api/signup";
 
@@ -25,4 +27,16 @@ abstract class Constants {
   static const String logoutUrl = "api/logout";
 
   static const String getProfileUrl = "api/getProfile";
+
+  static const String forgetPasswordUrl = "api/forgotPassword";
+
+  static const String otpVerifyUrl = "api/otpVerify";
+
+  static const String resetPasswordUrl = "api/resetPassword";
+
+  static const String updateProfileUrl = "api/updateProfile";
+
+  static const String uploadLicenseUrl = "api/uploadLicense";
+
+  static const String addBankUrl = "api/addBank";
 }

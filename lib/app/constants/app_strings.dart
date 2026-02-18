@@ -216,7 +216,7 @@ abstract class AppStrings {
   static const accountHolderName = 'Account Holder Name';
   static const accountNumber = 'Account Number';
   static const routingNumber = 'Routing Number';
-  static const fanaca = 'fanaca';
+  static const fanaca = 'Fanaca';
   static const selectFanaca = 'Select fanaca ';
   static const viewDetails = 'View Details';
   static const messageCustomer = 'Message Customer';

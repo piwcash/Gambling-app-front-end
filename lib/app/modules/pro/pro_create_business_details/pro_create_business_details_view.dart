@@ -142,6 +142,106 @@ class ProCreateBusinessDetailsView
               ),
               40.verticalSpace,
             ],
+          child: Form(
+            key: controller.createBusinessKey,
+            child: Column(
+              children: [
+                // 10.verticalSpace,
+                //Business NAME
+                CustomTitleTextfieldWidget(
+                  controller: controller.businessNameController,
+                  title: AppStrings.businessName,
+                  hintText: AppStrings.enterv,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Business name is required";
+                    }
+                    return null;
+                  },
+                ),
+
+                //ROLE
+                CustomTitleTextfieldWidget(
+                  controller: controller.roleController,
+                  title: AppStrings.role,
+                  hintText: AppStrings.enterRole,
+                  suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Role is required";
+                    }
+                    return null;
+                  },
+                ),
+
+                //CATEGORY
+                CustomTitleTextfieldWidget(
+                  controller: controller.categoryController,
+                  title: AppStrings.category,
+                  hintText: AppStrings.enterCategory,
+                  suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  readOnly: true,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Category is required";
+                    }
+                    return null;
+                  },
+                ),
+
+                //SUB CATEGORY
+                CustomTitleTextfieldWidget(
+                  controller: controller.subCategoryController,
+                  title: AppStrings.subCategory,
+                  hintText: AppStrings.enterSubCategory,
+                  suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  readOnly: true,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Sub category is required";
+                    }
+                    return null;
+                  },
+                ),
+
+                //SERVICE AREA
+                CustomTitleTextfieldWidget(
+                  controller: controller.serviceAreaController,
+                  title: AppStrings.serviceArea,
+                  hintText: AppStrings.enterSubCategory,
+                  readOnly: true,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Service is required";
+                    }
+                    return null;
+                  },
+                ),
+
+                // //Business DESCRIPTION
+                // CustomTitleTextfieldWidget(
+                //   controller: controller.businessDescriptionController,
+                //   title: AppStrings.bsunessDescription,
+                //   hintText: AppStrings.describeYourServices,
+                //   validator: (value) {
+                //     if (value == null || value.trim().isEmpty) {
+                //       return "Business Description is required";
+                //     }
+                //     return null;
+                //   },
+                // ),
+                CustomButton(
+                  title: AppStrings.nextStep,
+                  onTap: () {
+                    Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
+                    // if (controller.createProfileValid()) {
+                    //   controller.completeProfileCall();
+                    // }
+                  },
+                ),
+                40.verticalSpace,
+              ],
+            ),
           ),
         ),
       ),
