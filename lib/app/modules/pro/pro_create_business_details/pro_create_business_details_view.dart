@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../models/catergory_model.dart';
+import '../../../models/subcategory_model.dart';
+import '../../widgets/loaing__icons.dart';
+import '../../widgets/shimmer_dropdown.dart';
 import 'pro_create_business_details_controller.dart';
 
 class ProCreateBusinessDetailsView
@@ -51,36 +54,69 @@ class ProCreateBusinessDetailsView
               ),
 
               //CATEGORY - Using CustomTitleTextfieldWidget with dropdown
+              // Category Dropdown
+              // ✅ Category Dropdown
               Obx(() =>
-                  CustomDropdownTitleTextfield(
+                  CustomDropdownTitleTextfield<CategoryData>(
                 controller: controller.categoryController,
                 title: AppStrings.category,
                 hintText: AppStrings.enterCategory,
-                suffixIcon: AppAssets.iconsArrowDown.svg(),
+                    suffixIcon: controller.isLoadingCategories.value
+                        ? LoadingIcon()
+                        : AppAssets.iconsArrowDown.svg(),
                 readOnly: true,
                     isDropdown: true,
-                    // 👈 Enable dropdown mode
                     dropdownValue: controller.selectedCategory.value,
-                    dropdownItems: controller.categories.map((Data category) {
-                      return DropdownMenuItem<Data>(
+                    dropdownItems: controller.categories.map((
+                        CategoryData category) {
+                      return CustomDropdownItem<CategoryData>(
                         value: category,
-                        child: Text(category.categoryName ?? ''),
+                        label: category.categoryName ?? '',
                       );
                     }).toList(),
-                    onDropdownChanged: (Data? newValue) {
+                    onDropdownChanged: (CategoryData? newValue) {
                       controller.selectCategory(newValue);
                     },
-                  )),
-
-              //SUB CATEGORY
-              CustomTitleTextfieldWidget(
-                controller: controller.subCategoryController,
-                title: AppStrings.subCategory,
-                hintText: AppStrings.enterSubCategory,
-                suffixIcon: AppAssets.iconsArrowDown.svg(),
-                readOnly: true,
+                  ),
               ),
 
+
+// ✅ Subcategory Dropdown
+              Obx(() {
+                final isCategorySelected = controller.selectedCategory.value !=
+                    null;
+                final isLoading = controller.isLoadingSubCategories.value;
+
+                return Opacity(
+                  opacity: isCategorySelected ? 1.0 : 0.5,
+                  child: IgnorePointer(
+                    ignoring: !isCategorySelected || isLoading,
+                    child: CustomDropdownTitleTextfield<SubcategoryData>(
+                      controller: controller.subCategoryController,
+                      title: AppStrings.subCategory,
+                      hintText: isCategorySelected
+                          ? AppStrings.enterSubCategory
+                          : 'Select category first',
+                      suffixIcon: isLoading
+                          ? LoadingIcon()
+                          : AppAssets.iconsArrowDown.svg(),
+                      readOnly: true,
+                      isDropdown: true,
+                      dropdownValue: controller.selectedSubCategory.value,
+                      dropdownItems: controller.subCategories.map((
+                          SubcategoryData subCategory) {
+                        return CustomDropdownItem<SubcategoryData>(
+                          value: subCategory,
+                          label: subCategory.subcategoryName ?? '',
+                        );
+                      }).toList(),
+                      onDropdownChanged: (SubcategoryData? newValue) {
+                        controller.selectSubCategory(newValue);
+                      },
+                    ),
+                  ),
+                );
+              }),
               //SERVICE AREA
               CustomTitleTextfieldWidget(
                 controller: controller.serviceAreaController,
@@ -90,11 +126,11 @@ class ProCreateBusinessDetailsView
               ),
 
               //Business DESCRIPTION
-              CustomTitleTextfieldWidget(
-                controller: controller.businessDescriptionController,
-                title: AppStrings.bsunessDescription,
-                hintText: AppStrings.describeYourServices,
-              ),
+              // CustomTitleTextfieldWidget(
+              //   controller: controller.businessDescriptionController,
+              //   title: AppStrings.bsunessDescription,
+              //   hintText: AppStrings.describeYourServices,
+              // ),
 
               CustomButton(
                 title: AppStrings.nextStep,

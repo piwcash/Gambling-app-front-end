@@ -1,5 +1,5 @@
 class CategoryModel {
-  List<Data>? data;
+  List<CategoryData>? data; // ✅ Changed from Data to CategoryData
   int? status;
   String? message;
 
@@ -7,9 +7,10 @@ class CategoryModel {
 
   CategoryModel.fromJson(Map<String, dynamic> json) {
     if (json['data'] != null) {
-      data = <Data>[];
+      data = <CategoryData>[]; // ✅ Changed
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(
+            CategoryData.fromJson(v)); // ✅ Changed from Data to CategoryData
       });
     }
     status = json['status'];
@@ -17,25 +18,29 @@ class CategoryModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    data['status'] = this.status;
-    data['message'] = this.message;
+    data['status'] = status;
+    data['message'] = message;
     return data;
   }
+
+  // ✅ Helper method
+  bool get isSuccess => status == 200 || status == 201;
 }
 
-class Data {
+class CategoryData {
+  // ✅ Renamed from Data to CategoryData
   int? id;
   String? categoryName;
-  Null? categoryPhoto;
-  Null? categoryIcon;
+  String? categoryPhoto; // ✅ Changed from Null? to String?
+  String? categoryIcon; // ✅ Changed from Null? to String?
   String? createdAt;
   String? updatedAt;
 
-  Data({
+  CategoryData({
     this.id,
     this.categoryName,
     this.categoryPhoto,
@@ -44,7 +49,7 @@ class Data {
     this.updatedAt,
   });
 
-  Data.fromJson(Map<String, dynamic> json) {
+  CategoryData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     categoryName = json['category_name'];
     categoryPhoto = json['category_photo'];
@@ -54,13 +59,16 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['category_name'] = this.categoryName;
-    data['category_photo'] = this.categoryPhoto;
-    data['category_icon'] = this.categoryIcon;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['category_name'] = categoryName;
+    data['category_photo'] = categoryPhoto;
+    data['category_icon'] = categoryIcon;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
+
+  @override
+  String toString() => categoryName ?? '';
 }
