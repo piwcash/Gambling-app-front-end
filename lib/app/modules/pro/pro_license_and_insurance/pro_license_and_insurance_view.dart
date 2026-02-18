@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -6,9 +8,9 @@ import 'package:capturepro/app/modules/widgets/pro_profile_step_appbar_widget.da
 import 'package:capturepro/app/modules/widgets/section_title_with_badge.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:capturepro/app/modules/widgets/upload_document_card_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'pro_license_and_insurance_controller.dart';
 
 class ProLicenseAndInsuranceView
@@ -54,14 +56,25 @@ class ProLicenseAndInsuranceView
                 color: AppColors.blue101828,
               ),
               8.verticalSpace,
-
-              UploadDocumentCard(
-                title: AppStrings.clickToUploadLicense,
-                subtitle: AppStrings.licenseFileTypes,
-                onTap: () {
-                  // open file picker
-                },
-              ),
+              Obx(() {
+                return controller.licenseImg.value.isNotEmpty
+                    ? ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(12),
+                        child: Image.file(
+                          File(controller.licenseImg.value),
+                          fit: BoxFit.cover,
+                          height: 110.h,
+                          width: double.infinity,
+                        ),
+                      )
+                    : UploadDocumentCard(
+                        title: AppStrings.clickToUploadLicense,
+                        subtitle: AppStrings.licenseFileTypes,
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'license',
+                        ),
+                      );
+              }),
               10.verticalSpace,
 
               //license number and issuing state side by side
@@ -90,6 +103,20 @@ class ProLicenseAndInsuranceView
                 controller: controller.expirationDateController,
                 title: AppStrings.expirationDate,
                 hintText: AppStrings.mmddyyyy,
+                readOnly: true,
+                onTapOnTextfield: () async {
+                  DateTime initialDate = DateTime.now();
+                  final selectedDate = await showCustomDatePicker(
+                    context,
+                    false,
+                    initialDate: initialDate,
+                  );
+                  if (selectedDate != null) {
+                    controller.expirationDateController.text = DateFormat(
+                      'MM-dd-yyyy',
+                    ).format(selectedDate);
+                  }
+                },
               ), // //FULL NAME
 
               Divider(thickness: 2, color: AppColors.purple155DFC),
@@ -110,18 +137,31 @@ class ProLicenseAndInsuranceView
                 color: AppColors.blue101828,
               ),
               8.verticalSpace,
+              Obx(() {
+                return controller.insuranceImg.value.isNotEmpty
+                    ? ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(12),
+                        child: Image.file(
+                          File(controller.insuranceImg.value),
+                          fit: BoxFit.cover,
+                          height: 150,
+                          width: double.infinity,
+                        ),
+                      )
+                    : UploadDocumentCard(
+                        title: AppStrings.clickToUploadInsuranceCertificate,
+                        subtitle: AppStrings.licenseFileTypes,
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'insurance',
+                        ),
+                      );
+              }),
 
-              UploadDocumentCard(
-                title: AppStrings.clickToUploadInsuranceCertificate,
-                subtitle: AppStrings.licenseFileTypes,
-                onTap: () {
-                  // open file picker
-                },
-              ),
               15.verticalSpace,
 
               //ISURANCE PROVIDER AND POLICY NUMBER SIDE BY SIDE
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: CustomTitleTextfieldWidget(
@@ -143,6 +183,7 @@ class ProLicenseAndInsuranceView
 
               //COVERAGE AMOUNT AND EXPIRATION DATE SIDE BY SIDE
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: CustomTitleTextfieldWidget(
@@ -154,9 +195,22 @@ class ProLicenseAndInsuranceView
                   15.horizontalSpace,
                   Expanded(
                     child: CustomTitleTextfieldWidget(
-                      controller: controller.expirationDateController,
+                      controller: controller.expirationDateInsuranceController,
                       title: AppStrings.expirationDate,
                       hintText: AppStrings.mmddyyyy,
+                      readOnly: true,
+                      onTapOnTextfield: () async {
+                        DateTime initialDate = DateTime.now();
+                        final selectedDate = await showCustomDatePicker(
+                          context,
+                          false,
+                          initialDate: initialDate,
+                        );
+                        if (selectedDate != null) {
+                          controller.expirationDateInsuranceController.text =
+                              DateFormat('MM-dd-yyyy').format(selectedDate);
+                        }
+                      },
                     ),
                   ),
                 ],
@@ -180,14 +234,26 @@ class ProLicenseAndInsuranceView
                 color: AppColors.blue101828,
               ),
               8.verticalSpace,
+              Obx(() {
+                return controller.bondImg.value.isNotEmpty
+                    ? ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(12),
+                        child: Image.file(
+                          File(controller.bondImg.value),
+                          fit: BoxFit.cover,
+                          height: 150,
+                          width: double.infinity,
+                        ),
+                      )
+                    : UploadDocumentCard(
+                        title: AppStrings.clickToUploadBondCertificate,
+                        subtitle: AppStrings.licenseFileTypes,
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'bond',
+                        ),
+                      );
+              }),
 
-              UploadDocumentCard(
-                title: AppStrings.clickToUploadBondCertificate,
-                subtitle: AppStrings.licenseFileTypes,
-                onTap: () {
-                  // open file picker
-                },
-              ),
               12.verticalSpace,
 
               CustomTitleTextfieldWidget(
@@ -233,7 +299,10 @@ class ProLicenseAndInsuranceView
               CustomButton(
                 title: AppStrings.nextStep,
                 onTap: () {
-                  Get.toNamed(Routes.PRO_CREATE_PAYMENT);
+                  if (controller.licenseValidation()) {
+                    controller.uploadLicenseCall();
+                  }
+                  // Get.toNamed(Routes.PRO_CREATE_PAYMENT);
                 },
               ),
               SizedBox(height: context.height * .05),

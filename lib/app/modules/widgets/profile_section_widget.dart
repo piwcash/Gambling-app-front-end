@@ -65,7 +65,7 @@ class ProfileSectionWidget extends StatelessWidget {
 
           //EXPERIENCE
           IconTitleWidget(
-            icon: AppAssets.iconsBriefcaseBusiness,
+            icon: AppAssets.iconsBriefcaseBusinessbrown,
             title: experience,
           ),
           10.verticalSpace,

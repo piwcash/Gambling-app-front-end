@@ -1,7 +1,6 @@
 import 'package:capturepro/app/modules/otp_verification/otp_verification_controller.dart';
 import 'package:capturepro/app/modules/widgets/back_button_scaffold.dart';
 import 'package:capturepro/app/modules/widgets/custom_resend_otp_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:capturepro/app/common/util/exports.dart';
@@ -40,6 +39,7 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
               textStyle: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
+                color: AppColors.black,
               ),
               pinTheme: PinTheme(
                 shape: PinCodeFieldShape.box,
@@ -52,11 +52,14 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
                 borderWidth: 1,
               ),
               onChanged: (_) {},
-              onCompleted: controller.onOtpCompleted,
             ),
           ),
           10.verticalSpace,
-          ResendOtpText(onTap: () {}),
+          ResendOtpText(
+            onTap: () {
+              controller.resendOtpCall();
+            },
+          ),
           10.verticalSpace,
 
           CustomButton(
@@ -65,7 +68,8 @@ class OtpVerificationView extends GetView<OtpVerificationController> {
             fontFamily: AppStrings.fontFamilyRocGrotesk,
             textFontWeight: FontWeight.w500,
             onTap: () {
-              Get.toNamed(Routes.RESET_PASSWORD);
+              controller.onOtpCompleted(controller.otpController.text);
+              // Get.toNamed(Routes.RESET_PASSWORD);
             },
           ),
         ],
