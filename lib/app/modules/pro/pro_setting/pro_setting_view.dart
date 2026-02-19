@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -37,7 +38,8 @@ class ProSettingView extends GetView<ProSettingController> {
                         child: Row(
                           children: [
                             CustomCacheNetworkImage(
-                              img: AppStrings.userNetworkImg,
+                              img:
+                                  "${Constants.profilePhotoPathUrl}/${controller.profileModel?.data!.photo}",
                               shape: ImageShape.circle,
                               size: 50.w,
                             ),
@@ -46,7 +48,9 @@ class ProSettingView extends GetView<ProSettingController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  text: "Sarah Johnson",
+                                  text:
+                                      controller.profileModel?.data!.fullName ??
+                                      "",
                                   textSize: 18.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,
@@ -85,8 +89,8 @@ class ProSettingView extends GetView<ProSettingController> {
                     title: AppStrings.askQuestion,
                     onTap: () => Get.toNamed(Routes.PRO_FAQ),
                   ),
-
                   yHeight(10.h),
+
                   // CHANGES PASSWORD
                   itemList(
                     icon: AppAssets.iconsLockKeyhole.svg(),

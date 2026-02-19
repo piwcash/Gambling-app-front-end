@@ -10,12 +10,12 @@ abstract class ApiResponse {
   static T? getResponse<T>(Response<T> response) {
     final status = response.status;
 
-    if (status.connectionError) {
-      throw const ApiError(
-        type: ErrorType.noConnection,
-        error: AppStrings.noConnection,
-      );
-    }
+    // if (status.connectionError) {
+    //   throw const ApiError(
+    //     type: ErrorType.noConnection,
+    //     error: AppStrings.noConnection,
+    //   );
+    // }
 
     if (response.bodyString == null) throw const ApiError();
 

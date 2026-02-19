@@ -170,6 +170,8 @@ abstract class AppStrings {
   static const selectCategory = 'Select category';
   static const subCategory = 'Sub category';
   static const enterSubCategory = 'Select sub category';
+  static const enterServiceArea = 'Enter service area ';
+
   static const serviceArea = 'Service Area';
   static const selectSubCategory = 'Select sub category';
   static const bsunessDescription = 'Business Description';

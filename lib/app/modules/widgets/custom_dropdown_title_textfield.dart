@@ -134,7 +134,7 @@ class _CustomDropdownTitleTextfieldState<T>
                 showWhenUnlinked: false,
 
                 child: Material(
-                  elevation: 4,
+                  elevation: 1,
                   borderRadius:
                       widget.dropdownBorderRadius ??
                       BorderRadius.circular(12.r),
@@ -147,7 +147,7 @@ class _CustomDropdownTitleTextfieldState<T>
                       borderRadius:
                           widget.dropdownBorderRadius ??
                           BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.greyD1D5DC),
+                      border: Border.all(color: AppColors.greyE5E7EB),
                     ),
                     child: ClipRRect(
                       borderRadius:

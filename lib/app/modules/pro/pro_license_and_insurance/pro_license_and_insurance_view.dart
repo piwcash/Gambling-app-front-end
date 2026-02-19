@@ -139,13 +139,18 @@ class ProLicenseAndInsuranceView
               8.verticalSpace,
               Obx(() {
                 return controller.insuranceImg.value.isNotEmpty
-                    ? ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(12),
-                        child: Image.file(
-                          File(controller.insuranceImg.value),
-                          fit: BoxFit.cover,
-                          height: 150,
-                          width: double.infinity,
+                    ? GestureDetector(
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'insurance',
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadiusGeometry.circular(12),
+                          child: Image.file(
+                            File(controller.insuranceImg.value),
+                            fit: BoxFit.cover,
+                            height: 150,
+                            width: double.infinity,
+                          ),
                         ),
                       )
                     : UploadDocumentCard(
@@ -236,13 +241,18 @@ class ProLicenseAndInsuranceView
               8.verticalSpace,
               Obx(() {
                 return controller.bondImg.value.isNotEmpty
-                    ? ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(12),
-                        child: Image.file(
-                          File(controller.bondImg.value),
-                          fit: BoxFit.cover,
-                          height: 150,
-                          width: double.infinity,
+                    ? GestureDetector(
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'bond',
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadiusGeometry.circular(12),
+                          child: Image.file(
+                            File(controller.bondImg.value),
+                            fit: BoxFit.cover,
+                            height: 150,
+                            width: double.infinity,
+                          ),
                         ),
                       )
                     : UploadDocumentCard(

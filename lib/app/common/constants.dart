@@ -2,6 +2,15 @@ abstract class Constants {
   static const String baseUrl =
       'https://ankush-dev.parastechnologies.in/capturepro/';
 
+  static const String profilePhotoPathUrl =
+      '${baseUrl}storage/app/public/uploads/profilePictures';
+
+  static const String profileFilePathUrl =
+      '${baseUrl}storage/app/public/uploads/files';
+
+  static const String profileDocumentPathUrl =
+      '${baseUrl}storage/app/public/uploads/documents';
+
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
   static const String email = 'email';

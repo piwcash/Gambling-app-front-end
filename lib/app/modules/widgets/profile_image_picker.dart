@@ -22,7 +22,7 @@ class ProfileImagePicker extends StatelessWidget {
             height: context.width * .3,
             width: context.width * .3,
             decoration: BoxDecoration(
-              color: AppColors.greyF5F5F5,
+              color: AppColors.greyF5F5F5,                      
               shape: BoxShape.circle,
               border: Border.all(color: AppColors.greyE5E5E5, width: 1),
             ),

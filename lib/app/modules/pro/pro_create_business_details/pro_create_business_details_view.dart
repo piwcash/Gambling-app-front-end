@@ -120,9 +120,8 @@ class ProCreateBusinessDetailsView
                 CustomTitleTextfieldWidget(
                   controller: controller.serviceAreaController,
                   title: AppStrings.serviceArea,
-                  hintText: AppStrings.enterSubCategory,
+                  hintText: AppStrings.enterServiceArea,
                 ),
-
                 CustomButton(
                   title: AppStrings.nextStep,
                   onTap: () {

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
@@ -7,11 +9,11 @@ import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/get_profile_model.dart';
-import 'package:capturepro/app/models/signup_model.dart';
 import 'package:capturepro/app/modules/widgets/custom_loader.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Response, FormData, MultipartFile;
 
 class ProSettingController extends GetxController
     implements CameraOnCompleteListener {
@@ -43,6 +45,8 @@ class ProSettingController extends GetxController
   bool isLoadProfile = false;
   GetProfileModel? profileModel;
   RxString selectUpdateImg = "".obs;
+  RxString profileImage = "".obs;
+  String? imgLocalPath;
 
   @override
   void onInit() {
@@ -52,8 +56,6 @@ class ProSettingController extends GetxController
     final user = UserStorage.getUser();
     if (user != null) {
       emaiCtr.text = user.data!.email ?? '';
-      // update profile
-      updateProfileInital(user);
       update();
     }
   }
@@ -61,12 +63,9 @@ class ProSettingController extends GetxController
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
     selectUpdateImg.value = file;
-    update();
-  }
+    // uploadFile(selectUpdateImg.value);
 
-  // Update profile value initial
-  void updateProfileInital(SignupModel? model) {
-    emailUp.text = model!.data!.email ?? "";
+    update();
   }
 
   void oldPasswordVisibility() {
@@ -84,6 +83,8 @@ class ProSettingController extends GetxController
     confirmPasswordVisible.value = !confirmPasswordVisible.value;
   }
 
+  /* ***********  All validation section *********** */
+
   // Contact Us Validation
   bool contactUsValidation() {
     return contactUsFormKey.currentState?.validate() ?? false;
@@ -96,16 +97,24 @@ class ProSettingController extends GetxController
 
   // Update profile Validation
   bool updateProfileValid() {
-    // Image validation
-    if (selectUpdateImg.value.isEmpty) {
+    // Image validation: allow if user has an existing photo
+    final hasImage =
+        selectUpdateImg.value.isNotEmpty ||
+        (profileModel?.data?.photo != null &&
+            profileModel!.data!.photo!.isNotEmpty);
+
+    if (!hasImage) {
       Get.snackbar("Error", "Profile image is required");
       return false;
     }
+    // Form validation
     final isFormValid = updateProfileKey.currentState?.validate() ?? false;
     if (!isFormValid) return false;
+
     return true;
   }
 
+  /* *************  Starting api call     *********/
   // Contact Us Api
   Future<void> contactUsCall() async {
     CustomLoaders.showLoading();
@@ -182,6 +191,8 @@ class ProSettingController extends GetxController
       final response = await _apiHelper.getApi(Constants.getProfileUrl);
       ApiResponse.getResponse(response);
       profileModel = GetProfileModel.fromJson(response.body);
+      updateProfileInital();
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -192,21 +203,61 @@ class ProSettingController extends GetxController
     }
   }
 
-  // Update profile Api
+  // Update profiles APi
   Future<void> updateProfileCall() async {
     try {
       CustomLoaders.showLoading();
-      update();
-      final response = await _apiHelper.postApi(Constants.updateProfileUrl, {});
-      ApiResponse.getResponse(response);
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData formData = FormData.fromMap({
+        "photo": selectUpdateImg.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                selectUpdateImg.value,
+                filename: selectUpdateImg.value.split('/').last,
+              )
+            : null,
+        "address_line_1": firstLocationUp.text,
+        "address_line_2": secondLocationUp.text,
+      });
+      await dio.post(
+        "${Constants.baseUrl}${Constants.updateProfileUrl}",
+        data: formData,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
       CustomLoaders.closeDialog();
       Get.back();
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message);
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
+    } on DioException catch (e) {
       CustomLoaders.closeDialog();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Show Image Handler
+  ImageProvider? get profileImageShow {
+    // Local selected image
+    if (selectUpdateImg.value.isNotEmpty) {
+      return FileImage(File(selectUpdateImg.value));
+    }
+    // Profile photo from API
+    final photo = profileModel?.data?.photo;
+    if (photo != null && photo.isNotEmpty) {
+      return NetworkImage("${Constants.profilePhotoPathUrl}/$photo");
+    }
+    return null;
+  }
+
+  void updateProfileInital() {
+    if (profileModel != null && profileModel!.data != null) {
+      emailUp.text = profileModel!.data!.email ?? "";
+      fullNameUp.text = profileModel!.data!.fullName ?? "";
+      firstLocationUp.text = profileModel!.data!.addressLine1 ?? "";
+      secondLocationUp.text = profileModel!.data!.addressLine2 ?? "";
       update();
     }
   }
