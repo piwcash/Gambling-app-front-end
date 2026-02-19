@@ -135,7 +135,7 @@ class _CustomDropdownTitleTextfieldState<T>
                     showWhenUnlinked: false,
 
                     child: Material(
-                      elevation: 4,
+                      elevation: 1,
                       borderRadius: widget.dropdownBorderRadius ??
                           BorderRadius.circular(12.r),
                       child: Container(
@@ -147,7 +147,7 @@ class _CustomDropdownTitleTextfieldState<T>
                               AppColors.white,
                           borderRadius: widget.dropdownBorderRadius ??
                               BorderRadius.circular(12.r),
-                          border: Border.all(color: AppColors.greyD1D5DC),
+                          border: Border.all(color: AppColors.greyE5E7EB),
                         ),
                         child: ClipRRect(
                           borderRadius: widget.dropdownBorderRadius ??
@@ -208,8 +208,8 @@ class _CustomDropdownTitleTextfieldState<T>
             item.label,
             style: TextStyle(
               color: isSelected ? AppColors.blue101828 : AppColors.grey6A7282,
-              fontSize: 14.sp,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              fontSize: 12.sp,
+              fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
           ),
@@ -271,7 +271,7 @@ class _CustomDropdownTitleTextfieldState<T>
                     border: Border.all(
                       color: _isOpen
                           ? AppColors.blue101828
-                          : AppColors.greyD1D5DC,
+                          : AppColors.greyE5E7EB, // ← Changed from greyD1D5DC
                       width: _isOpen ? 2 : 1,
                     ),
                     borderRadius: BorderRadius.circular(
@@ -293,10 +293,10 @@ class _CustomDropdownTitleTextfieldState<T>
                             color: widget.dropdownValue == null
                                 ? AppColors.grey6A7282
                                 : AppColors.blue101828,
-                            fontSize: 14.sp,
+                            fontSize: 13.sp,
                             fontWeight: widget.dropdownValue == null
                                 ? FontWeight.w400
-                                : FontWeight.w500,
+                                : FontWeight.w400,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                           ),
                         ),
