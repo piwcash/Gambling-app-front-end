@@ -7,8 +7,7 @@ class ShimmerDropdown extends StatelessWidget {
   final String? title;
   final bool hideTitle;
 
-  const ShimmerDropdown({Key? key, this.title, this.hideTitle = false})
-    : super(key: key);
+  const ShimmerDropdown({super.key, this.title, this.hideTitle = false});
 
   @override
   Widget build(BuildContext context) {

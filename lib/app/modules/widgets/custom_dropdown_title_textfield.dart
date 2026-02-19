@@ -118,22 +118,46 @@ class _CustomDropdownTitleTextfieldState<T>
     var size = renderBox.size;
 
     return OverlayEntry(
-      builder: (context) =>
-          GestureDetector(
-            onTap: () {
-              if (mounted) {
-                _removeOverlay();
-              }
-            },
-            behavior: HitTestBehavior.translucent,
-            child: Stack(
-              children: [
-                Positioned(
-                  width: size.width,
-                  child: CompositedTransformFollower(
-                    link: _layerLink,
-                    showWhenUnlinked: false,
+      builder: (context) => GestureDetector(
+        onTap: () {
+          if (mounted) {
+            _removeOverlay();
+          }
+        },
+        behavior: HitTestBehavior.translucent,
+        child: Stack(
+          children: [
+            Positioned(
+              width: size.width,
+              child: CompositedTransformFollower(
+                link: _layerLink,
+                showWhenUnlinked: false,
 
+                child: Material(
+                  elevation: 4,
+                  borderRadius:
+                      widget.dropdownBorderRadius ??
+                      BorderRadius.circular(12.r),
+                  child: Container(
+                    constraints: BoxConstraints(
+                      maxHeight: widget.dropdownMaxHeight ?? 200.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: widget.dropdownBackgroundColor ?? AppColors.white,
+                      borderRadius:
+                          widget.dropdownBorderRadius ??
+                          BorderRadius.circular(12.r),
+                      border: Border.all(color: AppColors.greyD1D5DC),
+                    ),
+                    child: ClipRRect(
+                      borderRadius:
+                          widget.dropdownBorderRadius ??
+                          BorderRadius.circular(12.r),
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        children: widget.dropdownItems!.map((item) {
+                          final isSelected = item.value == widget.dropdownValue;
                     child: Material(
                       elevation: 1,
                       borderRadius: widget.dropdownBorderRadius ??
@@ -159,50 +183,46 @@ class _CustomDropdownTitleTextfieldState<T>
                               final isSelected = item.value ==
                                   widget.dropdownValue;
 
-                              return InkWell(
-                                onTap: () {
-                                  widget.onDropdownChanged?.call(item.value);
-                                  if (mounted) {
-                                    _removeOverlay();
-                                  }
-                                },
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 12.w,
-                                    vertical: 12.h,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isSelected
-                                        ? (widget.selectedItemColor ??
-                                        AppColors.blue101828.withOpacity(0.1))
-                                        : Colors.transparent,
-                                  ),
-                                  child: widget.itemBuilder != null
-                                      ? widget.itemBuilder!(
-                                      item.value, isSelected)
-                                      : _buildDefaultItem(item, isSelected),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ),
+                          return InkWell(
+                            onTap: () {
+                              widget.onDropdownChanged?.call(item.value);
+                              if (mounted) {
+                                _removeOverlay();
+                              }
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 12.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? (widget.selectedItemColor ??
+                                          AppColors.blue101828.withOpacity(0.1))
+                                    : Colors.transparent,
+                              ),
+                              child: widget.itemBuilder != null
+                                  ? widget.itemBuilder!(item.value, isSelected)
+                                  : _buildDefaultItem(item, isSelected),
+                            ),
+                          );
+                        }).toList(),
                       ),
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildDefaultItem(CustomDropdownItem<T> item, bool isSelected) {
     return Row(
       children: [
-        if (item.icon != null) ...[
-          item.icon!,
-          SizedBox(width: 8.w),
-        ],
+        if (item.icon != null) ...[item.icon!, SizedBox(width: 8.w)],
         Expanded(
           child: Text(
             item.label,
@@ -215,11 +235,7 @@ class _CustomDropdownTitleTextfieldState<T>
           ),
         ),
         if (isSelected)
-          Icon(
-            Icons.check,
-            color: AppColors.blue101828,
-            size: 16.sp,
-          ),
+          Icon(Icons.check, color: AppColors.blue101828, size: 16.sp),
       ],
     );
   }
@@ -227,7 +243,7 @@ class _CustomDropdownTitleTextfieldState<T>
   String _getSelectedLabel() {
     if (widget.dropdownValue == null) return '';
     final selectedItem = widget.dropdownItems?.firstWhere(
-          (item) => item.value == widget.dropdownValue,
+      (item) => item.value == widget.dropdownValue,
       orElse: () =>
           CustomDropdownItem(value: widget.dropdownValue as T, label: ''),
     );
@@ -246,17 +262,16 @@ class _CustomDropdownTitleTextfieldState<T>
         children: [
           if (widget.hideTitle == true)
             ...{}
-          else
-            ...{
-              AppText(
-                text: widget.title,
-                textSize: 16.spMin,
-                fontWeight: FontWeight.w500,
-                color: AppColors.blue101828,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-              ),
-              SizedBox(height: 8.h),
-            },
+          else ...{
+            AppText(
+              text: widget.title,
+              textSize: 16.spMin,
+              fontWeight: FontWeight.w500,
+              color: AppColors.blue101828,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+            ),
+            SizedBox(height: 8.h),
+          },
 
           if (widget.isDropdown && widget.dropdownItems != null)
             CompositedTransformTarget(
@@ -304,7 +319,8 @@ class _CustomDropdownTitleTextfieldState<T>
                       AnimatedRotation(
                         turns: _isOpen ? 0.5 : 0,
                         duration: const Duration(milliseconds: 200),
-                        child: widget.suffixIcon ??
+                        child:
+                            widget.suffixIcon ??
                             Icon(
                               Icons.keyboard_arrow_down,
                               color: AppColors.blue101828,

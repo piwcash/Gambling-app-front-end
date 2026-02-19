@@ -5,13 +5,12 @@ import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_dropdown_title_textfield.dart';
 import 'package:capturepro/app/modules/widgets/pro_profile_step_appbar_widget.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../models/catergory_model.dart';
 import '../../../models/subcategory_model.dart';
 import '../../widgets/loaing__icons.dart';
+import 'pro_create_business_details_controller.dart';
 
 class ProCreateBusinessDetailsView
     extends GetView<ProCreateBusinessDetailsController> {
@@ -39,18 +38,11 @@ class ProCreateBusinessDetailsView
             key: controller.createBusinessKey,
             child: Column(
               children: [
-                // 10.verticalSpace,
                 //Business NAME
                 CustomTitleTextfieldWidget(
                   controller: controller.businessNameController,
                   title: AppStrings.businessName,
                   hintText: AppStrings.enterv,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Business name is required";
-                    }
-                    return null;
-                  },
                 ),
 
                 //ROLE
@@ -59,16 +51,7 @@ class ProCreateBusinessDetailsView
                   title: AppStrings.role,
                   hintText: AppStrings.enterRole,
                   suffixIcon: AppAssets.iconsArrowDown.svg(),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Role is required";
-                    }
-                    return null;
-                  },
                 ),
-
-                //CATEGORY - Using CustomTitleTextfieldWidget with dropdown
-                // Category Dropdown
                 // ✅ Category Dropdown
                 Obx(
                   () => CustomDropdownTitleTextfield<CategoryData>(
@@ -89,6 +72,7 @@ class ProCreateBusinessDetailsView
                         label: category.categoryName ?? '',
                       );
                     }).toList(),
+
                     onDropdownChanged: (CategoryData? newValue) {
                       controller.selectCategory(newValue);
                     },
@@ -100,7 +84,6 @@ class ProCreateBusinessDetailsView
                   final isCategorySelected =
                       controller.selectedCategory.value != null;
                   final isLoading = controller.isLoadingSubCategories.value;
-
                   return Opacity(
                     opacity: isCategorySelected ? 1.0 : 0.5,
                     child: IgnorePointer(
@@ -138,34 +121,14 @@ class ProCreateBusinessDetailsView
                   controller: controller.serviceAreaController,
                   title: AppStrings.serviceArea,
                   hintText: AppStrings.enterSubCategory,
-                  readOnly: true,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Service is required";
-                    }
-                    return null;
-                  },
                 ),
 
-                // //Business DESCRIPTION
-                // CustomTitleTextfieldWidget(
-                //   controller: controller.businessDescriptionController,
-                //   title: AppStrings.bsunessDescription,
-                //   hintText: AppStrings.describeYourServices,
-                //   validator: (value) {
-                //     if (value == null || value.trim().isEmpty) {
-                //       return "Business Description is required";
-                //     }
-                //     return null;
-                //   },
-                // ),
                 CustomButton(
                   title: AppStrings.nextStep,
                   onTap: () {
-                    Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
-                    // if (controller.createProfileValid()) {
-                    //   controller.completeProfileCall();
-                    // }
+                    if (controller.createProfileValid()) {
+                      controller.createBusinessCall();
+                    }
                   },
                 ),
                 40.verticalSpace,

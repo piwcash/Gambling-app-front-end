@@ -18,17 +18,13 @@ class ProCreateBusinessDetailsController extends GetxController {
   TextEditingController categoryController = TextEditingController();
   TextEditingController subCategoryController = TextEditingController();
 
-
   RxList<CategoryData> categories = <CategoryData>[].obs;
   RxList<SubcategoryData> subCategories = <SubcategoryData>[].obs;
-
   Rx<CategoryData?> selectedCategory = Rx<CategoryData?>(null);
   Rx<SubcategoryData?> selectedSubCategory = Rx<SubcategoryData?>(null);
   final createBusinessKey = GlobalKey<FormState>();
   final ApiHelper _apiHelper = ApiHelper.to;
-
   int? get selectedCategoryId => selectedCategory.value?.id;
-
   int? get selectedSubCategoryId => selectedSubCategory.value?.id;
   RxBool isLoadingCategories = false.obs;
   RxBool isLoadingSubCategories = false.obs;
@@ -40,6 +36,28 @@ class ProCreateBusinessDetailsController extends GetxController {
     fetchCategories();
   }
 
+  // Create Profile validation
+  bool createProfileValid() {
+    if (businessNameController.text.isEmpty) {
+      Get.snackbar("Error", "Business name is required.");
+      return false;
+    } else if (roleController.text.isEmpty) {
+      Get.snackbar("Error", "Role is required.");
+      return false;
+    } else if (categoryController.text.isEmpty) {
+      Get.snackbar("Error", "Please select category");
+      return false;
+    } else if (selectedSubCategory.value == null) {
+      Get.snackbar("Error", "Please select sub category");
+      return false;
+    } else if (serviceAreaController.text.isEmpty) {
+      Get.snackbar("Error", "Service area is required.");
+      return false;
+    }
+    return true;
+  }
+
+  // Get Category Api
   Future<void> fetchCategories() async {
     try {
       isLoadingCategories.value = true;
@@ -69,6 +87,7 @@ class ProCreateBusinessDetailsController extends GetxController {
     }
   }
 
+  // Fetch Subcategory Api
   Future<void> fetchSubCategories(String? categoryName) async {
     try {
       isLoadingSubCategories.value = true;
@@ -90,29 +109,22 @@ class ProCreateBusinessDetailsController extends GetxController {
     }
   }
 
-  @override
-  bool createProfileValid() {
-    final isFormValid = createBusinessKey.currentState?.validate() ?? false;
-    if (!isFormValid) return false;
-    return true;
-  }
-
-// Complete your profile Api
-  Future<void> completeProfileCall() async {
+  // Complete your profile Api
+  Future<void> createBusinessCall() async {
     try {
       CustomLoaders.showLoading();
       update();
       final response = await _apiHelper.postApi(Constants.updateProfileUrl, {
-        "business_name": "",
-        "hourly_rate": "",
-        "specialization": "",
-        "subcategory": "",
-        "location": "",
+        "business_name": businessNameController.text,
+        "hourly_rate": roleController.text,
+        "specialization": categoryController.text,
+        "subcategory": subCategoryController.text,
+        "location": serviceAreaController.text,
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
       // Navigate routes
-      Get.toNamed(Routes.PRO_CREATE_BUSINESS_DETAILS);
+      Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {

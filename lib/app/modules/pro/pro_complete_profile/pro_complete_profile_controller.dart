@@ -19,6 +19,7 @@ class ProCompleteProfileController extends GetxController
   final completeYourProfileKey = GlobalKey<FormState>();
   late CameraHelper cameraHelper;
   RxString profileImage = "".obs;
+  String? imgLocalPath;
 
   @override
   void onInit() {
@@ -29,6 +30,9 @@ class ProCompleteProfileController extends GetxController
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
     profileImage.value = file;
+    if (profileImage.value.isNotEmpty) {
+      uploadFile();
+    }
     update();
   }
 
@@ -44,13 +48,38 @@ class ProCompleteProfileController extends GetxController
     return true;
   }
 
+  // Upload File Api
+  Future<void> uploadFile() async {
+    FormData formData = FormData({
+      "files[]": MultipartFile(
+        profileImage.value,
+        filename: profileImage.value.split('/').last,
+      ),
+    });
+    try {
+      update();
+      final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
+      ApiResponse.getResponse(response);
+      imgLocalPath = response.body['files']
+          .toString()
+          .replaceAll('[', '')
+          .replaceAll(']', '');
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      update();
+    }
+  }
+
   // Complete your profile Api
   Future<void> completeProfileCall() async {
     try {
       CustomLoaders.showLoading();
       update();
       final response = await _apiHelper.postApi(Constants.updateProfileUrl, {
-        "photo": profileImage.value,
+        "photo": imgLocalPath,
         "full_name": fullNameTextController.text,
         "mobile": phoneTextController.text,
         "bio": descriptionTextController.text,

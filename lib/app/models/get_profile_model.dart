@@ -24,7 +24,7 @@ class GetProfileModel {
 
 class Data {
   int? id;
-  dynamic fullName;
+  String? fullName;
   String? email;
   dynamic socialId;
   dynamic socialType;
@@ -35,10 +35,10 @@ class Data {
   int? verificationRequest;
   String? deviceType;
   dynamic deviceToken;
-  dynamic mobile;
-  dynamic businessName;
+  String? mobile;
+  String? businessName;
   int? hourlyRate;
-  dynamic location;
+  String? location;
   dynamic lat;
   dynamic long;
   dynamic addressLine1;
@@ -47,25 +47,25 @@ class Data {
   dynamic state;
   dynamic country;
   dynamic postalCode;
-  dynamic dob;
+  String? dob;
   dynamic photo;
   dynamic frontPhoto;
   dynamic backPhoto;
-  dynamic experience;
-  dynamic bio;
+  String? experience;
+  String? bio;
   int? emailAlerts;
   int? isAvailable;
   String? chatToken;
   String? isOnline;
-  dynamic stripeAccountID;
+  String? stripeAccountID;
   String? customerID;
   int? step;
   int? status;
   String? createdAt;
   String? updatedAt;
   int? isBankAccount;
-  List<dynamic>? specialization;
-  List<dynamic>? documents;
+  List<Specialization>? specialization;
+  List<Documents>? documents;
 
   Data({
     this.id,
@@ -127,16 +127,16 @@ class Data {
     deviceType = json['device_type'];
     deviceToken = json['device_token'];
     mobile = json['mobile'];
-    businessName = json['business_name'];
-    hourlyRate = json['hourly_rate'];
-    location = json['location'];
+    businessName = json['business_name'] ?? "";
+    hourlyRate = json['hourly_rate'] ?? "";
+    location = json['location'] ?? "";
     lat = json['lat'];
     long = json['long'];
     addressLine1 = json['address_line_1'];
     addressLine2 = json['address_line_2'];
     city = json['city'];
     state = json['state'];
-    country = json['country'];
+    country = json['country'] ?? "";
     postalCode = json['postal_code'];
     dob = json['dob'];
     photo = json['photo'];
@@ -155,13 +155,18 @@ class Data {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     isBankAccount = json['is_bank_account'];
-    specialization = json['specialization'] != null
-        ? List<dynamic>.from(json['specialization'])
-        : [];
-
-    documents = json['documents'] != null
-        ? List<dynamic>.from(json['documents'])
-        : [];
+    if (json['specialization'] != null) {
+      specialization = <Specialization>[];
+      json['specialization'].forEach((v) {
+        specialization!.add(Specialization.fromJson(v));
+      });
+    }
+    if (json['documents'] != null) {
+      documents = <Documents>[];
+      json['documents'].forEach((v) {
+        documents!.add(Documents.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -218,3 +223,115 @@ class Data {
     return data;
   }
 }
+
+class Specialization {
+  int? id;
+  int? userId;
+  String? categoryName;
+  String? createdAt;
+  String? updatedAt;
+  List<Null>? subcategory;
+
+  Specialization({
+    this.id,
+    this.userId,
+    this.categoryName,
+    this.createdAt,
+    this.updatedAt,
+    this.subcategory,
+  });
+
+  Specialization.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    categoryName = json['category_name'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    if (json['subcategory'] != null) {
+      subcategory = <Null>[];
+      json['subcategory'].forEach((v) {});
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['category_name'] = this.categoryName;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    if (this.subcategory != null) {
+      // data['subcategory'] = this.subcategory!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Documents {
+  int? id;
+  int? userId;
+  String? number;
+  String? issuingState;
+  String? provider;
+  String? expirationDate;
+  String? amount;
+  String? type;
+  String? file;
+  String? createdAt;
+  String? updatedAt;
+
+  Documents({
+    this.id,
+    this.userId,
+    this.number,
+    this.issuingState,
+    this.provider,
+    this.expirationDate,
+    this.amount,
+    this.type,
+    this.file,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Documents.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    number = json['number'];
+    issuingState = json['issuing_state'];
+    provider = json['provider'];
+    expirationDate = json['expiration_date'];
+    amount = json['amount'];
+    type = json['type'];
+    file = json['file'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['number'] = this.number;
+    data['issuing_state'] = this.issuingState;
+    data['provider'] = this.provider;
+    data['expiration_date'] = this.expirationDate;
+    data['amount'] = this.amount;
+    data['type'] = this.type;
+    data['file'] = this.file;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    return data;
+  }
+}
+
+
+
+
+// specialization = json['specialization'] != null
+//         ? List<dynamic>.from(json['specialization'])
+//         : [];
+
+//     documents = json['documents'] != null
+//         ? List<dynamic>.from(json['documents'])
+//         : [];
