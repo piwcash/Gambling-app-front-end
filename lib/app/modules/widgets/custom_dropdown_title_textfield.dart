@@ -158,6 +158,30 @@ class _CustomDropdownTitleTextfieldState<T>
                         shrinkWrap: true,
                         children: widget.dropdownItems!.map((item) {
                           final isSelected = item.value == widget.dropdownValue;
+                    child: Material(
+                      elevation: 1,
+                      borderRadius: widget.dropdownBorderRadius ??
+                          BorderRadius.circular(12.r),
+                      child: Container(
+                        constraints: BoxConstraints(
+                          maxHeight: widget.dropdownMaxHeight ?? 200.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: widget.dropdownBackgroundColor ??
+                              AppColors.white,
+                          borderRadius: widget.dropdownBorderRadius ??
+                              BorderRadius.circular(12.r),
+                          border: Border.all(color: AppColors.greyE5E7EB),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: widget.dropdownBorderRadius ??
+                              BorderRadius.circular(12.r),
+                          child: ListView(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap: true,
+                            children: widget.dropdownItems!.map((item) {
+                              final isSelected = item.value ==
+                                  widget.dropdownValue;
 
                           return InkWell(
                             onTap: () {
@@ -204,8 +228,8 @@ class _CustomDropdownTitleTextfieldState<T>
             item.label,
             style: TextStyle(
               color: isSelected ? AppColors.blue101828 : AppColors.grey6A7282,
-              fontSize: 14.sp,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+              fontSize: 12.sp,
+              fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
           ),
@@ -262,7 +286,7 @@ class _CustomDropdownTitleTextfieldState<T>
                     border: Border.all(
                       color: _isOpen
                           ? AppColors.blue101828
-                          : AppColors.greyD1D5DC,
+                          : AppColors.greyE5E7EB, // ← Changed from greyD1D5DC
                       width: _isOpen ? 2 : 1,
                     ),
                     borderRadius: BorderRadius.circular(
@@ -284,10 +308,10 @@ class _CustomDropdownTitleTextfieldState<T>
                             color: widget.dropdownValue == null
                                 ? AppColors.grey6A7282
                                 : AppColors.blue101828,
-                            fontSize: 14.sp,
+                            fontSize: 13.sp,
                             fontWeight: widget.dropdownValue == null
                                 ? FontWeight.w400
-                                : FontWeight.w500,
+                                : FontWeight.w400,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                           ),
                         ),
