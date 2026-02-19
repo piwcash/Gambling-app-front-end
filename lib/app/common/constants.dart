@@ -39,4 +39,10 @@ abstract class Constants {
   static const String uploadLicenseUrl = "api/uploadLicense";
 
   static const String addBankUrl = "api/addBank";
+
+  static const String getCategoryUrl = "api/getCategories";
+
+  static const String subCategoryUrl = "api/getSubcategories";
+
+  static const String addFileUrl = "api/addFiles";
 }

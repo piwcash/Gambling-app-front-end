@@ -136,7 +136,6 @@ abstract class AppPages {
       name: Routes.PRO_CHAT,
       page: () => const ProChatView(),
       binding: ProChatBinding(),
-
     ),
     GetPage(
       name: Routes.CUSTOMER_INBOX,
@@ -208,7 +207,8 @@ abstract class AppPages {
       name: Routes.CUSTOMER_MORE,
       page: () => const CustomerMoreView(),
       binding: CustomerMoreBinding(),
-    ),GetPage(
+    ),
+    GetPage(
       name: Routes.CUSTOMER_ACTIVE_JOB_VIEW,
       page: () => const CustomerActiveJobView(),
       binding: CustomerActiveJobBinding(),

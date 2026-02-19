@@ -10,7 +10,8 @@ class CategoryModel {
       data = <CategoryData>[]; // ✅ Changed
       json['data'].forEach((v) {
         data!.add(
-            CategoryData.fromJson(v)); // ✅ Changed from Data to CategoryData
+          CategoryData.fromJson(v),
+        ); // ✅ Changed from Data to CategoryData
       });
     }
     status = json['status'];

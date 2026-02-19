@@ -30,6 +30,7 @@ class ProLicenseAndInsuranceController extends GetxController
   RxString licenseImg = "".obs;
   RxString insuranceImg = "".obs;
   RxString bondImg = "".obs;
+  String? imgLocalPath;
 
   @override
   void onInit() {
@@ -78,6 +79,31 @@ class ProLicenseAndInsuranceController extends GetxController
     }
     return true;
   }
+
+  // Upload File Api
+  // Future<void> uploadFile() async {
+  //   FormData formData = FormData({
+  //     "files[]": MultipartFile(
+  //       profileImage.value,
+  //       filename: profileImage.value.split('/').last,
+  //     ),
+  //   });
+  //   try {
+  //     update();
+  //     final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
+  //     ApiResponse.getResponse(response);
+  //     imgLocalPath = response.body['files']
+  //         .toString()
+  //         .replaceAll('[', '')
+  //         .replaceAll(']', '');
+  //   } on ApiError catch (e) {
+  //     Get.snackbar("Error", e.message);
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     update();
+  //   }
+  // }
 
   // License upload Api
   Future<void> uploadLicenseCall() async {
