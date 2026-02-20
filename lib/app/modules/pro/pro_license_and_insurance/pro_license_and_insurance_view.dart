@@ -58,13 +58,18 @@ class ProLicenseAndInsuranceView
               8.verticalSpace,
               Obx(() {
                 return controller.licenseImg.value.isNotEmpty
-                    ? ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(12),
-                        child: Image.file(
-                          File(controller.licenseImg.value),
-                          fit: BoxFit.cover,
-                          height: 110.h,
-                          width: double.infinity,
+                    ? GestureDetector(
+                        onTap: () => controller.cameraHelper.openImagePicker(
+                          fileType: 'license',
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadiusGeometry.circular(12),
+                          child: Image.file(
+                            File(controller.licenseImg.value),
+                            fit: BoxFit.cover,
+                            height: 110.h,
+                            width: double.infinity,
+                          ),
                         ),
                       )
                     : UploadDocumentCard(
@@ -85,6 +90,7 @@ class ProLicenseAndInsuranceView
                       controller: controller.licenseNumberController,
                       title: AppStrings.licenseNumber,
                       hintText: AppStrings.licenseNumber,
+                      maxLength: 10,
                     ),
                   ),
                   15.horizontalSpace,
@@ -180,6 +186,7 @@ class ProLicenseAndInsuranceView
                     child: CustomTitleTextfieldWidget(
                       controller: controller.policyNumberController,
                       title: AppStrings.policyNumber,
+                      maxLength: 10,
                       hintText: AppStrings.policyNumber,
                     ),
                   ),
@@ -195,6 +202,7 @@ class ProLicenseAndInsuranceView
                       controller: controller.coverageAmountController,
                       title: AppStrings.coverageAmount,
                       hintText: AppStrings.coverageAmount,
+                      inputType: TextInputType.number,
                     ),
                   ),
                   15.horizontalSpace,

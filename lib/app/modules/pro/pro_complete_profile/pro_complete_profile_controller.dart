@@ -1,12 +1,11 @@
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/storage/storage.dart';
 import 'package:capturepro/app/common/util/camera_helper.dart';
-import 'package:capturepro/app/data/api_helper.dart';
-import 'package:capturepro/app/data/api_response.dart';
-import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/modules/widgets/custom_loader.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile;
 
 class ProCompleteProfileController extends GetxController
     implements CameraOnCompleteListener {
@@ -14,7 +13,7 @@ class ProCompleteProfileController extends GetxController
   TextEditingController phoneTextController = TextEditingController();
   TextEditingController experienceTextController = TextEditingController();
   TextEditingController descriptionTextController = TextEditingController();
-  final ApiHelper _apiHelper = ApiHelper.to;
+  // final ApiHelper _apiHelper = ApiHelper.to;
 
   final completeYourProfileKey = GlobalKey<FormState>();
   late CameraHelper cameraHelper;
@@ -31,7 +30,7 @@ class ProCompleteProfileController extends GetxController
   void onSuccessFile(String file, String fileType, String thumbnail) {
     profileImage.value = file;
     if (profileImage.value.isNotEmpty) {
-      uploadFile();
+      // uploadFile();
     }
     update();
   }
@@ -48,55 +47,42 @@ class ProCompleteProfileController extends GetxController
     return true;
   }
 
-  // Upload File Api
-  Future<void> uploadFile() async {
-    FormData formData = FormData({
-      "files[]": MultipartFile(
-        profileImage.value,
-        filename: profileImage.value.split('/').last,
-      ),
-    });
-    try {
-      update();
-      final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
-      ApiResponse.getResponse(response);
-      imgLocalPath = response.body['files']
-          .toString()
-          .replaceAll('[', '')
-          .replaceAll(']', '');
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message);
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
-      update();
-    }
-  }
-
-  // Complete your profile Api
+  // complete Profile APi
   Future<void> completeProfileCall() async {
     try {
       CustomLoaders.showLoading();
-      update();
-      final response = await _apiHelper.postApi(Constants.updateProfileUrl, {
-        "photo": imgLocalPath,
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData formData = FormData.fromMap({
+        "photo": profileImage.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                profileImage.value,
+                filename: profileImage.value.split('/').last,
+              )
+            : null,
         "full_name": fullNameTextController.text,
         "mobile": phoneTextController.text,
         "bio": descriptionTextController.text,
         "experience": experienceTextController.text,
         "dob": "1990-02-02",
       });
-      ApiResponse.getResponse(response);
+      await dio.post(
+        "${Constants.baseUrl}${Constants.updateProfileUrl}",
+        data: formData,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
       CustomLoaders.closeDialog();
-      // Navigate routes
       Get.toNamed(Routes.PRO_CREATE_BUSINESS_DETAILS);
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message);
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
+      // Get.back();
+    } on DioException catch (e) {
       CustomLoaders.closeDialog();
-      update();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
     }
   }
 }

@@ -66,6 +66,7 @@ class Data {
   int? isBankAccount;
   List<Specialization>? specialization;
   List<Documents>? documents;
+  List<Bank>? bank;
 
   Data({
     this.id,
@@ -111,6 +112,7 @@ class Data {
     this.isBankAccount,
     this.specialization,
     this.documents,
+    this.bank,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -167,6 +169,12 @@ class Data {
         documents!.add(Documents.fromJson(v));
       });
     }
+    if (json['bank'] != null) {
+      bank = <Bank>[];
+      json['bank'].forEach((v) {
+        bank!.add(Bank.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -219,6 +227,9 @@ class Data {
     }
     if (this.documents != null) {
       data['documents'] = this.documents!.map((v) => v.toJson()).toList();
+    }
+    if (this.bank != null) {
+      data['bank'] = this.bank!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -321,6 +332,34 @@ class Documents {
     data['file'] = this.file;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+    return data;
+  }
+}
+
+class Bank {
+  int? id;
+  int? userId;
+  String? bankName;
+  String? last4;
+  int? isDefault;
+
+  Bank({this.id, this.userId, this.bankName, this.last4, this.isDefault});
+
+  Bank.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    bankName = json['bank_name'] ?? "";
+    last4 = json['last4'];
+    isDefault = json['is_default'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['bank_name'] = this.bankName;
+    data['last4'] = this.last4;
+    data['is_default'] = this.isDefault;
     return data;
   }
 }

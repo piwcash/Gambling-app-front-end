@@ -1,6 +1,4 @@
 import 'package:capturepro/app/common/util/exports.dart';
-
-import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 
 class CustomCheckboxTile extends StatelessWidget {
@@ -41,14 +39,20 @@ class CustomCheckboxTile extends StatelessWidget {
           ),
           5.horizontalSpace,
           Expanded(
-            child: GestureDetector(
-              onTap: onTextTap,
-              child: AppText(
-                text: text,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                textSize: 14.spMin,
-                fontWeight: FontWeight.w500,
-                color: AppColors.blue101828,
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: text,
+                    style: TextStyle(
+                      color: AppColors.blue101828,
+                      fontWeight: FontWeight.w500,
+                      decorationColor: AppColors.blue101828,
+                      fontSize: 16.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

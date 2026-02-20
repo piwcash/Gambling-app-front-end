@@ -51,6 +51,7 @@ class ProCreateBusinessDetailsView
                   title: AppStrings.role,
                   hintText: AppStrings.enterRole,
                   suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  inputType: TextInputType.number,
                 ),
                 // ✅ Category Dropdown
                 Obx(

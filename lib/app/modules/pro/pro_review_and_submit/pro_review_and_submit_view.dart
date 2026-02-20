@@ -34,21 +34,19 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
-          child: GetBuilder<ProReviewAndSubmitController>(
-            init: ProReviewAndSubmitController(),
-            builder: (controller) => Column(
+          child: Obx(
+            () => Column(
               children: [
-                if (controller.isLoadReviewSubmit) ...{
+                if (controller.isLoadReviewSubmit.value) ...{
                   ReviewSubmitShimmer(),
                 } else ...{
-                  10.verticalSpace,
-
                   /// 🔹 ACCOUNT INFO
                   ProfileSectionWidget(
                     name: controller.profileModel!.data!.fullName!,
                     email: controller.profileModel!.data!.email!,
-                    imageUrl: controller.profileImage,
-                    bio: controller.profileModel!.data!.bio!,
+                    imageUrl:
+                        '${Constants.profilePhotoPathUrl}/${controller.profileModel!.data!.photo}',
+                    bio: controller.profileModel!.data!.bio!.capitalize!,
                     experience: controller.profileModel!.data!.experience!,
                     phone: controller.profileModel!.data!.mobile!,
                     onEdit: () {
@@ -61,7 +59,11 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   /// 🔹 BUSINESS INFO
                   BusinessInfoSectionWidget(
-                    businessName: controller.profileModel!.data!.businessName!,
+                    businessName: controller
+                        .profileModel!
+                        .data!
+                        .businessName!
+                        .capitalize!,
                     address: controller.profileModel!.data!.location!,
                     cleaning: controller
                         .profileModel!
@@ -103,8 +105,12 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                   20.verticalSpace,
 
                   LiabilityInsuranceSectionWidget(
-                    insuranceProvider:
-                        controller.profileModel!.data!.documents![1].provider!,
+                    insuranceProvider: controller
+                        .profileModel!
+                        .data!
+                        .documents![1]
+                        .provider!
+                        .capitalize!,
                     policyNumber:
                         controller.profileModel!.data!.documents![1].number!,
                     expiryDate: controller
@@ -146,10 +152,12 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   /// 🔹 BANK DETAILS
                   BankDetailsSectionWidget(
-                    bankName: "Chase Bank",
-                    accountNumber: "123 5647 898",
-                    routingNumber: "0000 0000 0000",
-                    accountHolderName: "John Smith",
+                    bankName:
+                        controller.profileModel!.data!.bank!.first.bankName!,
+                    accountNumber:
+                        "**** **** ${controller.profileModel!.data!.bank!.first.last4!}",
+                    // routingNumber: "0000 0000 0000",
+                    // accountHolderName: "John Smith",
                     onEdit: () {
                       Get.toNamed(Routes.PRO_CREATE_PAYMENT);
                     },
@@ -190,9 +198,10 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                   CustomButton(
                     title: AppStrings.submit,
                     onTap: () {
-                      Get.toNamed(Routes.PRO_BOTTOM_NAVBAR);
+                      if (controller.verifyReviewSubmit()) {
+                        Get.toNamed(Routes.PRO_BOTTOM_NAVBAR);
+                      }
                     },
-                    // Get.toNamed(Routes.PRO_BOTTOM_NAVBAR),
                   ),
                   20.verticalSpace,
                 },

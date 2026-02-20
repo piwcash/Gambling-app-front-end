@@ -27,6 +27,8 @@ class ProSettingController extends GetxController
   final emailUp = TextEditingController();
   final firstLocationUp = TextEditingController();
   final secondLocationUp = TextEditingController();
+  final phoneNumberUp = TextEditingController();
+  final addressUp = TextEditingController();
 
   // Contact Us
   final emaiCtr = TextEditingController();
@@ -47,12 +49,25 @@ class ProSettingController extends GetxController
   RxString selectUpdateImg = "".obs;
   RxString profileImage = "".obs;
   String? imgLocalPath;
+  RxString networkProfileImage = "".obs;
+  late VoidCallback _phoneListener;
 
   @override
   void onInit() {
     super.onInit();
     cameraHelper = CameraHelper(this);
     getProfileApi();
+    // Initial country code listener
+    _phoneListener = () {
+      if (!phoneNumberUp.text.startsWith("+1 ")) {
+        phoneNumberUp.text = "+1 ";
+        phoneNumberUp.selection = TextSelection.fromPosition(
+          TextPosition(offset: phoneNumberUp.text.length),
+        );
+      }
+    };
+
+    phoneNumberUp.addListener(_phoneListener);
     final user = UserStorage.getUser();
     if (user != null) {
       emaiCtr.text = user.data!.email ?? '';
@@ -63,8 +78,6 @@ class ProSettingController extends GetxController
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
     selectUpdateImg.value = file;
-    // uploadFile(selectUpdateImg.value);
-
     update();
   }
 
@@ -203,13 +216,13 @@ class ProSettingController extends GetxController
     }
   }
 
-  // Update profiles APi
+  // Update profiles Api
   Future<void> updateProfileCall() async {
     try {
       CustomLoaders.showLoading();
       String token = Storage.getValue(Constants.token);
       Dio dio = Dio();
-      FormData formData = FormData.fromMap({
+      FormData proDataForm = FormData.fromMap({
         "photo": selectUpdateImg.value.isNotEmpty
             ? await MultipartFile.fromFile(
                 selectUpdateImg.value,
@@ -218,14 +231,29 @@ class ProSettingController extends GetxController
             : null,
         "address_line_1": firstLocationUp.text,
         "address_line_2": secondLocationUp.text,
+        "full_name": fullNameUp.text,
+      });
+      FormData customerForm = FormData.fromMap({
+        "photo": selectUpdateImg.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                selectUpdateImg.value,
+                filename: selectUpdateImg.value.split('/').last,
+              )
+            : null,
+        "location": addressUp.text,
+        "mobile": phoneNumberUp.text,
+        "full_name": fullNameUp.text,
       });
       await dio.post(
         "${Constants.baseUrl}${Constants.updateProfileUrl}",
-        data: formData,
+        data: Storage.getValue(Constants.role) == Roles.customer.name
+            ? customerForm
+            : proDataForm,
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       CustomLoaders.closeDialog();
       Get.back();
+      getProfileApi();
     } on DioException catch (e) {
       CustomLoaders.closeDialog();
       Get.snackbar(
@@ -240,25 +268,36 @@ class ProSettingController extends GetxController
 
   // Show Image Handler
   ImageProvider? get profileImageShow {
-    // Local selected image
     if (selectUpdateImg.value.isNotEmpty) {
       return FileImage(File(selectUpdateImg.value));
     }
-    // Profile photo from API
-    final photo = profileModel?.data?.photo;
-    if (photo != null && photo.isNotEmpty) {
-      return NetworkImage("${Constants.profilePhotoPathUrl}/$photo");
+    if (networkProfileImage.value.isNotEmpty) {
+      return NetworkImage(networkProfileImage.value);
     }
     return null;
   }
 
   void updateProfileInital() {
-    if (profileModel != null && profileModel!.data != null) {
-      emailUp.text = profileModel!.data!.email ?? "";
-      fullNameUp.text = profileModel!.data!.fullName ?? "";
-      firstLocationUp.text = profileModel!.data!.addressLine1 ?? "";
-      secondLocationUp.text = profileModel!.data!.addressLine2 ?? "";
-      update();
+    if (profileModel?.data != null) {
+      final data = profileModel!.data!;
+      if (data.photo != null && data.photo!.isNotEmpty) {
+        networkProfileImage.value =
+            "${Constants.profilePhotoPathUrl}/${data.photo}";
+      }
+      emailUp.text = data.email ?? "";
+      fullNameUp.text = data.fullName ?? "";
+      firstLocationUp.text = data.addressLine1 ?? "";
+      secondLocationUp.text = data.addressLine2 ?? "";
+      addressUp.text = data.location ?? "";
+      String apiPhone = data.mobile ?? "";
+      if (apiPhone.isNotEmpty) {
+        phoneNumberUp.removeListener(_phoneListener);
+        phoneNumberUp.text = apiPhone;
+        phoneNumberUp.selection = TextSelection.fromPosition(
+          TextPosition(offset: phoneNumberUp.text.length),
+        );
+        phoneNumberUp.addListener(_phoneListener);
+      }
     }
   }
 }

@@ -12,9 +12,6 @@ class ProReviewAndSubmitController extends GetxController {
   // Account info
   final String name = 'Sarah Johnson';
   final String email = 'sarah@email.com';
-  final String profileImage =
-      'https://randomuser.me/api/portraits/women/44.jpg';
-
   // Business info
   final String businessType = 'Individual';
   final String legalName = 'Sarah Johnson';
@@ -34,7 +31,7 @@ class ProReviewAndSubmitController extends GetxController {
   final String minimumPayout = '\$10.00';
   final ApiHelper _apiHelper = ApiHelper.to;
   GetProfileModel? profileModel;
-  bool isLoadReviewSubmit = false;
+  RxBool isLoadReviewSubmit = true.obs;
 
   @override
   void onInit() {
@@ -42,21 +39,38 @@ class ProReviewAndSubmitController extends GetxController {
     getProfileApi();
   }
 
+  // Verify terms of services
+  bool verifyReviewSubmit() {
+    if (!isAgree.value) {
+      Get.snackbar("Agreement Required", "Please accept the terms of service.");
+      return false;
+    }
+    if (!isConsentGiven.value) {
+      Get.snackbar(
+        "Consent Required",
+        "Please accept your consent to continue.",
+      );
+      return false;
+    }
+
+    return true;
+  }
+
   // Fetch Get Profile Api
   Future<void> getProfileApi() async {
     try {
-      isLoadReviewSubmit = true;
+      isLoadReviewSubmit.value = true;
       update();
       final response = await _apiHelper.getApi(Constants.getProfileUrl);
       ApiResponse.getResponse(response);
       profileModel = GetProfileModel.fromJson(response.body);
-      isLoadReviewSubmit = false;
+      isLoadReviewSubmit.value = false;
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
       Get.snackbar("Error", e.toString());
     } finally {
-      isLoadReviewSubmit = false;
+      isLoadReviewSubmit.value = false;
       update();
     }
   }

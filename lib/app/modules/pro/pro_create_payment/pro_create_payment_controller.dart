@@ -29,9 +29,9 @@ class ProCreatePaymentController extends GetxController {
       CustomLoaders.showLoading();
       update();
       final response = await _apiHelper.postApi(Constants.addBankUrl, {
-        "account_holder_name": accountHolderController.text,
-        "routing_number": routingNumberController.text,
-        "account_number": accountNumberController.text,
+        "account_holder_name": accountHolderController.text.trim(),
+        "routing_number": routingNumberController.text.trim(),
+        "account_number": accountNumberController.text.trim(),
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();

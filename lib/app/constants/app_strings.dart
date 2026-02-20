@@ -37,6 +37,8 @@ abstract class AppStrings {
       "House Cleaners you viewed recently";
 
   static const emailAddress = 'Email Address';
+  static const address = 'Address';
+
   static const oldPassword = 'Old Password';
   static const newPassword = 'New Password';
   static const confirmPasswords = 'Confirm Password';

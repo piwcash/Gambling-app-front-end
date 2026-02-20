@@ -18,6 +18,7 @@ class CameraHelper {
   late CameraOnCompleteListener callback;
 
   CameraHelper(this.callback);
+
   void openImagePicker({String? fileType}) {
     if (context != null && (context?.mounted ?? false)) {
       showAdaptiveActionSheet(
@@ -25,6 +26,7 @@ class CameraHelper {
         isDismissible: true,
         bottomSheetColor: AppColors.black364153,
         actions: [
+          /// 📂 Choose From Library
           BottomSheetAction(
             title: Center(
               child: AppText(
@@ -35,13 +37,18 @@ class CameraHelper {
                 fontSize: 14,
               ),
             ),
-            onPressed: (context) async {
+            onPressed: (ctx) async {
               if (await isStorageEnabled()) {
-                Get.back();
+                Navigator.of(ctx).pop(); // Close sheet
+
+                await Future.delayed(const Duration(milliseconds: 300));
+
                 getImageWithCropping(ImageSource.gallery, fileType);
               }
             },
           ),
+
+          /// 📷 Camera OR 📄 PDF
           BottomSheetAction(
             title: Center(
               child: AppText(
@@ -52,24 +59,29 @@ class CameraHelper {
                 fontSize: 14,
               ),
             ),
-            onPressed: (context) async {
-              // PDG
+            onPressed: (ctx) async {
               if (fileType == "messages") {
+                Navigator.of(ctx).pop(); // Close sheet first
+
+                await Future.delayed(const Duration(milliseconds: 300));
+
                 FilePickerResult? result = await FilePicker.platform.pickFiles(
                   type: FileType.custom,
                   allowedExtensions: ['pdf'],
                 );
+
                 if (result != null) {
                   PlatformFile file = result.files.first;
                   callback.onSuccessFile(file.path!, fileType ?? "", '');
-                  Get.back();
                 } else {
                   Get.snackbar("File", "No file selected");
                 }
               } else {
-                // IMAGES
                 if (await isCameraEnabled()) {
-                  Get.back();
+                  Navigator.of(context!).pop(); // Close sheet
+
+                  await Future.delayed(const Duration(milliseconds: 300));
+
                   getImageWithCropping(ImageSource.camera, fileType);
                 }
               }
@@ -83,51 +95,56 @@ class CameraHelper {
             color: AppColors.amaranth,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
           ),
-          onPressed: (BuildContext context) {
-            Get.back();
+          onPressed: (BuildContext ctx) {
+            Navigator.of(ctx).pop();
           },
         ),
       );
     }
   }
 
-  Future getImageWithCropping(ImageSource imageSource, String? fileType) async {
+  Future<void> getImageWithCropping(
+    ImageSource imageSource,
+    String? fileType,
+  ) async {
     XFile? imageFile = await picker.pickImage(source: imageSource);
-    CroppedFile? croppedFile;
-    if (imageFile != null) {
-      croppedFile = await ImageCropper().cropImage(
-        compressQuality: 40,
-        sourcePath: imageFile.path,
-        uiSettings: [
-          AndroidUiSettings(
-            toolbarTitle: 'Cropper',
-            initAspectRatio: CropAspectRatioPreset.original,
-            aspectRatioPresets: [
-              CropAspectRatioPreset.square,
-              CropAspectRatioPreset.ratio3x2,
-              CropAspectRatioPreset.original,
-              CropAspectRatioPreset.ratio4x3,
-              CropAspectRatioPreset.ratio16x9,
-            ],
-            lockAspectRatio: false,
-          ),
-          IOSUiSettings(
-            title: 'Cropper',
-            aspectRatioPresets: [
-              CropAspectRatioPreset.square,
-              CropAspectRatioPreset.ratio3x2,
-              CropAspectRatioPreset.original,
-              CropAspectRatioPreset.ratio4x3,
-              CropAspectRatioPreset.ratio16x9,
-            ],
-          ),
-        ],
-      );
+
+    if (imageFile == null) {
+      debugPrint('No image selected.');
+      return;
     }
+
+    CroppedFile? croppedFile = await ImageCropper().cropImage(
+      compressQuality: 40,
+      sourcePath: imageFile.path,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Cropper',
+          initAspectRatio: CropAspectRatioPreset.original,
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9,
+          ],
+          lockAspectRatio: false,
+        ),
+        IOSUiSettings(
+          title: 'Cropper',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+            CropAspectRatioPreset.ratio3x2,
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.ratio4x3,
+            CropAspectRatioPreset.ratio16x9,
+          ],
+        ),
+      ],
+    );
+
     if (croppedFile != null) {
       callback.onSuccessFile(croppedFile.path, fileType ?? "", '');
-    } else {
-      debugPrint('No image selected.');
     }
   }
 
