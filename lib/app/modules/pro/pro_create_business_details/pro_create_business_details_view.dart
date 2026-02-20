@@ -10,7 +10,6 @@ import 'package:get/get.dart';
 import '../../../models/catergory_model.dart';
 import '../../../models/subcategory_model.dart';
 import '../../widgets/loaing__icons.dart';
-import 'pro_create_business_details_controller.dart';
 
 class ProCreateBusinessDetailsView
     extends GetView<ProCreateBusinessDetailsController> {

@@ -132,7 +132,6 @@ class _CustomDropdownTitleTextfieldState<T>
               child: CompositedTransformFollower(
                 link: _layerLink,
                 showWhenUnlinked: false,
-
                 child: Material(
                   elevation: 1,
                   borderRadius:
@@ -158,30 +157,6 @@ class _CustomDropdownTitleTextfieldState<T>
                         shrinkWrap: true,
                         children: widget.dropdownItems!.map((item) {
                           final isSelected = item.value == widget.dropdownValue;
-                    child: Material(
-                      elevation: 1,
-                      borderRadius: widget.dropdownBorderRadius ??
-                          BorderRadius.circular(12.r),
-                      child: Container(
-                        constraints: BoxConstraints(
-                          maxHeight: widget.dropdownMaxHeight ?? 200.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: widget.dropdownBackgroundColor ??
-                              AppColors.white,
-                          borderRadius: widget.dropdownBorderRadius ??
-                              BorderRadius.circular(12.r),
-                          border: Border.all(color: AppColors.greyE5E7EB),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: widget.dropdownBorderRadius ??
-                              BorderRadius.circular(12.r),
-                          child: ListView(
-                            padding: EdgeInsets.zero,
-                            shrinkWrap: true,
-                            children: widget.dropdownItems!.map((item) {
-                              final isSelected = item.value ==
-                                  widget.dropdownValue;
 
                           return InkWell(
                             onTap: () {
