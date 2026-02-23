@@ -54,4 +54,10 @@ abstract class Constants {
   static const String subCategoryUrl = "api/getSubcategories";
 
   static const String addFileUrl = "api/addFiles";
+
+  static const String addBidUrl = "api/provider/add/bid";
+
+  static const String availableJobUrl = "api/provider/available/jobs";
+
+  static const String jobDetailUrl = "api/provider/job/details";
 }

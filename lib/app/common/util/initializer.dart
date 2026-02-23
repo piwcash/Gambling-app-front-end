@@ -1,5 +1,9 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:capturepro/app/constants/app_colors.dart';
+import 'package:capturepro/firebase_option.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:capturepro/app/data/api_helper.dart';
@@ -22,7 +26,6 @@ abstract class Initializer {
           FlutterError.dumpErrorToConsole(details);
           Get.printInfo(info: details.stack.toString());
         };
-
         await _initServices();
         runApp();
       },
@@ -35,7 +38,26 @@ abstract class Initializer {
   static Future<void> _initServices() async {
     try {
       await _initStorage();
-
+      WidgetsFlutterBinding.ensureInitialized();
+      if (Platform.isAndroid) {
+        await Firebase.initializeApp(
+          name: "capturepro",
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+      } else {
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+      }
+      // 👇 ADD THIS AFTER FIREBASE INITIALIZATION
+      FirebaseAuth.instance.authStateChanges().listen((user) {
+        if (user == null) {
+          print("🔴 User is currently signed out");
+        } else {
+          print("🟢 User signed in: ${user.email}");
+          print("UID: ${user.uid}");
+        }
+      });
       _initScreenPreference();
     } catch (err) {
       rethrow;
@@ -63,7 +85,6 @@ class InitialBindings extends Bindings {
   @override
   void dependencies() {
     Get.put<ApiHelper>(ApiHelperImpl(), permanent: true);
-
     Get.lazyPut<ApiInterfaceController>(() => ApiInterfaceController());
   }
 }
