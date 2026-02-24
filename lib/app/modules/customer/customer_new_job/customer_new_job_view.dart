@@ -68,27 +68,26 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
               ),
 
               /// Category Dropdown
-              Obx(() =>
-                  CustomDropdownTitleTextfield<CategoryData>(
-                    controller: controller.categoryController,
-                    title: AppStrings.categoryTag,
-                    hintText: AppStrings.enterSubject,
-                    suffixIcon: controller.isLoadingCategories.value
-                        ? LoadingIcon()
-                        : AppAssets.iconsArrowDown.svg(),
-                    readOnly: true,
-                    isDropdown: true,
-                    dropdownValue: controller.selectedCategory.value,
-                    dropdownItems: controller.categories.map((category) {
-                      return CustomDropdownItem<CategoryData>(
-                        value: category,
-                        label: category.categoryName ?? '',
-                      );
-                    }).toList(),
-                    onDropdownChanged: (CategoryData? newValue) {
-                      controller.selectCategory(newValue);
-                    },
-                  )),
+              Obx(() => CustomDropdownTitleTextfield<CategoryData>(
+                controller: controller.categoryController,
+                title: AppStrings.categoryTag,
+                hintText: AppStrings.enterSubject,
+                suffixIcon: controller.isLoadingCategories.value
+                    ? LoadingIcon()
+                    : AppAssets.iconsArrowDown.svg(),
+                readOnly: true,
+                isDropdown: true,
+                dropdownValue: controller.selectedCategory.value,
+                dropdownItems: controller.categories.map((category) {
+                  return CustomDropdownItem<CategoryData>(
+                    value: category,
+                    label: category.categoryName ?? '',
+                  );
+                }).toList(),
+                onDropdownChanged: (CategoryData? newValue) {
+                  controller.selectCategory(newValue);
+                },
+              )),
 
               /// Sub Category Dropdown
               Obx(() {
@@ -126,21 +125,33 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
                   ),
                 );
               }),
-
               /// Start Date
               CustomTitleTextfieldWidget(
-                controller: TextEditingController(),
+                controller: controller.startDateController,
                 title: AppStrings.starDate,
-                hintText: AppStrings.enterSubject,
+                hintText: 'Select start date',
+                readOnly: true,
+                onTapOnTextfield: () => controller.pickStartDate(context),
               ),
 
               /// End Date
-              CustomTitleTextfieldWidget(
-                controller: TextEditingController(),
-                title: AppStrings.endDate,
-                hintText: AppStrings.enterSubject,
-              ),
+              Obx(() {
+                final hasStart = controller.selectedStartDate.value != null;
 
+                return Opacity(
+                  opacity: hasStart ? 1.0 : 0.5,
+                  child: IgnorePointer(
+                    ignoring: !hasStart,
+                    child: CustomTitleTextfieldWidget(
+                      controller: controller.endDateController,
+                      title: AppStrings.endDate,
+                      hintText: hasStart ? 'Select end date' : 'Select start date first',
+                      readOnly: true,
+                      onTapOnTextfield: () => controller.pickEndDate(context),
+                    ),
+                  ),
+                );
+              }),
               yHeight(20.spMin),
 
               CustomButton(

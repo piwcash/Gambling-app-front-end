@@ -12,7 +12,6 @@ import '../../../models/create_project_model.dart';
 import '../../../models/subcategory_model.dart';
 
 class CustomerNewJobController extends GetxController {
-
   /// ---------------- TEXT CONTROLLERS ----------------
   TextEditingController titleController = TextEditingController();
   TextEditingController categoryController = TextEditingController();
@@ -21,6 +20,15 @@ class CustomerNewJobController extends GetxController {
   TextEditingController locationController = TextEditingController();
   TextEditingController latController = TextEditingController();
   TextEditingController longController = TextEditingController();
+  TextEditingController minAmountController = TextEditingController();
+  TextEditingController maxAmountController = TextEditingController();
+
+  /// ---------------- DATE CONTROLLERS ----------------
+  final TextEditingController startDateController = TextEditingController();
+  final TextEditingController endDateController = TextEditingController();
+
+  Rx<DateTime?> selectedStartDate = Rx<DateTime?>(null);
+  Rx<DateTime?> selectedEndDate = Rx<DateTime?>(null);
 
   final createProjectKey = GlobalKey<FormState>();
 
@@ -37,8 +45,14 @@ class CustomerNewJobController extends GetxController {
   Rx<CategoryData?> selectedCategory = Rx<CategoryData?>(null);
   Rx<SubcategoryData?> selectedSubCategory = Rx<SubcategoryData?>(null);
 
-  int? get selectedCategoryId => selectedCategory.value?.id;
+  /// ---------------- AMOUNT RANGE ----------------
+  Rx<RangeValues> amountRange = RangeValues(0, 10000).obs;
 
+  // Constants for range limits
+  final double minLimit = 0;
+  final double maxLimit = 10000;
+
+  int? get selectedCategoryId => selectedCategory.value?.id;
   int? get selectedSubCategoryId => selectedSubCategory.value?.id;
 
   CategoryModel? categoryModel;
@@ -48,7 +62,69 @@ class CustomerNewJobController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
+    // Initialize amount text fields with initial values
+    minAmountController.text = '\$${amountRange.value.start.round()}';
+    maxAmountController.text = '\$${amountRange.value.end.round()}';
+
     fetchCategories();
+  }
+
+  /// ---------------- DATE HELPERS ----------------
+  String _formatDate(DateTime d) {
+    // Simple format: 2026-02-24 (no intl needed)
+    final mm = d.month.toString().padLeft(2, '0');
+    final dd = d.day.toString().padLeft(2, '0');
+    return '${d.year}-$mm-$dd';
+  }
+
+  Future<void> pickStartDate(BuildContext context) async {
+    final initial = selectedStartDate.value ?? DateTime.now();
+
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+
+    if (picked == null) return;
+
+    selectedStartDate.value = picked;
+    startDateController.text = _formatDate(picked);
+
+    // If end date is before new start date, reset end date
+    final end = selectedEndDate.value;
+    if (end != null && end.isBefore(picked)) {
+      selectedEndDate.value = null;
+      endDateController.clear();
+    }
+
+    update();
+  }
+
+  Future<void> pickEndDate(BuildContext context) async {
+    if (selectedStartDate.value == null) {
+      Get.snackbar("Error", "Please select start date first");
+      return;
+    }
+
+    final start = selectedStartDate.value!;
+    final initial = selectedEndDate.value ?? start;
+
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: start, // prevents choosing an end date before start date
+      lastDate: DateTime(2100),
+    );
+
+    if (picked == null) return;
+
+    selectedEndDate.value = picked;
+    endDateController.text = _formatDate(picked);
+
+    update();
   }
 
   /// ---------------- FETCH CATEGORIES ----------------
@@ -83,7 +159,6 @@ class CustomerNewJobController extends GetxController {
     subCategoryController.clear();
     subCategories.clear();
 
-    // ✅ Pass category NAME not ID (same as business details)
     if (category?.categoryName != null) {
       fetchSubCategories(category!.categoryName!);
     }
@@ -96,7 +171,7 @@ class CustomerNewJobController extends GetxController {
       update();
 
       final response = await _apiHelper.postApi(Constants.subCategoryUrl, {
-        'category': categoryName, // ✅ Send category NAME as string
+        'category': categoryName,
       });
 
       ApiResponse.getResponse(response);
@@ -123,18 +198,103 @@ class CustomerNewJobController extends GetxController {
     subCategoryController.text = subCategory?.subcategoryName ?? '';
   }
 
+  /// ---------------- UPDATE AMOUNT RANGE FROM SLIDER ----------------
+  void updateAmountRange(RangeValues values) {
+    amountRange.value = values;
+
+    // Update text fields when slider changes
+    minAmountController.text = '\$${values.start.round()}';
+    maxAmountController.text = '\$${values.end.round()}';
+
+    update();
+  }
+
+  /// ---------------- UPDATE MIN AMOUNT FROM TEXT FIELD ----------------
+  void updateMinAmount(String value) {
+    // Remove $ and any non-numeric characters
+    final cleanValue = value.replaceAll('\$', '').replaceAll(',', '').trim();
+    final parsedValue = double.tryParse(cleanValue);
+
+    if (parsedValue != null) {
+      // Validate bounds
+      if (parsedValue >= minLimit && parsedValue <= amountRange.value.end) {
+        amountRange.value = RangeValues(parsedValue, amountRange.value.end);
+        update();
+      } else if (parsedValue < minLimit) {
+        // Reset to minimum
+        amountRange.value = RangeValues(minLimit, amountRange.value.end);
+        minAmountController.text = '\$${minLimit.round()}';
+        update();
+      } else if (parsedValue > amountRange.value.end) {
+        // Don't allow min to exceed max
+        Get.snackbar("Error", "Minimum amount cannot exceed maximum amount");
+        minAmountController.text = '\$${amountRange.value.start.round()}';
+      }
+    }
+  }
+
+  /// ---------------- UPDATE MAX AMOUNT FROM TEXT FIELD ----------------
+  void updateMaxAmount(String value) {
+    // Remove $ and any non-numeric characters
+    final cleanValue = value.replaceAll('\$', '').replaceAll(',', '').trim();
+    final parsedValue = double.tryParse(cleanValue);
+
+    if (parsedValue != null) {
+      // Validate bounds
+      if (parsedValue >= amountRange.value.start && parsedValue <= maxLimit) {
+        amountRange.value = RangeValues(amountRange.value.start, parsedValue);
+        update();
+      } else if (parsedValue > maxLimit) {
+        // Reset to maximum
+        amountRange.value = RangeValues(amountRange.value.start, maxLimit);
+        maxAmountController.text = '\$${maxLimit.round()}';
+        update();
+      } else if (parsedValue < amountRange.value.start) {
+        // Don't allow max to be less than min
+        Get.snackbar(
+          "Error",
+          "Maximum amount cannot be less than minimum amount",
+        );
+        maxAmountController.text = '\$${amountRange.value.end.round()}';
+      }
+    }
+  }
+
+  /// ---------------- FORMAT AMOUNT ON FOCUS LOST ----------------
+  void formatMinAmount() {
+    final text =
+    minAmountController.text.replaceAll('\$', '').replaceAll(',', '').trim();
+    final value = double.tryParse(text);
+    if (value != null) {
+      minAmountController.text = '\$${value.round()}';
+    }
+  }
+
+  void formatMaxAmount() {
+    final text =
+    maxAmountController.text.replaceAll('\$', '').replaceAll(',', '').trim();
+    final value = double.tryParse(text);
+    if (value != null) {
+      maxAmountController.text = '\$${value.round()}';
+    }
+  }
+
   /// ---------------- VALIDATE BASIC INFO (FOR FIRST SCREEN) ----------------
   bool validateBasicInfo() {
     if (titleController.text.isEmpty) {
       Get.snackbar("Error", "Job title is required");
       return false;
-    }
-    else if (categoryController.text.isEmpty) {
+    } else if (categoryController.text.isEmpty) {
       Get.snackbar("Error", "Please select category");
       return false;
-    }
-    else if (selectedSubCategory.value == null) {
+    } else if (selectedSubCategory.value == null) {
       Get.snackbar("Error", "Please select subcategory");
+      return false;
+    } else if (selectedStartDate.value == null) {
+      Get.snackbar("Error", "Please select start date");
+      return false;
+    } else if (selectedEndDate.value == null) {
+      Get.snackbar("Error", "Please select end date");
       return false;
     }
 
@@ -150,8 +310,7 @@ class CustomerNewJobController extends GetxController {
     if (descriptionController.text.isEmpty) {
       Get.snackbar("Error", "Description is required");
       return false;
-    }
-    else if (locationController.text.isEmpty) {
+    } else if (locationController.text.isEmpty) {
       Get.snackbar("Error", "Location is required");
       return false;
     }
@@ -172,12 +331,18 @@ class CustomerNewJobController extends GetxController {
         Constants.createProjectUrl,
         {
           "title": titleController.text,
-          "category": categoryController.text, // Send category name
-          "subcategory": subCategoryController.text, // Send subcategory name
+          "category": categoryController.text,
+          "subcategory": subCategoryController.text,
           "description": descriptionController.text,
           "location": locationController.text,
           "lat": latController.text,
           "long": longController.text,
+          "min_amount": amountRange.value.start.round(),
+          "max_amount": amountRange.value.end.round(),
+
+          // If your backend expects these keys, keep them; otherwise remove/rename.
+          "start_date": startDateController.text,
+          "end_date": endDateController.text,
         },
       );
 
@@ -212,6 +377,12 @@ class CustomerNewJobController extends GetxController {
     locationController.dispose();
     latController.dispose();
     longController.dispose();
+    minAmountController.dispose();
+    maxAmountController.dispose();
+
+    startDateController.dispose();
+    endDateController.dispose();
+
     super.onClose();
   }
 }

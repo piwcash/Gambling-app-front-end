@@ -12,7 +12,11 @@ import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CustomerJobDetailView extends StatelessWidget {
+import '../../../widgets/custom_range_slider.dart';
+import '../customer_new_job_controller.dart';
+
+
+class CustomerJobDetailView extends GetView<CustomerNewJobController> {
   const CustomerJobDetailView({super.key});
 
   @override
@@ -25,7 +29,7 @@ class CustomerJobDetailView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Align(
-              alignment: AlignmentGeometry.center,
+              alignment: Alignment.center,
               child: AppAssets.iconsJobDetailStrip.svg(
                 width: context.width * .75,
               ),
@@ -49,7 +53,7 @@ class CustomerJobDetailView extends StatelessWidget {
 
             // Description
             CustomTitleTextfieldWidget(
-              controller: TextEditingController(),
+              controller: controller.descriptionController,
               title: "${AppStrings.description} *",
               hintText: AppStrings.jobDetailDescription,
               maxLines: 3,
@@ -57,7 +61,7 @@ class CustomerJobDetailView extends StatelessWidget {
 
             // Location
             CustomTitleTextfieldWidget(
-              controller: TextEditingController(),
+              controller: controller.locationController,
               title: "${AppStrings.location} * ",
               hintText: AppStrings.enterLocation,
             ),
@@ -70,7 +74,17 @@ class CustomerJobDetailView extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
             yHeight(10.h),
-            AppAssets.iconsSlider.svg(),
+
+            // Range Slider with controller binding
+            Obx(() => CustomRangeSlider(
+              min: controller.minLimit,
+              max: controller.maxLimit,
+              initialValues: controller.amountRange.value,
+              divisions: 100,
+              onChanged: (RangeValues values) {
+                controller.updateAmountRange(values);
+              },
+            )),
             yHeight(10.h),
 
             // Min - Max
@@ -78,17 +92,25 @@ class CustomerJobDetailView extends StatelessWidget {
               children: [
                 Expanded(
                   child: CustomTitleTextfieldWidget(
-                    controller: TextEditingController(),
+                    controller: controller.minAmountController,
                     title: AppStrings.min,
                     hintText: "\$0.00",
+                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (value) {
+                      controller.updateMinAmount(value);
+                    },
                   ),
                 ),
                 xWidth(10.w),
                 Expanded(
                   child: CustomTitleTextfieldWidget(
-                    controller: TextEditingController(),
+                    controller: controller.maxAmountController,
                     title: AppStrings.max,
                     hintText: "\$0.00",
+                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (value) {
+                      controller.updateMaxAmount(value);
+                    },
                   ),
                 ),
               ],
@@ -101,7 +123,7 @@ class CustomerJobDetailView extends StatelessWidget {
               hintText: AppStrings.pickDeadline,
             ),
 
-            // Uplaod image
+            // Upload image
             AppText(
               text: AppStrings.uploadImage,
               textSize: 16.spMin,
@@ -125,6 +147,7 @@ class CustomerJobDetailView extends StatelessWidget {
                     textFontWeight: FontWeight.w500,
                     borderColor: AppColors.greyD1D5DC,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    onTap: () => Get.back(),
                   ),
                 ),
                 15.horizontalSpace,
@@ -136,9 +159,11 @@ class CustomerJobDetailView extends StatelessWidget {
                     textFontWeight: FontWeight.w500,
                     textSize: 16.spMin,
                     title: AppStrings.next,
-                    onTap: () => Get.toNamed(Routes.CUSTOMER_REVIEW_AND_SUBMIT),
-
-                    // onTap: () => Get.toNamed(Routes.CUSTOMER_POST_SUCCESS),
+                    onTap: () {
+                      if (controller.createProjectValid()) {
+                        Get.toNamed(Routes.CUSTOMER_REVIEW_AND_SUBMIT);
+                      }
+                    },
                   ),
                 ),
               ],
