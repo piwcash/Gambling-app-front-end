@@ -45,4 +45,6 @@ abstract class Constants {
   static const String subCategoryUrl = "api/getSubcategories";
 
   static const String addFileUrl = "api/addFiles";
+
+  static const String createProjectUrl = "api/user/createProject";
 }

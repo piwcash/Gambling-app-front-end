@@ -4,6 +4,8 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../constants/app_assets.dart';
+
 class ManageCardSheet extends StatelessWidget {
   const ManageCardSheet({super.key});
 
@@ -32,7 +34,7 @@ class ManageCardSheet extends StatelessWidget {
       top: false,
       child: Container(
         // Remove maxHeight constraint so it wraps content
-        padding: EdgeInsets.fromLTRB(24.w, 18.h, 24.w, 24.h),
+        padding: EdgeInsets.fromLTRB(20.w, 23.h, 20.w, 24.h),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22.r)),
@@ -50,12 +52,12 @@ class ManageCardSheet extends StatelessWidget {
                     text: 'Payment Methods',
                     color: AppColors.blue101828,
                     textSize: 26.spMin,
-                    fontWeight: FontWeight.w800,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppStrings.fontFamilySFPro,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: 8.w),
                 GestureDetector(
                   onTap: Get.back,
                   behavior: HitTestBehavior.opaque,
@@ -70,13 +72,14 @@ class ManageCardSheet extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 8.h),
             AppText(
-              text: 'Manage your saved payment methods for quick checkout',
+              text: 'Manage your saved payment methods for\n quick checkout',
               color: AppColors.blue4A5565,
+              lineHeight: 1.5,
               textSize: 16.spMin,
               fontWeight: FontWeight.w400,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
+              fontFamily: AppStrings.fontFamilySFPro,
             ),
             SizedBox(height: 22.h),
 
@@ -86,7 +89,7 @@ class ManageCardSheet extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: paymentMethods.length,
-              separatorBuilder: (_, __) => SizedBox(height: 12.h),
+              separatorBuilder: (_, __) => SizedBox(height: 8.h),
               itemBuilder: (context, index) {
                 final item = paymentMethods[index];
                 return _PaymentMethodTile(
@@ -216,9 +219,9 @@ class _PaymentMethodTile extends StatelessWidget {
               color: accentBg,
               borderRadius: BorderRadius.circular(16.r),
             ),
-            child: Icon(Icons.credit_card, color: accent, size: 30),
+            child: AppAssets.iconsOrangecard.svg(width: 30, height: 30),
           ),
-          SizedBox(width: 14.w),
+          SizedBox(width: 10.w),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -230,7 +233,7 @@ class _PaymentMethodTile extends StatelessWidget {
                     AppText(
                       text: brandText,
                       color: AppColors.blue101828,
-                      textSize: 12.spMin,
+                      textSize: 14.spMin,
                       fontWeight: FontWeight.w500,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       overflow: TextOverflow.ellipsis,
@@ -265,7 +268,7 @@ class _PaymentMethodTile extends StatelessWidget {
                 AppText(
                   text: expiryText,
                   color: AppColors.blue4A5565,
-                  textSize: 12.spMin,
+                  textSize: 20.spMin,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                 ),

@@ -41,6 +41,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.isVisible,
     this.validator,
     this.onTapOnTextfield,
+    void Function()? onTap,
   });
 
   @override

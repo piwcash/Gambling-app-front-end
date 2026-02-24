@@ -59,7 +59,7 @@ class CustomDropdownTitleTextfield<T> extends StatefulWidget {
     this.dropdownBorderRadius,
     this.dropdownBackgroundColor,
     this.selectedItemColor,
-    this.itemBuilder,
+    this.itemBuilder, void Function()? onTap,
   });
 
   @override
