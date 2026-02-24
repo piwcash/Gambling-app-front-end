@@ -60,6 +60,7 @@ abstract class Routes {
   static const CUSTOMER_REVIEW_AND_SUBMIT = _Paths.CUSTOMER_REVIEW_AND_SUBMIT;
   static const COMMUNITY = _Paths.COMMUNITY;
   static const CUSTOMER_PROS_DETAIL = _Paths.CUSTOMER_PROS_DETAIL;
+  static const CUSTOMER_SUB_CATEGORYVIEW = _Paths.CUSTOMER_SUB_CATEGORYVIEW;
 }
 
 abstract class _Paths {
@@ -118,4 +119,5 @@ abstract class _Paths {
   static const CUSTOMER_REVIEW_AND_SUBMIT = "/customer_review_view";
   static const COMMUNITY = "/community";
   static const CUSTOMER_PROS_DETAIL = "/customer_pros_detial";
+  static const CUSTOMER_SUB_CATEGORYVIEW = "/customer_sub_category_view";
 }

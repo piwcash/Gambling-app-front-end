@@ -124,13 +124,6 @@ class ProSettingView extends GetView<ProSettingController> {
                     onTap: () => controller.logOutApi(),
                   ),
                   yHeight(10.h),
-                  // LOGOUT
-                  itemList(
-                    icon: AppAssets.iconsMail.svg(),
-                    title: AppStrings.logouts,
-                    onTap: () =>
-                        Get.toNamed(Routes.PRO_CREATE_BUSINESS_DETAILS),
-                  ),
                 ],
               );
             },

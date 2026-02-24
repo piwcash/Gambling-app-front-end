@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:capturepro/app/constants/app_colors.dart';
-import 'package:capturepro/firebase_option.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:capturepro/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -49,15 +48,6 @@ abstract class Initializer {
           options: DefaultFirebaseOptions.currentPlatform,
         );
       }
-      // 👇 ADD THIS AFTER FIREBASE INITIALIZATION
-      FirebaseAuth.instance.authStateChanges().listen((user) {
-        if (user == null) {
-          print("🔴 User is currently signed out");
-        } else {
-          print("🟢 User signed in: ${user.email}");
-          print("UID: ${user.uid}");
-        }
-      });
       _initScreenPreference();
     } catch (err) {
       rethrow;
