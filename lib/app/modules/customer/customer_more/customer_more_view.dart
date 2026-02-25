@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -39,7 +40,8 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                         child: Row(
                           children: [
                             CustomCacheNetworkImage(
-                              img: AppStrings.userNetworkImg,
+                              img:
+                                  "${Constants.profilePhotoPathUrl}/${controller.profileModel?.data!.photo}",
                               shape: ImageShape.circle,
                               size: 50.w,
                             ),

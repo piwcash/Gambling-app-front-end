@@ -8,16 +8,16 @@ import 'package:flutter/material.dart';
 
 class BankDetailsSectionWidget extends StatelessWidget {
   final String bankName;
-  final String accountHolderName;
-  final String routingNumber;
+  // final String accountHolderName;
+  // final String routingNumber;
   final String accountNumber;
   final VoidCallback onEdit;
 
   const BankDetailsSectionWidget({
     super.key,
     required this.bankName,
-    required this.accountHolderName,
-    required this.routingNumber,
+    // required this.accountHolderName,
+    // required this.routingNumber,
     required this.accountNumber,
     required this.onEdit,
   });
@@ -31,10 +31,10 @@ class BankDetailsSectionWidget extends StatelessWidget {
         children: [
           IconTitleWidget(icon: AppAssets.iconsLandmark, title: bankName),
           10.verticalSpace,
-          IconTitleWidget(icon: AppAssets.iconsUser2, title: accountHolderName),
-          10.verticalSpace,
-          IconTitleWidget(icon: AppAssets.iconsCard3, title: routingNumber),
-          10.verticalSpace,
+          // IconTitleWidget(icon: AppAssets.iconsUser2, title: accountHolderName),
+          // 10.verticalSpace,
+          // IconTitleWidget(icon: AppAssets.iconsCard3, title: routingNumber),
+          // 10.verticalSpace,
           IconTitleWidget(icon: AppAssets.iconsCard3, title: accountNumber),
 
           // _row('Bank', bankName),

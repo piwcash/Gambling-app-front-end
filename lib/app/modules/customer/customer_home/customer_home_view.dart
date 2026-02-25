@@ -15,6 +15,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(CustomerHomeController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
@@ -101,7 +102,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     itemCount: 6,
                     itemBuilder: (context, index) {
                       return InkWell(
-                        onTap: () => Get.toNamed(Routes.CUSTOMER_TASK_LOCATION),
+                        onTap: () => controller.fetchSubCategories("Cleaning"),
                         child: CategoryItem(),
                       );
                     },

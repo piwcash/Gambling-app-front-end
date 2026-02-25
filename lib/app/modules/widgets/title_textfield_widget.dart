@@ -12,6 +12,8 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final double? borderRadius;
   final bool? hideTitle;
   final int? maxLength;
+  final TextInputType? inputType;
+  // ✅ NEW
   final String? Function(String?)? validator;
 
   final TextEditingController controller;
@@ -32,6 +34,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.suffixIcon,
     this.hideTitle,
     this.onTapSuffixIcon,
+    this.inputType,
     this.prefixIcon,
     this.maxLength,
     this.hintText,

@@ -2,6 +2,15 @@ abstract class Constants {
   static const String baseUrl =
       'https://ankush-dev.parastechnologies.in/capturepro/';
 
+  static const String profilePhotoPathUrl =
+      '${baseUrl}storage/app/public/uploads/profilePictures';
+
+  static const String profileFilePathUrl =
+      '${baseUrl}storage/app/public/uploads/files';
+
+  static const String profileDocumentPathUrl =
+      '${baseUrl}storage/app/public/uploads/documents';
+
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
   static const String email = 'email';
@@ -19,6 +28,8 @@ abstract class Constants {
   static const String signupUrl = "api/signup";
 
   static const String loginUrl = "api/login";
+
+  static const String socialLoginUrl = "api/social-login";
 
   static const String contactUsUrl = "api/contactUs";
 
@@ -46,5 +57,10 @@ abstract class Constants {
 
   static const String addFileUrl = "api/addFiles";
 
+  static const String addBidUrl = "api/provider/add/bid";
+
+  static const String availableJobUrl = "api/provider/available/jobs";
+
+  static const String jobDetailUrl = "api/provider/job/details";
   static const String createProjectUrl = "api/user/createProject";
 }

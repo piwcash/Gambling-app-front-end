@@ -1,6 +1,15 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/data/api_helper.dart';
+import 'package:capturepro/app/data/api_response.dart';
+import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/subcategory_model.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:get/get.dart';
+import '../../widgets/custom_loader.dart';
 
 class CustomerHomeController extends GetxController {
+  final ApiHelper _apiHelper = ApiHelper.to;
+  SubcategoryModel? subcategoryModel;
   List describesSpaceList = [
     'Cleaned regularly',
     "Needs a deep clean",
@@ -31,5 +40,27 @@ class CustomerHomeController extends GetxController {
 
   void selectProjectType(int index) {
     projectTypeIndex.value = index;
+  }
+
+  // Fetch Subcategory Api
+  Future<void> fetchSubCategories(String? categoryName) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.subCategoryUrl, {
+        'category': categoryName,
+      });
+      CustomLoaders.closeDialog();
+      ApiResponse.getResponse(response);
+      subcategoryModel = SubcategoryModel.fromJson(response.body);
+      Get.toNamed(Routes.CUSTOMER_SUB_CATEGORYVIEW);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
   }
 }

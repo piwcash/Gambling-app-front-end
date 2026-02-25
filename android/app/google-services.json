@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "964046967558",
+    "project_id": "capturepro-110e2",
+    "storage_bucket": "capturepro-110e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964046967558:android:9bd18cc7feabf750bc0487",
+        "android_client_info": {
+          "package_name": "com.cap.capturepro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "964046967558-kl90v80dtiggnefl31p9id6qpo03vtov.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJ4WyhGYPxlCJC7-J1jjxtCrPi6dPQ3Uk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "964046967558-kl90v80dtiggnefl31p9id6qpo03vtov.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "964046967558-idjjvdjh4mdikjdfe95i7pd3pkah3m2v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cap.capturepro",
+                "app_store_id": "6757898936"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

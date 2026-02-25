@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/bank_details_section_widget.dart';
 import 'package:capturepro/app/modules/widgets/business_info_section_widget.dart';
@@ -33,21 +34,19 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
-          child: GetBuilder<ProReviewAndSubmitController>(
-            init: ProReviewAndSubmitController(),
-            builder: (controller) => Column(
+          child: Obx(
+            () => Column(
               children: [
-                if (controller.isLoadReviewSubmit) ...{
+                if (controller.isLoadReviewSubmit.value) ...{
                   ReviewSubmitShimmer(),
                 } else ...{
-                  10.verticalSpace,
-
                   /// 🔹 ACCOUNT INFO
                   ProfileSectionWidget(
                     name: controller.profileModel!.data!.fullName!,
                     email: controller.profileModel!.data!.email!,
-                    imageUrl: controller.profileImage,
-                    bio: controller.profileModel!.data!.bio!,
+                    imageUrl:
+                        '${Constants.profilePhotoPathUrl}/${controller.profileModel!.data!.photo}',
+                    bio: controller.profileModel!.data!.bio!.capitalize!,
                     experience: controller.profileModel!.data!.experience!,
                     phone: controller.profileModel!.data!.mobile!,
                     onEdit: () {
@@ -60,7 +59,11 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   /// 🔹 BUSINESS INFO
                   BusinessInfoSectionWidget(
-                    businessName: controller.profileModel!.data!.businessName!,
+                    businessName: controller
+                        .profileModel!
+                        .data!
+                        .businessName!
+                        .capitalize!,
                     address: controller.profileModel!.data!.location!,
                     cleaning: controller
                         .profileModel!
@@ -93,7 +96,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                         .expirationDate!,
                     id: controller.profileModel!.data!.documents![0].number!,
                     img:
-                        "https://s7d9.scene7.com/is/image/statepa/real%20id-compliant%20non-commercial%20drivers%20license-1?ts=1726663078486&dpr=off",
+                        "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![0].file!}",
 
                     onEdit: () {
                       Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
@@ -102,12 +105,23 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                   20.verticalSpace,
 
                   LiabilityInsuranceSectionWidget(
-                    insuranceProvider: "State Farm",
-                    policyNumber: "LIAB-987654321",
-                    expiryDate: "10/05/2025",
-                    coverageAmount: "\$1,000,000",
+                    insuranceProvider: controller
+                        .profileModel!
+                        .data!
+                        .documents![1]
+                        .provider!
+                        .capitalize!,
+                    policyNumber:
+                        controller.profileModel!.data!.documents![1].number!,
+                    expiryDate: controller
+                        .profileModel!
+                        .data!
+                        .documents![1]
+                        .expirationDate!,
+                    coverageAmount:
+                        "\$ ${controller.profileModel!.data!.documents![1].amount}",
                     img:
-                        "https://s7d9.scene7.com/is/image/statepa/real%20id-compliant%20non-commercial%20drivers%20license-1?ts=1726663078486&dpr=off",
+                        "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![1].file!}",
                     onEdit: () {
                       Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
                     },
@@ -115,25 +129,35 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   20.verticalSpace,
 
-                  SuretyBondSectionWidget(
-                    bondAmount: "\$500,000",
-                    bondProvider: "ABC Surety Company",
-                    img:
-                        "https://s7d9.scene7.com/is/image/statepa/real%20id-compliant%20non-commercial%20drivers%20license-1?ts=1726663078486&dpr=off",
+                  if (controller.profileModel!.data!.documents![2].provider !=
+                      null) ...{
+                    SuretyBondSectionWidget(
+                      bondAmount:
+                          "\$${controller.profileModel!.data!.documents![2].amount}",
+                      bondProvider: controller
+                          .profileModel!
+                          .data!
+                          .documents![2]
+                          .provider!,
+                      img:
+                          "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![2].file!}",
 
-                    onEdit: () {
-                      Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
-                    },
-                  ),
+                      onEdit: () {
+                        Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
+                      },
+                    ),
 
-                  20.verticalSpace,
+                    20.verticalSpace,
+                  },
 
                   /// 🔹 BANK DETAILS
                   BankDetailsSectionWidget(
-                    bankName: "Chase Bank",
-                    accountNumber: "123 5647 898",
-                    routingNumber: "0000 0000 0000",
-                    accountHolderName: "John Smith",
+                    bankName:
+                        controller.profileModel!.data!.bank!.first.bankName!,
+                    accountNumber:
+                        "**** **** ${controller.profileModel!.data!.bank!.first.last4!}",
+                    // routingNumber: "0000 0000 0000",
+                    // accountHolderName: "John Smith",
                     onEdit: () {
                       Get.toNamed(Routes.PRO_CREATE_PAYMENT);
                     },
@@ -173,8 +197,11 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   CustomButton(
                     title: AppStrings.submit,
-                    onTap: () {},
-                    // Get.toNamed(Routes.PRO_BOTTOM_NAVBAR),
+                    onTap: () {
+                      if (controller.verifyReviewSubmit()) {
+                        Get.toNamed(Routes.PRO_BOTTOM_NAVBAR);
+                      }
+                    },
                   ),
                   20.verticalSpace,
                 },

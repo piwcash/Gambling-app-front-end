@@ -15,7 +15,6 @@ import '../../../models/catergory_model.dart';
 import '../../../models/subcategory_model.dart';
 import '../../widgets/common_back_app_bar.dart';
 import '../../widgets/loaing__icons.dart';
-import 'pro_create_business_details_controller.dart';
 
 class ProCreateBusinessDetailsView
     extends GetView<ProCreateBusinessDetailsController> {
@@ -39,6 +38,17 @@ class ProCreateBusinessDetailsView
                 ),
               ).paddingSymmetric(vertical: 10),
 
+                //ROLE
+                CustomTitleTextfieldWidget(
+                  controller: controller.roleController,
+                  title: AppStrings.role,
+                  hintText: AppStrings.enterRole,
+                  suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  inputType: TextInputType.number,
+                ),
+                // ✅ Category Dropdown
+                Obx(
+                  () => CustomDropdownTitleTextfield<CategoryData>(
               yHeight(15.h),
 
               AppText(
@@ -130,6 +140,27 @@ class ProCreateBusinessDetailsView
                         controller.selectedSubCategory(newValue);
                       },
                     ),
+                  );
+                }),
+
+                //SERVICE AREA
+                CustomTitleTextfieldWidget(
+                  controller: controller.serviceAreaController,
+                  title: AppStrings.serviceArea,
+                  hintText: AppStrings.enterServiceArea,
+                ),
+                CustomButton(
+                  title: AppStrings.nextStep,
+                  onTap: () {
+                    if (controller.createProfileValid()) {
+                      controller.createBusinessCall();
+                    }
+                  },
+                ),
+                40.verticalSpace,
+              ],
+            ),
+          ),
                   ),
                 );
               }),

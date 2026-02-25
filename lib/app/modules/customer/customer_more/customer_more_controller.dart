@@ -1,4 +1,4 @@
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide FormData;
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
 import 'package:capturepro/app/data/api_helper.dart';

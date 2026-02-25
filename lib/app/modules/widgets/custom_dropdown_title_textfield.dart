@@ -118,6 +118,46 @@ class _CustomDropdownTitleTextfieldState<T>
     var size = renderBox.size;
 
     return OverlayEntry(
+ main
+      builder: (context) => GestureDetector(
+        onTap: () {
+          if (mounted) {
+            _removeOverlay();
+          }
+        },
+        behavior: HitTestBehavior.translucent,
+        child: Stack(
+          children: [
+            Positioned(
+              width: size.width,
+              child: CompositedTransformFollower(
+                link: _layerLink,
+                showWhenUnlinked: false,
+                child: Material(
+                  elevation: 1,
+                  borderRadius:
+                      widget.dropdownBorderRadius ??
+                      BorderRadius.circular(12.r),
+                  child: Container(
+                    constraints: BoxConstraints(
+                      maxHeight: widget.dropdownMaxHeight ?? 200.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: widget.dropdownBackgroundColor ?? AppColors.white,
+                      borderRadius:
+                          widget.dropdownBorderRadius ??
+                          BorderRadius.circular(12.r),
+                      border: Border.all(color: AppColors.greyE5E7EB),
+                    ),
+                    child: ClipRRect(
+                      borderRadius:
+                          widget.dropdownBorderRadius ??
+                          BorderRadius.circular(12.r),
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        children: widget.dropdownItems!.map((item) {
+                          final isSelected = item.value == widget.dropdownValue;
       builder: (context) =>
           GestureDetector(
             onTap: () {
@@ -158,6 +198,7 @@ class _CustomDropdownTitleTextfieldState<T>
                             children: widget.dropdownItems!.map((item) {
                               final isSelected = item.value ==
                                   widget.dropdownValue;
+
 
                               return InkWell(
                                 onTap: () {

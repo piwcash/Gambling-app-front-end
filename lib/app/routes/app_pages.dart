@@ -78,8 +78,8 @@ import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
-
 import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
+import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
@@ -229,6 +229,12 @@ abstract class AppPages {
       page: () => const CustomerTaskLocationView(),
       binding: CustomerHomeBinding(),
     ),
+    GetPage(
+      name: Routes.CUSTOMER_SUB_CATEGORYVIEW,
+      page: () => const CustomerSubCategoryView(),
+      binding: CustomerHomeBinding(),
+    ),
+
     GetPage(
       name: Routes.CUSTOMER_ROOM_CLEAN_TASK,
       page: () => const CustomerRoomCleanView(),

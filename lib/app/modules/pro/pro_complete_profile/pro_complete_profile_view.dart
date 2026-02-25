@@ -62,9 +62,14 @@ class ProCompleteProfileView extends GetView<ProCompleteProfileController> {
                   controller: controller.phoneTextController,
                   title: AppStrings.phoneNumber,
                   hintText: AppStrings.enterPhoneNumber,
+                  maxLength: 10,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return "Phone number is required";
+                    }
+                    final phone = value.trim();
+                    if (!RegExp(r'^[0-9]{10}$').hasMatch(phone)) {
+                      return "Enter a valid 10-digit phone number";
                     }
                     return null;
                   },

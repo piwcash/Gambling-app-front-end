@@ -30,7 +30,9 @@ class ProLicenseAndInsuranceController extends GetxController
   RxString licenseImg = "".obs;
   RxString insuranceImg = "".obs;
   RxString bondImg = "".obs;
-  String? imgLocalPath;
+  String? imgLocalPathLicense;
+  String? imgLocalPathInsurance;
+  String? imgLocalPathBond;
 
   @override
   void onInit() {
@@ -42,10 +44,13 @@ class ProLicenseAndInsuranceController extends GetxController
   void onSuccessFile(String file, String fileType, String thumbnail) {
     if (fileType == "license") {
       licenseImg.value = file;
+      uploadFile(licenseImg.value, "license");
     } else if (fileType == "insurance") {
       insuranceImg.value = file;
+      uploadFile(licenseImg.value, "insurance");
     } else if (fileType == "bond") {
       bondImg.value = file;
+      uploadFile(licenseImg.value, "Bond");
     }
     update();
   }
@@ -81,29 +86,38 @@ class ProLicenseAndInsuranceController extends GetxController
   }
 
   // Upload File Api
-  // Future<void> uploadFile() async {
-  //   FormData formData = FormData({
-  //     "files[]": MultipartFile(
-  //       profileImage.value,
-  //       filename: profileImage.value.split('/').last,
-  //     ),
-  //   });
-  //   try {
-  //     update();
-  //     final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
-  //     ApiResponse.getResponse(response);
-  //     imgLocalPath = response.body['files']
-  //         .toString()
-  //         .replaceAll('[', '')
-  //         .replaceAll(']', '');
-  //   } on ApiError catch (e) {
-  //     Get.snackbar("Error", e.message);
-  //   } catch (e) {
-  //     Get.snackbar("Error", e.toString());
-  //   } finally {
-  //     update();
-  //   }
-  // }
+  Future<void> uploadFile(String? imagePath, String? type) async {
+    FormData formData = FormData({
+      "files[]": MultipartFile(imagePath, filename: imagePath!.split('/').last),
+    });
+    try {
+      update();
+      final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
+      ApiResponse.getResponse(response);
+      if (type == "license") {
+        imgLocalPathLicense = response.body['files']
+            .toString()
+            .replaceAll('[', '')
+            .replaceAll(']', '');
+      } else if (type == "insurance") {
+        imgLocalPathInsurance = response.body['files']
+            .toString()
+            .replaceAll('[', '')
+            .replaceAll(']', '');
+      } else {
+        imgLocalPathBond = response.body['files']
+            .toString()
+            .replaceAll('[', '')
+            .replaceAll(']', '');
+      }
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      update();
+    }
+  }
 
   // License upload Api
   Future<void> uploadLicenseCall() async {
@@ -117,7 +131,7 @@ class ProLicenseAndInsuranceController extends GetxController
             "issuing_state": issuingStateController.text,
             "number": licenseNumberController.text,
             "expiration_date": expirationDateController.text,
-            "file": licenseImg.value,
+            "file": imgLocalPathLicense,
           },
           {
             "type": "insurance",
@@ -125,7 +139,7 @@ class ProLicenseAndInsuranceController extends GetxController
             "number": policyNumberController.text,
             "expiration_date": expirationDateInsuranceController.text,
             "amount": coverageAmountController.text,
-            "file": insuranceImg.value,
+            "file": imgLocalPathInsurance,
           },
           {
             "type": "bond",
@@ -135,7 +149,7 @@ class ProLicenseAndInsuranceController extends GetxController
             "amount": bondAmountController.text.isEmpty
                 ? ""
                 : bondAmountController.text,
-            "file": bondImg.value.isEmpty ? "" : bondImg.value,
+            "file": imgLocalPathBond ?? "",
           },
         ],
       };

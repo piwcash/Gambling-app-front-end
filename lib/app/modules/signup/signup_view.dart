@@ -181,7 +181,6 @@ class _SignupViewState extends State<SignupView> {
           fontFamily: AppStrings.fontFamilyUrbanist,
         ),
         20.horizontalSpace,
-
         Expanded(child: Divider(thickness: 1, color: AppColors.greyE5E7EB)),
       ],
     );

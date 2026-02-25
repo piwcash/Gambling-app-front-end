@@ -37,6 +37,8 @@ abstract class AppStrings {
       "House Cleaners you viewed recently";
 
   static const emailAddress = 'Email Address';
+  static const address = 'Address';
+
   static const oldPassword = 'Old Password';
   static const newPassword = 'New Password';
   static const confirmPasswords = 'Confirm Password';
@@ -170,6 +172,8 @@ abstract class AppStrings {
   static const selectCategory = 'Select category';
   static const subCategory = 'Sub category';
   static const enterSubCategory = 'Select sub category';
+  static const enterServiceArea = 'Enter service area ';
+
   static const serviceArea = 'Service Area';
   static const selectSubCategory = 'Select sub category';
   static const bsunessDescription = 'Business Description';

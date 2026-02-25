@@ -123,7 +123,7 @@ class LoginView extends StatelessWidget {
                   20.verticalSpace,
 
                   /// SOCIAL
-                  const SocialLoginWidget(),
+                  SocialLoginWidget(),
 
                   40.verticalSpace,
 
@@ -141,7 +141,6 @@ class LoginView extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           var role = Storage.getValue(Constants.role);
-
                           printLog("role: $role");
                           Storage.getValue(Constants.role) == Roles.pro.name
                               ? Get.toNamed(Routes.PRO_SIGNUP)

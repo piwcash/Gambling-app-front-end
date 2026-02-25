@@ -13,7 +13,8 @@ abstract class Routes {
   static const SETTINGPRO = _Paths.SETTINGPRO;
   static const CUSTOMER_NEW_JOB = _Paths.CUSTOMER_NEW_JOB;
   static const CUSTOMER_JOB_DETAIL = _Paths.CUSTOMER_JOB_DETAIL;
-  static const CUSTOMER_PAYMENT_TRANSACTION = _Paths.CUSTOMER_PAYMENT_TRANSACTION;
+  static const CUSTOMER_PAYMENT_TRANSACTION =
+      _Paths.CUSTOMER_PAYMENT_TRANSACTION;
 
   static const CUSTOMER_MORE = _Paths.CUSTOMER_MORE;
   // static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
@@ -59,6 +60,7 @@ abstract class Routes {
   static const CUSTOMER_REVIEW_AND_SUBMIT = _Paths.CUSTOMER_REVIEW_AND_SUBMIT;
   static const COMMUNITY = _Paths.COMMUNITY;
   static const CUSTOMER_PROS_DETAIL = _Paths.CUSTOMER_PROS_DETAIL;
+  static const CUSTOMER_SUB_CATEGORYVIEW = _Paths.CUSTOMER_SUB_CATEGORYVIEW;
 }
 
 abstract class _Paths {
@@ -67,7 +69,7 @@ abstract class _Paths {
   static const PRO_NOTIFICATION = '/pro_notification';
   static const PRO_CHAT = '/pro_chat';
   // static const CUSTOMER_CHAT = '/customer_inbox';
-  static const  CUSTOMER_INBOX = '/customer_inbox_view';
+  static const CUSTOMER_INBOX = '/customer_inbox_view';
   static const PRO_AGREEMENT = '/pro_agreement';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
@@ -117,4 +119,5 @@ abstract class _Paths {
   static const CUSTOMER_REVIEW_AND_SUBMIT = "/customer_review_view";
   static const COMMUNITY = "/community";
   static const CUSTOMER_PROS_DETAIL = "/customer_pros_detial";
+  static const CUSTOMER_SUB_CATEGORYVIEW = "/customer_sub_category_view";
 }

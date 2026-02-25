@@ -31,6 +31,7 @@ class ProCreateBusinessDetailsController extends GetxController {
   CategoryModel? categoryModel;
   SubcategoryModel? subcategoryModel;
 
+  @override
   void onInit() {
     super.onInit();
     fetchCategories();
@@ -134,4 +135,5 @@ class ProCreateBusinessDetailsController extends GetxController {
       update();
     }
   }
+}
 }

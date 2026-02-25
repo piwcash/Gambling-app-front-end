@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
@@ -7,11 +9,11 @@ import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/get_profile_model.dart';
-import 'package:capturepro/app/models/signup_model.dart';
 import 'package:capturepro/app/modules/widgets/custom_loader.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Response, FormData, MultipartFile;
 
 class ProSettingController extends GetxController
     implements CameraOnCompleteListener {
@@ -25,6 +27,8 @@ class ProSettingController extends GetxController
   final emailUp = TextEditingController();
   final firstLocationUp = TextEditingController();
   final secondLocationUp = TextEditingController();
+  final phoneNumberUp = TextEditingController();
+  final addressUp = TextEditingController();
 
   // Contact Us
   final emaiCtr = TextEditingController();
@@ -43,17 +47,30 @@ class ProSettingController extends GetxController
   bool isLoadProfile = false;
   GetProfileModel? profileModel;
   RxString selectUpdateImg = "".obs;
+  RxString profileImage = "".obs;
+  String? imgLocalPath;
+  RxString networkProfileImage = "".obs;
+  late VoidCallback _phoneListener;
 
   @override
   void onInit() {
     super.onInit();
     cameraHelper = CameraHelper(this);
     getProfileApi();
+    // Initial country code listener
+    _phoneListener = () {
+      if (!phoneNumberUp.text.startsWith("+1 ")) {
+        phoneNumberUp.text = "+1 ";
+        phoneNumberUp.selection = TextSelection.fromPosition(
+          TextPosition(offset: phoneNumberUp.text.length),
+        );
+      }
+    };
+
+    phoneNumberUp.addListener(_phoneListener);
     final user = UserStorage.getUser();
     if (user != null) {
       emaiCtr.text = user.data!.email ?? '';
-      // update profile
-      updateProfileInital(user);
       update();
     }
   }
@@ -62,11 +79,6 @@ class ProSettingController extends GetxController
   void onSuccessFile(String file, String fileType, String thumbnail) {
     selectUpdateImg.value = file;
     update();
-  }
-
-  // Update profile value initial
-  void updateProfileInital(SignupModel? model) {
-    emailUp.text = model!.data!.email ?? "";
   }
 
   void oldPasswordVisibility() {
@@ -84,6 +96,8 @@ class ProSettingController extends GetxController
     confirmPasswordVisible.value = !confirmPasswordVisible.value;
   }
 
+  /* ***********  All validation section *********** */
+
   // Contact Us Validation
   bool contactUsValidation() {
     return contactUsFormKey.currentState?.validate() ?? false;
@@ -96,16 +110,24 @@ class ProSettingController extends GetxController
 
   // Update profile Validation
   bool updateProfileValid() {
-    // Image validation
-    if (selectUpdateImg.value.isEmpty) {
+    // Image validation: allow if user has an existing photo
+    final hasImage =
+        selectUpdateImg.value.isNotEmpty ||
+        (profileModel?.data?.photo != null &&
+            profileModel!.data!.photo!.isNotEmpty);
+
+    if (!hasImage) {
       Get.snackbar("Error", "Profile image is required");
       return false;
     }
+    // Form validation
     final isFormValid = updateProfileKey.currentState?.validate() ?? false;
     if (!isFormValid) return false;
+
     return true;
   }
 
+  /* *************  Starting api call     *********/
   // Contact Us Api
   Future<void> contactUsCall() async {
     CustomLoaders.showLoading();
@@ -182,6 +204,8 @@ class ProSettingController extends GetxController
       final response = await _apiHelper.getApi(Constants.getProfileUrl);
       ApiResponse.getResponse(response);
       profileModel = GetProfileModel.fromJson(response.body);
+      updateProfileInital();
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -192,22 +216,88 @@ class ProSettingController extends GetxController
     }
   }
 
-  // Update profile Api
+  // Update profiles Api
   Future<void> updateProfileCall() async {
     try {
       CustomLoaders.showLoading();
-      update();
-      final response = await _apiHelper.postApi(Constants.updateProfileUrl, {});
-      ApiResponse.getResponse(response);
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData proDataForm = FormData.fromMap({
+        "photo": selectUpdateImg.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                selectUpdateImg.value,
+                filename: selectUpdateImg.value.split('/').last,
+              )
+            : null,
+        "address_line_1": firstLocationUp.text,
+        "address_line_2": secondLocationUp.text,
+        "full_name": fullNameUp.text,
+      });
+      FormData customerForm = FormData.fromMap({
+        "photo": selectUpdateImg.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                selectUpdateImg.value,
+                filename: selectUpdateImg.value.split('/').last,
+              )
+            : null,
+        "location": addressUp.text,
+        "mobile": phoneNumberUp.text,
+        "full_name": fullNameUp.text,
+      });
+      await dio.post(
+        "${Constants.baseUrl}${Constants.updateProfileUrl}",
+        data: Storage.getValue(Constants.role) == Roles.customer.name
+            ? customerForm
+            : proDataForm,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
       CustomLoaders.closeDialog();
       Get.back();
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message);
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
+      getProfileApi();
+    } on DioException catch (e) {
       CustomLoaders.closeDialog();
-      update();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Show Image Handler
+  ImageProvider? get profileImageShow {
+    if (selectUpdateImg.value.isNotEmpty) {
+      return FileImage(File(selectUpdateImg.value));
+    }
+    if (networkProfileImage.value.isNotEmpty) {
+      return NetworkImage(networkProfileImage.value);
+    }
+    return null;
+  }
+
+  void updateProfileInital() {
+    if (profileModel?.data != null) {
+      final data = profileModel!.data!;
+      if (data.photo != null && data.photo!.isNotEmpty) {
+        networkProfileImage.value =
+            "${Constants.profilePhotoPathUrl}/${data.photo}";
+      }
+      emailUp.text = data.email ?? "";
+      fullNameUp.text = data.fullName ?? "";
+      firstLocationUp.text = data.addressLine1 ?? "";
+      secondLocationUp.text = data.addressLine2 ?? "";
+      addressUp.text = data.location ?? "";
+      String apiPhone = data.mobile ?? "";
+      if (apiPhone.isNotEmpty) {
+        phoneNumberUp.removeListener(_phoneListener);
+        phoneNumberUp.text = apiPhone;
+        phoneNumberUp.selection = TextSelection.fromPosition(
+          TextPosition(offset: phoneNumberUp.text.length),
+        );
+        phoneNumberUp.addListener(_phoneListener);
+      }
     }
   }
 }
