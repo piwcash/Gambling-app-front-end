@@ -1,4 +1,5 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/all_quotes_recieved_sheet.dart' hide textTitle;
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -8,8 +9,6 @@ import '../../../../common/util/exports.dart';
 import '../../../community/community_widgets/spotlight_profile_management.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
-import '../../../widgets/custom_button.dart';
-
 class JobDetailsView extends StatelessWidget {
   const JobDetailsView({super.key});
 
@@ -206,7 +205,7 @@ class JobDetailsView extends StatelessWidget {
 
                                   xWidth(4.spMin),
                                   textTitle(
-                                    title: '245 Jobs',
+                                    title: '245 jobs',
                                     size: 14,
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.black0A0A0A,
@@ -214,16 +213,19 @@ class JobDetailsView extends StatelessWidget {
                                   xWidth(80.spMin),
 
                                   GestureDetector(
-                                    onTap: () =>
-                                        Get.toNamed(Routes.PRO_AGREEMENT),
-                                    child: Column(
-                                      children: [
-                                        AppAssets.iconsArrowRight.svg(),
-                                      ],
-                                    ),
+                                    onTap: () async {
+                                      await showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: Colors.transparent,
+                                        builder: (_) => const AllQuotesRecievedSheet(),
+                                      );
+                                    },
+                                    child: AppAssets.iconsArrowRight.svg(),
                                   ),
-                                ],
-                              ),
+
+
+
                               yHeight(10.spMin),
                             ],
                           ),
@@ -233,8 +235,8 @@ class JobDetailsView extends StatelessWidget {
                   ).paddingAll(15),
                 ],
               ),
-            ),
-          ],
+            ]),
+            )],
         ),
       ),
     );
