@@ -7,6 +7,8 @@ import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -59,12 +61,99 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
               maxLines: 3,
             ),
 
-            // Location
-            CustomTitleTextfieldWidget(
-              controller: controller.locationController,
-              title: "${AppStrings.location} * ",
-              hintText: AppStrings.enterLocation,
+            // Location (Google Places dropdown)
+            AppText(
+              text: "${AppStrings.location} *",
+              textSize: 16.spMin,
+              fontWeight: FontWeight.w500,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+              color: AppColors.blue101828,
             ),
+            yHeight(8.h),
+
+            SizedBox(
+              height: 38.h, // adjust height if you want
+              child: GooglePlaceAutoCompleteTextField(
+                textEditingController: controller.locationController,
+                googleAPIKey: "AIzaSyBO9HMDdLVQ1C2_0laUk2VMyeZvd39XFmw", // you will update
+
+                boxDecoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.greyD1D5DC,
+                    width: 1,
+                  ),
+                ),
+
+                inputDecoration: InputDecoration(
+                  isDense: true,
+                  contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+                  hintText: AppStrings.enterLocation,
+                  hintStyle: TextStyle(
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14.spMin,
+                    color: AppColors.blue4A5565,
+                  ),
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  border: InputBorder.none,
+                ),
+
+                textStyle: TextStyle(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14.spMin,
+                  color: AppColors.blue101828,
+                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                ),
+
+                // If your package supports it, keep it true to also fetch lat/long
+                isLatLngRequired: true,
+                getPlaceDetailWithLatLng: (Prediction prediction) {
+                  controller.getPlaceDetailWithLatLng(prediction);
+                },
+                // getPlaceDetailWithLatLng: (Prediction prediction) {
+                //   // Save coordinates into controllers if available in your package response
+                //   // controller.latController.text = prediction.lat?.toString() ?? '';
+                //   // controller.longController.text = prediction.lng?.toString() ?? '';
+                // },
+
+                itemClick: (Prediction prediction) {
+                  controller.locationController.text = prediction.description ?? "";
+                  controller.locationController.selection = TextSelection.fromPosition(
+                    TextPosition(offset: controller.locationController.text.length),
+                  );
+                },
+
+                itemBuilder: (context, index, Prediction prediction) {
+                  return Container(
+                    padding: EdgeInsets.all(10.w),
+                    child: Row(
+                      children: [
+                        Icon(Icons.location_on, color: AppColors.yellowFDC700),
+                        SizedBox(width: 10.w),
+                        Expanded(
+                          child: AppText(
+                            text: prediction.description ?? "",
+                            textSize: 14.spMin,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            color: AppColors.blue101828,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+
+                seperatedBuilder: const Divider(height: 1),
+                isCrossBtnShown: false,
+                containerHorizontalPadding: 6,
+                keyboardType: TextInputType.text,
+              ),
+            ),
+            yHeight(12.h),
 
             // Amount
             AppText(

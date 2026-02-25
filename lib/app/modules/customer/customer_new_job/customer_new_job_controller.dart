@@ -6,7 +6,9 @@ import 'package:capturepro/app/modules/widgets/custom_loader.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_places_flutter/model/prediction.dart';
 
+import '../../../constants/app_colors.dart';
 import '../../../models/catergory_model.dart';
 import '../../../models/create_project_model.dart';
 import '../../../models/subcategory_model.dart';
@@ -69,6 +71,17 @@ class CustomerNewJobController extends GetxController {
 
     fetchCategories();
   }
+  void getPlaceDetailWithLatLng(Prediction prediction) {
+    // store lat & long
+    latController.text = prediction.lat ?? '';
+    longController.text = prediction.lng ?? '';
+
+    // print values
+    debugPrint("===== LOCATION SELECTED =====");
+    debugPrint("Address: ${prediction.description}");
+    debugPrint("Latitude: ${latController.text}");
+    debugPrint("Longitude: ${longController.text}");
+  }
 
   /// ---------------- DATE HELPERS ----------------
   String _formatDate(DateTime d) {
@@ -78,13 +91,91 @@ class CustomerNewJobController extends GetxController {
     return '${d.year}-$mm-$dd';
   }
 
-  Future<void> pickStartDate(BuildContext context) async {
-    final initial = selectedStartDate.value ?? DateTime.now();
+  Future<DateTime?> _showThemedDatePicker({
+    required BuildContext context,
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
+  }) {
+    final theme = Theme.of(context);
 
-    final picked = await showDatePicker(
+    return showDatePicker(
       context: context,
-      initialDate: initial,
-      firstDate: DateTime(2000),
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
+
+      // Colors + Size are controlled here
+      builder: (context, child) {
+        // ---- 1) COLORS ----
+        final themed = Theme(
+          data: theme.copyWith(
+            colorScheme: theme.colorScheme.copyWith(
+              primary: AppColors.blue101828, // header bg + selected day
+              onPrimary: Colors.white, // header text + selected day text
+              surface: Colors.white, // dialog background
+              onSurface: AppColors.blue101828, // default text color
+            ),
+
+            // Material 2 fallback
+            dialogBackgroundColor: Colors.white,
+
+            // Optional: more fine-grained tweaks (Material 3 capable)
+            datePickerTheme: DatePickerThemeData(
+              todayForegroundColor:
+              WidgetStatePropertyAll(AppColors.blue101828),
+              // todayBackgroundColor: WidgetStatePropertyAll(Colors.transparent),
+
+              // You can also style day cells:
+              // dayForegroundColor: WidgetStateProperty.resolveWith((states) {
+              //   if (states.contains(WidgetState.selected)) return Colors.white;
+              //   return AppColors.blue101828;
+              // }),
+            ),
+
+            // (Optional) change Cancel/OK button style
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.blue101828,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+
+        // ---- 2) SIZE ----
+        // This constrains the dialog's max size.
+        // Note: showDatePicker enforces some internal constraints, so think of
+        // this as "limit max size / make it more compact", not arbitrary scaling.
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: 380,  // adjust width
+              maxHeight: 520, // adjust height
+            ),
+            child: themed,
+          ),
+        );
+      },
+    );
+  }
+
+  DateTime _todayOnly() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day); // midnight
+  }
+
+  Future<void> pickStartDate(BuildContext context) async {
+    final firstAllowed = _todayOnly();
+
+    // initial date must be within [firstDate, lastDate]
+    final initial = selectedStartDate.value ?? firstAllowed;
+    final safeInitial = initial.isBefore(firstAllowed) ? firstAllowed : initial;
+
+    final picked = await _showThemedDatePicker(
+      context: context,
+      initialDate: safeInitial,
+      firstDate: firstAllowed,      // ✅ disables all dates before today
       lastDate: DateTime(2100),
     );
 
@@ -112,10 +203,10 @@ class CustomerNewJobController extends GetxController {
     final start = selectedStartDate.value!;
     final initial = selectedEndDate.value ?? start;
 
-    final picked = await showDatePicker(
+    final picked = await _showThemedDatePicker(
       context: context,
       initialDate: initial,
-      firstDate: start, // prevents choosing an end date before start date
+      firstDate: start,
       lastDate: DateTime(2100),
     );
 
@@ -317,6 +408,7 @@ class CustomerNewJobController extends GetxController {
 
     return true;
   }
+
 
   /// ---------------- CREATE PROJECT API ----------------
   Future<void> createProjectCall() async {
