@@ -452,6 +452,7 @@ abstract class AppStrings {
   static const suggestedBudget = 'Suggested Budget:';
   static const budget = 'Budget';
   static const about = 'About';
+  static const quoteRecieve = '5 Quotes Received';
   static const aboutDescriptionPros =
       "Welcome! I'm Alicia and I've been providing professional cleaning services for over 8 years. My goal is to make your home sparkle while giving you more time to focus on what matters most. I take pride in my attention to detail and use only eco-friendly cleaning products that are safe for your family and pets.";
 

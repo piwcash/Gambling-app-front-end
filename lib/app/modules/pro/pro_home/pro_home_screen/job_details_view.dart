@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/util/exports.dart';
+import '../../../community/community_widgets/spotlight_profile_management.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import '../../../widgets/custom_button.dart';
@@ -155,66 +156,86 @@ class JobDetailsView extends StatelessWidget {
                   ),
                   yHeight(13.spMin),
                   AppAssets.iconsRequirement.svg(),
+
                   yHeight(20.spMin),
-                  Row(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppText(
-                        text: "03",
-                        textSize: 24.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.blue101828,
+                      AppText(text: AppStrings.quoteRecieve),
+                      yHeight(5.spMin),
+                      Row(
+                        children: [
+                          AppAssets.iconsGuideuser.png(width: 40, height: 40),
+                          xWidth(10.spMin),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              yHeight(20),
+                              AppText(
+                                text: 'Sarah Johnson',
+                                textSize: 16.spMin,
+                              ),
+
+                              yHeight(5.spMin),
+
+                              Row(
+                                children: [
+                                  AppAssets.iconsShineStar.png(
+                                    width: 14,
+                                    height: 14,
+                                  ),
+                                  xWidth(4.spMin),
+                                  textTitle(
+                                    title: '4.5',
+                                    size: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.black0A0A0A,
+                                  ),
+                                  xWidth(4.spMin),
+                                  textTitle(
+                                    title: '(83 review)',
+                                    size: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  xWidth(10.spMin),
+
+                                  AppAssets.iconsMilestoneCheck.svg(
+                                    width: 16,
+                                    height: 16,
+                                  ),
+
+                                  xWidth(4.spMin),
+                                  textTitle(
+                                    title: '245 Jobs',
+                                    size: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.black0A0A0A,
+                                  ),
+                                  xWidth(80.spMin),
+
+                                  GestureDetector(
+                                    onTap: () =>
+                                        Get.toNamed(Routes.PRO_AGREEMENT),
+                                    child: Column(
+                                      children: [
+                                        AppAssets.iconsArrowRight.svg(),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              yHeight(10.spMin),
+                            ],
+                          ),
+                        ],
                       ),
-                      Spacer(),
-                      AppText(
-                        text: AppStrings.currentBid,
-                        textSize: 18.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.darkGrey515D6C,
-                      ),
-                      xWidth(10.spMin),
-                      acceptBid(),
                     ],
-                  ),
-                  yHeight(20.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: CustomButton(
-                          height: 43,
-                          title: AppStrings.messageCustomer,
-                          backGroundColor: AppColors.white,
-                          borderRadius: 12,
-                          borderWidth: 1,
-                          textSize: 15.spMin,
-                          textFontWeight: FontWeight.w500,
-                          borderColor: AppColors.greyD1D5DC,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        ),
-                      ),
-                      6.horizontalSpace,
-                      Expanded(
-                        child: CustomButton(
-                          height: 43,
-                          backGroundColor: AppColors.yellowFDC700,
-                          borderRadius: 12,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          textFontWeight: FontWeight.w500,
-                          textSize: 16.spMin,
-                          title: AppStrings.placeBid,
-                          onTap: () => Get.toNamed(Routes.PRO_BIDS),
-                        ),
-                      ),
-                    ],
-                  ),
-                  yHeight(20.spMin),
+                  ).paddingAll(15),
                 ],
               ),
             ),
           ],
-        ).paddingAll(15),
+        ),
       ),
     );
   }

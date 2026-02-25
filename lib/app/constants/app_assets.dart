@@ -86,6 +86,7 @@ abstract class AppAssets {
   static const String iconsBell = 'assets/icons/bell.svg';
   static const String iconsSetdefault = 'assets/icons/setdefault.svg';
   static const String iconsMilestone = 'assets/icons/milestone.svg';
+  static const String iconsArrowRight = 'assets/icons/arrow_right.svg';
   static const String iconsClock3 = 'assets/icons/clock3.svg';
   static const String iconsTrophy = 'assets/icons/trophy.svg';
   static const String iconsPlus = 'assets/icons/plus.svg';
@@ -171,8 +172,7 @@ abstract class AppAssets {
   static const String iconsCircleCheck2 = 'assets/icons/circle-check2.svg';
   static const String iconsPaymentMilestone = 'assets/icons/payment_milestone.svg';
   static const String iconsJobAvailable = 'assets/icons/job_available.svg';
-  static const String iconsAgreementButton =
-      'assets/icons/agreement_button.svg';
+  static const String iconsAgreementButton = 'assets/icons/agreement_button.svg';
   static const String iconsLocation = 'assets/icons/location.svg';
   static const String iconsMessageCirclePlus = 'assets/icons/message-circle-plus.svg';
   static const String iconsBuilding2 = 'assets/icons/building-2.svg';

@@ -136,4 +136,4 @@ class ProCreateBusinessDetailsController extends GetxController {
     }
   }
 }
-}
+
