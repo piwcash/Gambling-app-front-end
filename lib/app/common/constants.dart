@@ -62,4 +62,5 @@ abstract class Constants {
   static const String availableJobUrl = "api/provider/available/jobs";
 
   static const String jobDetailUrl = "api/provider/job/details";
+  static const String createProjectUrl = "api/user/createProject";
 }

@@ -35,6 +35,7 @@ dependencies:
   firebase_core: ^4.2.1
   firebase_messaging: ^16.0.4
 
+  google_places_flutter: ^2.1.1
 
 
 

@@ -1,7 +1,7 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
 
 class CustomTitleTextfieldWidget extends StatelessWidget {
@@ -24,6 +24,8 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
 
   final void Function()? onTapSuffixIcon;
   final void Function()? onTapOnTextfield;
+  final TextInputType? keyboardType;
+  final ValueChanged<String>? onChanged;
 
   const CustomTitleTextfieldWidget({
     super.key,
@@ -43,10 +45,14 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.isVisible,
     this.validator,
     this.onTapOnTextfield,
+    this.keyboardType,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
+    final ValueChanged<String>? onChangedFn = onChanged;
+
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: (hideTitle == true) ? 0 : context.height * .01,
@@ -55,9 +61,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (hideTitle == true)
-            ...{}
-          else ...{
+          if (hideTitle != true) ...[
             AppText(
               text: title,
               textSize: 16.spMin,
@@ -65,18 +69,19 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
               color: AppColors.blue101828,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
-          },
-
+          ],
           CustomTextFieldWidget(
             onTap: onTapOnTextfield,
             readOnly: readOnly,
-            // enableBorderRadius: borderRadius,
+            keyboardType: keyboardType ?? TextInputType.text, // ✅ FIX 1
+            onChanged: onChangedFn == null
+                ? null
+                : (String? value) => onChangedFn(value ?? ''), // ✅ FIX 2
             controller: controller,
             maxLines: maxLines,
             isObscure: isVisible,
             suffixIcon: suffixIcon,
             maxLength: maxLength,
-
             prefixIcon: prefixIcon,
             minLines: minLines,
             validator: validator,

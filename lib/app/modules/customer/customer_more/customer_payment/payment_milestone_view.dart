@@ -149,22 +149,15 @@ class PaymentMilestonesPage extends StatelessWidget {
 
               // Section container ("Payment Stages")
               Container(
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: AppColors.grey6A7282.withValues(alpha: 0.25),
-                  ),
-                ),
-                padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
                       text: 'Payment Stages',
-                      textSize: 13.spMin,
+                      textSize: 18.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.black,
                     ),
                     SizedBox(height: 10.h),
@@ -264,12 +257,18 @@ class _InfoPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppText(
-            text: title,
-            textSize: 13.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w800,
-            color: const Color(0xFF1D4ED8),
+          Row(
+            children: [
+              AppAssets.iconsInfo.svg(color: const Color(0xFF1C398E)),
+              SizedBox(width: 10.w),
+              AppText(
+                text: title,
+                textSize: 16.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w500,
+                color: const Color(0xFF1C398E),
+              ),
+            ],
           ),
           SizedBox(height: 10.h),
           ...bullets.map(
@@ -279,25 +278,28 @@ class _InfoPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(top: 3.h),
+                    padding: EdgeInsets.only(top: 3.h, left: 30),
                     child: Container(
-                      width: 6.w,
-                      height: 6.w,
+                      width: 4.w,
+                      height: 4.w,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF2563EB),
+                        color: Color(0xFF1C398E),
                         shape: BoxShape.circle,
                       ),
                     ),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
-                    child: AppText(
-                      text: b,
-                      textSize: 12.5.spMin,
-                      height: 1.35,
-                      fontFamily: AppStrings.fontFamilyChivo,
-                      fontWeight: FontWeight.w400,
-                      color: const Color(0xFF1E40AF),
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: AppText(
+                        text: b,
+                        textSize: 12.5.spMin,
+                        height: 1.35,
+                        fontFamily: AppStrings.fontFamilyChivo,
+                        fontWeight: FontWeight.w400,
+                        color: const Color(0xFF1C398E),
+                      ),
                     ),
                   ),
                 ],

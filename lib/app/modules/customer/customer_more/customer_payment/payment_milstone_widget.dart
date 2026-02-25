@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../common/util/exports.dart';
+import '../../../../constants/app_assets.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/custom_button.dart';
 
@@ -353,16 +354,16 @@ class MilestoneCardWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               _StatusIcon(status: data.status, color: theme.iconColor),
-              SizedBox(width: 8.w),
+              SizedBox(width: 4.w),
               Expanded(
                 child: Row(
                   children: [
                     AppText(
                       text: 'Milestone ${data.number}',
-                      textSize: 12.spMin,
+                      textSize: 16.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.grey6A7282,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blue4A5565,
                     ),
                     SizedBox(width: 6.w),
                     _StatusChip(
@@ -376,9 +377,9 @@ class MilestoneCardWidget extends StatelessWidget {
               ),
               AppText(
                 text: data.amountText,
-                textSize: 14.spMin,
+                textSize: 18.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: AppColors.black,
               ),
             ],
@@ -391,39 +392,42 @@ class MilestoneCardWidget extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.all(10.w),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB),
+              color: const Color(0xFFFCF9FA),
               borderRadius: BorderRadius.circular(10.r),
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(color: const Color(0xFFD1D5DC)),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: data.dueTitle,
-                  textSize: 11.spMin,
-                  fontFamily: AppStrings.fontFamilyChivo,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.grey6A7282,
-                ),
-                SizedBox(height: 4.h),
-                AppText(
-                  text: data.dueDescription,
-                  textSize: 13.spMin,
-                  fontFamily: AppStrings.fontFamilyChivo,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.black,
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: data.dueTitle,
+                    textSize: 16.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                  SizedBox(height: 8.h),
+                  AppText(
+                    text: data.dueDescription,
+                    textSize: 18.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.black,
+                  ),
+                ],
+              ),
             ),
           ),
 
           if (data.footerText != null) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: 16.h),
             AppText(
               text: data.footerText!,
-              textSize: 11.spMin,
+              textSize: 14.spMin,
               fontFamily: AppStrings.fontFamilyChivo,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
             ),
           ],
@@ -443,9 +447,7 @@ class MilestoneCardWidget extends StatelessWidget {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(top: 2.h),
-                    child: Icon(
-                      Icons.info_outline,
-                      size: 14.spMin,
+                    child: AppAssets.iconsInfo.svg(
                       color: const Color(0xFFB45309),
                     ),
                   ),
@@ -526,9 +528,9 @@ class _StatusChip extends StatelessWidget {
       ),
       child: AppText(
         text: label,
-        textSize: 9.5.spMin,
+        textSize: 12.spMin,
         fontFamily: AppStrings.fontFamilyChivo,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w500,
         color: fg,
       ),
     );
@@ -543,23 +545,26 @@ class _StatusIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    IconData icon;
+    Widget? icon;
     switch (status) {
       case MilestoneStatus.released:
-        icon = Icons.check_circle;
+        icon = AppAssets.iconsMilestoneCheck.svg();
         break;
       case MilestoneStatus.inEscrow:
-        icon = Icons.attach_money;
+        icon = AppAssets.iconsDollarSign.svg();
         break;
       case MilestoneStatus.releaseRequested:
-        icon = Icons.error;
+        icon = AppAssets.iconsInfo.svg();
         break;
       case MilestoneStatus.pending:
-        icon = Icons.access_time_filled;
+        icon = AppAssets.iconsNoteTime.svg();
         break;
     }
 
-    return Icon(icon, size: 18.spMin, color: color);
+    return Container(
+      width: 20,
+      child: icon,
+    );
   }
 }
 
