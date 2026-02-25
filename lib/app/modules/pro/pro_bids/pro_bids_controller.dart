@@ -27,25 +27,6 @@ class ProBidsController extends GetxController {
     }
   }
 
-  // Available job call
-  Future<void> availableJobCall() async {
-    CustomLoaders.showLoading();
-    update();
-    try {
-      final response = await _apiHelper.postApi(Constants.availableJobUrl, {});
-      ApiResponse.getResponse(response);
-      CustomLoaders.closeDialog();
-      Get.back();
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message);
-    } catch (e) {
-      Get.snackbar("Error", e.toString());
-    } finally {
-      CustomLoaders.closeDialog();
-      update();
-    }
-  }
-
   // Job details call
   Future<void> jobDetailCall() async {
     CustomLoaders.showLoading();

@@ -3,6 +3,7 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -60,6 +61,8 @@ class CustomerPostSuccessView extends StatelessWidget {
                         textFontWeight: FontWeight.w500,
                         borderColor: AppColors.greyD1D5DC,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        onTap: () =>
+                            Get.offAllNamed(Routes.CUSTOMER_BOTTOM_NAVBAR),
                       ),
                     ),
                     15.horizontalSpace,
@@ -71,6 +74,8 @@ class CustomerPostSuccessView extends StatelessWidget {
                         textFontWeight: FontWeight.w500,
                         textSize: 16.spMin,
                         title: AppStrings.viewDashboard,
+                        onTap: () =>
+                            Get.offAllNamed(Routes.CUSTOMER_BOTTOM_NAVBAR),
                       ),
                     ),
                   ],

@@ -25,7 +25,7 @@ class ProBidsView extends GetView<ProBidsController> {
               width: Get.width,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                color: AppColors.greenB9F8CF.withValues(alpha: .25),
+                color: AppColors.greenB9F8CF.withValues(alpha: .20),
                 border: Border.all(color: AppColors.greenB9F8CF, width: 1),
               ),
               padding: EdgeInsets.all(20),

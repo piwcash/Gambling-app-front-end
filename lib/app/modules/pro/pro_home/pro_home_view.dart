@@ -2,11 +2,12 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:get/utils.dart';
-
+import 'package:get/get.dart';
+import '../../widgets/load_available_job_shimmer.dart';
+import 'pro_home_controller.dart';
 import 'pro_home_screen/job_available_view.dart';
 
-class ProHomeView extends StatelessWidget {
+class ProHomeView extends GetView<ProHomeController> {
   const ProHomeView({super.key});
 
   @override
@@ -15,70 +16,80 @@ class ProHomeView extends StatelessWidget {
       backgroundColor: AppColors.white,
       body: SafeArea(
         top: false,
-        child: Column(
-          children: [
-            // Header Section
-            Container(
-              padding: EdgeInsets.only(bottom: 10.h),
-              decoration: BoxDecoration(
-                color: AppColors.greyF9FAFB,
-                borderRadius: BorderRadius.vertical(
-                  bottom: Radius.circular(20.r),
+        child: GetBuilder<ProHomeController>(
+          init: ProHomeController(),
+          builder: (controller) => Column(
+            children: [
+              Container(
+                padding: EdgeInsets.only(bottom: 10.h),
+                decoration: BoxDecoration(
+                  color: AppColors.greyF9FAFB,
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20.r),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomerDashboardHeader(),
+                    yHeight(10.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppText(
+                          text: AppStrings.availableJob,
+                          textSize: 20.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        AppText(
+                          text: AppStrings.seeAll,
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.yellowA65F00,
+                          underline: true,
+                          underlineColor: AppColors.yellowA65F00,
+                        ),
+                      ],
+                    ).paddingSymmetric(horizontal: 20.w),
+                    yHeight(5.h),
+                    AppText(
+                      text: AppStrings.matchYourExpert,
+                      textSize: 13.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.darkBlue,
+                    ).paddingSymmetric(horizontal: 20.w),
+                  ],
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomerDashboardHeader(),
-                  yHeight(10.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppText(
-                        text: AppStrings.availableJob,
-                        textSize: 20.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      AppText(
-                        text: AppStrings.seeAll,
-                        textSize: 16.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.yellowA65F00,
-                        underline: true,
-                        underlineColor: AppColors.yellowA65F00,
-                      ),
-                    ],
-                  ).paddingSymmetric(horizontal: 20.w),
-                  yHeight(5.h),
-                  AppText(
-                    text: AppStrings.matchYourExpert,
-                    textSize: 13.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.darkBlue,
-                  ).paddingSymmetric(horizontal: 20.w),
-                ],
-              ),
-            ),
-            yHeight(15.h),
-            // Available Job Listing (Scrollable)
-            Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                itemCount: 5,
-                physics: const AlwaysScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return JobAvailableWidget(
-                    title: "Plumbing Repair",
-                    category: "Plumbing",
-                    postedBy: "Sarah",
-                  );
-                },
-              ),
-            ),
-          ],
+              yHeight(15.h),
+              // Available Job Listing (Scrollable)
+              if (controller.isLoadJob) ...{
+                LoadAvailableJobShimmer(),
+              } else ...{
+                Expanded(
+                  child: ListView.builder(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    itemCount: controller.availableJobModel!.data!.length,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      var data = controller.availableJobModel!.data![index];
+                      return JobAvailableWidget(
+                        title: data.title!.capitalize ?? "",
+                        category: data.category!,
+                        postedBy: "Sarah",
+                        budget: "\$${data.minAmount} - \$${data.maxAmount}",
+                        location: data.location,
+                        createDate: data.createdAt,
+                      );
+                    },
+                  ),
+                ),
+              },
+            ],
+          ),
         ),
       ),
     );

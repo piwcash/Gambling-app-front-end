@@ -80,7 +80,7 @@ class _CustomBottomNavBar extends StatelessWidget {
 
             _buildTabItem(
               icon: AppAssets.iconsUnselectedBid,
-              label: AppStrings.bids.tr,
+              label: AppStrings.myJobs.tr,
               index: 1,
               isActive: currentIndex == 1,
               onTap: onTap,

@@ -11,12 +11,18 @@ class JobAvailableWidget extends StatelessWidget {
   final String title;
   final String category;
   final String postedBy;
+  final String? budget;
+  final String? location;
+  final String? createDate;
 
   const JobAvailableWidget({
     super.key,
     required this.title,
     required this.category,
     required this.postedBy,
+    this.location,
+    this.budget,
+    this.createDate,
   });
 
   @override
@@ -125,14 +131,14 @@ class JobAvailableWidget extends StatelessWidget {
   Widget _budget() {
     return Column(
       children: [
+        _infoRow(icon: AppAssets.iconsBudget.svg(), text: "Budget: $budget"),
+        yHeight(8.h),
+        _infoRow(icon: AppAssets.iconsMapLocation.svg(), text: location ?? ""),
+        yHeight(8.h),
         _infoRow(
-          icon: AppAssets.iconsBudget.svg(),
-          text: "Budget: \$90 - \$100",
+          icon: AppAssets.iconsTimes.svg(),
+          text: timeAgoChat(createDate ?? ""),
         ),
-        yHeight(8.h),
-        _infoRow(icon: AppAssets.iconsMapLocation.svg(), text: "Los Angel, CA"),
-        yHeight(8.h),
-        _infoRow(icon: AppAssets.iconsTimes.svg(), text: "5 hours ago"),
       ],
     );
   }
@@ -140,15 +146,18 @@ class JobAvailableWidget extends StatelessWidget {
 
 Widget _infoRow({required Widget icon, required String text}) {
   return Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       icon,
       xWidth(8.w),
-      AppText(
-        text: text,
-        textSize: 16.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.darkGrey4A5464,
+      Expanded(
+        child: AppText(
+          text: text,
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.darkGrey4A5464,
+        ),
       ),
     ],
   );

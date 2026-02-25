@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:capturepro/app/constants/app_colors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 // Logger
 void printLog(dynamic msg, {String fun = ""}) {
@@ -38,7 +39,6 @@ Future<DateTime?> showCustomDatePicker(
 }) {
   final DateTime now = DateTime.now();
   final DateTime eighteenYearsAgo = DateTime(now.year, now.month, now.day);
-
   final DateTime firstDate = isDob ? DateTime(1970) : now;
   final DateTime lastDate = isDob
       ? eighteenYearsAgo
@@ -92,4 +92,51 @@ Future<TimeOfDay?> showCustomTimePicker(BuildContext context) {
       );
     },
   );
+}
+
+String intFormat(num value) {
+  final formatter = NumberFormat('#,##0', 'en_US');
+  return formatter.format(value);
+}
+
+String dateMonthFormat(String dateString) {
+  final inputFormat = DateFormat('MM-dd-yyyy');
+  final date = inputFormat.parse(dateString);
+
+  final outputFormat = DateFormat('EEEE, MMMM d, yyyy');
+  return outputFormat.format(date);
+}
+
+/// Converts any date string from MM-dd-yyyy to yyyy-MM-dd
+String formatToAPIDate(String dateString) {
+  return DateFormat(
+    'yyyy-MM-dd',
+  ).format(DateFormat('MM-dd-yyyy').parse(dateString));
+}
+
+String timeAgoChat(String time) {
+  if (time.isNotEmpty && time != "null") {
+    DateTime date = DateTime.parse(time);
+    var now = DateTime.now();
+    var difference = now.difference(date);
+    if (difference.isNegative) {
+      return "just now";
+    } else if (difference.inSeconds == 0) {
+      return "just now";
+    } else if (difference.inSeconds < 60) {
+      return "${difference.inSeconds} sec ago";
+    } else if (difference.inMinutes < 60) {
+      return "${difference.inMinutes} min ago";
+    } else if (difference.inHours < 24) {
+      return "${difference.inHours} hours ago";
+    } else if (difference.inDays < 7) {
+      return "${difference.inDays} days ago";
+    } else if (difference.inDays < 30) {
+      return "${difference.inDays} days ago";
+    } else {
+      var dateFormatLog = DateFormat('yyyy-MM-dd');
+      return dateFormatLog.format(date);
+    }
+  }
+  return "";
 }

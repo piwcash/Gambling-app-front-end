@@ -102,6 +102,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     itemCount: 6,
                     itemBuilder: (context, index) {
                       return InkWell(
+                        // onTap: () => Get.toNamed(Routes.CUSTOMER_TASK_LOCATION),
                         onTap: () => controller.fetchSubCategories("Cleaning"),
                         child: CategoryItem(),
                       );

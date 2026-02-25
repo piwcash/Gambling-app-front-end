@@ -40,7 +40,7 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
     ProBottomNavItem(
       activeIcon: AppAssets.iconsSelectedBid,
       inactiveIcon: AppAssets.iconsUnselectedBid,
-      label: 'Bids',
+      label: 'My Jobs',
     ),
     ProBottomNavItem(
       activeIcon: AppAssets.iconsIconMessageActive,
@@ -72,7 +72,9 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
           ),
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withValues(alpha: .08), blurRadius: 10),
+              color: Colors.black.withValues(alpha: .08),
+              blurRadius: 10,
+            ),
           ],
         ),
         child: SafeArea(

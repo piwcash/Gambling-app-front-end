@@ -11,6 +11,7 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../models/catergory_model.dart';
 import '../../../models/subcategory_model.dart';
@@ -68,26 +69,28 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
               ),
 
               /// Category Dropdown
-              Obx(() => CustomDropdownTitleTextfield<CategoryData>(
-                controller: controller.categoryController,
-                title: AppStrings.categoryTag,
-                hintText: AppStrings.enterSubject,
-                suffixIcon: controller.isLoadingCategories.value
-                    ? LoadingIcon()
-                    : AppAssets.iconsArrowDown.svg(),
-                readOnly: true,
-                isDropdown: true,
-                dropdownValue: controller.selectedCategory.value,
-                dropdownItems: controller.categories.map((category) {
-                  return CustomDropdownItem<CategoryData>(
-                    value: category,
-                    label: category.categoryName ?? '',
-                  );
-                }).toList(),
-                onDropdownChanged: (CategoryData? newValue) {
-                  controller.selectCategory(newValue);
-                },
-              )),
+              Obx(
+                () => CustomDropdownTitleTextfield<CategoryData>(
+                  controller: controller.categoryController,
+                  title: AppStrings.categoryTag,
+                  hintText: AppStrings.enterSubject,
+                  suffixIcon: controller.isLoadingCategories.value
+                      ? LoadingIcon()
+                      : AppAssets.iconsArrowDown.svg(),
+                  readOnly: true,
+                  isDropdown: true,
+                  dropdownValue: controller.selectedCategory.value,
+                  dropdownItems: controller.categories.map((category) {
+                    return CustomDropdownItem<CategoryData>(
+                      value: category,
+                      label: category.categoryName ?? '',
+                    );
+                  }).toList(),
+                  onDropdownChanged: (CategoryData? newValue) {
+                    controller.selectCategory(newValue);
+                  },
+                ),
+              ),
 
               /// Sub Category Dropdown
               Obx(() {
@@ -111,8 +114,9 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
                       readOnly: true,
                       isDropdown: true,
                       dropdownValue: controller.selectedSubCategory.value,
-                      dropdownItems:
-                      controller.subCategories.map((subCategory) {
+                      dropdownItems: controller.subCategories.map((
+                        subCategory,
+                      ) {
                         return CustomDropdownItem<SubcategoryData>(
                           value: subCategory,
                           label: subCategory.subcategoryName ?? '',
@@ -125,33 +129,48 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
                   ),
                 );
               }),
-              /// Start Date
               CustomTitleTextfieldWidget(
                 controller: controller.startDateController,
-                title: AppStrings.starDate,
-                hintText: 'Select start date',
+                title: AppStrings.startDate,
+                hintText: AppStrings.mmddyyyy,
                 readOnly: true,
-                onTapOnTextfield: () => controller.pickStartDate(context),
+                onTapOnTextfield: () async {
+                  FocusScope.of(context).unfocus();
+                  final selectedDate = await showCustomDatePicker(
+                    context,
+                    false,
+                    initialDate: DateTime.now(),
+                  );
+
+                  if (selectedDate != null) {
+                    controller.startDateController.text = DateFormat(
+                      'MM-dd-yyyy',
+                    ).format(selectedDate);
+                  }
+                },
               ),
 
               /// End Date
-              Obx(() {
-                final hasStart = controller.selectedStartDate.value != null;
+              CustomTitleTextfieldWidget(
+                controller: controller.endDateController,
+                title: AppStrings.endDate,
+                hintText: AppStrings.mmddyyyy,
+                readOnly: true,
+                onTapOnTextfield: () async {
+                  FocusScope.of(context).unfocus();
+                  final selectedDate = await showCustomDatePicker(
+                    context,
+                    false,
+                    initialDate: DateTime.now(),
+                  );
+                  if (selectedDate != null) {
+                    controller.endDateController.text = DateFormat(
+                      'MM-dd-yyyy',
+                    ).format(selectedDate);
+                  }
+                },
+              ),
 
-                return Opacity(
-                  opacity: hasStart ? 1.0 : 0.5,
-                  child: IgnorePointer(
-                    ignoring: !hasStart,
-                    child: CustomTitleTextfieldWidget(
-                      controller: controller.endDateController,
-                      title: AppStrings.endDate,
-                      hintText: hasStart ? 'Select end date' : 'Select start date first',
-                      readOnly: true,
-                      onTapOnTextfield: () => controller.pickEndDate(context),
-                    ),
-                  ),
-                );
-              }),
               yHeight(20.spMin),
 
               CustomButton(

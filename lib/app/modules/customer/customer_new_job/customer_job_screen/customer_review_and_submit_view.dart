@@ -1,16 +1,16 @@
+import 'dart:io';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
-import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/utils.dart';
+import 'package:get/get.dart';
 
-class CustomerReviewAndSubmitView extends StatelessWidget {
+class CustomerReviewAndSubmitView extends GetView<CustomerNewJobController> {
   const CustomerReviewAndSubmitView({super.key});
 
   @override
@@ -59,7 +59,10 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,
                       ),
-                      AppAssets.iconsFullEdit.svg(),
+                      GestureDetector(
+                        onTap: () => Get.toNamed(Routes.CUSTOMER_NEW_JOB),
+                        child: AppAssets.iconsFullEdit.svg(),
+                      ),
                     ],
                   ),
                   yHeight(10.h),
@@ -72,7 +75,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                   ),
                   yHeight(4.h),
                   AppText(
-                    text: "Electrical Work",
+                    text: controller.titleController.text,
                     textSize: 16.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -92,7 +95,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                           ),
                           yHeight(4.h),
                           AppText(
-                            text: "Electrical & Plumbing",
+                            text: controller.categoryController.text,
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -104,7 +107,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
-                            text: AppStrings.category,
+                            text: AppStrings.subCategories,
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
@@ -112,7 +115,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                           ),
                           yHeight(4.h),
                           AppText(
-                            text: "Electrical Wiring",
+                            text: controller.subCategoryController.text,
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -141,7 +144,10 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,
                       ),
-                      AppAssets.iconsFullEdit.svg(),
+                      GestureDetector(
+                        onTap: () => Get.toNamed(Routes.CUSTOMER_JOB_DETAIL),
+                        child: AppAssets.iconsFullEdit.svg(),
+                      ),
                     ],
                   ),
                   yHeight(10.h),
@@ -154,7 +160,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                   ),
                   yHeight(4.h),
                   AppText(
-                    text: AppStrings.newJobDescription,
+                    text: controller.descriptionController.text,
                     textSize: 14.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w400,
@@ -170,7 +176,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                   ),
                   yHeight(4.h),
                   AppText(
-                    text: "Los Angel, United State",
+                    text: controller.locationController.text,
                     textSize: 16.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -192,7 +198,8 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                           ),
                           yHeight(4.h),
                           AppText(
-                            text: "\$1,00 - \$5,000",
+                            text:
+                                "${controller.minAmountController.text} - ${controller.maxAmountController.text}",
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -213,7 +220,7 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                             ),
                             yHeight(4.h),
                             AppText(
-                              text: "Friday, Novemver 21st 2026",
+                              text: dateMonthFormat(controller.deadline.text),
                               textSize: 16.spMin,
                               fontFamily: AppStrings.fontFamilyRocGrotesk,
                               fontWeight: FontWeight.w500,
@@ -232,10 +239,14 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                     color: AppColors.grey62748E,
                   ),
                   yHeight(10.h),
-                  CustomCacheNetworkImage(
-                    width: context.width,
-                    height: context.height * .2,
-                    img: AppStrings.userImageUrl,
+                  ClipRRect(
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                    child: Image.file(
+                      File(controller.uplodaFile.value),
+                      fit: BoxFit.cover,
+                      width: context.width,
+                      height: context.height * .2,
+                    ),
                   ),
                 ],
               ),
@@ -267,7 +278,10 @@ class CustomerReviewAndSubmitView extends StatelessWidget {
                     textFontWeight: FontWeight.w500,
                     textSize: 16.spMin,
                     title: AppStrings.submitJobs,
-                    onTap: () => Get.toNamed(Routes.CUSTOMER_POST_SUCCESS),
+                    onTap: () {
+                      controller.createProjectCall();
+                      //  onTap: () => Get.toNamed(Routes.CUSTOMER_POST_SUCCESS),
+                    },
                   ),
                 ),
               ],

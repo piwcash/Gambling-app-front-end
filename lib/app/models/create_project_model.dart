@@ -6,13 +6,13 @@ class CreateProjectModel {
   CreateProjectModel({this.data, this.status, this.message});
 
   CreateProjectModel.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
     status = json['status'];
     message = json['message'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -32,11 +32,11 @@ class Data {
   String? location;
   String? lat;
   String? long;
-  Null? minAmount;
-  Null? maxAmount;
-  Null? date;
-  Null? endDate;
-  Null? deadlineDate;
+  Null minAmount;
+  Null maxAmount;
+  Null date;
+  Null endDate;
+  Null deadlineDate;
   int? isDeleted;
   int? status;
   String? createdAt;
@@ -85,7 +85,7 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['user_id'] = this.userId;
     data['title'] = this.title;

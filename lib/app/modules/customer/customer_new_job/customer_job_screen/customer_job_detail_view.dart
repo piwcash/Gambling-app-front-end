@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:capturepro/app/common/util/extensions.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/constants/app_colors.dart';
@@ -9,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:intl/intl.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -16,7 +19,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../widgets/custom_range_slider.dart';
 import '../customer_new_job_controller.dart';
-
 
 class CustomerJobDetailView extends GetView<CustomerNewJobController> {
   const CustomerJobDetailView({super.key});
@@ -72,23 +74,22 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
             yHeight(8.h),
 
             SizedBox(
-              height: 38.h, // adjust height if you want
+              height: 38.h,
               child: GooglePlaceAutoCompleteTextField(
                 textEditingController: controller.locationController,
-                googleAPIKey: "AIzaSyBO9HMDdLVQ1C2_0laUk2VMyeZvd39XFmw", // you will update
-
+                googleAPIKey: "AIzaSyBO9HMDdLVQ1C2_0laUk2VMyeZvd39XFmw",
                 boxDecoration: BoxDecoration(
                   color: Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.greyD1D5DC,
-                    width: 1,
-                  ),
+                  border: Border.all(color: AppColors.greyD1D5DC, width: 1),
                 ),
 
                 inputDecoration: InputDecoration(
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
+                  contentPadding: EdgeInsets.symmetric(
+                    vertical: 12.h,
+                    horizontal: 12.w,
+                  ),
                   hintText: AppStrings.enterLocation,
                   hintStyle: TextStyle(
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -113,17 +114,15 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
                 getPlaceDetailWithLatLng: (Prediction prediction) {
                   controller.getPlaceDetailWithLatLng(prediction);
                 },
-                // getPlaceDetailWithLatLng: (Prediction prediction) {
-                //   // Save coordinates into controllers if available in your package response
-                //   // controller.latController.text = prediction.lat?.toString() ?? '';
-                //   // controller.longController.text = prediction.lng?.toString() ?? '';
-                // },
-
                 itemClick: (Prediction prediction) {
-                  controller.locationController.text = prediction.description ?? "";
-                  controller.locationController.selection = TextSelection.fromPosition(
-                    TextPosition(offset: controller.locationController.text.length),
-                  );
+                  controller.locationController.text =
+                      prediction.description ?? "";
+                  controller.locationController.selection =
+                      TextSelection.fromPosition(
+                        TextPosition(
+                          offset: controller.locationController.text.length,
+                        ),
+                      );
                 },
 
                 itemBuilder: (context, index, Prediction prediction) {
@@ -165,15 +164,17 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
             yHeight(10.h),
 
             // Range Slider with controller binding
-            Obx(() => CustomRangeSlider(
-              min: controller.minLimit,
-              max: controller.maxLimit,
-              initialValues: controller.amountRange.value,
-              divisions: 100,
-              onChanged: (RangeValues values) {
-                controller.updateAmountRange(values);
-              },
-            )),
+            Obx(
+              () => CustomRangeSlider(
+                min: controller.minLimit,
+                max: controller.maxLimit,
+                initialValues: controller.amountRange.value,
+                divisions: 100,
+                onChanged: (RangeValues values) {
+                  controller.updateAmountRange(values);
+                },
+              ),
+            ),
             yHeight(10.h),
 
             // Min - Max
@@ -183,8 +184,10 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
                   child: CustomTitleTextfieldWidget(
                     controller: controller.minAmountController,
                     title: AppStrings.min,
-                    hintText: "\$0.00",
-                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    hintText: "\$100.00",
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     onChanged: (value) {
                       controller.updateMinAmount(value);
                     },
@@ -195,8 +198,10 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
                   child: CustomTitleTextfieldWidget(
                     controller: controller.maxAmountController,
                     title: AppStrings.max,
-                    hintText: "\$0.00",
-                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    hintText: "\$1000.00",
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     onChanged: (value) {
                       controller.updateMaxAmount(value);
                     },
@@ -207,9 +212,23 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
 
             // Deadline / Timeline
             CustomTitleTextfieldWidget(
-              controller: TextEditingController(),
+              controller: controller.deadline,
               title: AppStrings.deadline,
               hintText: AppStrings.pickDeadline,
+              readOnly: true,
+              onTapOnTextfield: () async {
+                FocusScope.of(context).unfocus();
+                final selectedDate = await showCustomDatePicker(
+                  context,
+                  false,
+                  initialDate: DateTime.now(),
+                );
+                if (selectedDate != null) {
+                  controller.deadline.text = DateFormat(
+                    'MM-dd-yyyy',
+                  ).format(selectedDate);
+                }
+              },
             ),
 
             // Upload image
@@ -219,7 +238,24 @@ class CustomerJobDetailView extends GetView<CustomerNewJobController> {
               fontWeight: FontWeight.w500,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ),
-            AppAssets.iconsDragDrop.svg(),
+            Obx(() {
+              return GestureDetector(
+                onTap: () => controller.cameraHelper.openImagePicker(
+                  fileType: 'uploadFile',
+                ),
+                child: (controller.uplodaFile.isEmpty)
+                    ? AppAssets.iconsDragDrop.svg()
+                    : ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(12),
+                        child: Image.file(
+                          File(controller.uplodaFile.value),
+                          fit: BoxFit.cover,
+                          height: 110.h,
+                          width: double.infinity,
+                        ),
+                      ).paddingSymmetric(vertical: 10),
+              );
+            }),
             yHeight(5.h),
 
             // Next
