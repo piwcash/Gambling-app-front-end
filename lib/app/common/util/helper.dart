@@ -140,3 +140,13 @@ String timeAgoChat(String time) {
   }
   return "";
 }
+
+String formatDeadline(String date) {
+  final parsedDate = DateTime.parse(date);
+  return DateFormat("MMM dd, yyyy").format(parsedDate);
+}
+
+String formatStringNumber(String value) {
+  final number = int.tryParse(value) ?? 0;
+  return NumberFormat('#,###').format(number);
+}

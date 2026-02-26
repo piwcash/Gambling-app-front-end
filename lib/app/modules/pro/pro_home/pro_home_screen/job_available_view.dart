@@ -1,11 +1,11 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../routes/app_pages.dart';
 
 class JobAvailableWidget extends StatelessWidget {
   final String title;
@@ -14,6 +14,7 @@ class JobAvailableWidget extends StatelessWidget {
   final String? budget;
   final String? location;
   final String? createDate;
+  final String? jobID;
 
   const JobAvailableWidget({
     super.key,
@@ -22,6 +23,7 @@ class JobAvailableWidget extends StatelessWidget {
     required this.postedBy,
     this.location,
     this.budget,
+    this.jobID,
     this.createDate,
   });
 
@@ -66,7 +68,8 @@ class JobAvailableWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.PRO_JOB_DETAILS),
+                      onTap: () =>
+                          Get.put(ProBidsController()).jobDetailCall(jobID),
                     ),
                   ),
                   15.horizontalSpace,
@@ -79,6 +82,14 @@ class JobAvailableWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       textSize: 16.spMin,
                       title: AppStrings.bidNow,
+                      onTap: () => Get.toNamed(
+                        Routes.PRO_BIDS,
+                        parameters: {
+                          'project_id': jobID ?? "",
+                          'job_title': title,
+                          'budget': budget ?? "0",
+                        },
+                      ),
                     ),
                   ),
                 ],

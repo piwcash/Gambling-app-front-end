@@ -83,6 +83,7 @@ class ProHomeView extends GetView<ProHomeController> {
                         budget: "\$${data.minAmount} - \$${data.maxAmount}",
                         location: data.location,
                         createDate: data.createdAt,
+                        jobID: data.id.toString(),
                       );
                     },
                   ),
