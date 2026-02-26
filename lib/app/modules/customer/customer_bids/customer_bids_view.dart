@@ -67,7 +67,8 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                AppAssets.iconsStar.svg(width: 15),
+                                AppAssets.iconsShineStar.png(width: 15),
+                                xWidth(5.spMin),
                                 RichText(
                                   text: TextSpan(
                                     children: userTextSpan(
