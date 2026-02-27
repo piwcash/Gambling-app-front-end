@@ -1,5 +1,6 @@
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../../common/util/exports.dart';
@@ -27,24 +28,36 @@ class CustomerActiveJobView extends GetView<CustomerActiveJobController> {
               ),
               child: CustomerDashboardHeader(isMoreView: false),
             ),
-            Expanded(
+      Expanded(
+        child: GetBuilder<CustomerActiveJobController>(
+          builder: (controller) {
+
+            if (controller.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (controller.activeJobs.isEmpty) {
+              return const Center(
+                child: Text("No Active Jobs Found"),
+              );
+            }
+
+            return RefreshIndicator(
+              onRefresh: controller.refreshActiveJobs,
               child: ListView.builder(
-                padding: EdgeInsets.only(top: 10),
-                itemCount: 5,
-                shrinkWrap: true,
+                padding: const EdgeInsets.only(top: 10),
+                itemCount: controller.activeJobs.length,
                 itemBuilder: (context, index) {
+                  final job = controller.activeJobs[index];
+
                   return ActiveJobWidget(
-                    title: "Plumbing Repair",
-                    category: "Awaiting Quotes",
-                    description:
-                        "Fixed leaking kitchen sink and replace faucet",
+                    job: controller.activeJobs[index],
                   );
                 },
               ),
-            ),
-          ],
+            );
+          },
         ),
-      ),
-    );
-  }
+      )])));
+        }
 }

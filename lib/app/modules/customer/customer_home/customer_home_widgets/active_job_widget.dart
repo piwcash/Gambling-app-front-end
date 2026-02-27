@@ -6,16 +6,14 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../models/active_job_model.dart';
+
 class ActiveJobWidget extends StatelessWidget {
-  final String title;
-  final String category;
-  final String description;
+  final Data job;
 
   const ActiveJobWidget({
     super.key,
-    required this.title,
-    required this.category,
-    required this.description,
+    required this.job,
   });
 
   @override
@@ -35,55 +33,36 @@ class ActiveJobWidget extends StatelessWidget {
             children: [
               _headerRow(),
               yHeight(10.h),
+
+              /// Description
               AppText(
-                text: description,
+                text: job.description ?? "",
                 textSize: 16.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
                 color: AppColors.darkGrey515D6C,
               ),
+
               yHeight(15.h),
-              _budget(),
+
+              /// Budget + Quotes
+              _budgetSection(),
+
               yHeight(10.h),
+
+              /// Created Date
               AppText(
-                text: AppStrings.postDayAgo,
+                text: AppStrings.postDayAgo, // you can replace with dynamic date later
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
                 color: AppColors.grey9AA0AE,
               ),
+
               yHeight(15.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: CustomButton(
-                      height: 43,
-                      title: AppStrings.viewDetails,
-                      backGroundColor: AppColors.white,
-                      borderRadius: 12,
-                      borderWidth: 1,
-                      textSize: 16.spMin,
-                      textFontWeight: FontWeight.w500,
-                      borderColor: AppColors.greyD1D5DC,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
-                    ),
-                  ),
-                  15.horizontalSpace,
-                  Expanded(
-                    child: CustomButton(
-                      height: 43,
-                      backGroundColor: AppColors.yellowFDC700,
-                      borderRadius: 12,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      textFontWeight: FontWeight.w500,
-                      textSize: 16.spMin,
-                      title: "${AppStrings.viewQuote} (5)",
-                    ),
-                  ),
-                ],
-              ),
+
+              /// Buttons
+              _actionButtons(),
             ],
           ),
         ),
@@ -91,33 +70,40 @@ class ActiveJobWidget extends StatelessWidget {
     ).paddingOnly(bottom: 15);
   }
 
-  ///  Top Row: Title + Category Badge
+  /// ---------------- HEADER ----------------
   Widget _headerRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        AppText(
-          text: title,
-          textSize: 20.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
+        Expanded(
+          child: AppText(
+            text: job.title ?? "",
+            textSize: 20.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
+        10.horizontalSpace,
         _categoryChip(),
       ],
     );
   }
 
-  ///  Category Badge
+  /// ---------------- CATEGORY CHIP ----------------
   Widget _categoryChip() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: AppColors.blue1447E6.withValues(alpha: .07),
-        border: Border.all(color: AppColors.blue1447E6.withValues(alpha: .4)),
+        border: Border.all(
+          color: AppColors.blue1447E6.withValues(alpha: .4),
+        ),
       ),
       padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
       child: AppText(
-        text: category,
+        text: job.category ?? "",
         textSize: 11.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w500,
@@ -126,36 +112,84 @@ class ActiveJobWidget extends StatelessWidget {
     );
   }
 
-  /// Budget and location, hours
-  Widget _budget() {
+  /// ---------------- BUDGET + QUOTES ----------------
+  Widget _budgetSection() {
     return Column(
       children: [
         _infoRow(
           icon: AppAssets.iconsBudget.svg(),
-          text: "Budget: \$90 - \$100",
+          text:
+          "Budget: \$${job.minAmount ?? 0} - \$${job.maxAmount ?? 0}",
         ),
         yHeight(8.h),
         _infoRow(
           icon: AppAssets.iconsChatText.svg(),
-          text: "5 quotes received",
+          text: "${job.bidsCount ?? 0} quotes received",
+        ),
+      ],
+    );
+  }
+
+  /// ---------------- BUTTONS ----------------
+  Widget _actionButtons() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: CustomButton(
+            height: 43,
+            title: AppStrings.viewDetails,
+            backGroundColor: AppColors.white,
+            borderRadius: 12,
+            borderWidth: 1,
+            textSize: 16.spMin,
+            textFontWeight: FontWeight.w500,
+            borderColor: AppColors.greyD1D5DC,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            onTap: () {
+              Get.toNamed(
+                Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
+                arguments: job,
+              );
+            },
+          ),
+        ),
+        15.horizontalSpace,
+        Expanded(
+          child: CustomButton(
+            height: 43,
+            backGroundColor: AppColors.yellowFDC700,
+            borderRadius: 12,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            textFontWeight: FontWeight.w500,
+            textSize: 16.spMin,
+            title:
+            "${AppStrings.viewQuote} (${job.bidsCount ?? 0})",
+            onTap: () {
+              // Navigate to quotes screen if needed
+            },
+          ),
         ),
       ],
     );
   }
 }
 
+/// ---------------- COMMON INFO ROW ----------------
 Widget _infoRow({required Widget icon, required String text}) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
       icon,
       xWidth(8.w),
-      AppText(
-        text: text,
-        textSize: 16.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.darkGrey4A5464,
+      Expanded(
+        child: AppText(
+          text: text,
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.darkGrey4A5464,
+        ),
       ),
     ],
   );

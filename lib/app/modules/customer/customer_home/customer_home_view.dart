@@ -19,161 +19,158 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          child: GetBuilder<CustomerHomeController>(
-            init: CustomerHomeController(),
-            builder: (controller) => Column(
-              children: [
-                Container(
+      top: false,
+      child: GetBuilder<CustomerHomeController>(
+        init: CustomerHomeController(),
+        builder: (controller) {
+          return CustomScrollView(
+            slivers: [
+
+              /// HEADER SECTION
+              SliverToBoxAdapter(
+                child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.greyF9FAFB,
                     borderRadius: BorderRadius.vertical(
                       bottom: Radius.circular(20.r),
                     ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Column(
-                      children: [
-                        // Header
-                        CustomerDashboardHeader(),
-                        yHeight(10.h),
-                        CommonPaddingContainer(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: AppText(
-                              text: AppStrings.houseCleanersViewRecently,
-                              textSize: 18.spMin,
-                            ),
+                  child: Column(
+                    children: [
+                      CustomerDashboardHeader(),
+                      yHeight(10.h),
+                      CommonPaddingContainer(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: AppText(
+                            text: AppStrings.houseCleanersViewRecently,
+                            textSize: 18.spMin,
                           ),
                         ),
-                        // Recently job viewed
-                        yHeight(13.h),
-                        SizedBox(
-                          width: context.width,
-                          height: context.height * 0.170,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: ListView.separated(
-                                  itemCount: 5,
-                                  shrinkWrap: true,
-                                  physics: BouncingScrollPhysics(),
-                                  scrollDirection: Axis.horizontal,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 13.w,
-                                  ),
-                                  itemBuilder: (context, index) {
-                                    return JobRecentViewTile();
-                                  },
-                                  separatorBuilder: (context, index) {
-                                    return xWidth(10.w);
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
+                      ),
+                      yHeight(13.h),
+                      SizedBox(
+                        height: context.height * 0.170,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.symmetric(horizontal: 13.w),
+                          itemCount: 5,
+                          itemBuilder: (_, __) => JobRecentViewTile(),
+                          separatorBuilder: (_, __) => xWidth(10.w),
                         ),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              /// CATEGORY TITLE
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      yHeight(10),
+                      AppText(
+                        text: AppStrings.categories,
+                        textSize: 20.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      ),
+                      yHeight(10),
+                    ],
+                  ),
+                ),
+              ),
+
+              /// CATEGORY GRID
+              if (!controller.isLoadCategory.value)
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverGrid(
+                    delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                        var data = controller.categoryModel?.data?[index];
+                        return InkWell(
+                          onTap: () => controller.fetchSubCategories(
+                            data?.categoryName,
+                          ),
+                          child: CategoryItem(
+                            categoryName: data?.categoryName ?? "",
+                          ),
+                        );
+                      },
+                      childCount: 6,
+                    ),
+                    gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 13,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: .73,
                     ),
                   ),
                 ),
-                yHeight(10.spMin),
 
-                //Category items
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.categories,
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    ),
-                    yHeight(10..spMin),
-                    if (controller.isLoadCategory.value) ...{
-                      CategoryShimmer(),
-                    } else ...{
-                      GridView.builder(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              crossAxisSpacing: 13,
-                              mainAxisSpacing: 1,
-                              childAspectRatio: .73,
-                            ),
-                        itemCount: 6,
-                        itemBuilder: (context, index) {
-                          var data = controller.categoryModel?.data?[index];
-                          return InkWell(
-                            onTap: () => controller.fetchSubCategories(
-                              data?.categoryName,
-                            ),
-                            child: CategoryItem(
-                              categoryName: data?.categoryName ?? "",
-                            ),
-                          );
-                        },
-                      ),
-                    },
-                    // Active job listing
-                    yHeight(12.spMin),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppText(
-                          text: AppStrings.activeJobs,
-                          textSize: 20.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        GestureDetector(
-                          onTap: () =>
-                              Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
-                          child: AppText(
-                            text: AppStrings.seeAll,
-                            textSize: 16.spMin,
+              /// ACTIVE JOB TITLE
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      yHeight(12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppText(
+                            text: AppStrings.activeJobs,
+                            textSize: 20.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.yellowA65F00,
-                            underline: true,
-                            underlineColor: AppColors.yellowA65F00,
                           ),
-                        ),
-                      ],
-                    ),
-                    AppText(
-                      text: AppStrings.ongoingProject,
-                      textSize: 12.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.blue4A5565,
-                      lineHeight: 1.2,
-                    ),
-                    ListView.builder(
-                      padding: EdgeInsets.only(top: 10),
-                      itemCount: 2,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return ActiveJobWidget(
-                          title: "Plumbing Repair",
-                          category: "Awaiting Quotes",
-                          description:
-                              "Fixed leaking kitchen sink and replace faucet",
-                        );
-                      },
-                    ),
-                  ],
-                ).paddingSymmetric(horizontal: 20),
-              ],
-            ),
-          ),
-        ),
+                          GestureDetector(
+                            onTap: () => Get.toNamed(
+                              Routes.CUSTOMER_ACTIVE_JOB_VIEW,
+                            ),
+                            child: AppText(
+                              text: AppStrings.seeAll,
+                              textSize: 16.spMin,
+                              color: AppColors.yellowA65F00,
+                              underline: true,
+                            ),
+                          ),
+                        ],
+                      ),
+                      AppText(
+                        text: AppStrings.ongoingProject,
+                        textSize: 12.spMin,
+                        color: AppColors.blue4A5565,
+                      ),
+                      yHeight(10),
+                    ],
+                  ),
+                ),
+              ),
+
+              /// ACTIVE JOB LIST
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                      return ActiveJobWidget(
+                        job: controller.activeJobs[index],
+                      );
+                    },
+                    childCount: controller.activeJobs.length,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
+    ),
     );
   }
 }

@@ -45,7 +45,7 @@ class AppText extends StatelessWidget {
     int? fontSize,
     double? height,
     onClose,
-    this.maxLength,
+    this.maxLength,  int? maxLines,
   });
 
   @override
