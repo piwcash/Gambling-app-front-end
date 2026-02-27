@@ -2,10 +2,9 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../routes/app_pages.dart';
 
 class ActiveJobWidget extends StatelessWidget {
   final String title;

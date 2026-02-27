@@ -54,7 +54,7 @@ class ProCreateBusinessDetailsView
                 ),
                 // ✅ Category Dropdown
                 Obx(
-                      () => CustomDropdownTitleTextfield<CategoryData>(
+                  () => CustomDropdownTitleTextfield<CategoryData>(
                     controller: controller.categoryController,
                     title: AppStrings.category,
                     hintText: AppStrings.enterCategory,
@@ -65,8 +65,8 @@ class ProCreateBusinessDetailsView
                     isDropdown: true,
                     dropdownValue: controller.selectedCategory.value,
                     dropdownItems: controller.categories.map((
-                        CategoryData category,
-                        ) {
+                      CategoryData category,
+                    ) {
                       return CustomDropdownItem<CategoryData>(
                         value: category,
                         label: category.categoryName ?? '',
@@ -101,8 +101,8 @@ class ProCreateBusinessDetailsView
                         isDropdown: true,
                         dropdownValue: controller.selectedSubCategory.value,
                         dropdownItems: controller.subCategories.map((
-                            SubcategoryData subCategory,
-                            ) {
+                          SubcategoryData subCategory,
+                        ) {
                           return CustomDropdownItem<SubcategoryData>(
                             value: subCategory,
                             label: subCategory.subcategoryName ?? '',

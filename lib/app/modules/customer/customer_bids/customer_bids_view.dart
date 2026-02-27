@@ -6,6 +6,8 @@ import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../common/constants.dart';
+import '../../widgets/customer_bid_shimmer.dart';
 import 'customer_bids_controller.dart';
 
 class CustomerBidsView extends GetView<CustomerBidsController> {
@@ -17,133 +19,87 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
       backgroundColor: AppColors.white,
       body: SafeArea(
         top: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Container(
-              padding: EdgeInsets.only(bottom: 10.h),
-              decoration: BoxDecoration(
-                color: AppColors.greyF9FAFB,
-                borderRadius: BorderRadius.vertical(
-                  bottom: Radius.circular(20.r),
+        child: GetBuilder<CustomerBidsController>(
+          init: CustomerBidsController(),
+          builder: (controller) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: EdgeInsets.only(bottom: 10.h),
+                decoration: BoxDecoration(
+                  color: AppColors.greyF9FAFB,
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20.r),
+                  ),
                 ),
+                child: CustomerDashboardHeader(),
               ),
-              child: CustomerDashboardHeader(),
-            ),
-            yHeight(10.h),
-            AppText(
-              text: "Received Bids",
-              textSize: 20.spMin,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              fontWeight: FontWeight.w500,
-            ).marginSymmetric(horizontal: 18),
-
-            // Received Bids card
-            for (var i = 0; i < 2; i++)
-              CommonMaterialCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        CustomCacheNetworkImage(
-                          img: AppStrings.userNetworkImg,
-                          shape: ImageShape.circle,
-                          size: 50.w,
-                        ),
-                        xWidth(10.spMin),
-                        Column(
+              yHeight(10.h),
+              // Title
+              AppText(
+                text: "Received Bids",
+                textSize: 20.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w500,
+              ).marginSymmetric(horizontal: 18),
+              yHeight(5.h),
+              // List of received bids
+              if (controller.isLoadUserJob) ...{
+                CustomerBidShimmer(),
+              } else if (controller.customerBidModel!.data!.isEmpty) ...{
+                Expanded(
+                  child: Center(
+                    child: AppText(
+                      text: "No Bids Found",
+                      textSize: 16.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+              } else ...{
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: controller.customerBidModel?.data?.length,
+                    padding: EdgeInsets.zero,
+                    itemBuilder: (context, index) {
+                      var data = controller.customerBidModel?.data?[index];
+                      return CommonMaterialCard(
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            AppText(
-                              text: "Sarah Johnson",
-                              textSize: 20.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                AppAssets.iconsShineStar.png(width: 15),
-                                xWidth(5.spMin),
-                                RichText(
-                                  text: TextSpan(
-                                    children: userTextSpan(
-                                      userName: "4.6",
-                                      services: ' (89 reviews)',
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            yHeight(5.h),
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                  height: 10,
-                                  child: Icon(
-                                    Icons.circle,
-                                    size: 5,
-                                    color: AppColors.grey6A7282,
+                                profileImage(data?.user?.photo),
+                                SizedBox(width: 10.sp),
+                                Expanded(
+                                  child: userInfo(
+                                    userName: data?.user?.fullName ?? "",
+                                    category: data?.project?.title ?? "",
                                   ),
                                 ),
-                                xWidth(5.spMin),
-                                AppText(
-                                  text: "Bathroom Remodel",
-                                  textSize: 14.spMin,
-                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.grey6A7282,
-                                ),
+                                priceSection(offerBid: data?.bidAmount ?? 0),
                               ],
                             ),
-                          ],
-                        ),
-                        Spacer(),
-                        Column(
-                          children: [
-                            AppText(
-                              text: AppStrings.offeredPrices,
-                              textSize: 12.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.yellowA65F00,
-                            ),
-                            yHeight(8.spMin),
-                            AppText(
-                              text: "\$7,500",
-                              textSize: 24.spMin,
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w500,
+                            SizedBox(height: 15.h),
+                            description(description: data?.description ?? ""),
+                            SizedBox(height: 15.h),
+                            actionButton(
+                              status: data?.status ?? 0,
+                              controller: controller,
+                              projectID: data?.projectId.toString() ?? "",
+                              bidID: data?.id.toString() ?? "",
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                    yHeight(15.h),
-                    AppText(
-                      text: AppStrings.licenceContractor,
-                      textSize: 13.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.blue4A5565,
-                    ),
-                    yHeight(15.h),
-                    Row(
-                      children: [
-                        Expanded(child: AppAssets.iconsChatBid.svg()),
-                        xWidth(10.w),
-                        Expanded(child: AppAssets.iconsAccept.svg()),
-                      ],
-                    ),
-                  ],
+                      ).paddingSymmetric(horizontal: 15, vertical: 8.h);
+                    },
+                  ),
                 ),
-              ).paddingSymmetric(horizontal: 18, vertical: 10),
-          ],
+              },
+            ],
+          ),
         ),
       ),
     );
@@ -176,4 +132,112 @@ List<TextSpan> userTextSpan({
       ),
     ),
   ];
+}
+
+Widget profileImage(String? images) {
+  return CustomCacheNetworkImage(
+    img: images!.isEmpty ? "" : "${Constants.profilePhotoPathUrl}/$images",
+    shape: ImageShape.circle,
+    size: 50.w,
+  );
+}
+
+Widget userInfo({String? userName, String? category}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      AppText(
+        text: userName?.capitalize ?? "",
+        textSize: 20.sp,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        fontWeight: FontWeight.w700,
+      ),
+      SizedBox(height: 5.h),
+      Row(
+        children: [
+          AppAssets.iconsStar.svg(width: 15),
+          SizedBox(width: 5.sp),
+          RichText(
+            text: TextSpan(
+              children: userTextSpan(
+                userName: "4.6",
+                services: ' (89 reviews)',
+              ),
+            ),
+          ),
+        ],
+      ),
+      SizedBox(height: 5.h),
+      Row(
+        children: [
+          Icon(Icons.circle, size: 5, color: AppColors.grey6A7282),
+          SizedBox(width: 5.sp),
+          AppText(
+            text: category?.capitalize ?? "",
+            textSize: 14.sp,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w400,
+            color: AppColors.grey6A7282,
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+Widget priceSection({int? offerBid}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      AppText(
+        text: AppStrings.offeredPrices,
+        textSize: 12.sp,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        fontWeight: FontWeight.w400,
+        color: AppColors.yellowA65F00,
+      ),
+      SizedBox(height: 8.sp),
+      AppText(
+        text: "\$${formatStringNumber(offerBid.toString())}",
+        textSize: 24.sp,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        fontWeight: FontWeight.w500,
+      ),
+    ],
+  );
+}
+
+Widget description({String? description}) {
+  return AppText(
+    text: description ?? "",
+    textSize: 13.sp,
+    fontFamily: AppStrings.fontFamilyRocGrotesk,
+    fontWeight: FontWeight.w400,
+    color: AppColors.blue4A5565,
+  );
+}
+
+Widget actionButton({
+  int? status,
+  CustomerBidsController? controller,
+  String? projectID,
+  String? bidID,
+}) {
+  return Row(
+    children: [
+      Expanded(child: AppAssets.iconsChatBid.svg()),
+      SizedBox(width: 10.w),
+      Expanded(
+        child: (status == 0)
+            ? GestureDetector(
+                onTap: () => controller?.changeBidStatusCall(
+                  projectID: projectID,
+                  bidID: bidID,
+                ),
+                child: AppAssets.iconsAccept.svg(),
+              )
+            : AppAssets.iconsViewBid.svg(),
+      ),
+    ],
+  );
 }

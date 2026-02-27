@@ -25,7 +25,7 @@ class ProBidsView extends GetView<ProBidsController> {
               width: Get.width,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                color: AppColors.greenB9F8CF.withValues(alpha: .25),
+                color: AppColors.greenB9F8CF.withValues(alpha: .20),
                 border: Border.all(color: AppColors.greenB9F8CF, width: 1),
               ),
               padding: EdgeInsets.all(20),
@@ -33,7 +33,8 @@ class ProBidsView extends GetView<ProBidsController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: "Kitchen Sink Repair Needed",
+                    text:
+                        Get.parameters['job_title']?.capitalize ?? "Not update",
                     textSize: 20.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -49,7 +50,8 @@ class ProBidsView extends GetView<ProBidsController> {
                   ),
                   yHeight(12.spMin),
                   AppText(
-                    text: "${AppStrings.suggestedBudget} \$${150} - \$${250}",
+                    text:
+                        "${AppStrings.suggestedBudget} ${Get.parameters['budget'] ?? "Not update"}",
                     textSize: 16.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -61,9 +63,10 @@ class ProBidsView extends GetView<ProBidsController> {
             //  Bid amount
             yHeight(20.spMin),
             CustomTitleTextfieldWidget(
-              controller: TextEditingController(),
+              controller: controller.bidAmount,
               title: "Bid Amount (\$)",
               hintText: AppStrings.enterBidAmount,
+              maxLength: 7,
             ),
             AppText(
               text: AppStrings.projectRequirement,
@@ -74,9 +77,10 @@ class ProBidsView extends GetView<ProBidsController> {
             ),
             yHeight(15.spMin),
             CustomTitleTextfieldWidget(
-              controller: TextEditingController(),
+              controller: controller.bidProposal,
               title: "Your Proposal",
               hintText: AppStrings.enterProposal,
+              maxLength: 300,
               maxLines: 10,
             ),
             AppText(
@@ -113,6 +117,13 @@ class ProBidsView extends GetView<ProBidsController> {
                     textFontWeight: FontWeight.w500,
                     textSize: 16.spMin,
                     title: AppStrings.submitBid,
+                    onTap: () {
+                      if (controller.addBidValidation()) {
+                        if (Get.parameters['project_id'] != null) {
+                          controller.addBidCall(Get.parameters['project_id']);
+                        }
+                      }
+                    },
                   ),
                 ),
               ],

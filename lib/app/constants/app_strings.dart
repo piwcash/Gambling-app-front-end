@@ -29,6 +29,8 @@ abstract class AppStrings {
   static const String somethingWentWrong = 'Something went wrong.';
   static const String home = 'Home';
   static const String bids = 'Bids';
+  static const String myJobs = 'My Jobs';
+
   static const String inbox = 'Inbox';
   static const String more = 'More';
   static const String earningOverview = 'Earnings Overview';
@@ -156,6 +158,8 @@ abstract class AppStrings {
 
   static const enterRole = 'Select role';
   static const category = 'Category';
+  static const subCategories = 'Sub Category';
+
   static const categories = 'Categories ';
   static const offeredPrices = "Offered Prices";
 

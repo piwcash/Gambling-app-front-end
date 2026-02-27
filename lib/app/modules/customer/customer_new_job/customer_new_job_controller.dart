@@ -1,4 +1,6 @@
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/camera_helper.dart';
+import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
@@ -7,13 +9,12 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-
-import '../../../constants/app_colors.dart';
 import '../../../models/catergory_model.dart';
 import '../../../models/create_project_model.dart';
 import '../../../models/subcategory_model.dart';
 
-class CustomerNewJobController extends GetxController {
+class CustomerNewJobController extends GetxController
+    implements CameraOnCompleteListener {
   /// ---------------- TEXT CONTROLLERS ----------------
   TextEditingController titleController = TextEditingController();
   TextEditingController categoryController = TextEditingController();
@@ -24,6 +25,8 @@ class CustomerNewJobController extends GetxController {
   TextEditingController longController = TextEditingController();
   TextEditingController minAmountController = TextEditingController();
   TextEditingController maxAmountController = TextEditingController();
+  TextEditingController deadline = TextEditingController();
+  RxString uplodaFile = "".obs;
 
   /// ---------------- DATE CONTROLLERS ----------------
   final TextEditingController startDateController = TextEditingController();
@@ -35,6 +38,7 @@ class CustomerNewJobController extends GetxController {
   final createProjectKey = GlobalKey<FormState>();
 
   final ApiHelper _apiHelper = ApiHelper.to;
+  late CameraHelper cameraHelper;
 
   /// ---------------- STATE ----------------
   RxBool isCreatingProject = false.obs;
@@ -48,7 +52,7 @@ class CustomerNewJobController extends GetxController {
   Rx<SubcategoryData?> selectedSubCategory = Rx<SubcategoryData?>(null);
 
   /// ---------------- AMOUNT RANGE ----------------
-  Rx<RangeValues> amountRange = RangeValues(0, 10000).obs;
+  Rx<RangeValues> amountRange = RangeValues(100, 1000).obs;
 
   // Constants for range limits
   final double minLimit = 0;
@@ -64,13 +68,21 @@ class CustomerNewJobController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-
+    cameraHelper = CameraHelper(this);
     // Initialize amount text fields with initial values
     minAmountController.text = '\$${amountRange.value.start.round()}';
     maxAmountController.text = '\$${amountRange.value.end.round()}';
 
     fetchCategories();
   }
+
+  // Camera file initialize
+  @override
+  void onSuccessFile(String file, String fileType, String thumbnail) {
+    uplodaFile.value = file;
+    update();
+  }
+
   void getPlaceDetailWithLatLng(Prediction prediction) {
     // store lat & long
     latController.text = prediction.lat ?? '';
@@ -81,141 +93,6 @@ class CustomerNewJobController extends GetxController {
     debugPrint("Address: ${prediction.description}");
     debugPrint("Latitude: ${latController.text}");
     debugPrint("Longitude: ${longController.text}");
-  }
-
-  /// ---------------- DATE HELPERS ----------------
-  String _formatDate(DateTime d) {
-    // Simple format: 2026-02-24 (no intl needed)
-    final mm = d.month.toString().padLeft(2, '0');
-    final dd = d.day.toString().padLeft(2, '0');
-    return '${d.year}-$mm-$dd';
-  }
-
-  Future<DateTime?> _showThemedDatePicker({
-    required BuildContext context,
-    required DateTime initialDate,
-    required DateTime firstDate,
-    required DateTime lastDate,
-  }) {
-    final theme = Theme.of(context);
-
-    return showDatePicker(
-      context: context,
-      initialDate: initialDate,
-      firstDate: firstDate,
-      lastDate: lastDate,
-
-      // Colors + Size are controlled here
-      builder: (context, child) {
-        // ---- 1) COLORS ----
-        final themed = Theme(
-          data: theme.copyWith(
-            colorScheme: theme.colorScheme.copyWith(
-              primary: AppColors.blue101828, // header bg + selected day
-              onPrimary: Colors.white, // header text + selected day text
-              surface: Colors.white, // dialog background
-              onSurface: AppColors.blue101828, // default text color
-            ),
-
-            // Material 2 fallback
-            dialogBackgroundColor: Colors.white,
-
-            // Optional: more fine-grained tweaks (Material 3 capable)
-            datePickerTheme: DatePickerThemeData(
-              todayForegroundColor:
-              WidgetStatePropertyAll(AppColors.blue101828),
-              // todayBackgroundColor: WidgetStatePropertyAll(Colors.transparent),
-
-              // You can also style day cells:
-              // dayForegroundColor: WidgetStateProperty.resolveWith((states) {
-              //   if (states.contains(WidgetState.selected)) return Colors.white;
-              //   return AppColors.blue101828;
-              // }),
-            ),
-
-            // (Optional) change Cancel/OK button style
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.blue101828,
-              ),
-            ),
-          ),
-          child: child!,
-        );
-
-        // ---- 2) SIZE ----
-        // This constrains the dialog's max size.
-        // Note: showDatePicker enforces some internal constraints, so think of
-        // this as "limit max size / make it more compact", not arbitrary scaling.
-        return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: 380,  // adjust width
-              maxHeight: 520, // adjust height
-            ),
-            child: themed,
-          ),
-        );
-      },
-    );
-  }
-
-  DateTime _todayOnly() {
-    final now = DateTime.now();
-    return DateTime(now.year, now.month, now.day); // midnight
-  }
-
-  Future<void> pickStartDate(BuildContext context) async {
-    final firstAllowed = _todayOnly();
-
-    // initial date must be within [firstDate, lastDate]
-    final initial = selectedStartDate.value ?? firstAllowed;
-    final safeInitial = initial.isBefore(firstAllowed) ? firstAllowed : initial;
-
-    final picked = await _showThemedDatePicker(
-      context: context,
-      initialDate: safeInitial,
-      firstDate: firstAllowed,      // ✅ disables all dates before today
-      lastDate: DateTime(2100),
-    );
-
-    if (picked == null) return;
-
-    selectedStartDate.value = picked;
-    startDateController.text = _formatDate(picked);
-
-    // If end date is before new start date, reset end date
-    final end = selectedEndDate.value;
-    if (end != null && end.isBefore(picked)) {
-      selectedEndDate.value = null;
-      endDateController.clear();
-    }
-
-    update();
-  }
-
-  Future<void> pickEndDate(BuildContext context) async {
-    if (selectedStartDate.value == null) {
-      Get.snackbar("Error", "Please select start date first");
-      return;
-    }
-
-    final start = selectedStartDate.value!;
-    final initial = selectedEndDate.value ?? start;
-
-    final picked = await _showThemedDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: start,
-      lastDate: DateTime(2100),
-    );
-
-    if (picked == null) return;
-
-    selectedEndDate.value = picked;
-    endDateController.text = _formatDate(picked);
-
-    update();
   }
 
   /// ---------------- FETCH CATEGORIES ----------------
@@ -353,8 +230,10 @@ class CustomerNewJobController extends GetxController {
 
   /// ---------------- FORMAT AMOUNT ON FOCUS LOST ----------------
   void formatMinAmount() {
-    final text =
-    minAmountController.text.replaceAll('\$', '').replaceAll(',', '').trim();
+    final text = minAmountController.text
+        .replaceAll('\$', '')
+        .replaceAll(',', '')
+        .trim();
     final value = double.tryParse(text);
     if (value != null) {
       minAmountController.text = '\$${value.round()}';
@@ -362,8 +241,10 @@ class CustomerNewJobController extends GetxController {
   }
 
   void formatMaxAmount() {
-    final text =
-    maxAmountController.text.replaceAll('\$', '').replaceAll(',', '').trim();
+    final text = maxAmountController.text
+        .replaceAll('\$', '')
+        .replaceAll(',', '')
+        .trim();
     final value = double.tryParse(text);
     if (value != null) {
       maxAmountController.text = '\$${value.round()}';
@@ -381,14 +262,13 @@ class CustomerNewJobController extends GetxController {
     } else if (selectedSubCategory.value == null) {
       Get.snackbar("Error", "Please select subcategory");
       return false;
-    } else if (selectedStartDate.value == null) {
+    } else if (startDateController.text.isEmpty) {
       Get.snackbar("Error", "Please select start date");
       return false;
-    } else if (selectedEndDate.value == null) {
+    } else if (endDateController.text.isEmpty) {
       Get.snackbar("Error", "Please select end date");
       return false;
     }
-
     return true;
   }
 
@@ -396,7 +276,6 @@ class CustomerNewJobController extends GetxController {
   bool createProjectValid() {
     // First validate basic info
     if (!validateBasicInfo()) return false;
-
     // Then validate additional fields
     if (descriptionController.text.isEmpty) {
       Get.snackbar("Error", "Description is required");
@@ -404,56 +283,52 @@ class CustomerNewJobController extends GetxController {
     } else if (locationController.text.isEmpty) {
       Get.snackbar("Error", "Location is required");
       return false;
+    } else if (deadline.text.isEmpty) {
+      Get.snackbar("Error", "Deadline/Timeline is required");
+      return false;
+    } else if (uplodaFile.value.isEmpty) {
+      Get.snackbar("Error", "Please upload the file.");
+      return false;
     }
-
     return true;
   }
 
-
   /// ---------------- CREATE PROJECT API ----------------
   Future<void> createProjectCall() async {
-    if (!createProjectValid()) return;
-
+    FormData formData = FormData({
+      "files[]": MultipartFile(
+        uplodaFile.value,
+        filename: uplodaFile.split('/').last,
+      ),
+      "title": titleController.text,
+      "category": categoryController.text,
+      "subcategory": subCategoryController.text,
+      "description": descriptionController.text,
+      "location": locationController.text,
+      "lat": latController.text,
+      "long": longController.text,
+      "min_amount": amountRange.value.start.round(),
+      "max_amount": amountRange.value.end.round(),
+      "date": formatToAPIDate(startDateController.text),
+      "end_date": formatToAPIDate(endDateController.text),
+      "deadline_date": formatToAPIDate(deadline.text),
+    });
+    printLog(formData);
     try {
-      isCreatingProject.value = true;
       CustomLoaders.showLoading();
       update();
-
       final response = await _apiHelper.postApi(
         Constants.createProjectUrl,
-        {
-          "title": titleController.text,
-          "category": categoryController.text,
-          "subcategory": subCategoryController.text,
-          "description": descriptionController.text,
-          "location": locationController.text,
-          "lat": latController.text,
-          "long": longController.text,
-          "min_amount": amountRange.value.start.round(),
-          "max_amount": amountRange.value.end.round(),
-
-          // If your backend expects these keys, keep them; otherwise remove/rename.
-          "start_date": startDateController.text,
-          "end_date": endDateController.text,
-        },
+        formData,
       );
-
       ApiResponse.getResponse(response);
-
-      createProjectModel = CreateProjectModel.fromJson(response.body);
-
       CustomLoaders.closeDialog();
-
-      Get.snackbar("Success", "Project created successfully!");
-
-      /// Navigate after success
-      Get.toNamed(Routes.CUSTOMER_JOB_DETAIL);
+      Get.toNamed(Routes.CUSTOMER_POST_SUCCESS);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
       Get.snackbar("Error", e.toString());
     } finally {
-      isCreatingProject.value = false;
       CustomLoaders.closeDialog();
       update();
     }
@@ -471,10 +346,8 @@ class CustomerNewJobController extends GetxController {
     longController.dispose();
     minAmountController.dispose();
     maxAmountController.dispose();
-
     startDateController.dispose();
     endDateController.dispose();
-
     super.onClose();
   }
 }

@@ -50,7 +50,15 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  text: "Sarah Johnson",
+                                  text:
+                                      controller
+                                              .profileModel
+                                              ?.data
+                                              ?.fullName
+                                              ?.isNotEmpty ==
+                                          true
+                                      ? controller.profileModel!.data!.fullName!
+                                      : "Not update",
                                   textSize: 18.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,

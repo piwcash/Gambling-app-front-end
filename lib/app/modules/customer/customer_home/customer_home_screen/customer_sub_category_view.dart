@@ -15,16 +15,14 @@ class CustomerSubCategoryView extends GetView<CustomerHomeController> {
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: AppStrings.subCategory),
       body: ListView.builder(
-        itemCount: controller.subcategoryModel!.data!.length,
+        itemCount: controller.subcategoryModel?.data?.length,
         shrinkWrap: true,
         itemBuilder: (context, index) {
           var data = controller.subcategoryModel!.data![index];
           return CommonMaterialCard(
             elevation: 0,
-            radius: 10,
-            color: AppColors.blue2782A0.withValues(alpha: .1),
             child: AppText(
-              text: data.subcategoryName!,
+              text: data.subcategoryName ?? "Update",
               textSize: 16.spMin,
               fontWeight: FontWeight.w500,
               fontFamily: AppStrings.fontFamilyRocGrotesk,

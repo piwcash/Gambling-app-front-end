@@ -1,22 +1,30 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../routes/app_pages.dart';
 
 class JobAvailableWidget extends StatelessWidget {
   final String title;
   final String category;
   final String postedBy;
+  final String? budget;
+  final String? location;
+  final String? createDate;
+  final String? jobID;
 
   const JobAvailableWidget({
     super.key,
     required this.title,
     required this.category,
     required this.postedBy,
+    this.location,
+    this.budget,
+    this.jobID,
+    this.createDate,
   });
 
   @override
@@ -60,7 +68,8 @@ class JobAvailableWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.PRO_JOB_DETAILS),
+                      onTap: () =>
+                          Get.put(ProBidsController()).jobDetailCall(jobID),
                     ),
                   ),
                   15.horizontalSpace,
@@ -73,6 +82,14 @@ class JobAvailableWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       textSize: 16.spMin,
                       title: AppStrings.bidNow,
+                      onTap: () => Get.toNamed(
+                        Routes.PRO_BIDS,
+                        parameters: {
+                          'project_id': jobID ?? "",
+                          'job_title': title,
+                          'budget': budget ?? "0",
+                        },
+                      ),
                     ),
                   ),
                 ],
@@ -125,14 +142,14 @@ class JobAvailableWidget extends StatelessWidget {
   Widget _budget() {
     return Column(
       children: [
+        _infoRow(icon: AppAssets.iconsBudget.svg(), text: "Budget: $budget"),
+        yHeight(8.h),
+        _infoRow(icon: AppAssets.iconsMapLocation.svg(), text: location ?? ""),
+        yHeight(8.h),
         _infoRow(
-          icon: AppAssets.iconsBudget.svg(),
-          text: "Budget: \$90 - \$100",
+          icon: AppAssets.iconsTimes.svg(),
+          text: timeAgoChat(createDate ?? ""),
         ),
-        yHeight(8.h),
-        _infoRow(icon: AppAssets.iconsMapLocation.svg(), text: "Los Angel, CA"),
-        yHeight(8.h),
-        _infoRow(icon: AppAssets.iconsTimes.svg(), text: "5 hours ago"),
       ],
     );
   }
@@ -140,15 +157,18 @@ class JobAvailableWidget extends StatelessWidget {
 
 Widget _infoRow({required Widget icon, required String text}) {
   return Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       icon,
       xWidth(8.w),
-      AppText(
-        text: text,
-        textSize: 16.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.darkGrey4A5464,
+      Expanded(
+        child: AppText(
+          text: text,
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.darkGrey4A5464,
+        ),
       ),
     ],
   );

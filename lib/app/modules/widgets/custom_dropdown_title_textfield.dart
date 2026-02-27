@@ -173,7 +173,7 @@ class _CustomDropdownTitleTextfieldState<T>
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? (widget.selectedItemColor ??
-                                    AppColors.blue101828.withOpacity(0.1))
+                                          AppColors.blue101828.withOpacity(0.1))
                                     : Colors.transparent,
                               ),
                               child: widget.itemBuilder != null
@@ -218,7 +218,7 @@ class _CustomDropdownTitleTextfieldState<T>
   String _getSelectedLabel() {
     if (widget.dropdownValue == null) return '';
     final selectedItem = widget.dropdownItems?.firstWhere(
-          (item) => item.value == widget.dropdownValue,
+      (item) => item.value == widget.dropdownValue,
       orElse: () =>
           CustomDropdownItem(value: widget.dropdownValue as T, label: ''),
     );
@@ -295,7 +295,7 @@ class _CustomDropdownTitleTextfieldState<T>
                         turns: _isOpen ? 0.5 : 0,
                         duration: const Duration(milliseconds: 200),
                         child:
-                        widget.suffixIcon ??
+                            widget.suffixIcon ??
                             Icon(
                               Icons.keyboard_arrow_down,
                               color: AppColors.blue101828,
@@ -341,4 +341,3 @@ class CustomDropdownItem<T> {
     this.metadata,
   });
 }
-

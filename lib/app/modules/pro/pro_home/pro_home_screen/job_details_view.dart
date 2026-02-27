@@ -1,4 +1,5 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_controller.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,7 @@ import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import '../../../widgets/custom_button.dart';
 
-class JobDetailsView extends StatelessWidget {
+class JobDetailsView extends GetView<ProBidsController> {
   const JobDetailsView({super.key});
 
   @override
@@ -28,13 +29,19 @@ class JobDetailsView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
-                        text: "Kitchen Sink Repair Needed",
+                        text:
+                            controller
+                                .jobDetailModel
+                                ?.data
+                                ?.title
+                                ?.capitalize ??
+                            "",
                         textSize: 18.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,
                         color: AppColors.blue101828,
                       ),
-                      status(),
+                      status(controller.jobDetailModel?.data?.category),
                     ],
                   ),
                   AppText(
@@ -57,7 +64,8 @@ class JobDetailsView extends StatelessWidget {
                           ),
                           yHeight(10.spMin),
                           AppText(
-                            text: "\$898 - \$250",
+                            text:
+                                "\$${controller.jobDetailModel?.data?.minAmount ?? 0} - \$${controller.jobDetailModel?.data?.maxAmount ?? 0}",
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
@@ -70,7 +78,10 @@ class JobDetailsView extends StatelessWidget {
                           ),
                           yHeight(10.spMin),
                           AppText(
-                            text: "1-2 days",
+                            text: formatDeadline(
+                              controller.jobDetailModel?.data?.deadlineDate ??
+                                  "",
+                            ),
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
@@ -88,11 +99,14 @@ class JobDetailsView extends StatelessWidget {
                           ),
                           yHeight(10.spMin),
                           AppText(
-                            text: "San Francisco, CA",
+                            text:
+                                controller.jobDetailModel?.data?.location ?? "",
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
                             color: AppColors.blue101828,
+                            maxLength: 17,
+                            overflow: TextOverflow.ellipsis,
                           ),
                           yHeight(25.spMin),
                           infoRow(
@@ -101,7 +115,9 @@ class JobDetailsView extends StatelessWidget {
                           ),
                           yHeight(10.spMin),
                           AppText(
-                            text: "2 hours ago",
+                            text: timeAgoChat(
+                              controller.jobDetailModel?.data?.createdAt ?? "",
+                            ),
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
@@ -121,38 +137,14 @@ class JobDetailsView extends StatelessWidget {
                   ),
                   yHeight(10.spMin),
                   AppText(
-                    text: AppStrings.kitchenSink,
+                    text: controller.jobDetailModel?.data?.description ?? "",
                     lineHeight: 1.2,
                     textSize: 14.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w400,
                     color: AppColors.grey6A7282,
                   ),
-                  yHeight(10.spMin),
-                  AppText(
-                    text: AppStrings.someOneto,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(13.spMin),
-                  AppText(
-                    text: AppStrings.inspect,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(13.spMin),
-                  AppText(
-                    text: AppStrings.doubleBasic,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                    lineHeight: 1.2,
-                  ),
+
                   yHeight(13.spMin),
                   AppAssets.iconsRequirement.svg(),
                   yHeight(20.spMin),
@@ -204,7 +196,18 @@ class JobDetailsView extends StatelessWidget {
                           textFontWeight: FontWeight.w500,
                           textSize: 16.spMin,
                           title: AppStrings.placeBid,
-                          onTap: () => Get.toNamed(Routes.PRO_BIDS),
+                          onTap: () {
+                            final job = controller.jobDetailModel?.data;
+                            Get.toNamed(
+                              Routes.PRO_BIDS,
+                              parameters: {
+                                'project_id': job?.id?.toString() ?? "",
+                                'job_title': job?.title ?? "",
+                                'budget':
+                                    "\$${job?.minAmount ?? 0} - \$${job?.maxAmount ?? 0}",
+                              },
+                            );
+                          },
                         ),
                       ),
                     ],
@@ -220,7 +223,7 @@ class JobDetailsView extends StatelessWidget {
   }
 }
 
-Widget status() {
+Widget status(String? category) {
   return Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
@@ -228,7 +231,7 @@ Widget status() {
     ),
     padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
     child: AppText(
-      text: "Plumbing",
+      text: category?.capitalize ?? "",
       textSize: 12.spMin,
       fontFamily: AppStrings.fontFamilyRocGrotesk,
       fontWeight: FontWeight.w500,

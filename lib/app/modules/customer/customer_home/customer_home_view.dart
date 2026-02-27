@@ -3,6 +3,7 @@ import 'package:capturepro/app/modules/customer/customer_home/customer_home_widg
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/job_recent_view_tile.dart';
 import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/app/modules/widgets/category_shimmer.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -15,150 +16,161 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(CustomerHomeController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: AppColors.greyF9FAFB,
-                  borderRadius: BorderRadius.vertical(
-                    bottom: Radius.circular(20.r),
+          child: GetBuilder<CustomerHomeController>(
+            init: CustomerHomeController(),
+            builder: (controller) => Column(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.greyF9FAFB,
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(20.r),
+                    ),
                   ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Column(
-                    children: [
-                      // Header
-                      CustomerDashboardHeader(),
-                      yHeight(10.h),
-                      CommonPaddingContainer(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: AppText(
-                            text: AppStrings.houseCleanersViewRecently,
-                            textSize: 18.spMin,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      children: [
+                        // Header
+                        CustomerDashboardHeader(),
+                        yHeight(10.h),
+                        CommonPaddingContainer(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: AppText(
+                              text: AppStrings.houseCleanersViewRecently,
+                              textSize: 18.spMin,
+                            ),
                           ),
                         ),
-                      ),
-                      yHeight(13.h),
-                      // Recently job viewed
-                      SizedBox(
-                        width: context.width,
-                        height: context.height * 0.170,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: ListView.separated(
-                                itemCount: 5,
-                                shrinkWrap: true,
-                                physics: BouncingScrollPhysics(),
-                                scrollDirection: Axis.horizontal,
-                                padding: EdgeInsets.symmetric(horizontal: 13.w),
-                                itemBuilder: (context, index) {
-                                  return JobRecentViewTile();
-                                },
-                                separatorBuilder: (context, index) {
-                                  return xWidth(10.w);
-                                },
+                        // Recently job viewed
+                        yHeight(13.h),
+                        SizedBox(
+                          width: context.width,
+                          height: context.height * 0.170,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: ListView.separated(
+                                  itemCount: 5,
+                                  shrinkWrap: true,
+                                  physics: BouncingScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 13.w,
+                                  ),
+                                  itemBuilder: (context, index) {
+                                    return JobRecentViewTile();
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return xWidth(10.w);
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              yHeight(10.spMin),
+                yHeight(10.spMin),
 
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: AppStrings.categories,
-                    textSize: 20.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  ),
-                  yHeight(10..spMin),
-
-                  //Category items
-                  GridView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 14,
-                          mainAxisSpacing: 1,
-                          childAspectRatio: .73,
-                        ),
-                    itemCount: 6,
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () => controller.fetchSubCategories("Cleaning"),
-                        child: CategoryItem(),
-                      );
-                    },
-                  ),
-
-                  //Active Job
-                  yHeight(12.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppText(
-                        text: AppStrings.activeJobs,
-                        textSize: 20.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
+                //Category items
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      text: AppStrings.categories,
+                      textSize: 20.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    ),
+                    yHeight(10..spMin),
+                    if (controller.isLoadCategory.value) ...{
+                      CategoryShimmer(),
+                    } else ...{
+                      GridView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 13,
+                              mainAxisSpacing: 1,
+                              childAspectRatio: .73,
+                            ),
+                        itemCount: 6,
+                        itemBuilder: (context, index) {
+                          var data = controller.categoryModel?.data?[index];
+                          return InkWell(
+                            onTap: () => controller.fetchSubCategories(
+                              data?.categoryName,
+                            ),
+                            child: CategoryItem(
+                              categoryName: data?.categoryName ?? "",
+                            ),
+                          );
+                        },
                       ),
-                      GestureDetector(
-                        onTap: () =>
-                            Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
-                        child: AppText(
-                          text: AppStrings.seeAll,
-                          textSize: 16.spMin,
+                    },
+                    // Active job listing
+                    yHeight(12.spMin),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppText(
+                          text: AppStrings.activeJobs,
+                          textSize: 20.spMin,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.yellowA65F00,
-                          underline: true,
-                          underlineColor: AppColors.yellowA65F00,
                         ),
-                      ),
-                    ],
-                  ),
-                  AppText(
-                    text: AppStrings.ongoingProject,
-                    textSize: 12.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.blue4A5565,
-                    lineHeight: 1.2,
-                  ),
-                  ListView.builder(
-                    padding: EdgeInsets.only(top: 10),
-                    itemCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return ActiveJobWidget(
-                        title: "Plumbing Repair",
-                        category: "Awaiting Quotes",
-                        description:
-                            "Fixed leaking kitchen sink and replace faucet",
-                      );
-                    },
-                  ),
-                ],
-              ).paddingSymmetric(horizontal: 20),
-            ],
+                        GestureDetector(
+                          onTap: () =>
+                              Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
+                          child: AppText(
+                            text: AppStrings.seeAll,
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.yellowA65F00,
+                            underline: true,
+                            underlineColor: AppColors.yellowA65F00,
+                          ),
+                        ),
+                      ],
+                    ),
+                    AppText(
+                      text: AppStrings.ongoingProject,
+                      textSize: 12.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blue4A5565,
+                      lineHeight: 1.2,
+                    ),
+                    ListView.builder(
+                      padding: EdgeInsets.only(top: 10),
+                      itemCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return ActiveJobWidget(
+                          title: "Plumbing Repair",
+                          category: "Awaiting Quotes",
+                          description:
+                              "Fixed leaking kitchen sink and replace faucet",
+                        );
+                      },
+                    ),
+                  ],
+                ).paddingSymmetric(horizontal: 20),
+              ],
+            ),
           ),
         ),
       ),
