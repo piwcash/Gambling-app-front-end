@@ -68,22 +68,25 @@ class ProHomeView extends GetView<ProHomeController> {
               // Available Job Listing (Scrollable)
               if (controller.isLoadJob) ...{
                 LoadAvailableJobShimmer(),
+              } else if (controller.availableJobModel?.data == null ||
+                  controller.availableJobModel!.data!.isEmpty) ...{
+                emptyJob(),
               } else ...{
                 Expanded(
                   child: ListView.builder(
                     padding: EdgeInsets.symmetric(horizontal: 20.w),
-                    itemCount: controller.availableJobModel!.data!.length,
+                    itemCount: controller.availableJobModel?.data?.length,
                     physics: const AlwaysScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      var data = controller.availableJobModel!.data![index];
+                      var data = controller.availableJobModel?.data?[index];
                       return JobAvailableWidget(
-                        title: data.title!.capitalize ?? "",
-                        category: data.category!,
+                        title: data?.title?.capitalize ?? "",
+                        category: data?.category ?? "",
                         postedBy: "Sarah",
-                        budget: "\$${data.minAmount} - \$${data.maxAmount}",
-                        location: data.location,
-                        createDate: data.createdAt,
-                        jobID: data.id.toString(),
+                        budget: "\$${data?.minAmount} - \$${data?.maxAmount}",
+                        location: data?.location,
+                        createDate: data?.createdAt,
+                        jobID: data?.id.toString(),
                       );
                     },
                   ),
@@ -91,6 +94,19 @@ class ProHomeView extends GetView<ProHomeController> {
               },
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Expanded emptyJob() {
+    return Expanded(
+      child: Center(
+        child: AppText(
+          text: "No jobs available",
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w400,
         ),
       ),
     );

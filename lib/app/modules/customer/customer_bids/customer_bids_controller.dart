@@ -5,6 +5,8 @@ import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/customer_bid_model.dart';
 import 'package:get/get.dart';
 
+import '../../widgets/custom_loader.dart';
+
 class CustomerBidsController extends GetxController {
   final ApiHelper _apiHelper = ApiHelper.to;
   bool isLoadUserJob = false;
@@ -31,6 +33,30 @@ class CustomerBidsController extends GetxController {
       Get.snackbar("Error", e.toString());
     } finally {
       isLoadUserJob = false;
+      update();
+    }
+  }
+
+  // Change bid status
+  Future<void> changeBidStatusCall({String? projectID, String? bidID}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.changeBidStatusUrl, {
+        "project_id": projectID,
+        "bid_id": bidID,
+        "status": "1",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      userJobDetailCall();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }

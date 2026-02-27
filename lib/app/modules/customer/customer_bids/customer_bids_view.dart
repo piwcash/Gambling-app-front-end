@@ -46,6 +46,17 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
               // List of received bids
               if (controller.isLoadUserJob) ...{
                 CustomerBidShimmer(),
+              } else if (controller.customerBidModel!.data!.isEmpty) ...{
+                Expanded(
+                  child: Center(
+                    child: AppText(
+                      text: "No Bids Found",
+                      textSize: 16.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
               } else ...{
                 Expanded(
                   child: ListView.builder(
@@ -74,7 +85,12 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                             SizedBox(height: 15.h),
                             description(description: data?.description ?? ""),
                             SizedBox(height: 15.h),
-                            actionButton(),
+                            actionButton(
+                              status: data?.status ?? 0,
+                              controller: controller,
+                              projectID: data?.projectId.toString() ?? "",
+                              bidID: data?.id.toString() ?? "",
+                            ),
                           ],
                         ),
                       ).paddingSymmetric(horizontal: 15, vertical: 8.h);
@@ -201,12 +217,27 @@ Widget description({String? description}) {
   );
 }
 
-Widget actionButton() {
+Widget actionButton({
+  int? status,
+  CustomerBidsController? controller,
+  String? projectID,
+  String? bidID,
+}) {
   return Row(
     children: [
       Expanded(child: AppAssets.iconsChatBid.svg()),
       SizedBox(width: 10.w),
-      Expanded(child: AppAssets.iconsAccept.svg()),
+      Expanded(
+        child: (status == 0)
+            ? GestureDetector(
+                onTap: () => controller?.changeBidStatusCall(
+                  projectID: projectID,
+                  bidID: bidID,
+                ),
+                child: AppAssets.iconsAccept.svg(),
+              )
+            : AppAssets.iconsViewBid.svg(),
+      ),
     ],
   );
 }

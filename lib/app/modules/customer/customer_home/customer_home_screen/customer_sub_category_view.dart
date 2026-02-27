@@ -21,8 +21,6 @@ class CustomerSubCategoryView extends GetView<CustomerHomeController> {
           var data = controller.subcategoryModel!.data![index];
           return CommonMaterialCard(
             elevation: 0,
-            radius: 10,
-            color: AppColors.blue2782A0.withValues(alpha: .1),
             child: AppText(
               text: data.subcategoryName!,
               textSize: 16.spMin,

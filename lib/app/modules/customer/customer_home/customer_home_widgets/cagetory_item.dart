@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryItem extends StatelessWidget {
-  const CategoryItem({super.key});
+  final String? categoryName;
+  const CategoryItem({super.key, this.categoryName});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class CategoryItem extends StatelessWidget {
         ),
         yHeight(8.spMin),
         AppText(
-          text: AppStrings.handyman,
+          text: categoryName ?? "",
           textSize: 16.spMin,
           fontWeight: FontWeight.w500,
           fontFamily: AppStrings.fontFamilyRocGrotesk,

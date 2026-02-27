@@ -33,7 +33,8 @@ class ProBidsView extends GetView<ProBidsController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: Get.parameters['job_title']?.capitalize ?? "",
+                    text:
+                        Get.parameters['job_title']?.capitalize ?? "Not update",
                     textSize: 20.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -50,7 +51,7 @@ class ProBidsView extends GetView<ProBidsController> {
                   yHeight(12.spMin),
                   AppText(
                     text:
-                        "${AppStrings.suggestedBudget} ${Get.parameters['budget']}",
+                        "${AppStrings.suggestedBudget} ${Get.parameters['budget'] ?? "Not update"}",
                     textSize: 16.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,

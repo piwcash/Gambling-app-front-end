@@ -5,8 +5,6 @@ import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../routes/app_pages.dart';
-
 class ActiveJobWidget extends StatelessWidget {
   final String title;
   final String category;
@@ -68,7 +66,7 @@ class ActiveJobWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.PRO_JOB_DETAILS),
+                      // onTap: () => Get.toNamed(Routes.PRO_JOB_DETAILS),
                     ),
                   ),
                   15.horizontalSpace,
