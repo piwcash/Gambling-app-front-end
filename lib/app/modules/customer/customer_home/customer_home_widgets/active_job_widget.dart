@@ -68,7 +68,7 @@ class ActiveJobWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.PRO_JOB_DETAILS),
+                      onTap: () => Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
                     ),
                   ),
                   15.horizontalSpace,

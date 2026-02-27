@@ -78,6 +78,7 @@ import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
+import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
@@ -147,6 +148,10 @@ abstract class AppPages {
       name: Routes.PRO_JOB_DETAILS,
       page: () => const JobDetailsView(),
       binding: ProHomeBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
+      page: () => const CustomerActiveJobDetailView(),
+      binding: CustomerActiveJobBinding(),
     ),
     GetPage(
       name: Routes.PRO_CONTACTUS,
