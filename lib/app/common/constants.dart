@@ -2,6 +2,9 @@ abstract class Constants {
   static const String baseUrl =
       'https://ankush-dev.parastechnologies.in/capturepro/';
 
+  static const String socketUrl =
+      'https://ankush-dev.parastechnologies.in:8082?token=UREKC6Yc';
+
   static const String profilePhotoPathUrl =
       '${baseUrl}storage/app/public/uploads/profilePictures';
 

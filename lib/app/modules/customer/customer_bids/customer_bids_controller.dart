@@ -4,7 +4,6 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/customer_bid_model.dart';
 import 'package:get/get.dart';
-
 import '../../widgets/custom_loader.dart';
 
 class CustomerBidsController extends GetxController {
