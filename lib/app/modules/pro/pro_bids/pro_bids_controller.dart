@@ -44,7 +44,6 @@ class ProBidsController extends GetxController {
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      Get.snackbar("Bids", "Place a bid successfully.");
       Get.back();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

@@ -101,7 +101,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
-                              crossAxisSpacing: 14,
+                              crossAxisSpacing: 13,
                               mainAxisSpacing: 1,
                               childAspectRatio: .73,
                             ),

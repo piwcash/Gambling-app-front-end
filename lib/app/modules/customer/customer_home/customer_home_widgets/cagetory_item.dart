@@ -23,7 +23,7 @@ class CategoryItem extends StatelessWidget {
         yHeight(8.spMin),
         AppText(
           text: categoryName ?? "",
-          textSize: 16.spMin,
+          textSize: 15.spMin,
           fontWeight: FontWeight.w500,
           fontFamily: AppStrings.fontFamilyRocGrotesk,
         ),

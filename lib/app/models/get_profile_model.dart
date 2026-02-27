@@ -117,7 +117,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    fullName = json['full_name'] ?? "";
+    fullName = json['full_name'];
     email = json['email'] ?? "";
     socialId = json['social_id'];
     socialType = json['social_type'];

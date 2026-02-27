@@ -65,7 +65,7 @@ class JobDetailsView extends GetView<ProBidsController> {
                           yHeight(10.spMin),
                           AppText(
                             text:
-                                "\$${controller.jobDetailModel?.data?.minAmount} - \$${controller.jobDetailModel?.data?.maxAmount}",
+                                "\$${controller.jobDetailModel?.data?.minAmount ?? 0} - \$${controller.jobDetailModel?.data?.maxAmount ?? 0}",
                             textSize: 16.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,

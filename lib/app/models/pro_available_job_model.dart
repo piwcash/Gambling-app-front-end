@@ -37,8 +37,8 @@ class Data {
   String? location;
   String? lat;
   String? long;
-  int? minAmount;
-  int? maxAmount;
+  dynamic minAmount;
+  dynamic maxAmount;
   String? date;
   String? endDate;
   String? deadlineDate;

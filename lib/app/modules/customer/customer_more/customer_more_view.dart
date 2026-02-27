@@ -51,8 +51,14 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                               children: [
                                 AppText(
                                   text:
-                                      controller.profileModel?.data?.fullName ??
-                                      "",
+                                      controller
+                                              .profileModel
+                                              ?.data
+                                              ?.fullName
+                                              ?.isNotEmpty ==
+                                          true
+                                      ? controller.profileModel!.data!.fullName!
+                                      : "Not update",
                                   textSize: 18.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,

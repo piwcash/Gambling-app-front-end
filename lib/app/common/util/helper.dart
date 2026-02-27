@@ -141,9 +141,17 @@ String timeAgoChat(String time) {
   return "";
 }
 
-String formatDeadline(String date) {
-  final parsedDate = DateTime.parse(date);
-  return DateFormat("MMM dd, yyyy").format(parsedDate);
+String formatDeadline(String? date) {
+  // Check if date is null or empty
+  if (date == null || date.trim().isEmpty) return "N/A";
+
+  try {
+    final parsedDate = DateTime.parse(date);
+    return DateFormat("MMM dd, yyyy").format(parsedDate);
+  } catch (e) {
+    // If parsing fails (invalid format), return a fallback
+    return "Invalid date";
+  }
 }
 
 String formatStringNumber(String value) {

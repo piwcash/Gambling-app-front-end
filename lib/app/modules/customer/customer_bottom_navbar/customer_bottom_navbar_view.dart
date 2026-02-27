@@ -54,62 +54,56 @@ class _CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 8.h),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 8,
-              color: AppColors.black.withValues(alpha: 0.08),
-              offset: Offset(0, -1),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _buildTabItem(
-              icon: AppAssets.iconsUnselectedHome,
-              label: AppStrings.home.tr,
-              index: 0,
-              isActive: currentIndex == 0,
-              onTap: onTap,
-            ),
-
-            _buildTabItem(
-              icon: AppAssets.iconsUnselectedBid,
-              label: AppStrings.myJobs.tr,
-              index: 1,
-              isActive: currentIndex == 1,
-              onTap: onTap,
-            ),
-
-            _buildCenterTab(
-              index: 2,
-              isActive: currentIndex == 2,
-              onTap: onTap,
-            ),
-
-            _buildTabItem(
-              icon: AppAssets.iconsInbox,
-              label: AppStrings.inbox.tr,
-              index: 3,
-              isActive: currentIndex == 3,
-              onTap: onTap,
-            ),
-
-            _buildTabItem(
-              icon: AppAssets.iconsUnselectedMore,
-              label: AppStrings.more.tr,
-              index: 4,
-              isActive: (currentIndex == 4),
-              onTap: onTap,
-            ),
-          ],
-        ),
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 8,
+            color: AppColors.black.withValues(alpha: 0.08),
+            offset: Offset(0, -1),
+          ),
+        ],
       ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildTabItem(
+            icon: AppAssets.iconsUnselectedHome,
+            label: AppStrings.home.tr,
+            index: 0,
+            isActive: currentIndex == 0,
+            onTap: onTap,
+          ),
+
+          _buildTabItem(
+            icon: AppAssets.iconsUnselectedBid,
+            label: AppStrings.myJobs.tr,
+            index: 1,
+            isActive: currentIndex == 1,
+            onTap: onTap,
+          ),
+
+          _buildCenterTab(index: 2, isActive: currentIndex == 2, onTap: onTap),
+
+          _buildTabItem(
+            icon: AppAssets.iconsInbox,
+            label: AppStrings.inbox.tr,
+            index: 3,
+            isActive: currentIndex == 3,
+            onTap: onTap,
+          ),
+
+          _buildTabItem(
+            icon: AppAssets.iconsUnselectedMore,
+            label: AppStrings.more.tr,
+            index: 4,
+            isActive: (currentIndex == 4),
+            onTap: onTap,
+          ),
+        ],
+      ).paddingOnly(bottom: 3.h),
     );
   }
 

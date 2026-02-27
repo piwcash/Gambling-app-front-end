@@ -83,7 +83,8 @@ class ProHomeView extends GetView<ProHomeController> {
                         title: data?.title?.capitalize ?? "",
                         category: data?.category ?? "",
                         postedBy: "Sarah",
-                        budget: "\$${data?.minAmount} - \$${data?.maxAmount}",
+                        budget:
+                            "\$${data?.minAmount ?? 0} - \$${data?.maxAmount ?? 0}",
                         location: data?.location,
                         createDate: data?.createdAt,
                         jobID: data?.id.toString(),
