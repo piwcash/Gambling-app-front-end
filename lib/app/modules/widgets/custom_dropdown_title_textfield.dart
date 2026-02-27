@@ -135,7 +135,7 @@ class _CustomDropdownTitleTextfieldState<T>
                 child: Material(
                   elevation: 1,
                   borderRadius:
-                      widget.dropdownBorderRadius ??
+                  widget.dropdownBorderRadius ??
                       BorderRadius.circular(12.r),
                   child: Container(
                     constraints: BoxConstraints(
@@ -144,13 +144,13 @@ class _CustomDropdownTitleTextfieldState<T>
                     decoration: BoxDecoration(
                       color: widget.dropdownBackgroundColor ?? AppColors.white,
                       borderRadius:
-                          widget.dropdownBorderRadius ??
+                      widget.dropdownBorderRadius ??
                           BorderRadius.circular(12.r),
                       border: Border.all(color: AppColors.greyE5E7EB),
                     ),
                     child: ClipRRect(
                       borderRadius:
-                          widget.dropdownBorderRadius ??
+                      widget.dropdownBorderRadius ??
                           BorderRadius.circular(12.r),
                       child: ListView(
                         padding: EdgeInsets.zero,

@@ -86,6 +86,7 @@ abstract class AppAssets {
   static const String iconsBell = 'assets/icons/bell.svg';
   static const String iconsSetdefault = 'assets/icons/setdefault.svg';
   static const String iconsMilestone = 'assets/icons/milestone.svg';
+  static const String iconsArrowRight = 'assets/icons/arrow_right.svg';
   static const String iconsClock3 = 'assets/icons/clock3.svg';
   static const String iconsTrophy = 'assets/icons/trophy.svg';
   static const String iconsPlus = 'assets/icons/plus.svg';
