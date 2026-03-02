@@ -10,7 +10,6 @@ import '../../../models/active_job_model.dart';
 import '../../widgets/custom_loader.dart';
 
 class CustomerHomeController extends GetxController {
-
   /// ---------------- API HELPER ----------------
   final ApiHelper _apiHelper = ApiHelper.to;
 
@@ -57,7 +56,7 @@ class CustomerHomeController extends GetxController {
   void onInit() {
     super.onInit();
     fetchCategories();
-    fetchActiveJobs();   // 👈 Active jobs fetch added
+    fetchActiveJobs();
   }
 
   /// ---------------- SORT SELECTION ----------------
@@ -80,13 +79,11 @@ class CustomerHomeController extends GetxController {
       isLoadCategory.value = true;
       update();
 
-      final response =
-      await _apiHelper.getApi(Constants.getCategoryUrl);
+      final response = await _apiHelper.getApi(Constants.getCategoryUrl);
 
       ApiResponse.getResponse(response);
 
       categoryModel = CategoryModel.fromJson(response.body);
-
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -103,8 +100,7 @@ class CustomerHomeController extends GetxController {
       CustomLoaders.showLoading();
       update();
 
-      final response =
-      await _apiHelper.postApi(Constants.subCategoryUrl, {
+      final response = await _apiHelper.postApi(Constants.subCategoryUrl, {
         'category': categoryName,
       });
 
@@ -115,7 +111,6 @@ class CustomerHomeController extends GetxController {
       subcategoryModel = SubcategoryModel.fromJson(response.body);
 
       Get.toNamed(Routes.CUSTOMER_SUB_CATEGORYVIEW);
-
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -127,7 +122,7 @@ class CustomerHomeController extends GetxController {
   }
 
   /// ============================================================
-  /// ================= ACTIVE JOB API ===========================
+  /// ================= ACTIVE JOB API (POST) ====================
   /// ============================================================
 
   Future<void> fetchActiveJobs() async {
@@ -135,15 +130,20 @@ class CustomerHomeController extends GetxController {
       isLoadingActiveJobs.value = true;
       update();
 
-      final response =
-      await _apiHelper.getApi(Constants.getActiveJobsUrl);
+      // Active jobs is POST method
+      final response = await _apiHelper.postApi(
+        Constants.getActiveJobsUrl,
+        {
+          // Add required params here if backend needs them
+          // e.g. 'status': 'active',
+        },
+      );
 
       ApiResponse.getResponse(response);
 
       activeJobModel = ActiveJobModel.fromJson(response.body);
 
       activeJobs.value = activeJobModel?.data ?? [];
-
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {

@@ -180,12 +180,18 @@ class CustomerNewJobView extends GetView<CustomerNewJobController> {
                 textFontWeight: FontWeight.w500,
                 textSize: 16.spMin,
                 title: AppStrings.next,
-                onTap: () {
-                  // Validate basic fields before navigating
-                  if (controller.validateBasicInfo()) {
-                    Get.toNamed(Routes.CUSTOMER_JOB_DETAIL);
+                  onTap: () {
+                    if (controller.validateBasicInfo()) {
+                      debugPrint("category => ${controller.categoryController.text}");
+                      debugPrint("subcategory => ${controller.subCategoryController.text}");
+                      debugPrint("title => ${controller.titleController.text}");
+
+                      debugPrint("START DATE => ${controller.startDateController.text}");
+                      debugPrint("END DATE => ${controller.endDateController.text}");
+
+                      Get.toNamed(Routes.CUSTOMER_JOB_DETAIL);
+                    }
                   }
-                },
               ),
 
               yHeight(15.spMin),
