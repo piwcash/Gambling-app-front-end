@@ -29,6 +29,8 @@ abstract class AppStrings {
   static const String somethingWentWrong = 'Something went wrong.';
   static const String home = 'Home';
   static const String bids = 'Bids';
+  static const String bidDetail = 'Bids Details';
+
   static const String myJobs = 'My Jobs';
 
   static const String inbox = 'Inbox';
@@ -433,6 +435,14 @@ abstract class AppStrings {
 
   static const bathroomClean = 'How many bathrooms would you like cleaned?';
   static const jobDescription = 'Job Description';
+  static const allBid = 'All Bids';
+  static const quotesReceived = '5 Quotes Received';
+
+  static const responded = 'Responded';
+  static const estimateTIme = 'Estimated Time';
+
+  static const completedJob = 'Completed Jobs';
+
   static const someOneto = 'I need someone to:';
   static const describeSpace = 'What best describes your space ?';
   static const judgementHere = 'No judgements here.';
@@ -463,6 +473,8 @@ abstract class AppStrings {
   static const withAWeek = 'With A Week';
   static const flexible = 'Flexible';
   static const price = 'Price';
+  static const available = 'Available:';
+
   static const yearExperience = 'Years \nExperience';
   static const happyClient = 'Happy \nClients';
   static const satisfactionRate = 'Satisfaction \nRate';
@@ -487,7 +499,11 @@ abstract class AppStrings {
   static const reviews = 'Reviews';
 
   static const currentBid = 'Current Bids';
+  static const bidsReceive = 'Bids Received';
+
   static const acceptBids = 'Accepting Bids';
+  static const acceptQuotes = 'Accept Quotes';
+
   static const dashboardText =
       "We'll notify you when professionals start showing interest in your job. You can manage your posting from your dashboard.";
 

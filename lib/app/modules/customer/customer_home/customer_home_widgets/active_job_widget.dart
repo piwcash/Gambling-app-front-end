@@ -67,7 +67,8 @@ class ActiveJobWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () => Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
+                      onTap: () =>
+                          Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
                     ),
                   ),
                   15.horizontalSpace,
@@ -80,6 +81,7 @@ class ActiveJobWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       textSize: 16.spMin,
                       title: "${AppStrings.viewQuote} (5)",
+                      onTap: () => Get.toNamed(Routes.CUSTOMER_QUOTES_LIST),
                     ),
                   ),
                 ],

@@ -4,6 +4,7 @@ import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_heade
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/constants.dart';
@@ -259,7 +260,10 @@ Widget actionButton({
                 ),
                 child: AppAssets.iconsAccept.svg(),
               )
-            : AppAssets.iconsViewBid.svg(),
+            : GestureDetector(
+                onTap: () => Get.toNamed(Routes.CUSTOMER_VIEW_BID),
+                child: AppAssets.iconsViewBid.svg(),
+              ),
       ),
     ],
   );

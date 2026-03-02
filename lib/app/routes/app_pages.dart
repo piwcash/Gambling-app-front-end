@@ -12,6 +12,7 @@ import 'package:capturepro/app/modules/common_modules/reset_password/reset_passw
 import 'package:capturepro/app/modules/community/community_binding.dart';
 import 'package:capturepro/app/modules/community/community_view.dart';
 import 'package:capturepro/app/modules/community/community_widgets/spotlight_profile_management.dart';
+import 'package:capturepro/app/modules/customer/customer_bids/customer_bid_screen/customer_view_bid.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
 import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_binding.dart';
@@ -19,13 +20,7 @@ import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/Customer_Active_job_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_bathroom_clean_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_describe_space_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pet_live_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_room_clean_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_select_tasker_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_task_location_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_view.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_quotes_list_view.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_binding.dart';
@@ -41,6 +36,7 @@ import 'package:capturepro/app/modules/otp_verification/otp_verification_binding
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
+import 'package:capturepro/app/modules/pro/pro_bids/pro_bid_screen/pro_accept_bid_list_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
@@ -79,12 +75,10 @@ import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
-import '../modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
-
 part 'app_routes.dart';
 
 abstract class AppPages {
@@ -148,7 +142,8 @@ abstract class AppPages {
       name: Routes.PRO_JOB_DETAILS,
       page: () => const JobDetailsView(),
       binding: ProHomeBinding(),
-    ),GetPage(
+    ),
+    GetPage(
       name: Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
       page: () => const CustomerActiveJobDetailView(),
       binding: CustomerActiveJobBinding(),
@@ -181,6 +176,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.PRO_BIDS,
       page: () => const ProBidsView(),
+      binding: ProBidsBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_ACCETP_BIT_LIST,
+      page: () => const ProAcceptBidListView(),
       binding: ProBidsBinding(),
     ),
     GetPage(
@@ -225,39 +225,20 @@ abstract class AppPages {
       binding: CustomerBidsBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_HOME,
-      page: () => const CustomerHomeView(),
-      binding: CustomerHomeBinding(),
+      name: Routes.CUSTOMER_VIEW_BID,
+      page: () => const CustomerViewBid(),
+      binding: CustomerBidsBinding(),
     ),
+
     GetPage(
-      name: Routes.CUSTOMER_TASK_LOCATION,
-      page: () => const CustomerTaskLocationView(),
-      binding: CustomerHomeBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_SUB_CATEGORYVIEW,
-      page: () => const CustomerSubCategoryView(),
+      name: Routes.CUSTOMER_QUOTES_LIST,
+      page: () => const CustomerQuotesListView(),
       binding: CustomerHomeBinding(),
     ),
 
     GetPage(
-      name: Routes.CUSTOMER_ROOM_CLEAN_TASK,
-      page: () => const CustomerRoomCleanView(),
-      binding: CustomerHomeBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_SELECT_TASKER,
-      page: () => const CustomerSelectTaskerView(),
-      binding: CustomerHomeBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_BATHROOM_CLEAN_TASK,
-      page: () => const CustomerBathroomCleanView(),
-      binding: CustomerHomeBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_PET_LIVE,
-      page: () => const CustomerPetLiveView(),
+      name: Routes.CUSTOMER_SUB_CATEGORYVIEW,
+      page: () => const CustomerSubCategoryView(),
       binding: CustomerHomeBinding(),
     ),
 
@@ -266,16 +247,7 @@ abstract class AppPages {
       page: () => CommunityView(),
       binding: CommunityBinding(),
     ),
-    GetPage(
-      name: Routes.CUSTOMER_DESCRIBE_SPACE,
-      page: () => const CustomerDescribeSpaceView(),
-      binding: CustomerHomeBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_PROS_DETAIL,
-      page: () => const CustomerProsDetailView(),
-      binding: CustomerHomeBinding(),
-    ),
+
     GetPage(
       name: Routes.PRO_BOTTOM_NAVBAR,
       page: () => const ProBottomNavbarView(),

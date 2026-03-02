@@ -14,11 +14,11 @@ class CustomerBidsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    userFetchBitList();
+    userFetchBidList();
   }
 
   // User fetch bid list
-  Future<void> userFetchBitList() async {
+  Future<void> userFetchBidList() async {
     try {
       isLoadUserJob = true;
       update();
@@ -48,7 +48,7 @@ class CustomerBidsController extends GetxController {
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      userFetchBitList();
+      userFetchBidList();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
