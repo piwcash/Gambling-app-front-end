@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../models/active_job_model.dart';
+import '../customer_home_controller.dart';
 
 class ActiveJobWidget extends StatelessWidget {
   final Data job;
@@ -52,7 +53,7 @@ class ActiveJobWidget extends StatelessWidget {
 
               /// Created Date
               AppText(
-                text: AppStrings.postDayAgo, // you can replace with dynamic date later
+                text: AppStrings.postDayAgo,
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
@@ -118,8 +119,7 @@ class ActiveJobWidget extends StatelessWidget {
       children: [
         _infoRow(
           icon: AppAssets.iconsBudget.svg(),
-          text:
-          "Budget: \$${job.minAmount ?? 0} - \$${job.maxAmount ?? 0}",
+          text: "Budget: \$${job.minAmount ?? 0} - \$${job.maxAmount ?? 0}",
         ),
         yHeight(8.h),
         _infoRow(
@@ -132,6 +132,8 @@ class ActiveJobWidget extends StatelessWidget {
 
   /// ---------------- BUTTONS ----------------
   Widget _actionButtons() {
+    final controller = Get.find<CustomerHomeController>();
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -146,10 +148,13 @@ class ActiveJobWidget extends StatelessWidget {
             textFontWeight: FontWeight.w500,
             borderColor: AppColors.greyD1D5DC,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
-            onTap: () {
+            onTap: () async {
+              // Fetch job details before navigating
+              await controller.fetchJobDetails(job.id!);
+
               Get.toNamed(
                 Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
-                arguments: job,
+                arguments: job.id,
               );
             },
           ),
@@ -163,10 +168,11 @@ class ActiveJobWidget extends StatelessWidget {
             fontFamily: AppStrings.fontFamilyRocGrotesk,
             textFontWeight: FontWeight.w500,
             textSize: 16.spMin,
-            title:
-            "${AppStrings.viewQuote} (${job.bidsCount ?? 0})",
-            onTap: () {
-              // Navigate to quotes screen if needed
+            title: "${AppStrings.viewQuote} (${job.bidsCount ?? 0})",
+            onTap: () async {
+              // Fetch job details for quotes
+              await controller.fetchJobDetails(job.id!);
+              // Navigate to quotes screen
             },
           ),
         ),

@@ -7,6 +7,7 @@ import 'package:capturepro/app/models/subcategory_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import '../../../models/active_job_model.dart';
+import '../../../models/customer_job_detail_model.dart' as JobDetails;
 import '../../widgets/custom_loader.dart';
 
 class CustomerHomeController extends GetxController {
@@ -17,10 +18,12 @@ class CustomerHomeController extends GetxController {
   SubcategoryModel? subcategoryModel;
   CategoryModel? categoryModel;
   ActiveJobModel? activeJobModel;
+  JobDetails.CustomerJobDetailsModel? customerJobDetailsModel;
 
   /// ---------------- LOADING STATES ----------------
   RxBool isLoadCategory = false.obs;
   RxBool isLoadingActiveJobs = false.obs;
+  RxBool isLoadingJobDetails = false.obs;
 
   /// ---------------- ACTIVE JOB LIST ----------------
   RxList<Data> activeJobs = <Data>[].obs;
@@ -57,6 +60,16 @@ class CustomerHomeController extends GetxController {
     super.onInit();
     fetchCategories();
     fetchActiveJobs();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
   }
 
   /// ---------------- SORT SELECTION ----------------
@@ -157,5 +170,88 @@ class CustomerHomeController extends GetxController {
   /// ---------------- PULL TO REFRESH ----------------
   Future<void> refreshActiveJobs() async {
     await fetchActiveJobs();
+  }
+
+  /// ============================================================
+  /// ================= JOB DETAILS API (POST) ===================
+  /// ============================================================
+
+  Future<void> fetchJobDetails(int jobId) async {
+    try {
+      isLoadingJobDetails.value = true;
+      update();
+
+      final response = await _apiHelper.postApi(
+        Constants.getCustomerJobDetailsUrl, // Add this URL constant to your Constants file
+        {
+          'job_id': jobId,
+          // Add any other required params here
+        },
+      );
+
+      ApiResponse.getResponse(response);
+
+      customerJobDetailsModel = JobDetails.CustomerJobDetailsModel.fromJson(response.body);
+
+      // Optionally navigate to details page
+      // Get.toNamed(Routes.JOB_DETAILS);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      
+      isLoadingJobDetails.value = false;
+      update();
+    }
+  }
+
+  /// ---------------- HELPER GETTERS FOR JOB DETAILS ----------------
+
+  /// Get job details data
+  JobDetails.Data? get jobDetailsData => customerJobDetailsModel?.data;
+
+  /// Get bids for current job
+  List<JobDetails.Bid> get jobBids => jobDetailsData?.bids ?? [];
+
+  /// Get bids count
+  int get bidsCount => jobDetailsData?.bidsCount ?? 0;
+
+  /// Check if job has any bids
+  bool get hasBids => bidsCount > 0;
+
+  /// Get job files
+  List<dynamic> get jobFiles => jobDetailsData?.files ?? [];
+
+  /// Get specific bid by ID
+  JobDetails.Bid? getBidById(int bidId) {
+    try {
+      return jobBids.firstWhere((bid) => bid.id == bidId);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Get agreements for a specific bid
+  List<JobDetails.Agreement> getAgreementsForBid(int bidId) {
+    final bid = getBidById(bidId);
+    return bid?.agreements ?? [];
+  }
+
+  /// Get user details from a bid
+  JobDetails.User? getUserFromBid(int bidId) {
+    final bid = getBidById(bidId);
+    return bid?.user;
+  }
+
+  /// Get active bids (status == 1, for example)
+  List<JobDetails.Bid> getActiveBids() {
+    return jobBids.where((bid) => bid.status == 1).toList();
+  }
+
+  /// Get pending agreements count for a bid
+  int getPendingAgreementsCount(int bidId) {
+    final agreements = getAgreementsForBid(bidId);
+    return agreements.where((agreement) => agreement.requestStatus == 0).length;
   }
 }
