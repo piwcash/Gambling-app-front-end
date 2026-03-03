@@ -164,11 +164,19 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         padding: EdgeInsets.symmetric(vertical: 24),
                         child: Center(child: CircularProgressIndicator()),
                       ),
-                    ] else if (controller.activeJobs.isEmpty) ...[
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 24),
-                        child: Center(child: Text("No Active Jobs Found")),
+                    ]  else if (controller.activeJobs.isEmpty) ...[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Center(
+                          child: AppText(
+                            text: "No active job available",
+                            textSize: 14,
+                            color: AppColors.blue4A5565,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
                       ),
+
                     ] else ...[
                       ListView.builder(
                         padding: const EdgeInsets.only(top: 10),
