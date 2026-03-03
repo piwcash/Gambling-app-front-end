@@ -75,6 +75,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.onTapOnSuffixIcon,
     this.isObscure,
     this.textAlign,
+
     this.borderRadius = const BorderRadius.all(Radius.circular(10.0)),
   });
 

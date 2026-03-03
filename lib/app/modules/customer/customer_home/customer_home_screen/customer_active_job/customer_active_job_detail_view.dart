@@ -6,12 +6,23 @@ import 'package:get/get.dart';
 import '../../../../../common/util/exports.dart';
 import '../../../../widgets/app_text.dart';
 import '../../../../widgets/common_back_app_bar.dart';
+import '../../customer_home_controller.dart';
 
 class CustomerActiveJobDetailView extends StatelessWidget {
   const CustomerActiveJobDetailView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<CustomerHomeController>();
+    final jobId = Get.arguments as int?;
+
+    // Fetch job details when building
+    if (jobId != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.fetchJobDetails(jobId);
+      });
+    }
+
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: AppStrings.jobDetails),
@@ -229,9 +240,28 @@ class CustomerActiveJobDetailView extends StatelessWidget {
       ),
     );
   }
+
+  String _formatDate(DateTime date) {
+    return "${date.day}-${date.month} days";
+  }
+
+  String _formatTimeAgo(DateTime date) {
+    final now = DateTime.now();
+    final difference = now.difference(date);
+
+    if (difference.inDays > 0) {
+      return '${difference.inDays} day${difference.inDays > 1 ? 's' : ''} ago';
+    } else if (difference.inHours > 0) {
+      return '${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago';
+    } else if (difference.inMinutes > 0) {
+      return '${difference.inMinutes} minute${difference.inMinutes > 1 ? 's' : ''} ago';
+    } else {
+      return 'Just now';
+    }
+  }
 }
 
-Widget status() {
+Widget status(String category) {
   return Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
@@ -239,7 +269,7 @@ Widget status() {
     ),
     padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
     child: AppText(
-      text: "Plumbing",
+      text: category,
       textSize: 12.spMin,
       fontFamily: AppStrings.fontFamilyRocGrotesk,
       fontWeight: FontWeight.w500,

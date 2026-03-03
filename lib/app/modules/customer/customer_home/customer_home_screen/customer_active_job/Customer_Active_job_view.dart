@@ -1,12 +1,15 @@
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_controller.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
+import 'package:get/get.dart';
 
 import '../../../../../common/util/exports.dart';
+import '../../../../../constants/app_colors.dart';
 import '../../../widgets/customer_dashboard_header.dart';
 import '../../customer_home_widgets/active_job_widget.dart';
 
-class CustomerActiveJobView extends GetView<CustomerActiveJobController> {
+
+
+class CustomerActiveJobView extends GetView<CustomerHomeController> {
   const CustomerActiveJobView({super.key});
 
   @override
@@ -28,16 +31,36 @@ class CustomerActiveJobView extends GetView<CustomerActiveJobController> {
               child: CustomerDashboardHeader(isMoreView: false),
             ),
             Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.only(top: 10),
-                itemCount: 5,
-                shrinkWrap: true,
-                itemBuilder: (context, index) {
-                  return ActiveJobWidget(
-                    title: "Plumbing Repair",
-                    category: "Awaiting Quotes",
-                    description:
-                        "Fixed leaking kitchen sink and replace faucet",
+              child: GetBuilder<CustomerHomeController>(
+                builder: (controller) {
+                  if (controller.isLoadingActiveJobs.value) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (controller.activeJobs.isEmpty) {
+                    return RefreshIndicator(
+                      onRefresh: controller.refreshActiveJobs,
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        children: const [
+                          SizedBox(height: 120),
+                          Center(child: Text("No Active Jobs Found")),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return RefreshIndicator(
+                    onRefresh: controller.refreshActiveJobs,
+                    child: ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.only(top: 10),
+                      itemCount: controller.activeJobs.length,
+                      itemBuilder: (context, index) {
+                        final job = controller.activeJobs[index];
+                        return ActiveJobWidget(job: job);
+                      },
+                    ),
                   );
                 },
               ),

@@ -41,6 +41,7 @@ class ProCompleteProfileController extends GetxController
       Get.snackbar("Error", "Profile image is required");
       return false;
     }
+
     final isFormValid =
         completeYourProfileKey.currentState?.validate() ?? false;
     if (!isFormValid) return false;
