@@ -1,21 +1,17 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../models/active_job_model.dart';
-import '../customer_home_controller.dart';
 
-class ActiveJobWidget extends StatelessWidget {
+class ActiveJobWidget extends GetView<CustomerHomeController> {
   final Data job;
 
-  const ActiveJobWidget({
-    super.key,
-    required this.job,
-  });
+  const ActiveJobWidget({super.key, required this.job});
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +71,9 @@ class ActiveJobWidget extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () =>
-                          Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
+                      onTap: () {
+                        controller.fetchJobDetails(job.id!);
+                      },
                     ),
                   ),
                   15.horizontalSpace,
@@ -108,7 +105,7 @@ class ActiveJobWidget extends StatelessWidget {
       children: [
         Expanded(
           child: AppText(
-            text: job.title ?? "",
+            text: job.title?.capitalize ?? "",
             textSize: 20.spMin,
             fontFamily: AppStrings.fontFamilyRocGrotesk,
             fontWeight: FontWeight.w500,
@@ -128,9 +125,7 @@ class ActiveJobWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: AppColors.blue1447E6.withValues(alpha: .07),
-        border: Border.all(
-          color: AppColors.blue1447E6.withValues(alpha: .4),
-        ),
+        border: Border.all(color: AppColors.blue1447E6.withValues(alpha: .4)),
       ),
       padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
       child: AppText(
@@ -155,56 +150,6 @@ class ActiveJobWidget extends StatelessWidget {
         _infoRow(
           icon: AppAssets.iconsChatText.svg(),
           text: "${job.bidsCount ?? 0} quotes received",
-        ),
-      ],
-    );
-  }
-
-  /// ---------------- BUTTONS ----------------
-  Widget _actionButtons() {
-    final controller = Get.find<CustomerHomeController>();
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: CustomButton(
-            height: 43,
-            title: AppStrings.viewDetails,
-            backGroundColor: AppColors.white,
-            borderRadius: 12,
-            borderWidth: 1,
-            textSize: 16.spMin,
-            textFontWeight: FontWeight.w500,
-            borderColor: AppColors.greyD1D5DC,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            onTap: () async {
-              // Fetch job details before navigating
-              await controller.fetchJobDetails(job.id!);
-
-              Get.toNamed(
-                Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
-                arguments: job.id,
-              );
-            },
-          ),
-        ),
-        15.horizontalSpace,
-        Expanded(
-          child: CustomButton(
-            height: 43,
-            backGroundColor: AppColors.yellowFDC700,
-            borderRadius: 12,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            textFontWeight: FontWeight.w500,
-            textSize: 16.spMin,
-            title: "${AppStrings.viewQuote} (${job.bidsCount ?? 0})",
-            onTap: () async {
-              // Fetch job details for quotes
-              await controller.fetchJobDetails(job.id!);
-              // Navigate to quotes screen
-            },
-          ),
         ),
       ],
     );

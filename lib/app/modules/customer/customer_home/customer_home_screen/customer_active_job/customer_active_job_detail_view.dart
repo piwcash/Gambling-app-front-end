@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/all_quotes_recieved_sheet.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
@@ -6,236 +7,267 @@ import 'package:get/get.dart';
 import '../../../../../common/util/exports.dart';
 import '../../../../widgets/app_text.dart';
 import '../../../../widgets/common_back_app_bar.dart';
+import '../../../../widgets/custom_cache_network_image_widget.dart';
 import '../../customer_home_controller.dart';
 
-class CustomerActiveJobDetailView extends StatelessWidget {
+class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
   const CustomerActiveJobDetailView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<CustomerHomeController>();
-    final jobId = Get.arguments as int?;
-
-    // Fetch job details when building
-    if (jobId != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        controller.fetchJobDetails(jobId);
-      });
-    }
-
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: AppStrings.jobDetails),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            CommonMaterialCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: GetBuilder<CustomerHomeController>(
+        builder: (controller) => SingleChildScrollView(
+          child: Column(
+            children: [
+              if (controller.jobDetailsData == null) ...{
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       AppText(
-                        text: "Kitchen Sink Repair Needed",
-                        textSize: 18.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.blue101828,
-                      ),
-                      status(),
-                    ],
-                  ),
-                  AppText(
-                    text: "Posted by Sarah M",
-                    textSize: 16.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(20.spMin),
-                  // Budget || Location || Timeline
-                  Row(
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          infoRow(
-                            icon: AppAssets.iconsDollar.svg(),
-                            text: AppStrings.budget,
-                          ),
-                          yHeight(10.spMin),
-                          AppText(
-                            text: "\$898 - \$250",
-                            textSize: 16.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.blue101828,
-                          ),
-                          yHeight(25.spMin),
-                          infoRow(
-                            icon: AppAssets.iconsCalendar.svg(),
-                            text: AppStrings.timeLine,
-                          ),
-                          yHeight(10.spMin),
-                          AppText(
-                            text: "1-2 days",
-                            textSize: 16.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.blue101828,
-                          ),
-                        ],
-                      ),
-                      xWidth(40.spMin),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          infoRow(
-                            icon: AppAssets.iconsMapLocation.svg(),
-                            text: AppStrings.location,
-                          ),
-                          yHeight(10.spMin),
-                          AppText(
-                            text: "San Francisco, CA",
-                            textSize: 16.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.blue101828,
-                          ),
-                          yHeight(25.spMin),
-                          infoRow(
-                            icon: AppAssets.iconsTimes.svg(),
-                            text: AppStrings.posted,
-                          ),
-                          yHeight(10.spMin),
-                          AppText(
-                            text: "2 hours ago",
-                            textSize: 16.spMin,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.blue101828,
-                          ),
-                        ],
+                        text: "No job details available",
+                        textSize: 16.spMin,
                       ),
                     ],
                   ),
-                  AppAssets.iconsLine.svg().paddingSymmetric(vertical: 20),
-                  AppText(
-                    text: AppStrings.jobDescription,
-                    textSize: 18.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.blue101828,
-                  ),
-                  yHeight(10.spMin),
-                  AppText(
-                    text: AppStrings.kitchenSink,
-                    lineHeight: 1.2,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(10.spMin),
-                  AppText(
-                    text: AppStrings.someOneto,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(13.spMin),
-                  AppText(
-                    text: AppStrings.inspect,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                  ),
-                  yHeight(13.spMin),
-                  AppText(
-                    text: AppStrings.doubleBasic,
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey6A7282,
-                    lineHeight: 1.2,
-                  ),
-                  yHeight(13.spMin),
-                  AppAssets.iconsRequirement.svg(),
-
-                  yHeight(20.spMin),
-                  AppText(text: AppStrings.quoteRecieve),
-                  yHeight(25.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppAssets.iconsGuideuser.png(width: 40, height: 40),
-                      xWidth(10.spMin),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                ),
+              } else ...{
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: CommonMaterialCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            AppText(text: 'Sarah Johnson', textSize: 16.spMin),
-
-                            Row(
+                            Expanded(
+                              child: AppText(
+                                text:
+                                    controller
+                                        .jobDetailsData
+                                        ?.title
+                                        .capitalize ??
+                                    "",
+                                textSize: 18.spMin,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.blue101828,
+                              ),
+                            ),
+                            status(controller.jobDetailsData?.category ?? ""),
+                          ],
+                        ),
+                        AppText(
+                          text: "Posted by You",
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey6A7282,
+                        ),
+                        yHeight(20.spMin),
+                        // Budget || Location || Timeline
+                        Row(
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                AppAssets.iconsShineStar.png(
-                                  width: 14,
-                                  height: 14,
+                                infoRow(
+                                  icon: AppAssets.iconsDollar.svg(),
+                                  text: AppStrings.budget,
                                 ),
-                                xWidth(4.spMin),
-                                textTitle(
-                                  title: '4.5',
-                                  size: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.black0A0A0A,
+                                yHeight(10.spMin),
+                                AppText(
+                                  text:
+                                      "\$${controller.jobDetailsData?.minAmount ?? 0} - \$${controller.jobDetailsData?.maxAmount ?? 0}",
+                                  textSize: 16.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.blue101828,
                                 ),
-                                xWidth(4.spMin),
-                                textTitle(
-                                  title: '(83 review)',
-                                  size: 14,
-                                  fontWeight: FontWeight.w500,
+                                yHeight(25.spMin),
+                                infoRow(
+                                  icon: AppAssets.iconsCalendar.svg(),
+                                  text: AppStrings.timeLine,
                                 ),
-                                xWidth(10.spMin),
-
-                                AppAssets.iconsMilestoneCheck.svg(
-                                  width: 16,
-                                  height: 16,
+                                yHeight(10.spMin),
+                                AppText(
+                                  text: _formatDate(
+                                    controller.jobDetailsData!.deadlineDate,
+                                  ),
+                                  textSize: 16.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.blue101828,
                                 ),
-
-                                xWidth(4.spMin),
-                                textTitle(
-                                  title: '245 jobs',
-                                  size: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.black0A0A0A,
+                              ],
+                            ),
+                            xWidth(40.spMin),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                infoRow(
+                                  icon: AppAssets.iconsMapLocation.svg(),
+                                  text: AppStrings.location,
+                                ),
+                                yHeight(10.spMin),
+                                AppText(
+                                  text:
+                                      controller.jobDetailsData?.location ?? "",
+                                  maxLength: 20,
+                                  overflow: TextOverflow.ellipsis,
+                                  textSize: 16.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.blue101828,
+                                ),
+                                yHeight(25.spMin),
+                                infoRow(
+                                  icon: AppAssets.iconsTimes.svg(),
+                                  text: AppStrings.posted,
+                                ),
+                                yHeight(10.spMin),
+                                AppText(
+                                  text: _formatTimeAgo(
+                                    controller.jobDetailsData!.createdAt,
+                                  ),
+                                  textSize: 16.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.blue101828,
                                 ),
                               ],
                             ),
                           ],
                         ),
-                      ),
-                      GestureDetector(
-                        onTap: () async {
-                          await showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            backgroundColor: Colors.transparent,
-                            builder: (_) => const AllQuotesRecievedSheet(),
-                          );
-                        },
-                        child: AppAssets.iconsArrowRight.svg(),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ).paddingSymmetric(horizontal: 15.w),
+                        AppAssets.iconsLine.svg().paddingSymmetric(
+                          vertical: 20,
+                        ),
+                        AppText(
+                          text: AppStrings.jobDescription,
+                          textSize: 18.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.blue101828,
+                        ),
+                        yHeight(10.spMin),
+                        AppText(
+                          text:
+                              controller
+                                  .jobDetailsData
+                                  ?.description
+                                  .capitalize ??
+                              "",
+                          lineHeight: 1.2,
+                          textSize: 14.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.grey6A7282,
+                        ),
+                        yHeight(20.spMin),
 
-            yHeight(25.h),
-          ],
+                        // Display quotes received
+                        if (controller.hasBids) ...[
+                          AppText(text: AppStrings.quoteRecieve),
+                          yHeight(10.h),
+                          yHeight(5.spMin),
+                          ...controller.jobBids
+                              .take(1)
+                              .map(
+                                (bid) => Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    CustomCacheNetworkImage(
+                                      img:
+                                          "${Constants.profilePhotoPathUrl}/${bid.user.photo}",
+                                      shape: ImageShape.circle,
+                                      size: 50.w,
+                                    ),
+
+                                    xWidth(10.spMin),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        AppText(
+                                          text: bid.user.fullName,
+                                          textSize: 16.spMin,
+                                        ),
+                                        yHeight(5.spMin),
+                                        Row(
+                                          children: [
+                                            AppAssets.iconsShineStar.png(
+                                              width: 14,
+                                              height: 14,
+                                            ),
+                                            xWidth(4.spMin),
+                                            textTitle(
+                                              title: '4.5',
+                                              size: 14,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.black0A0A0A,
+                                            ),
+                                            xWidth(4.spMin),
+                                            textTitle(
+                                              title: '(83 review)',
+                                              size: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            xWidth(10.spMin),
+                                            AppAssets.iconsMilestoneCheck.svg(
+                                              width: 16,
+                                              height: 16,
+                                            ),
+                                            xWidth(4.spMin),
+                                            textTitle(
+                                              title:
+                                                  '${bid.agreementsCount} jobs',
+                                              size: 14,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.black0A0A0A,
+                                            ),
+
+                                            yHeight(10.spMin),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    Spacer(),
+                                    GestureDetector(
+                                      onTap: () async {
+                                        await showModalBottomSheet(
+                                          context: context,
+                                          isScrollControlled: true,
+                                          backgroundColor: Colors.transparent,
+                                          builder: (_) =>
+                                              const AllQuotesRecievedSheet(),
+                                        );
+                                      },
+                                      child: AppAssets.iconsArrowRight.svg(),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                        ] else ...[
+                          AppText(
+                            text: "No quotes received yet",
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.grey6A7282,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              },
+            ],
+          ),
         ),
       ),
     );

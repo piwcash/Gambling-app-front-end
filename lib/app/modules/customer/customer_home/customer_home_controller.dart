@@ -62,16 +62,6 @@ class CustomerHomeController extends GetxController {
     fetchActiveJobs();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
   /// ---------------- SORT SELECTION ----------------
   void selectSortBy(int index) {
     sortByIndex.value = index;
@@ -144,13 +134,10 @@ class CustomerHomeController extends GetxController {
       update();
 
       // Active jobs is POST method
-      final response = await _apiHelper.postApi(
-        Constants.getActiveJobsUrl,
-        {
-          // Add required params here if backend needs them
-          // e.g. 'status': 'active',
-        },
-      );
+      final response = await _apiHelper.postApi(Constants.getActiveJobsUrl, {
+        // Add required params here if backend needs them
+        // e.g. 'status': 'active',
+      });
 
       ApiResponse.getResponse(response);
 
@@ -178,20 +165,20 @@ class CustomerHomeController extends GetxController {
 
   Future<void> fetchJobDetails(int jobId) async {
     try {
-      isLoadingJobDetails.value = true;
+      CustomLoaders.showLoading();
       update();
 
       final response = await _apiHelper.postApi(
-        Constants.getCustomerJobDetailsUrl, // Add this URL constant to your Constants file
-        {
-          'job_id': jobId,
-          // Add any other required params here
-        },
+        Constants.getCustomerJobDetailsUrl,
+        {'job_id': jobId},
       );
 
       ApiResponse.getResponse(response);
-
-      customerJobDetailsModel = JobDetails.CustomerJobDetailsModel.fromJson(response.body);
+      customerJobDetailsModel = JobDetails.CustomerJobDetailsModel.fromJson(
+        response.body,
+      );
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW);
 
       // Optionally navigate to details page
       // Get.toNamed(Routes.JOB_DETAILS);
@@ -200,8 +187,7 @@ class CustomerHomeController extends GetxController {
     } catch (e) {
       Get.snackbar("Error", e.toString());
     } finally {
-      
-      isLoadingJobDetails.value = false;
+      CustomLoaders.closeDialog();
       update();
     }
   }
