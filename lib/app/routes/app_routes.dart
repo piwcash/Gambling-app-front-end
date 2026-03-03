@@ -43,7 +43,8 @@ abstract class Routes {
   static const PRO_CHANGE_PASSWORD = _Paths.PRO_CHANGE_PASSWORD;
   static const PRO_CONTACTUS = _Paths.PRO_CONTACTUS;
   static const PRO_JOB_DETAILS = _Paths.PRO_JOB_DETAILS;
-  static const CUSTOMER_ACTIVE_JOB_DETAILS_VIEW = _Paths.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW;
+  static const CUSTOMER_ACTIVE_JOB_DETAILS_VIEW =
+      _Paths.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW;
   static const FILTER = _Paths.FILTER;
   static const PRO_PROFILE_MANAGEMENT = _Paths.PRO_PROFILE_MANAGEMENT;
   static const CUSTOMER_PROFILE_MANAGEMENT = _Paths.CUSTOMER_PROFILE_MANAGEMENT;
@@ -62,6 +63,9 @@ abstract class Routes {
   static const COMMUNITY = _Paths.COMMUNITY;
   static const CUSTOMER_PROS_DETAIL = _Paths.CUSTOMER_PROS_DETAIL;
   static const CUSTOMER_SUB_CATEGORYVIEW = _Paths.CUSTOMER_SUB_CATEGORYVIEW;
+  static const PRO_ACCETP_BIT_LIST = _Paths.PRO_ACCETP_BIT_LIST;
+  static const CUSTOMER_VIEW_BID = _Paths.CUSTOMER_VIEW_BID;
+  static const CUSTOMER_QUOTES_LIST = _Paths.CUSTOMER_QUOTES_LIST;
 }
 
 abstract class _Paths {
@@ -103,7 +107,8 @@ abstract class _Paths {
   static const PRO_CHANGE_PASSWORD = '/pro_change_password';
   static const PRO_CONTACTUS = "/pro_contactus";
   static const PRO_JOB_DETAILS = '/pro_job_detail';
-  static const CUSTOMER_ACTIVE_JOB_DETAILS_VIEW = '/customer_active_job_detail_view';
+  static const CUSTOMER_ACTIVE_JOB_DETAILS_VIEW =
+      '/customer_active_job_detail_view';
   static const FILTER = "/filter";
   static const PRO_PROFILE_MANAGEMENT = "/pro_profile_management";
   static const CUSTOMER_PROFILE_MANAGEMENT = "/customer_profile_management";
@@ -122,4 +127,7 @@ abstract class _Paths {
   static const COMMUNITY = "/community";
   static const CUSTOMER_PROS_DETAIL = "/customer_pros_detial";
   static const CUSTOMER_SUB_CATEGORYVIEW = "/customer_sub_category_view";
+  static const PRO_ACCETP_BIT_LIST = "/PRO_ACCETP_BID_LISTING";
+  static const CUSTOMER_VIEW_BID = "/CUSTOMER_VIEW_BID";
+  static const CUSTOMER_QUOTES_LIST = "/CUSTOMER_QUOTES_LIST";
 }

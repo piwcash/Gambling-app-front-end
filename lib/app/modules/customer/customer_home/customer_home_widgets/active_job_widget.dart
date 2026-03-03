@@ -61,9 +61,39 @@ class ActiveJobWidget extends StatelessWidget {
               ),
 
               yHeight(15.h),
-
-              /// Buttons
-              _actionButtons(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: CustomButton(
+                      height: 43,
+                      title: AppStrings.viewDetails,
+                      backGroundColor: AppColors.white,
+                      borderRadius: 12,
+                      borderWidth: 1,
+                      textSize: 16.spMin,
+                      textFontWeight: FontWeight.w500,
+                      borderColor: AppColors.greyD1D5DC,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      onTap: () =>
+                          Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW),
+                    ),
+                  ),
+                  15.horizontalSpace,
+                  Expanded(
+                    child: CustomButton(
+                      height: 43,
+                      backGroundColor: AppColors.yellowFDC700,
+                      borderRadius: 12,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      textFontWeight: FontWeight.w500,
+                      textSize: 16.spMin,
+                      title: "${AppStrings.viewQuote} (5)",
+                      onTap: () => Get.toNamed(Routes.CUSTOMER_QUOTES_LIST),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

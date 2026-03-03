@@ -1,0 +1,80 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/helper.dart';
+import 'package:socket_io_client/socket_io_client.dart' as Io;
+
+class SocketHelper {
+  SocketHelper._internal();
+
+  static final SocketHelper _singleton = SocketHelper._internal();
+  factory SocketHelper() => _singleton;
+
+  bool isSocketConnected = false;
+  bool isUserConnected = false;
+  Io.Socket? _socket; // make it nullable
+
+  /// Initialize socket (call this before using getSocket)
+  Future<void> initSocket() async {
+    if (_socket != null) return; // already initialized
+
+    _socket = Io.io(
+      Constants.socketUrl,
+      Io.OptionBuilder()
+          .setTransports(['websocket'])
+          .enableAutoConnect()
+          .enableForceNewConnection()
+          .enableReconnection()
+          .build(),
+    );
+
+    _initListener();
+  }
+
+  void _initListener() {
+    _socket?.onConnect((_) {
+      isSocketConnected = true;
+      printLog('SOCKET CONNECTED ✅');
+    });
+
+    _socket?.onConnectError((data) {
+      isSocketConnected = false;
+      printLog('❌ SOCKET CONNECTION ERROR: $data');
+      // auto reconnection is enabled, no need to call connect manually
+    });
+
+    _socket?.onDisconnect((data) {
+      isSocketConnected = false;
+      printLog('🚫 SOCKET DISCONNECTED: $data');
+    });
+
+    _socket?.onError((data) {
+      printLog('❌ SOCKET ERROR: $data');
+    });
+  }
+
+  /// Safely get the socket instance
+  Io.Socket getSocket() {
+    if (_socket == null) {
+      throw Exception(
+        "Socket not initialized. Call await SocketHelper().initSocket() first.",
+      );
+    }
+    return _socket!;
+  }
+
+  /// Check and reconnect if needed
+  void checkConnection() {
+    if (!isSocketConnected) {
+      _socket?.connect();
+    }
+  }
+}
+
+/// Socket emitter event keys
+class SocketEmitterKeys {
+  static const String createRoomEvent = 'createRoomEvent';
+}
+
+/// Socket listener event keys
+class SocketListenerKeys {
+  static const String createRoomListener = 'createRoomListener';
+}

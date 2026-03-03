@@ -4,6 +4,7 @@ import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_heade
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/constants.dart';
@@ -46,7 +47,7 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
               // List of received bids
               if (controller.isLoadUserJob) ...{
                 CustomerBidShimmer(),
-              } else if (controller.customerBidModel!.data!.isEmpty) ...{
+              } else if ((controller.customerBidModel?.data ?? []).isEmpty) ...{
                 Expanded(
                   child: Center(
                     child: AppText(
@@ -72,14 +73,19 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 profileImage(data?.user?.photo),
-                                SizedBox(width: 10.sp),
+                                xWidth(10.w),
                                 Expanded(
                                   child: userInfo(
                                     userName: data?.user?.fullName ?? "",
                                     category: data?.project?.title ?? "",
                                   ),
                                 ),
-                                priceSection(offerBid: data?.bidAmount ?? 0),
+                                xWidth(6.w),
+                                Flexible(
+                                  child: priceSection(
+                                    offerBid: data?.bidAmount ?? 0,
+                                  ),
+                                ),
                               ],
                             ),
                             SizedBox(height: 15.h),
@@ -136,7 +142,9 @@ List<TextSpan> userTextSpan({
 
 Widget profileImage(String? images) {
   return CustomCacheNetworkImage(
-    img: images!.isEmpty ? "" : "${Constants.profilePhotoPathUrl}/$images",
+    img: (images == null || images.isEmpty)
+        ? ""
+        : "${Constants.profilePhotoPathUrl}/$images",
     shape: ImageShape.circle,
     size: 50.w,
   );
@@ -151,33 +159,43 @@ Widget userInfo({String? userName, String? category}) {
         textSize: 20.sp,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w700,
+        overflow: TextOverflow.ellipsis,
       ),
       SizedBox(height: 5.h),
+
       Row(
         children: [
           AppAssets.iconsStar.svg(width: 15),
           SizedBox(width: 5.sp),
-          RichText(
-            text: TextSpan(
-              children: userTextSpan(
-                userName: "4.6",
-                services: ' (89 reviews)',
+          Flexible(
+            child: RichText(
+              overflow: TextOverflow.ellipsis,
+              text: TextSpan(
+                children: userTextSpan(
+                  userName: "4.6",
+                  services: ' (89 reviews)',
+                ),
               ),
             ),
           ),
         ],
       ),
+
       SizedBox(height: 5.h),
+
       Row(
         children: [
           Icon(Icons.circle, size: 5, color: AppColors.grey6A7282),
           SizedBox(width: 5.sp),
-          AppText(
-            text: category?.capitalize ?? "",
-            textSize: 14.sp,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w400,
-            color: AppColors.grey6A7282,
+          Expanded(
+            child: AppText(
+              text: category?.capitalize ?? "",
+              textSize: 14.sp,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+              fontWeight: FontWeight.w400,
+              color: AppColors.grey6A7282,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),
@@ -188,6 +206,7 @@ Widget userInfo({String? userName, String? category}) {
 Widget priceSection({int? offerBid}) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.end,
+    mainAxisSize: MainAxisSize.min,
     children: [
       AppText(
         text: AppStrings.offeredPrices,
@@ -195,13 +214,17 @@ Widget priceSection({int? offerBid}) {
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
         color: AppColors.yellowA65F00,
+        overflow: TextOverflow.ellipsis,
       ),
       SizedBox(height: 8.sp),
-      AppText(
-        text: "\$${formatStringNumber(offerBid.toString())}",
-        textSize: 24.sp,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: AppText(
+          text: "\$${formatStringNumber(offerBid.toString())}",
+          textSize: 24.sp,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     ],
   );
@@ -214,6 +237,7 @@ Widget description({String? description}) {
     fontFamily: AppStrings.fontFamilyRocGrotesk,
     fontWeight: FontWeight.w400,
     color: AppColors.blue4A5565,
+    overflow: TextOverflow.ellipsis,
   );
 }
 
@@ -236,7 +260,10 @@ Widget actionButton({
                 ),
                 child: AppAssets.iconsAccept.svg(),
               )
-            : AppAssets.iconsViewBid.svg(),
+            : GestureDetector(
+                onTap: () => Get.toNamed(Routes.CUSTOMER_VIEW_BID),
+                child: AppAssets.iconsViewBid.svg(),
+              ),
       ),
     ],
   );

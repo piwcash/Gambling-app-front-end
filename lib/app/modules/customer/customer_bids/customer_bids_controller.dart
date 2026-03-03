@@ -4,7 +4,6 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/customer_bid_model.dart';
 import 'package:get/get.dart';
-
 import '../../widgets/custom_loader.dart';
 
 class CustomerBidsController extends GetxController {
@@ -15,11 +14,11 @@ class CustomerBidsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    userJobDetailCall();
+    userFetchBidList();
   }
 
   // User fetch bid list
-  Future<void> userJobDetailCall() async {
+  Future<void> userFetchBidList() async {
     try {
       isLoadUserJob = true;
       update();
@@ -49,7 +48,7 @@ class CustomerBidsController extends GetxController {
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      userJobDetailCall();
+      userFetchBidList();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
