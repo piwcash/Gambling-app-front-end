@@ -7,12 +7,22 @@ import 'package:get/get.dart';
 
 class CommonChatBubble extends StatelessWidget {
   final bool isSender;
+  final String? message;
   final String? imagePath;
+  final String? time;
 
-  const CommonChatBubble({super.key, required this.isSender, this.imagePath});
+  const CommonChatBubble({
+    super.key,
+    required this.isSender,
+    this.message,
+    this.time,
+    this.imagePath,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final bool hasImage = imagePath != null && imagePath!.isNotEmpty;
+
     return Row(
       mainAxisAlignment: isSender
           ? MainAxisAlignment.end
@@ -24,9 +34,7 @@ class CommonChatBubble extends StatelessWidget {
               : CrossAxisAlignment.start,
           children: [
             Container(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.of(context).size.width * 0.7,
-              ),
+              constraints: BoxConstraints(maxWidth: context.width * 0.7),
               decoration: BoxDecoration(
                 color: isSender
                     ? AppColors.yellowA65F00
@@ -34,36 +42,41 @@ class CommonChatBubble extends StatelessWidget {
                 border: Border.all(
                   color: AppColors.white99ABC6.withValues(alpha: .2),
                 ),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(13),
-                  topRight: Radius.circular(13),
-                  bottomLeft: Radius.circular(13),
+                borderRadius: BorderRadius.only(
+                  topLeft: const Radius.circular(13),
+                  topRight: const Radius.circular(13),
+                  bottomLeft: isSender
+                      ? const Radius.circular(13)
+                      : Radius.zero,
+                  bottomRight: isSender
+                      ? Radius.zero
+                      : const Radius.circular(13),
                 ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (imagePath != null) ...{
+                  /// IMAGE MESSAGE
+                  if (hasImage)
                     CustomCacheNetworkImage(
                       borderRadius: 12,
-                      img: AppStrings.userImageUrl,
+                      img: imagePath!,
                       fit: BoxFit.cover,
                       width: context.width * 0.7,
                       height: context.height * 0.2,
                     ),
-                  } else ...{
+
+                  /// TEXT MESSAGE
+                  if (!hasImage)
                     AppText(
-                      text: isSender
-                          ? "I need help fixing a small plumbing issue in my kitchen."
-                          : "You can share the details or a photo of the issue.",
+                      text: message ?? "",
                       textSize: 16.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w400,
                       color: isSender ? AppColors.white : AppColors.blue030712,
                     ),
-                  },
                 ],
-              ).paddingAll(imagePath != null ? 2 : 12),
+              ).paddingAll(hasImage ? 2 : 12),
             ),
             yHeight(5.spMin),
             if (isSender)
@@ -73,7 +86,7 @@ class CommonChatBubble extends StatelessWidget {
                   AppAssets.iconsDoubleTick.svg(width: 14),
                   xWidth(4.spMin),
                   AppText(
-                    text: "4:56 PM",
+                    text: formatChatTime(time),
                     textSize: 12.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w400,

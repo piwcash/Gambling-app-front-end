@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 
 class BidAcceptLisitngCard extends StatelessWidget {
   final String title;
-  final String category;
+  final String status;
   final String postedBy;
   final String? budget;
   final String? location;
@@ -18,7 +18,7 @@ class BidAcceptLisitngCard extends StatelessWidget {
   const BidAcceptLisitngCard({
     super.key,
     required this.title,
-    required this.category,
+    required this.status,
     required this.postedBy,
     this.location,
     this.budget,
@@ -67,8 +67,9 @@ class BidAcceptLisitngCard extends StatelessWidget {
                       textFontWeight: FontWeight.w500,
                       borderColor: AppColors.greyD1D5DC,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      onTap: () =>
-                          Get.put(ProBidsController()).jobDetailCall(jobID),
+                      onTap: () => Get.put(
+                        ProBidsController(),
+                      ).jobDetailCall(jobID, log: 'hide_bid'),
                     ),
                   ),
                 ],
@@ -91,30 +92,18 @@ class BidAcceptLisitngCard extends StatelessWidget {
           fontFamily: AppStrings.fontFamilyRocGrotesk,
           fontWeight: FontWeight.w500,
         ),
-        _categoryChip(),
+        jobStatus(),
       ],
     );
   }
 
   ///  Category Badge
-  Widget _categoryChip() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: AppColors.darkGreen008236.withValues(alpha: .07),
-        border: Border.all(
-          color: AppColors.darkGreen008236.withValues(alpha: .4),
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 7),
-      child: AppText(
-        text: category,
-        textSize: 12.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.darkGreen008236,
-      ),
-    );
+  Widget jobStatus() {
+    return (status == "0" || status == "1")
+        ? AppAssets.iconsRequestJob.svg()
+        : (status == "2")
+        ? AppAssets.iconsActiveJob.svg()
+        : AppAssets.iconsCompleteJob.svg();
   }
 
   /// Budget and location, hours

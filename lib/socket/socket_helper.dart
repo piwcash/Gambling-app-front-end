@@ -14,7 +14,7 @@ class SocketHelper {
 
   /// Initialize socket (call this before using getSocket)
   Future<void> initSocket() async {
-    if (_socket != null) return; // already initialized
+    if (_socket != null) return;
 
     _socket = Io.io(
       Constants.socketUrl,
@@ -71,10 +71,16 @@ class SocketHelper {
 
 /// Socket emitter event keys
 class SocketEmitterKeys {
-  static const String createRoomEvent = 'createRoomEvent';
+  static const String createRoomEvent = 'createRoom';
+  static const String joinRoomEvent = 'joinRoom';
+  static const String sendMessageEvent = 'sendMessage';
+  static const String recentChatListEvent = 'recentChat';
 }
 
 /// Socket listener event keys
 class SocketListenerKeys {
   static const String createRoomListener = 'createRoomListener';
+  static const String joinRoomListener = 'joinRoomListener';
+  static const String sendMessageListener = 'sendMessageListener';
+  static const String recentChatListener = 'recentChatListener';
 }
