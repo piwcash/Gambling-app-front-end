@@ -67,6 +67,22 @@ class SocketHelper {
       _socket?.connect();
     }
   }
+
+  /// 🔴 Disconnect socket (CALL THIS ON LOGOUT)
+  void disconnectSocket() {
+    if (_socket != null) {
+      printLog("🔌 Disconnecting socket...");
+
+      _socket!.clearListeners();
+      _socket!.disconnect();
+      _socket!.dispose();
+
+      _socket = null;
+      isSocketConnected = false;
+
+      printLog("❌ Socket disconnected");
+    }
+  }
 }
 
 /// Socket emitter event keys
@@ -75,6 +91,9 @@ class SocketEmitterKeys {
   static const String joinRoomEvent = 'joinRoom';
   static const String sendMessageEvent = 'sendMessage';
   static const String recentChatListEvent = 'recentChat';
+  static const String recentChatRequestListEvent = 'recentChatRequests';
+  static const String acceptRoomtEvent = 'acceptRoomRequest';
+  static const String leaveRoomEvent = 'leaveRoom';
 }
 
 /// Socket listener event keys
@@ -83,4 +102,7 @@ class SocketListenerKeys {
   static const String joinRoomListener = 'joinRoomListener';
   static const String sendMessageListener = 'sendMessageListener';
   static const String recentChatListener = 'recentChatListener';
+  static const String recentChatRequestListener = 'recentChatRequestsListener';
+  static const String acceptRoomListener = 'acceptRoomRequestListener';
+  static const String leaveRoomListner = 'leaveRoomListener';
 }

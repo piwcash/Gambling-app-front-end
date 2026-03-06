@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/storage/get_storage.dart';
+import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_controller.dart';
@@ -9,7 +10,7 @@ import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../../common/constants.dart';
 import '../../../widgets/chat_message_bubble.dart';
 
 class ProChatView extends StatefulWidget {
@@ -29,6 +30,10 @@ class _ProChatViewState extends State<ProChatView> {
         title: Get.parameters["userName"]?.capitalize ?? "",
         actions: [AppAssets.iconsMenu.svg().paddingOnly(right: 8)],
         profile: Get.parameters['profile'] ?? "",
+        onBack: () {
+          Get.put(ProChatController()).leaveRoomEvent();
+          Get.back();
+        },
       ),
       body: GetBuilder<ProChatController>(
         init: ProChatController(),
@@ -70,9 +75,8 @@ class _ProChatViewState extends State<ProChatView> {
                     itemCount: chatList.length,
                     itemBuilder: (context, index) {
                       final data = chatList[index];
-                      final bool isSender =
-                          UserStorage.getUser()?.data?.id.toString() ==
-                          data.sender?.id.toString();
+                      final currentUserId = UserStorage.getUser()?.data?.id;
+                      final bool isSender = currentUserId == data.senderID;
                       return CommonChatBubble(
                         isSender: isSender,
                         imagePath: "",
@@ -102,10 +106,21 @@ class _ProChatViewState extends State<ProChatView> {
                 xWidth(10.spMin),
                 GestureDetector(
                   onTap: () {
-                    if (controller.messageController.text.isNotEmpty) {
-                      controller.sendMessageEvent(
-                        receiverID: Get.parameters["receiverID"],
-                      );
+                    final messageText = controller.messageController.text
+                        .trim();
+                    if (messageText.isEmpty) return;
+                    final role = Storage.getValue(Constants.role);
+                    final isPro = role == Roles.pro.name;
+                    final receiverID = isPro
+                        ? controller.roomChatModel?.data?.room?.senderID
+                                  ?.toString() ??
+                              ""
+                        : Get.parameters["receiverID"] ?? "";
+                    if (receiverID.isEmpty) return;
+                    if (isPro) {
+                      controller.sendMessageEventPro(receiverID: receiverID);
+                    } else {
+                      controller.sendMessageEventUser(receiverID: receiverID);
                     }
                   },
                   child: Container(

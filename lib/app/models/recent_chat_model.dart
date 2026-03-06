@@ -28,30 +28,30 @@ class RecentChatModel {
 }
 
 class Data {
-  int? id;
+  dynamic id;
   String? roomID;
-  int? senderID;
-  int? receiverID;
-  int? senderStatus;
-  int? receiverStatus;
-  int? status;
-  int? isRequest;
+  dynamic senderID;
+  dynamic receiverID;
+  dynamic senderStatus;
+  dynamic receiverStatus;
+  dynamic status;
+  dynamic isRequest;
   dynamic senderDeletedAt;
   dynamic receiverDeletedAt;
-  String? createdAt;
-  String? updatedAt;
-  String? message;
-  String? messageType;
-  int? messageID;
-  String? fullName;
-  int? userStatus;
-  int? isOnline;
-  String? photo;
-  int? readStatus;
-  int? unreadCount;
-  int? iBlockedUser;
-  int? userBlockedMe;
-  int? isBlocked;
+  dynamic createdAt;
+  dynamic updatedAt;
+  dynamic message;
+  dynamic messageType;
+  dynamic messageID;
+  dynamic fullName;
+  dynamic userStatus;
+  dynamic isOnline;
+  dynamic photo;
+  dynamic readStatus;
+  dynamic unreadCount;
+  dynamic iBlockedUser;
+  dynamic userBlockedMe;
+  dynamic isBlocked;
 
   Data({
     this.id,

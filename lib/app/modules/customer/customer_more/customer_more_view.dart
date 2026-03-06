@@ -57,7 +57,11 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                                               ?.fullName
                                               ?.isNotEmpty ==
                                           true
-                                      ? controller.profileModel!.data!.fullName!
+                                      ? controller
+                                            .profileModel!
+                                            .data!
+                                            .fullName!
+                                            .capitalize!
                                       : "Not update",
                                   textSize: 18.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,

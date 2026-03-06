@@ -1,3 +1,4 @@
+import 'package:capturepro/socket/socket_helper.dart';
 import 'package:get/get.dart' hide FormData;
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
@@ -28,6 +29,7 @@ class CustomerMoreController extends GetxController {
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
       await Storage.clearStorage();
+      SocketHelper().disconnectSocket();
       Get.offAllNamed(Routes.LOGIN);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

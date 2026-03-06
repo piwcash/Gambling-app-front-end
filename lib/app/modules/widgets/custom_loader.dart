@@ -12,8 +12,8 @@ class CustomLoaders {
         filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
         child: Center(
           child: SizedBox(
-            width: 60.w,
-            height: 60.h,
+            width: 30.w,
+            height: 30.h,
             child: CircularProgressIndicator.adaptive(
               backgroundColor: AppColors.green00C951,
             ),

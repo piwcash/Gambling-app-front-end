@@ -1,7 +1,9 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:get/utils.dart';
 import '../../../widgets/custom_cache_network_image_widget.dart';
 
 class ChatListItem extends StatelessWidget {
@@ -36,7 +38,9 @@ class ChatListItem extends StatelessWidget {
             Stack(
               children: [
                 CustomCacheNetworkImage(
-                  img: imageUrl,
+                  img: imageUrl == ""
+                      ? ""
+                      : "${Constants.profilePhotoPathUrl}/$imageUrl",
                   shape: ImageShape.circle,
                   size: 45.w,
                 ),
@@ -56,7 +60,7 @@ class ChatListItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: name,
+                  text: name.capitalize ?? "",
                   textSize: 16.spMin,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w500,
