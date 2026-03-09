@@ -111,7 +111,7 @@ class SubscriptionWidget extends StatelessWidget {
             ? null
             : Border.all(
           color: AppColors.grey5F5F5F,
-                width: 2,
+                width: 1,
               ),
       ),
       child: Column(
@@ -120,9 +120,9 @@ class SubscriptionWidget extends StatelessWidget {
           // Plan Name
           AppText(
             text: planName,
-            textSize: 20.spMin,
+            textSize: 22.spMin,
             fontFamily: AppStrings.fontFamilyChivo,
-            fontWeight: FontWeight.w300,
+            fontWeight: FontWeight.w400,
             color: textColor,
           ),
           SizedBox(height: 6.h),
@@ -133,14 +133,14 @@ class SubscriptionWidget extends StatelessWidget {
             children: [
               AppText(
                 text: price,
-                textSize: 38.spMin,
+                textSize: 28.spMin,
                 fontFamily: AppStrings.fontFamilyChivo,
                 fontWeight: FontWeight.w700,
                 color: textColor,
               ),
               AppText(
                 text: period,
-                textSize: 32.spMin,
+                textSize: 28.spMin,
                 fontFamily: AppStrings.fontFamilyChivo,
                 fontWeight: FontWeight.w700,
                 color: textColor,

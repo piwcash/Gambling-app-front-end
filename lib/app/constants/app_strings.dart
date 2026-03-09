@@ -422,6 +422,7 @@ abstract class AppStrings {
 
   static const applyFilter = 'Apply Filter';
   static const jobDetail = 'Job details';
+  static const reviewSubmit = 'Review & Submit';
   static const taskLocation = 'What is the task location ?';
   static const howManyRoomClean = 'How many rooms would you like cleaned ?';
   static const bathroomNext = 'We’ll ask about bathrooms next.';
@@ -481,7 +482,8 @@ abstract class AppStrings {
   static const jobtitle = 'Job Title';
 
   static const serviceOffer = 'Services Offered';
-  static const basicInfo = 'Basic Information';
+  static const basicInfomation = 'Basic Information';
+  static const basicInfo = 'Basic Info';
   static const newJobDescription =
       "The Electrical & Plumbing Technician is responsible for installing, maintaining, repairing, and troubleshooting electrical systems and plumbing networks across residential, commercial, or industrial sites. The role requires strong technical knowledge, attention to detail, and adherence to safety standards.";
 

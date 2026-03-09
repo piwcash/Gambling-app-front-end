@@ -13,7 +13,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final bool? hideTitle;
   final int? maxLength;
   final TextInputType? inputType;
-  // ✅ NEW
+
   final String? Function(String?)? validator;
 
   final TextEditingController controller;
@@ -73,10 +73,10 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
           CustomTextFieldWidget(
             onTap: onTapOnTextfield,
             readOnly: readOnly,
-            keyboardType: keyboardType ?? TextInputType.text, // ✅ FIX 1
+            keyboardType: keyboardType ?? TextInputType.multiline,
             onChanged: onChangedFn == null
                 ? null
-                : (String? value) => onChangedFn(value ?? ''), // ✅ FIX 2
+                : (String? value) => onChangedFn(value ?? ''),
             controller: controller,
             maxLines: maxLines,
             isObscure: isVisible,

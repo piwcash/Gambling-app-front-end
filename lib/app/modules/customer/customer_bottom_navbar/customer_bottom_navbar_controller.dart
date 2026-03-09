@@ -6,7 +6,7 @@ class CustomerBottomNavbarController extends GetxController {
 
   void changeTab(int index) async {
     if (index == 2) {
-      await Get.toNamed(Routes.CUSTOMER_NEW_JOB);
+      await Get.toNamed(Routes.CUSTOMER_NEW_JOB_COMBINED_VIEW);
       currentIndex.value = 0;
       return;
     }

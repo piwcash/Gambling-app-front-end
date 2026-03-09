@@ -6,17 +6,21 @@ import '../../constants/app_strings.dart';
 
 class AppTheme {
   static const String _fontFamily = AppStrings.fontFamilySFPro;
-  // static const String _fontFamily = AppString.fontFamilyRubik;
 
   static const TextStyle _baseTextStyle = TextStyle(
     color: Colors.white,
     fontWeight: FontWeight.w300,
     fontFamily: AppStrings.fontFamilySFPro,
-    // fontFamily: AppString.fontFamilyRubik
   );
 
   static final ThemeData _primaryTheme = ThemeData(
     brightness: Brightness.light,
+    useMaterial3: false,
+    fontFamily: _fontFamily,
+
+    scaffoldBackgroundColor: AppColors.black,
+    appBarTheme: const AppBarTheme(backgroundColor: AppColors.black),
+
     textTheme: TextTheme(
       bodySmall: _baseTextStyle.copyWith(fontSize: 10.spMin),
       bodyMedium: _baseTextStyle.copyWith(fontSize: 12.spMin),
@@ -40,20 +44,26 @@ class AppTheme {
         fontWeight: FontWeight.w500,
       ),
     ),
-    useMaterial3: false,
 
-    fontFamily: _fontFamily,
-    scaffoldBackgroundColor: AppColors.black,
-    appBarTheme: const AppBarTheme(backgroundColor: AppColors.black),
+    // This is what controls the text highlight color while selecting text
     textSelectionTheme: const TextSelectionThemeData(
-      cursorColor: AppColors.black,
-      selectionColor: AppColors.black,
-      selectionHandleColor: AppColors.white,
+      // keep cursor black if you prefer:
+      // cursorColor: AppColors.black,
+      cursorColor: Colors.blue,
+
+      // light blue selection (instead of black)
+      selectionColor: Color(0xFF90CAF9),
+
+      // handles color (Android)
+      selectionHandleColor: Colors.blue,
     ),
-    colorScheme: ColorScheme.light(primary: AppColors.white),
+
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.white,
+    ),
   );
 
-  const AppTheme._(); // Private constructor to prevent instantiation.
+  const AppTheme._();
 
   static ThemeData get theme => _primaryTheme;
 }
