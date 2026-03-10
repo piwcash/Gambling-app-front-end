@@ -23,6 +23,8 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final bool? isVisible;
 
   final void Function()? onTapSuffixIcon;
+  final void Function()? onTapPreffixIcon;
+
   final void Function()? onTapOnTextfield;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
@@ -34,6 +36,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.suffixIcon,
     this.hideTitle,
     this.onTapSuffixIcon,
+    this.onTapPreffixIcon,
     this.inputType,
     this.prefixIcon,
     this.maxLength,
@@ -73,10 +76,10 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
           CustomTextFieldWidget(
             onTap: onTapOnTextfield,
             readOnly: readOnly,
-            keyboardType: keyboardType ?? TextInputType.text, // ✅ FIX 1
+            keyboardType: keyboardType ?? TextInputType.text,
             onChanged: onChangedFn == null
                 ? null
-                : (String? value) => onChangedFn(value ?? ''), // ✅ FIX 2
+                : (String? value) => onChangedFn(value ?? ''),
             controller: controller,
             maxLines: maxLines,
             isObscure: isVisible,
@@ -87,6 +90,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
             validator: validator,
             hintText: hintText,
             onTapOnSuffixIcon: onTapSuffixIcon,
+            onTapOnPrefixIcon: onTapPreffixIcon,
           ),
         ],
       ),

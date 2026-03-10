@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/camera_helper.dart';
 import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
@@ -11,19 +12,24 @@ import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/storage/get_storage.dart';
+import '../../../common/storage/storage.dart';
+import '../../../common/util/enums.dart';
 
-class ProChatController extends GetxController {
+class ProChatController extends GetxController
+    implements CameraOnCompleteListener {
   final ApiHelper _apiHelper = ApiHelper.to;
   final socket = SocketHelper().getSocket();
 
   String? roomID;
-
+  String? receiverID;
+  List<Chat> chatList = [];
   TextEditingController messageController = TextEditingController();
-
+  late CameraHelper cameraHelper;
   RoomChatModel? roomChatModel;
   RecentChatModel? recentChatModel;
   RecentChatRequestModel? recentChatRequestModel;
 
+  RxString generateImg = "".obs;
   bool isLoadChatList = true;
   bool isLoadRecentChat = true;
   bool isLoadChatRequestList = true;
@@ -31,15 +37,24 @@ class ProChatController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    cameraHelper = CameraHelper(this);
     rentChatEvent();
     recentChatRequestListEvent();
     recentChatRequestListener();
     recentChatListener();
     createRoomListner();
     joinRoomListner();
+    unReadMessageEvent();
     sendMessageListener();
+    sendFileListener();
     acceptRoomListener();
     leaveRoomListener();
+  }
+
+  @override
+  void onSuccessFile(String file, String fileType, String thumbnail) {
+    uploadFile(file);
+    update();
   }
 
   /// CREATE ROOM
@@ -114,7 +129,33 @@ class ProChatController extends GetxController {
     });
   }
 
-  // ------- SOCKET LISTNER ---------------
+  /// READ MESSAGE EVENT
+  Future<void> readMessageEvent() async {
+    socket.emit(SocketEmitterKeys.readMessageEvent, {
+      "userID": UserStorage.getUser()?.data?.id,
+      "roomID": roomID,
+    });
+  }
+
+  /// UN-READ MESSAGE EVENT
+  Future<void> unReadMessageEvent() async {
+    socket.emit(SocketEmitterKeys.unreadMessageCountEvent, {
+      "userID": UserStorage.getUser()?.data?.id,
+    });
+  }
+
+  /// UN-READ MESSAGE EVENT
+  Future<void> sendingFileProEvent() async {
+    socket.emit(SocketEmitterKeys.sendingFileEvent, {
+      "roomID": roomID,
+      "senderID": UserStorage.getUser()?.data?.id,
+      "receiverID": receiverID,
+      "files": [generateImg.value],
+      "messageType": "file",
+    });
+  }
+
+  // ------------ SOCKET LISTNER -------------------
 
   /// CREATE ROOM LISTENER
   void createRoomListner() {
@@ -137,6 +178,8 @@ class ProChatController extends GetxController {
     socket.on(SocketListenerKeys.joinRoomListener, (data) {
       printLog("Join Room Listener: $data");
       getRoomChat(roomID: roomID);
+      readMessageListener();
+      unReadMessageListener();
     });
   }
 
@@ -144,10 +187,18 @@ class ProChatController extends GetxController {
   void sendMessageListener() {
     socket.off(SocketListenerKeys.sendMessageListener);
     socket.on(SocketListenerKeys.sendMessageListener, (data) {
-      if (data != null) {
-        printLog("Message Listener: $data");
+      printLog("Message Listener: $data");
+      if (data == null) return;
+      try {
+        Chat newMessage = Chat.fromJson(data["data"]);
+        bool exists = chatList.any((element) => element.id == newMessage.id);
+        if (!exists) {
+          chatList.insert(0, newMessage);
+        }
         messageController.clear();
         update();
+      } catch (e) {
+        Get.snackbar("Error", e.toString());
       }
     });
   }
@@ -198,6 +249,15 @@ class ProChatController extends GetxController {
     });
   }
 
+  /// READ MESSAGE LISTENER
+  void readMessageListener() {
+    socket.off(SocketListenerKeys.readMessageListener);
+    socket.on(SocketListenerKeys.readMessageListener, (data) {
+      printLog("Read Message Listener: $data");
+      update();
+    });
+  }
+
   /// ROOM CHAT API
   Future<void> getRoomChat({String? roomID}) async {
     try {
@@ -208,6 +268,7 @@ class ProChatController extends GetxController {
       });
       ApiResponse.getResponse(response);
       roomChatModel = RoomChatModel.fromJson(response.body);
+      chatList = roomChatModel?.data?.chat ?? [];
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -223,11 +284,62 @@ class ProChatController extends GetxController {
     socket.off(SocketListenerKeys.leaveRoomListner);
     socket.on(SocketListenerKeys.leaveRoomListner, (data) {
       printLog("Leave Room Listner: $data");
-      try {} catch (e) {
-        printLog("Leave Room  error: $e");
-      }
       update();
     });
+  }
+
+  ///UN-READ MESSAGE COUNT LISTENER
+  void unReadMessageListener() {
+    socket.off(SocketListenerKeys.unreadMessageCountListener);
+    socket.on(SocketListenerKeys.unreadMessageCountListener, (data) {
+      printLog("Unread message count listner: $data");
+      update();
+    });
+  }
+
+  /// SENDING FILE LISTENER
+  void sendFileListener() {
+    socket.off(SocketListenerKeys.sendingFileListener);
+    socket.on(SocketListenerKeys.sendingFileListener, (data) {
+      if (data == null) return;
+      try {
+        Chat newMessage = Chat.fromJson(data["data"]);
+        bool exists = chatList.any((element) => element.id == newMessage.id);
+        if (!exists) {
+          chatList.insert(0, newMessage);
+        }
+        update();
+      } catch (e) {
+        Get.snackbar("Error", e.toString());
+      }
+    });
+  }
+
+  /// UPLOAD FILE API
+  Future<void> uploadFile(String? imagePath) async {
+    FormData formData = FormData({
+      "files[]": MultipartFile(imagePath, filename: imagePath!.split('/').last),
+    });
+    try {
+      update();
+      final response = await _apiHelper.postApi(Constants.addFileUrl, formData);
+      ApiResponse.getResponse(response);
+      generateImg.value = response.body['files']
+          .toString()
+          .replaceAll('[', '')
+          .replaceAll(']', '');
+      if (generateImg.value.isNotEmpty) {
+        if (Storage.getValue(Constants.role) == Roles.pro.name) {
+          sendingFileProEvent();
+        } else {}
+      }
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      update();
+    }
   }
 
   /// CLEANUP LISTENERS

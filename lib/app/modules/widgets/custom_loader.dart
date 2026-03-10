@@ -9,7 +9,7 @@ class CustomLoaders {
       barrierColor: AppColors.black.withValues(alpha: 0.2),
       barrierDismissible: false,
       BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
+        filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5), 
         child: Center(
           child: SizedBox(
             width: 30.w,

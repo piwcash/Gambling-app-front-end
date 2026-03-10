@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
@@ -60,7 +61,7 @@ class CommonChatBubble extends StatelessWidget {
                   if (hasImage)
                     CustomCacheNetworkImage(
                       borderRadius: 12,
-                      img: imagePath!,
+                      img: "${Constants.profileFilePathUrl}/$imagePath",
                       fit: BoxFit.cover,
                       width: context.width * 0.7,
                       height: context.height * 0.2,

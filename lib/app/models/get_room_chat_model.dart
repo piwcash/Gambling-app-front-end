@@ -59,17 +59,17 @@ class Data {
 
 class Room {
   int? id;
-  String? roomID;
+  dynamic roomID;
   int? senderID;
   int? receiverID;
   int? senderStatus;
   int? receiverStatus;
   int? status;
   int? isRequest;
-  Null senderDeletedAt;
-  Null receiverDeletedAt;
-  String? createdAt;
-  String? updatedAt;
+  dynamic senderDeletedAt;
+  dynamic receiverDeletedAt;
+  dynamic createdAt;
+  dynamic updatedAt;
 
   Room({
     this.id,
@@ -142,19 +142,19 @@ class BlockStatus {
 }
 
 class Chat {
-  int? id;
-  String? roomID;
-  int? senderID;
-  int? receiverID;
-  String? message;
-  String? messageType;
-  int? deleteBySender;
-  int? deleteByReceiver;
-  int? status;
-  String? createdAt;
-  String? updatedAt;
+  dynamic id;
+  dynamic roomID;
+  dynamic senderID;
+  dynamic receiverID;
+  dynamic message;
+  dynamic messageType;
+  dynamic deleteBySender;
+  dynamic deleteByReceiver;
+  dynamic status;
+  dynamic createdAt;
+  dynamic updatedAt;
   Sender? sender;
-  List<Null>? files;
+  List<Files>? files;
 
   Chat({
     this.id,
@@ -185,29 +185,37 @@ class Chat {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     sender = json['sender'] != null ? Sender.fromJson(json['sender']) : null;
+
     if (json['files'] != null) {
-      files = <Null>[];
-      json['files'].forEach((v) {});
+      files = <Files>[];
+      json['files'].forEach((v) {
+        files!.add(Files.fromJson(v));
+      });
     }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = this.id;
-    data['roomID'] = this.roomID;
-    data['senderID'] = this.senderID;
-    data['receiverID'] = this.receiverID;
-    data['message'] = this.message;
-    data['messageType'] = this.messageType;
-    data['deleteBySender'] = this.deleteBySender;
-    data['deleteByReceiver'] = this.deleteByReceiver;
-    data['status'] = this.status;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    if (this.sender != null) {
-      data['sender'] = this.sender!.toJson();
+    data['id'] = id;
+    data['roomID'] = roomID;
+    data['senderID'] = senderID;
+    data['receiverID'] = receiverID;
+    data['message'] = message;
+    data['messageType'] = messageType;
+    data['deleteBySender'] = deleteBySender;
+    data['deleteByReceiver'] = deleteByReceiver;
+    data['status'] = status;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+
+    if (sender != null) {
+      data['sender'] = sender!.toJson();
     }
-    if (this.files != null) {}
+
+    if (files != null) {
+      data['files'] = files!.map((v) => v.toJson()).toList();
+    }
+
     return data;
   }
 }
@@ -236,6 +244,44 @@ class Sender {
     data['email'] = this.email;
     data['photo'] = this.photo;
     data['status'] = this.status;
+    return data;
+  }
+}
+
+class Files {
+  dynamic id;
+  dynamic messageID;
+  String? file;
+  dynamic status;
+  String? createdAt;
+  String? updatedAt;
+
+  Files({
+    this.id,
+    this.messageID,
+    this.file,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Files.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    messageID = json['messageID'];
+    file = json['file'];
+    status = json['status'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['id'] = id;
+    data['messageID'] = messageID;
+    data['file'] = file;
+    data['status'] = status;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

@@ -1,16 +1,16 @@
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/helper.dart';
 import 'package:socket_io_client/socket_io_client.dart' as Io;
+import 'dart:io';
 
 class SocketHelper {
   SocketHelper._internal();
-
   static final SocketHelper _singleton = SocketHelper._internal();
   factory SocketHelper() => _singleton;
 
   bool isSocketConnected = false;
   bool isUserConnected = false;
-  Io.Socket? _socket; // make it nullable
+  Io.Socket? _socket;
 
   /// Initialize socket (call this before using getSocket)
   Future<void> initSocket() async {
@@ -21,7 +21,6 @@ class SocketHelper {
       Io.OptionBuilder()
           .setTransports(['websocket'])
           .enableAutoConnect()
-          .enableForceNewConnection()
           .enableReconnection()
           .build(),
     );
@@ -38,7 +37,6 @@ class SocketHelper {
     _socket?.onConnectError((data) {
       isSocketConnected = false;
       printLog('❌ SOCKET CONNECTION ERROR: $data');
-      // auto reconnection is enabled, no need to call connect manually
     });
 
     _socket?.onDisconnect((data) {
@@ -51,7 +49,6 @@ class SocketHelper {
     });
   }
 
-  /// Safely get the socket instance
   Io.Socket getSocket() {
     if (_socket == null) {
       throw Exception(
@@ -61,27 +58,33 @@ class SocketHelper {
     return _socket!;
   }
 
-  /// Check and reconnect if needed
   void checkConnection() {
     if (!isSocketConnected) {
       _socket?.connect();
     }
   }
 
-  /// 🔴 Disconnect socket (CALL THIS ON LOGOUT)
   void disconnectSocket() {
     if (_socket != null) {
       printLog("🔌 Disconnecting socket...");
-
       _socket!.clearListeners();
       _socket!.disconnect();
       _socket!.dispose();
-
       _socket = null;
       isSocketConnected = false;
-
       printLog("❌ Socket disconnected");
     }
+  }
+}
+
+/// DEV ONLY: ignore certificate errors
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
   }
 }
 
@@ -94,6 +97,9 @@ class SocketEmitterKeys {
   static const String recentChatRequestListEvent = 'recentChatRequests';
   static const String acceptRoomtEvent = 'acceptRoomRequest';
   static const String leaveRoomEvent = 'leaveRoom';
+  static const String readMessageEvent = 'readMessage';
+  static const String unreadMessageCountEvent = 'unreadMessageCount';
+  static const String sendingFileEvent = 'sendFiles';
 }
 
 /// Socket listener event keys
@@ -105,4 +111,7 @@ class SocketListenerKeys {
   static const String recentChatRequestListener = 'recentChatRequestsListener';
   static const String acceptRoomListener = 'acceptRoomRequestListener';
   static const String leaveRoomListner = 'leaveRoomListener';
+  static const String readMessageListener = 'readMessageListener';
+  static const String unreadMessageCountListener = 'unreadMessageCountListener';
+  static const String sendingFileListener = 'sendFilesListener';
 }

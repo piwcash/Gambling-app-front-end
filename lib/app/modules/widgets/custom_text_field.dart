@@ -22,6 +22,7 @@ class CustomTextFieldWidget extends StatelessWidget {
   final String? Function(String?)? validator;
 
   final VoidCallback? onTapOnSuffixIcon;
+  final VoidCallback? onTapOnPrefixIcon;
 
   final Function()? onTap;
   final InputBorder? border;
@@ -42,6 +43,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.labelText,
     this.enableBorder,
     this.focusBorder,
+    this.onTapOnPrefixIcon,
     this.contentPadding,
     this.padding,
     this.hintText,
@@ -175,11 +177,14 @@ class CustomTextFieldWidget extends StatelessWidget {
 
             prefixIcon: prefixIcon == null
                 ? null
-                : Padding(
-                    padding:
-                        prefixIconPadding ??
-                        const EdgeInsets.symmetric(horizontal: 12),
-                    child: prefixIcon,
+                : GestureDetector(
+                    onTap: onTapOnPrefixIcon ?? () {},
+                    child: Padding(
+                      padding:
+                          prefixIconPadding ??
+                          const EdgeInsets.symmetric(horizontal: 12),
+                      child: prefixIcon,
+                    ),
                   ),
             prefixText: prefixText,
             suffixText: suffixText,

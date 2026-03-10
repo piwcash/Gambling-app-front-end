@@ -7,7 +7,6 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/room_chat_shimmer.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
-import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../common/constants.dart';
@@ -21,7 +20,8 @@ class ProChatView extends StatefulWidget {
 }
 
 class _ProChatViewState extends State<ProChatView> {
-  final socket = SocketHelper();
+  final ProChatController controller = Get.put(ProChatController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,17 +31,17 @@ class _ProChatViewState extends State<ProChatView> {
         actions: [AppAssets.iconsMenu.svg().paddingOnly(right: 8)],
         profile: Get.parameters['profile'] ?? "",
         onBack: () {
-          Get.put(ProChatController()).leaveRoomEvent();
+          controller.leaveRoomEvent();
+          controller.rentChatEvent();
           Get.back();
         },
       ),
       body: GetBuilder<ProChatController>(
-        init: ProChatController(),
         builder: (controller) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Align(
-              alignment: AlignmentGeometry.center,
+              alignment: Alignment.center,
               child: AppText(
                 text: "Today",
                 textSize: 12.spMin,
@@ -50,15 +50,16 @@ class _ProChatViewState extends State<ProChatView> {
                 color: AppColors.grey6A7282,
               ),
             ).paddingSymmetric(vertical: 15),
-            //Messages section
+
+            /// CHAT LIST
             Expanded(
               child: Builder(
                 builder: (_) {
                   if (controller.isLoadChatList) {
                     return const RoomChatShimmer();
                   }
-                  final chatList = controller.roomChatModel?.data?.chat;
-                  if (chatList == null || chatList.isEmpty) {
+                  final chatList = controller.chatList;
+                  if (chatList.isEmpty) {
                     return Center(
                       child: AppText(
                         text: "No messages yet",
@@ -70,7 +71,7 @@ class _ProChatViewState extends State<ProChatView> {
                     );
                   }
                   return ListView.builder(
-                    padding: EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
                     reverse: true,
                     itemCount: chatList.length,
                     itemBuilder: (context, index) {
@@ -79,8 +80,11 @@ class _ProChatViewState extends State<ProChatView> {
                       final bool isSender = currentUserId == data.senderID;
                       return CommonChatBubble(
                         isSender: isSender,
-                        imagePath: "",
-                        message: data.message,
+                        imagePath:
+                            (data.files != null && data.files!.isNotEmpty)
+                            ? data.files![0].file
+                            : "",
+                        message: data.message ?? "",
                         time: data.createdAt,
                       );
                     },
@@ -89,7 +93,7 @@ class _ProChatViewState extends State<ProChatView> {
               ),
             ),
 
-            // Sending messages
+            /// MESSAGE INPUT
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -101,8 +105,25 @@ class _ProChatViewState extends State<ProChatView> {
                     title: "",
                     hintText: AppStrings.writeMessage,
                     prefixIcon: AppAssets.iconsAttachment.svg(),
+                    onTapPreffixIcon: () {
+                      controller.cameraHelper.openImagePicker(fileType: '');
+                      final role = Storage.getValue(Constants.role);
+                      final isPro = role == Roles.pro.name;
+                      final receiverID = isPro
+                          ? controller.roomChatModel?.data?.room?.senderID
+                                    ?.toString() ??
+                                ""
+                          : Get.parameters["receiverID"] ?? "";
+                      if (receiverID.isEmpty) return;
+                      if (isPro) {
+                        controller.receiverID = receiverID.toString();
+                      } else {
+                        controller.receiverID = receiverID.toString();
+                      }
+                    },
                   ),
                 ),
+
                 xWidth(10.spMin),
                 GestureDetector(
                   onTap: () {
@@ -128,9 +149,9 @@ class _ProChatViewState extends State<ProChatView> {
                       color: AppColors.yellowFDC700,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: AppAssets.iconsArrow.svg(),
+                    child: const Padding(
+                      padding: EdgeInsets.all(15),
+                      child: Icon(Icons.send),
                     ),
                   ),
                 ),

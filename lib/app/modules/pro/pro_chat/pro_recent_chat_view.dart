@@ -76,7 +76,6 @@ class ProRecentChatView extends GetView<ProChatController> {
                     itemBuilder: (context, index) {
                       var data =
                           controller.recentChatRequestModel?.data?[index];
-
                       return SizedBox(
                         width: context.width * .90,
                         child: card(
@@ -117,11 +116,13 @@ class ProRecentChatView extends GetView<ProChatController> {
                         name: data?.fullName ?? "",
                         lastMessage: data?.message ?? "",
                         time: timeAgoChat(data?.createdAt ?? ""),
-                        unreadCount: 0,
+                        unreadCount: data?.unreadCount ?? 0,
+                        messageType: data?.messageType ?? "",
                         isOnline: true,
                         onTap: () {
                           controller.roomID = data?.roomID ?? "";
                           controller.jointRoomEvent(roomID: data?.roomID);
+                          controller.readMessageEvent();
                           Get.toNamed(
                             Routes.PRO_CHAT,
                             parameters: {
