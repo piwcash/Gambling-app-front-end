@@ -155,6 +155,8 @@ abstract class AppStrings {
   static const businessName = 'Business name';
   static const enterv = 'Enter business name';
   static const role = 'Role';
+  static const hourlyRate = 'Hourly/ daily rate';
+  static const hourlyRatetext = '\$ 0.0';
   static const licenceContractor =
       'Licensed contractor with portfolio of modern kitchen designs. Flexible schedule and competitive pricing.';
 

@@ -34,8 +34,9 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
-          child: Obx(
-            () => Column(
+          child: GetBuilder<ProReviewAndSubmitController>(
+            init: controller,
+            builder: (controller) => Column(
               children: [
                 if (controller.isLoadReviewSubmit.value) ...{
                   ReviewSubmitShimmer(),
@@ -45,7 +46,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                     name: controller.profileModel!.data!.fullName!,
                     email: controller.profileModel!.data!.email!,
                     imageUrl:
-                        '${Constants.profilePhotoPathUrl}/${controller.profileModel!.data!.photo}',
+                    '${Constants.profilePhotoPathUrl}/${controller.profileModel!.data!.photo}',
                     bio: controller.profileModel!.data!.bio!.capitalize!,
                     experience: controller.profileModel!.data!.experience!,
                     phone: controller.profileModel!.data!.mobile!,
@@ -96,7 +97,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                         .expirationDate!,
                     id: controller.profileModel!.data!.documents![0].number!,
                     img:
-                        "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![0].file!}",
+                    "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![0].file!}",
 
                     onEdit: () {
                       Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
@@ -112,16 +113,16 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                         .provider!
                         .capitalize!,
                     policyNumber:
-                        controller.profileModel!.data!.documents![1].number!,
+                    controller.profileModel!.data!.documents![1].number!,
                     expiryDate: controller
                         .profileModel!
                         .data!
                         .documents![1]
                         .expirationDate!,
                     coverageAmount:
-                        "\$ ${controller.profileModel!.data!.documents![1].amount}",
+                    "\$ ${controller.profileModel!.data!.documents![1].amount}",
                     img:
-                        "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![1].file!}",
+                    "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![1].file!}",
                     onEdit: () {
                       Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
                     },
@@ -133,14 +134,14 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                       null) ...{
                     SuretyBondSectionWidget(
                       bondAmount:
-                          "\$${controller.profileModel!.data!.documents![2].amount}",
+                      "\$${controller.profileModel!.data!.documents![2].amount}",
                       bondProvider: controller
                           .profileModel!
                           .data!
                           .documents![2]
                           .provider!,
                       img:
-                          "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![2].file!}",
+                      "${Constants.profileFilePathUrl}/${controller.profileModel!.data!.documents![2].file!}",
 
                       onEdit: () {
                         Get.toNamed(Routes.PRO_LICENSE_AND_INSURANCE);
@@ -153,9 +154,9 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
                   /// 🔹 BANK DETAILS
                   BankDetailsSectionWidget(
                     bankName:
-                        controller.profileModel!.data!.bank!.first.bankName!,
+                    controller.profileModel!.data!.bank!.first.bankName!,
                     accountNumber:
-                        "**** **** ${controller.profileModel!.data!.bank!.first.last4!}",
+                    "**** **** ${controller.profileModel!.data!.bank!.first.last4!}",
                     // routingNumber: "0000 0000 0000",
                     // accountHolderName: "John Smith",
                     onEdit: () {
@@ -165,27 +166,25 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
 
                   20.verticalSpace,
 
-                  Obx(
-                    () => ConsentCardWidget(
-                      title: AppStrings.iAgreeToTerms,
-                      subtitle: AppStrings.byClickThisBox,
-                      value: controller.isAgree.value,
-                      onChanged: (val) {
-                        controller.isAgree.value = val;
-                      },
-                    ),
+                  ConsentCardWidget(
+                    title: AppStrings.iAgreeToTerms,
+                    subtitle: AppStrings.byClickThisBox,
+                    value: controller.isAgree.value,
+                    onChanged: (val) {
+                      controller.isAgree.value = val;
+                      controller.update();
+                    },
                   ),
                   20.verticalSpace,
 
-                  Obx(
-                    () => ConsentCardWidget(
-                      title: AppStrings.consentToBackground,
-                      subtitle: AppStrings.consentDescription,
-                      value: controller.isConsentGiven.value,
-                      onChanged: (val) {
-                        controller.isConsentGiven.value = val;
-                      },
-                    ),
+                  ConsentCardWidget(
+                    title: AppStrings.consentToBackground,
+                    subtitle: AppStrings.consentDescription,
+                    value: controller.isConsentGiven.value,
+                    onChanged: (val) {
+                      controller.isConsentGiven.value = val;
+                      controller.update();
+                    },
                   ),
 
                   20.verticalSpace,

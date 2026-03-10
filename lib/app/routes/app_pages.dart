@@ -20,6 +20,7 @@ import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/Customer_Active_job_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_quotes_list_view.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
@@ -74,6 +75,7 @@ import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
+import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
@@ -170,6 +172,10 @@ abstract class AppPages {
       name: Routes.PRO_AGREEMENT,
       page: () => const ProAgreementView(),
       binding: ProAgreementBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
+      page: () => const CustomerAgreementDetailView(),
+
     ),
     GetPage(
       name: Routes.PRO_BIDS,
@@ -296,6 +302,10 @@ abstract class AppPages {
       name: Routes.FORGOT_PASSWORD,
       page: () => const ForgotPasswordView(),
       binding: ForgotPasswordBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_PROS_DETAIL,
+      page: () => const CustomerProsDetailView(),
+      binding: CustomerHomeBinding(),
     ),
 
     GetPage(

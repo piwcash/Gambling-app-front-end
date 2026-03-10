@@ -8,6 +8,7 @@ abstract class Routes {
   // static const CUSTOMER_CHAT = _Paths.CUSTOMER_CHAT;
   static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
   static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
+  static const CUSTOMER_AGREEMENT_DETAIL_VIEW = _Paths.CUSTOMER_AGREEMENT_DETAIL_VIEW;
   static const PRO_BIDS = _Paths.PRO_BIDS;
   static const PRO_SETTING = _Paths.PRO_SETTING;
   static const SETTINGPRO = _Paths.SETTINGPRO;
@@ -74,6 +75,7 @@ abstract class _Paths {
   // static const CUSTOMER_CHAT = '/customer_inbox';
   static const CUSTOMER_INBOX = '/customer_inbox_view';
   static const PRO_AGREEMENT = '/pro_agreement';
+  static const CUSTOMER_AGREEMENT_DETAIL_VIEW = '/customer_agreement_detail_view';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
   static const SETTINGPRO = '/settingpro';

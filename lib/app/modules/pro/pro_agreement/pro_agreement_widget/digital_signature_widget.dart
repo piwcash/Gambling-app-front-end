@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/gestures.dart';
@@ -135,6 +137,7 @@ Widget _signatureArea(ProAgreementController controller) {
           minimumStrokeWidth: 1,
           maximumStrokeWidth: 3,
           strokeColor: AppColors.black,
+
         ),
       ),
     ),
@@ -173,6 +176,7 @@ List<TextSpan> _termsTextSpans() {
     ),
   ];
 }
+
 
 List<TextSpan> _paymentTermText(String? text) {
   return [
