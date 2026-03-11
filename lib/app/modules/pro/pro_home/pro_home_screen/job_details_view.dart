@@ -59,7 +59,7 @@ class JobDetailsView extends GetView<ProBidsController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           infoRow(
-                            icon: AppAssets.iconsDollar.svg(),
+                            icon: AppAssets.iconsDollar.svg(width: 18),
                             text: AppStrings.budget,
                           ),
                           yHeight(10.spMin),
@@ -73,7 +73,7 @@ class JobDetailsView extends GetView<ProBidsController> {
                           ),
                           yHeight(25.spMin),
                           infoRow(
-                            icon: AppAssets.iconsCalendar.svg(),
+                            icon: AppAssets.iconsCalendar.svg(width: 18),
                             text: AppStrings.timeLine,
                           ),
                           yHeight(10.spMin),
@@ -94,7 +94,7 @@ class JobDetailsView extends GetView<ProBidsController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           infoRow(
-                            icon: AppAssets.iconsMapLocation.svg(),
+                            icon: AppAssets.iconsMapLocation.svg(width: 18),
                             text: AppStrings.location,
                           ),
                           yHeight(10.spMin),
@@ -110,7 +110,7 @@ class JobDetailsView extends GetView<ProBidsController> {
                           ),
                           yHeight(25.spMin),
                           infoRow(
-                            icon: AppAssets.iconsTimes.svg(),
+                            icon: AppAssets.iconsTimes.svg(width: 18),
                             text: AppStrings.posted,
                           ),
                           yHeight(10.spMin),
@@ -186,30 +186,32 @@ class JobDetailsView extends GetView<ProBidsController> {
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
                         ),
                       ),
-                      6.horizontalSpace,
-                      Expanded(
-                        child: CustomButton(
-                          height: 43,
-                          backGroundColor: AppColors.yellowFDC700,
-                          borderRadius: 12,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          textFontWeight: FontWeight.w500,
-                          textSize: 16.spMin,
-                          title: AppStrings.placeBid,
-                          onTap: () {
-                            final job = controller.jobDetailModel?.data;
-                            Get.toNamed(
-                              Routes.PRO_BIDS,
-                              parameters: {
-                                'project_id': job?.id?.toString() ?? "",
-                                'job_title': job?.title ?? "",
-                                'budget':
-                                    "\$${job?.minAmount ?? 0} - \$${job?.maxAmount ?? 0}",
-                              },
-                            );
-                          },
+                      if (Get.parameters['comingFrom'] != "hide_bid") ...{
+                        6.horizontalSpace,
+                        Expanded(
+                          child: CustomButton(
+                            height: 43,
+                            backGroundColor: AppColors.yellowFDC700,
+                            borderRadius: 12,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            textFontWeight: FontWeight.w500,
+                            textSize: 16.spMin,
+                            title: AppStrings.placeBid,
+                            onTap: () {
+                              final job = controller.jobDetailModel?.data;
+                              Get.toNamed(
+                                Routes.PRO_BIDS,
+                                parameters: {
+                                  'project_id': job?.id?.toString() ?? "",
+                                  'job_title': job?.title ?? "",
+                                  'budget':
+                                      "\$${job?.minAmount ?? 0} - \$${job?.maxAmount ?? 0}",
+                                },
+                              );
+                            },
+                          ),
                         ),
-                      ),
+                      },
                     ],
                   ),
                   yHeight(20.spMin),

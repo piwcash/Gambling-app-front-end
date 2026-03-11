@@ -1,6 +1,7 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -96,6 +97,9 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                               controller: controller,
                               projectID: data?.projectId.toString() ?? "",
                               bidID: data?.id.toString() ?? "",
+                              userName: data?.user?.fullName ?? "",
+                              profile: data?.user?.photo ?? "",
+                              receiverID: data?.user?.id.toString() ?? "",
                             ),
                           ],
                         ),
@@ -232,7 +236,7 @@ Widget priceSection({int? offerBid}) {
 
 Widget description({String? description}) {
   return AppText(
-    text: description ?? "",
+    text: description?.capitalize ?? "",
     textSize: 13.sp,
     fontFamily: AppStrings.fontFamilyRocGrotesk,
     fontWeight: FontWeight.w400,
@@ -246,10 +250,30 @@ Widget actionButton({
   CustomerBidsController? controller,
   String? projectID,
   String? bidID,
+  String? userName,
+  String? profile,
+  String? receiverID,
 }) {
   return Row(
     children: [
-      Expanded(child: AppAssets.iconsChatBid.svg()),
+      Expanded(
+        child: GestureDetector(
+          onTap: () {
+            Get.put(
+              ProChatController(),
+            ).onCreateChatRoomEvent(receiverID: receiverID);
+            Get.toNamed(
+              Routes.PRO_CHAT,
+              parameters: {
+                "userName": userName!,
+                "profile": profile!,
+                "receiverID": receiverID!,
+              },
+            );
+          },
+          child: AppAssets.iconsChatBid.svg(),
+        ),
+      ),
       SizedBox(width: 10.w),
       Expanded(
         child: (status == 0)

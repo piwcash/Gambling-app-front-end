@@ -5,6 +5,7 @@ import 'package:capturepro/app/modules/customer/customer_home/customer_home_view
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_recent_chat_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
+import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -16,6 +17,7 @@ class CustomerBottomNavbarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(CustomerBottomNavbarController());
+    SocketHelper().initSocket();
 
     // Customer dashboard tab views
     final pages = [

@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -58,6 +59,7 @@ class CommonChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final Color? backgroundColor;
   final bool showBack;
+  final String? profile;
 
   const CommonChatAppBar({
     super.key,
@@ -66,6 +68,7 @@ class CommonChatAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
     this.backgroundColor,
     this.showBack = true,
+    this.profile,
   });
 
   @override
@@ -87,7 +90,9 @@ class CommonChatAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
 
           CustomCacheNetworkImage(
-            img: AppStrings.userNetworkImg,
+            img: (profile == null || profile!.isEmpty)
+                ? ""
+                : "${Constants.profilePhotoPathUrl}/$profile",
             shape: ImageShape.circle,
             size: 40.w,
           ),

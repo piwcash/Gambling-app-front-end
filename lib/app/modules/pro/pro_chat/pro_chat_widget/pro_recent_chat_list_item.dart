@@ -1,7 +1,9 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:get/utils.dart';
 import '../../../widgets/custom_cache_network_image_widget.dart';
 
 class ChatListItem extends StatelessWidget {
@@ -9,9 +11,10 @@ class ChatListItem extends StatelessWidget {
   final String name;
   final String lastMessage;
   final String time;
-  final int unreadCount;
+  final String? unreadCount;
   final bool isOnline;
   final VoidCallback? onTap;
+  final String? messageType;
 
   const ChatListItem({
     super.key,
@@ -19,7 +22,8 @@ class ChatListItem extends StatelessWidget {
     required this.name,
     required this.lastMessage,
     required this.time,
-    this.unreadCount = 0,
+    this.unreadCount,
+    this.messageType,
     this.onTap,
     this.isOnline = false,
   });
@@ -36,7 +40,9 @@ class ChatListItem extends StatelessWidget {
             Stack(
               children: [
                 CustomCacheNetworkImage(
-                  img: imageUrl,
+                  img: imageUrl == ""
+                      ? ""
+                      : "${Constants.profilePhotoPathUrl}/$imageUrl",
                   shape: ImageShape.circle,
                   size: 45.w,
                 ),
@@ -56,30 +62,33 @@ class ChatListItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: name,
+                  text: name.capitalize ?? "",
                   textSize: 16.spMin,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                   fontWeight: FontWeight.w500,
                   color: AppColors.blue030712,
                 ),
                 yHeight(6.spMin),
-                AppText(
-                  text: lastMessage,
-                  textSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.blue4A5565,
-                ),
+                if (messageType == "text") ...{
+                  AppText(
+                    text: lastMessage,
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.blue4A5565,
+                  ),
+                } else ...{
+                  Icon(Icons.image, size: 18.w),
+                },
               ],
             ),
-
             const Spacer(),
 
             /// Unread & Time
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (unreadCount > 0)
+                if (unreadCount != "0")
                   Container(
                     width: 18,
                     height: 18,
@@ -89,7 +98,7 @@ class ChatListItem extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: AppText(
-                      text: unreadCount.toString(),
+                      text: unreadCount!.toString(),
                       textSize: 12.spMin,
                       fontFamily: AppStrings.fontFamilyUrbanist,
                       fontWeight: FontWeight.w600,

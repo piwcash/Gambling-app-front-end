@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/initializer.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
@@ -7,6 +10,7 @@ import 'app/common/styles/theme.dart';
 
 void main() {
   Initializer.init(() {
+    HttpOverrides.global = MyHttpOverrides();
     runApp(const MyApp());
   });
 }

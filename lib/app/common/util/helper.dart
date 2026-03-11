@@ -158,3 +158,10 @@ String formatStringNumber(String value) {
   final number = int.tryParse(value) ?? 0;
   return NumberFormat('#,###').format(number);
 }
+
+String formatChatTime(String? time) {
+  if (time == null || time.isEmpty) return "";
+
+  DateTime dateTime = DateTime.parse(time).toLocal();
+  return DateFormat('h:mm a').format(dateTime);
+}

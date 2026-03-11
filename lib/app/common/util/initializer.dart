@@ -18,20 +18,15 @@ abstract class Initializer {
       return CustomErrorWidget(message: errorDetails.exceptionAsString());
     };
 
-    runZonedGuarded(
-      () async {
-        WidgetsFlutterBinding.ensureInitialized();
-        FlutterError.onError = (details) {
-          FlutterError.dumpErrorToConsole(details);
-          Get.printInfo(info: details.stack.toString());
-        };
-        await _initServices();
-        runApp();
-      },
-      (error, stack) {
-        Get.printInfo(info: 'runZonedGuarded: ${error.toString()}');
-      },
-    );
+    runZonedGuarded(() async {
+      WidgetsFlutterBinding.ensureInitialized();
+      FlutterError.onError = (details) {
+        FlutterError.dumpErrorToConsole(details);
+        Get.printInfo(info: details.stack.toString());
+      };
+      await _initServices();
+      runApp();
+    }, (error, stack) {});
   }
 
   static Future<void> _initServices() async {

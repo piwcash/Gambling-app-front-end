@@ -3,7 +3,7 @@ abstract class Constants {
       'https://ankush-dev.parastechnologies.in/capturepro/';
 
   static const String socketUrl =
-      'https://ankush-dev.parastechnologies.in:8082?token=UREKC6Yc';
+      'https://ankush-dev.parastechnologies.in:8082';
 
   static const String profilePhotoPathUrl =
       '${baseUrl}storage/app/public/uploads/profilePictures';
@@ -75,4 +75,8 @@ abstract class Constants {
   static const String getActiveJobsUrl = "api/user/active/jobs";
 
   static const String getCustomerJobDetailsUrl = "api/user/jobDetails";
+
+  static const String proMyJobListingUrl = "api/provider/my/jobs";
+
+  static const String getRoomChatUrl = "api/getRoomChat";
 }

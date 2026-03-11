@@ -44,7 +44,7 @@ class CustomerBidsController extends GetxController {
       final response = await _apiHelper.postApi(Constants.changeBidStatusUrl, {
         "project_id": projectID,
         "bid_id": bidID,
-        "status": "1",
+        "status": "2",
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();

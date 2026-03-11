@@ -25,7 +25,6 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
             init: CustomerHomeController(),
             builder: (controller) => Column(
               children: [
-
                 Container(
                   decoration: BoxDecoration(
                     color: AppColors.greyF9FAFB,
@@ -81,7 +80,6 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
 
                 yHeight(10.spMin),
 
-
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -100,12 +98,12 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 13,
-                          mainAxisSpacing: 1,
-                          childAspectRatio: .73,
-                        ),
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 13,
+                              mainAxisSpacing: 1,
+                              childAspectRatio: .73,
+                            ),
 
                         itemCount: 6,
 
@@ -123,7 +121,6 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                       ),
                     },
 
-
                     yHeight(12.spMin),
 
                     Row(
@@ -136,8 +133,13 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                           fontWeight: FontWeight.w500,
                         ),
                         GestureDetector(
-                          onTap: () =>
-                              Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW),
+                          onTap: () {
+                            if (controller.activeJobs.isNotEmpty) {
+                              Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_VIEW);
+                            } else {
+                              Get.snackbar("Active", "No active job found");
+                            }
+                          },
                           child: AppText(
                             text: AppStrings.seeAll,
                             textSize: 16.spMin,
@@ -159,7 +161,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                       lineHeight: 1.2,
                     ),
 
-                    if (controller.isLoadingActiveJobs.value) ...[
+                    if (controller.isLoadingActiveJobs.value) ...{
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 24),
                         child: Center(child: CircularProgressIndicator()),
@@ -189,7 +191,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                           );
                         },
                       ),
-                    ],
+                    },
                   ],
                 ).paddingSymmetric(horizontal: 20),
               ],
