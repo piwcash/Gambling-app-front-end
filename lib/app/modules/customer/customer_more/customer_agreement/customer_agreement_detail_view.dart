@@ -1,17 +1,14 @@
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_controller.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_widget/digital_signature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../common/util/exports.dart';
-import '../../../../common/util/helper.dart';
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_strings.dart';
-import '../../../pro/pro_agreement/pro_agreement_widget/preview_agreement_widget.dart';
 import '../../../widgets/action_card_button.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
-
+import 'customer_agreement_screen /customer_digital_signature_widget.dart';
+import 'customer_agreement_screen /customer_preview_agreement_widget.dart';
 
 class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {
   const CustomerAgreementDetailView({super.key});
@@ -24,9 +21,8 @@ class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Tab bar
-          Obx(() {
-            return Row(
+          Obx(
+                () => Row(
               children: [
                 ActionCardButton(
                   title: AppStrings.previewAgreement,
@@ -40,8 +36,8 @@ class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {
                   onTap: () => controller.changeIndex(1),
                 ),
               ],
-            );
-          }),
+            ),
+          ),
           yHeight(20.spMin),
           AppText(
             text: "Service Agreement - Bathroom Remodel",
@@ -59,14 +55,13 @@ class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {
             color: AppColors.darkGrey515D6C,
           ),
           yHeight(15.h),
-          // Tab view
-          Obx(() {
-            if (controller.selectedIndex.value == 0) {
-              return Expanded(child: PreviewAgreementWidget());
-            } else {
-              return Expanded(child: DigitalSignatureWidget());
-            }
-          }),
+          Expanded(
+            child: Obx(
+                  () => controller.selectedIndex.value == 0
+                  ? CustomerPreviewAgreementWidget()
+                  : CustomerDigitalSignatureWidget(),
+            ),
+          ),
         ],
       ).paddingSymmetric(horizontal: 18, vertical: 20),
     );

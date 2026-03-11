@@ -75,6 +75,7 @@ import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
+import '../modules/customer/customer_more/customer_agreement/customer_agreement_binding.dart';
 import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
@@ -175,6 +176,7 @@ abstract class AppPages {
     ),GetPage(
       name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
       page: () => const CustomerAgreementDetailView(),
+      binding: CustomerAgreementBinding(),
 
     ),
     GetPage(

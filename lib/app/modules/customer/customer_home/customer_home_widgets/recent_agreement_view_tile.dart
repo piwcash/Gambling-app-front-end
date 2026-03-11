@@ -7,6 +7,8 @@ import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../routes/app_pages.dart';
+
 class RecentAgreementViewTile extends StatelessWidget {
   const RecentAgreementViewTile({super.key});
 
@@ -147,7 +149,7 @@ class RecentAgreementViewTile extends StatelessWidget {
             width: 330,
             height: 43,
             child: GestureDetector(
-              onTap: () => Get.to(CustomerAgreementContractView()),
+              onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
               child: AppAssets.iconsAgreementButton.svg(),
             ),
           ),
