@@ -79,4 +79,8 @@ abstract class Constants {
   static const String proMyJobListingUrl = "api/provider/my/jobs";
 
   static const String getRoomChatUrl = "api/getRoomChat";
+
+  static const String proAgreementListUrl = "api/provider/agreement/lists";
+
+  static const String proAgreementDetailUrl = "api/provider/agreement/details";
 }

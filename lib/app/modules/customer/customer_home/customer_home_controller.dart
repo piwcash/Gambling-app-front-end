@@ -179,8 +179,6 @@ class CustomerHomeController extends GetxController {
       );
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW);
-
-      // Optionally navigate to details page
       // Get.toNamed(Routes.JOB_DETAILS);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

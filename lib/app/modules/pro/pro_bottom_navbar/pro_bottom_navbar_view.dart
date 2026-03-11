@@ -48,7 +48,7 @@ class _BottomNavBar extends GetView<ProBottomNavbarController> {
       label: 'Messages',
     ),
     ProBottomNavItem(
-      activeIcon: AppAssets.iconsIconAgreement,
+      activeIcon: AppAssets.iconsSelectAgreement,
       inactiveIcon: AppAssets.iconsIconAgreement,
       label: 'Agreements',
     ),

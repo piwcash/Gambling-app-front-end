@@ -1,6 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_screen%20/customer_agreement_contract_view.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -145,7 +144,7 @@ class RecentAgreementViewTile extends StatelessWidget {
               Positioned(right: 6, top: 5, child: Icon(Icons.close, size: 15)),
             ],
           ),
-          Container(
+          SizedBox(
             width: 330,
             height: 43,
             child: GestureDetector(

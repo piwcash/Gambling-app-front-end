@@ -165,3 +165,8 @@ String formatChatTime(String? time) {
   DateTime dateTime = DateTime.parse(time).toLocal();
   return DateFormat('h:mm a').format(dateTime);
 }
+
+String formatDateSplash(String date) {
+  DateTime dateTime = DateTime.parse(date);
+  return DateFormat('dd/MM/yyyy').format(dateTime);
+}

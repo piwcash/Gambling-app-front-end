@@ -18,7 +18,6 @@ class ProRecentChatView extends GetView<ProChatController> {
 
   @override
   Widget build(BuildContext context) {
-    // ensure controller is created only once
     Get.put(ProChatController());
 
     return Scaffold(

@@ -31,6 +31,7 @@ class CustomStepperIndicator extends StatelessWidget {
                 final stepIndex = index ~/ 2;
                 final isActive = stepIndex == currentStep;
                 final isCompleted = stepIndex < currentStep;
+                // ignore: unused_local_variable
                 final isPending = stepIndex > currentStep;
 
                 return Container(
@@ -50,20 +51,16 @@ class CustomStepperIndicator extends StatelessWidget {
                   ),
                   child: Center(
                     child: isCompleted
-                        ? Icon(
-                      Icons.check,
-                      color: AppColors.white,
-                      size: 20.sp,
-                    )
+                        ? Icon(Icons.check, color: AppColors.white, size: 20.sp)
                         : AppText(
-                      text: '${stepIndex + 1}',
-                      textSize: 20.spMin,
-                      fontWeight: FontWeight.w500,
-                      color: isActive || isCompleted
-                          ? AppColors.white
-                          : AppColors.grey99A1AF,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    ),
+                            text: '${stepIndex + 1}',
+                            textSize: 20.spMin,
+                            fontWeight: FontWeight.w500,
+                            color: isActive || isCompleted
+                                ? AppColors.white
+                                : AppColors.grey99A1AF,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          ),
                   ),
                 );
               } else {

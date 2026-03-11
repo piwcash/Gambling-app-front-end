@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_controller.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -7,24 +5,19 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
-
 import '../../../../../common/util/exports.dart';
-import '../../../../../common/util/extensions.dart';
-import '../../../../../constants/app_colors.dart';
 import '../../../../widgets/app_text.dart';
 import '../../../../widgets/custom_button.dart';
 import '../../../../widgets/custom_check_box_richtext.dart';
-import '../customer_agreement_controller.dart';
 
-
-class CustomerDigitalSignatureWidget extends GetView<CustomerAgreementController> {
+class CustomerDigitalSignatureWidget
+    extends GetView<CustomerAgreementController> {
   const CustomerDigitalSignatureWidget({super.key});
 
   @override
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CustomerAgreementController>(
-
       builder: (controller) => SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,7 +136,6 @@ Widget _signatureArea(CustomerAgreementController controller) {
           minimumStrokeWidth: 1,
           maximumStrokeWidth: 3,
           strokeColor: AppColors.black,
-
         ),
       ),
     ),
@@ -182,7 +174,6 @@ List<TextSpan> _termsTextSpans() {
     ),
   ];
 }
-
 
 List<TextSpan> _paymentTermText(String? text) {
   return [

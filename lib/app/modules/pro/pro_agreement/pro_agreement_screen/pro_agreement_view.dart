@@ -1,12 +1,12 @@
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_widget/digital_signature_widget.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_screen/digital_signature_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../common/util/exports.dart';
-import '../../widgets/action_card_button.dart';
-import '../../widgets/app_text.dart';
-import '../../widgets/common_back_app_bar.dart';
-import 'pro_agreement_controller.dart';
-import 'pro_agreement_widget/preview_agreement_widget.dart';
+import '../../../../common/util/exports.dart';
+import '../../../widgets/action_card_button.dart';
+import '../../../widgets/app_text.dart';
+import '../../../widgets/common_back_app_bar.dart';
+import '../pro_agreement_controller.dart';
+import 'preview_agreement_widget.dart';
 
 class ProAgreementView extends GetView<ProAgreementController> {
   const ProAgreementView({super.key});
@@ -19,7 +19,6 @@ class ProAgreementView extends GetView<ProAgreementController> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Tab bar
           Obx(() {
             return Row(
               children: [

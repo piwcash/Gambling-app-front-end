@@ -34,7 +34,8 @@ import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_binding.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_view.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_listing_view.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_screen/pro_agreement_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bid_screen/pro_accept_bid_list_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
@@ -173,11 +174,16 @@ abstract class AppPages {
       name: Routes.PRO_AGREEMENT,
       page: () => const ProAgreementView(),
       binding: ProAgreementBinding(),
-    ),GetPage(
+    ),
+    GetPage(
+      name: Routes.PRO_AGREEMENT_LISTING,
+      page: () => const ProAgreementListingView(),
+      binding: ProAgreementBinding(),
+    ),
+    GetPage(
       name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
       page: () => const CustomerAgreementDetailView(),
       binding: CustomerAgreementBinding(),
-
     ),
     GetPage(
       name: Routes.PRO_BIDS,
@@ -194,7 +200,7 @@ abstract class AppPages {
       page: () => const ProSettingView(),
       binding: ProSettingBinding(),
     ),
-   GetPage(
+    GetPage(
       name: Routes.CUSTOMER_NEW_JOB_COMBINED_VIEW,
       page: () => const CustomerNewJobCombinedView(),
       binding: CustomerNewJobBinding(),
@@ -304,7 +310,8 @@ abstract class AppPages {
       name: Routes.FORGOT_PASSWORD,
       page: () => const ForgotPasswordView(),
       binding: ForgotPasswordBinding(),
-    ),GetPage(
+    ),
+    GetPage(
       name: Routes.CUSTOMER_PROS_DETAIL,
       page: () => const CustomerProsDetailView(),
       binding: CustomerHomeBinding(),

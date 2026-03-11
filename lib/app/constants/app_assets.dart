@@ -20,6 +20,7 @@ abstract class AppAssets {
   static const String iconsClearSignature = 'assets/icons/clear_signature.svg';
   static const String iconsContact = 'assets/icons/contact.svg';
   static const String iconsBriefcaseBusinessbrown = 'assets/icons/briefcase-businessbrown.svg';
+  static const String iconsViewSign = 'assets/icons/viewSign.svg';
   static const String iconsUnselectedMore = 'assets/icons/unselected_more.svg';
   static const String iconsHouse = 'assets/icons/house.svg';
   static const String iconsShineStar = 'assets/icons/shine_Star.png';
@@ -194,6 +195,7 @@ abstract class AppAssets {
   static const String iconsMagnifyingGlass = 'assets/icons/magnifying-glass.svg';
   static const String iconsReviewSubmitStrip = 'assets/icons/review_submit_strip.svg';
   static const String iconsHr = 'assets/icons/hr.svg';
+  static const String iconsSelectAgreement = 'assets/icons/selectAgreement.svg';
   static const String iconsUpload = 'assets/icons/upload.svg';
   static const String iconsCompleteJob = 'assets/icons/complete_job.svg';
   static const String iconsBookmark = 'assets/icons/bookmark.svg';

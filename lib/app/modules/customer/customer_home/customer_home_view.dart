@@ -166,7 +166,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                         padding: EdgeInsets.symmetric(vertical: 24),
                         child: Center(child: CircularProgressIndicator()),
                       ),
-                    ]  else if (controller.activeJobs.isEmpty) ...[
+                    } else if (controller.activeJobs.isEmpty) ...[
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 24),
                         child: Center(
@@ -178,8 +178,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                           ),
                         ),
                       ),
-
-                    ] else ...[
+                    ] else ...{
                       ListView.builder(
                         padding: const EdgeInsets.only(top: 10),
                         itemCount: controller.activeJobs.length,
