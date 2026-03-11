@@ -15,6 +15,7 @@ class ProAgreementController extends GetxController {
     selectedIndex.value = index;
     update();
   }
+//hello
 
   // Update accetp terms
   void updateAcceptTerms() {

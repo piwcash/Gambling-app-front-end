@@ -37,6 +37,7 @@ class ActiveJobWidget extends GetView<CustomerHomeController> {
                 textSize: 16.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
+                maxlines: 5,
                 color: AppColors.darkGrey515D6C,
               ),
 

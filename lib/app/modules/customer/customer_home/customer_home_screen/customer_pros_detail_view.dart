@@ -24,7 +24,7 @@ class CustomerProsDetailView extends StatelessWidget {
           children: [
             // user card
             ProsDetailHeader().paddingSymmetric(vertical: 20.h),
-            // Request bookng and contact, share
+            // Request booking and contact, share
             Row(
               children: [
                 selecterList(

@@ -20,17 +20,16 @@ import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/Customer_Active_job_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_binding.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_quotes_list_view.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_binding.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_payment/customer_payment_transaction_view.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_job_detail_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_review_and_submit_view.dart';
 import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_view.dart';
+import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_combined_view.dart';
 import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_binding.dart';
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
@@ -76,6 +75,8 @@ import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
+import '../modules/customer/customer_more/customer_agreement/customer_agreement_binding.dart';
+import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
@@ -172,6 +173,11 @@ abstract class AppPages {
       name: Routes.PRO_AGREEMENT,
       page: () => const ProAgreementView(),
       binding: ProAgreementBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
+      page: () => const CustomerAgreementDetailView(),
+      binding: CustomerAgreementBinding(),
+
     ),
     GetPage(
       name: Routes.PRO_BIDS,
@@ -188,19 +194,9 @@ abstract class AppPages {
       page: () => const ProSettingView(),
       binding: ProSettingBinding(),
     ),
-    GetPage(
-      name: Routes.CUSTOMER_NEW_JOB,
-      page: () => const CustomerNewJobView(),
-      binding: CustomerNewJobBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_REVIEW_AND_SUBMIT,
-      page: () => const CustomerReviewAndSubmitView(),
-      binding: CustomerNewJobBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_JOB_DETAIL,
-      page: () => const CustomerJobDetailView(),
+   GetPage(
+      name: Routes.CUSTOMER_NEW_JOB_COMBINED_VIEW,
+      page: () => const CustomerNewJobCombinedView(),
       binding: CustomerNewJobBinding(),
     ),
     GetPage(
@@ -308,6 +304,10 @@ abstract class AppPages {
       name: Routes.FORGOT_PASSWORD,
       page: () => const ForgotPasswordView(),
       binding: ForgotPasswordBinding(),
+    ),GetPage(
+      name: Routes.CUSTOMER_PROS_DETAIL,
+      page: () => const CustomerProsDetailView(),
+      binding: CustomerHomeBinding(),
     ),
 
     GetPage(

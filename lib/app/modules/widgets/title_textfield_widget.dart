@@ -13,7 +13,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final bool? hideTitle;
   final int? maxLength;
   final TextInputType? inputType;
-  // ✅ NEW
+
   final String? Function(String?)? validator;
 
   final TextEditingController controller;

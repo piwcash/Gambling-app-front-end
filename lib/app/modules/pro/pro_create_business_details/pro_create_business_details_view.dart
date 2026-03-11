@@ -47,9 +47,8 @@ class ProCreateBusinessDetailsView
                 //ROLE
                 CustomTitleTextfieldWidget(
                   controller: controller.roleController,
-                  title: AppStrings.role,
-                  hintText: AppStrings.enterRole,
-                  suffixIcon: AppAssets.iconsArrowDown.svg(),
+                  title: AppStrings.hourlyRate,
+                  hintText: AppStrings.hourlyRatetext,
                   inputType: TextInputType.number,
                 ),
                 // ✅ Category Dropdown

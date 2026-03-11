@@ -8,11 +8,11 @@ abstract class Routes {
   // static const CUSTOMER_CHAT = _Paths.CUSTOMER_CHAT;
   static const CUSTOMER_INBOX = _Paths.CUSTOMER_INBOX;
   static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
+  static const CUSTOMER_AGREEMENT_DETAIL_VIEW = _Paths.CUSTOMER_AGREEMENT_DETAIL_VIEW;
   static const PRO_BIDS = _Paths.PRO_BIDS;
   static const PRO_SETTING = _Paths.PRO_SETTING;
   static const SETTINGPRO = _Paths.SETTINGPRO;
-  static const CUSTOMER_NEW_JOB = _Paths.CUSTOMER_NEW_JOB;
-  static const CUSTOMER_JOB_DETAIL = _Paths.CUSTOMER_JOB_DETAIL;
+  static const CUSTOMER_NEW_JOB_COMBINED_VIEW = _Paths.CUSTOMER_NEW_JOB_COMBINED_VIEW;
   static const CUSTOMER_PAYMENT_TRANSACTION =
       _Paths.CUSTOMER_PAYMENT_TRANSACTION;
 
@@ -59,7 +59,6 @@ abstract class Routes {
   static const CUSTOMER_DESCRIBE_SPACE = _Paths.CUSTOMER_DESCRIBE_SPACE;
   static const CUSTOMER_PET_LIVE = _Paths.CUSTOMER_PET_LIVE;
   static const CUSTOMER_SELECT_TASKER = _Paths.CUSTOMER_SELECT_TASKER;
-  static const CUSTOMER_REVIEW_AND_SUBMIT = _Paths.CUSTOMER_REVIEW_AND_SUBMIT;
   static const COMMUNITY = _Paths.COMMUNITY;
   static const CUSTOMER_PROS_DETAIL = _Paths.CUSTOMER_PROS_DETAIL;
   static const CUSTOMER_SUB_CATEGORYVIEW = _Paths.CUSTOMER_SUB_CATEGORYVIEW;
@@ -76,10 +75,11 @@ abstract class _Paths {
   // static const CUSTOMER_CHAT = '/customer_inbox';
   static const CUSTOMER_INBOX = '/customer_inbox_view';
   static const PRO_AGREEMENT = '/pro_agreement';
+  static const CUSTOMER_AGREEMENT_DETAIL_VIEW = '/customer_agreement_detail_view';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
   static const SETTINGPRO = '/settingpro';
-  static const CUSTOMER_NEW_JOB = '/customer_new_job';
+  static const CUSTOMER_NEW_JOB_COMBINED_VIEW = '/customer_new_job_combined_view';
   static const CUSTOMER_MORE = '/customer_more';
   // static const CUSTOMER_INBOX = '/customer_inbox';
   static const CUSTOMER_ACTIVE_JOB_VIEW = '/customer_active_job_view';
@@ -114,7 +114,6 @@ abstract class _Paths {
   static const CUSTOMER_PROFILE_MANAGEMENT = "/customer_profile_management";
   static const SPOTLIGHT_PROFILE_MANAGEMENT = "/spotlight_profile_management";
   static const PRO_EDIT_PROFILE = "/pro_edit_profile";
-  static const CUSTOMER_JOB_DETAIL = "/customer_job_detail";
   static const CUSTOMER_PAYMENT_TRANSACTION = "/customer_payment";
   static const CUSTOMER_POST_SUCCESS = "/customer_post_success";
   static const CUSTOMER_TASK_LOCATION = "/cusomer_task_location";
@@ -123,7 +122,6 @@ abstract class _Paths {
   static const CUSTOMER_DESCRIBE_SPACE = "/customer_describe_spaces";
   static const CUSTOMER_PET_LIVE = "/cutomer_pet_live";
   static const CUSTOMER_SELECT_TASKER = "/customer_select_tasker";
-  static const CUSTOMER_REVIEW_AND_SUBMIT = "/customer_review_view";
   static const COMMUNITY = "/community";
   static const CUSTOMER_PROS_DETAIL = "/customer_pros_detial";
   static const CUSTOMER_SUB_CATEGORYVIEW = "/customer_sub_category_view";

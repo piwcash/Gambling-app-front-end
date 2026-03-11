@@ -383,7 +383,7 @@ class CustomerAgreementContractView extends StatelessWidget {
                     ),
                     yHeight(16),
                     GestureDetector(
-                      onTap: () => Get.toNamed(Routes.PRO_AGREEMENT),
+                      onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
 
                       child: CustomButton(
                         width: double.infinity,

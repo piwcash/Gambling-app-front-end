@@ -45,6 +45,9 @@ class CustomerNewJobController extends GetxController
   RxBool isLoadingCategories = false.obs;
   RxBool isLoadingSubCategories = false.obs;
 
+  /// ---------------- STEP MANAGEMENT ----------------
+  final currentStep = 0.obs;
+
   /// ---------------- DROPDOWN DATA ----------------
   RxList<CategoryData> categories = <CategoryData>[].obs;
   RxList<SubcategoryData> subCategories = <SubcategoryData>[].obs;
@@ -73,7 +76,32 @@ class CustomerNewJobController extends GetxController
     minAmountController.text = '\$${amountRange.value.start.round()}';
     maxAmountController.text = '\$${amountRange.value.end.round()}';
 
+    // Reset to first step
+    currentStep.value = 0;
+
     fetchCategories();
+  }
+
+  /// ---------------- STEP NAVIGATION ----------------
+  void nextStep() {
+    if (currentStep.value < 2) {
+      currentStep.value++;
+      update();
+    }
+  }
+
+  void previousStep() {
+    if (currentStep.value > 0) {
+      currentStep.value--;
+      update();
+    }
+  }
+
+  void goToStep(int step) {
+    if (step >= 0 && step <= 2) {
+      currentStep.value = step;
+      update();
+    }
   }
 
   // Camera file initialize
@@ -274,9 +302,7 @@ class CustomerNewJobController extends GetxController
 
   /// ---------------- VALIDATION (FOR FINAL SUBMISSION) ----------------
   bool createProjectValid() {
-    // First validate basic info
-    if (!validateBasicInfo()) return false;
-    // Then validate additional fields
+    // Validate job detail fields only (not basic info since that's already validated)
     if (descriptionController.text.isEmpty) {
       Get.snackbar("Error", "Description is required");
       return false;
@@ -348,6 +374,7 @@ class CustomerNewJobController extends GetxController
     maxAmountController.dispose();
     startDateController.dispose();
     endDateController.dispose();
+    deadline.dispose();
     super.onClose();
   }
 }
