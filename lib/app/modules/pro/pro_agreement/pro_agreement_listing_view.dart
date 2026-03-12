@@ -33,19 +33,38 @@ class ProAgreementListingView extends GetView<ProAgreementController> {
               textSize: 20.spMin,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
             ).paddingSymmetric(horizontal: 18, vertical: 10),
-            ListView.builder(
-              itemCount: controller.proAgreementListModel?.data?.length ?? 0,
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              itemBuilder: (context, index) {
-                var data = controller.proAgreementListModel?.data?[index];
-                return GestureDetector(
-                  onTap: () =>
-                      controller.agreementDetailCall(id: data?.id.toString()),
-                  child: ProAgreementListingCard(data: data),
-                );
-              },
-            ).paddingSymmetric(horizontal: 15),
+            if (controller.proAgreementListModel?.data?.isEmpty ?? true) ...{
+              Expanded(
+                child: Center(
+                  child: AppText(
+                    text: "No agreement found",
+                    textSize: 14.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.grey6A7282,
+                  ),
+                ),
+              ),
+            } else ...{
+              Expanded(
+                child: ListView.builder(
+                  itemCount:
+                      controller.proAgreementListModel?.data?.length ?? 0,
+                  padding: EdgeInsets.zero,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    var data = controller.proAgreementListModel?.data?[index];
+                    return GestureDetector(
+                      onTap: () => controller.agreementDetailCall(
+                        id: data?.id.toString(),
+                      ),
+                      child: ProAgreementListingCard(data: data),
+                    );
+                  },
+                ).paddingSymmetric(horizontal: 15),
+              ),
+            },
           ],
         ),
       ),

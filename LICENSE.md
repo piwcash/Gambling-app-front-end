@@ -1,7 +1,7 @@
 
 # Flutter GetX Module Generator
 
-© Codemicros
+
 
 This project includes a custom generator script to **create and manage GetX module folders** in a Flutter project.  
 It helps developers quickly scaffold **View, Controller, Binding, Routes, and Pages** with a single command.

@@ -17,7 +17,6 @@ class ProHomeView extends GetView<ProHomeController> {
       body: SafeArea(
         top: false,
         child: GetBuilder<ProHomeController>(
-          init: ProHomeController(),
           builder: (controller) => Column(
             children: [
               Container(
@@ -65,34 +64,41 @@ class ProHomeView extends GetView<ProHomeController> {
                 ),
               ),
               yHeight(15.h),
-              // Available Job Listing (Scrollable)
-              if (controller.isLoadJob) ...{
-                LoadAvailableJobShimmer(),
-              } else if (controller.availableJobModel?.data == null ||
-                  controller.availableJobModel!.data!.isEmpty) ...{
-                emptyJob(),
-              } else ...{
-                Expanded(
-                  child: ListView.builder(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
-                    itemCount: controller.availableJobModel?.data?.length,
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      var data = controller.availableJobModel?.data?[index];
-                      return JobAvailableWidget(
-                        title: data?.title?.capitalize ?? "",
-                        category: data?.category ?? "",
-                        postedBy: "Sarah",
-                        budget:
-                            "\$${data?.minAmount ?? 0} - \$${data?.maxAmount ?? 0}",
-                        location: data?.location,
-                        createDate: data?.createdAt,
-                        jobID: data?.id.toString(),
-                      );
-                    },
-                  ),
-                ),
-              },
+              Expanded(
+                child: controller.isLoadJob
+                    ? LoadAvailableJobShimmer()
+                    : RefreshIndicator(
+                        onRefresh: controller.getAvailableJobCall,
+                        child:
+                            (controller.availableJobModel?.data == null ||
+                                controller.availableJobModel!.data!.isEmpty)
+                            ? ListView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                children: [emptyJob()],
+                              )
+                            : ListView.builder(
+                                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                itemCount:
+                                    controller.availableJobModel?.data?.length,
+                                itemBuilder: (context, index) {
+                                  var data = controller
+                                      .availableJobModel
+                                      ?.data?[index];
+                                  return JobAvailableWidget(
+                                    title: data?.title?.capitalize ?? "",
+                                    category: data?.category ?? "",
+                                    postedBy: "Sarah",
+                                    budget:
+                                        "\$${data?.minAmount ?? 0} - \$${data?.maxAmount ?? 0}",
+                                    location: data?.location,
+                                    createDate: data?.createdAt,
+                                    jobID: data?.id.toString(),
+                                  );
+                                },
+                              ),
+                      ),
+              ),
             ],
           ),
         ),
@@ -100,8 +106,9 @@ class ProHomeView extends GetView<ProHomeController> {
     );
   }
 
-  Expanded emptyJob() {
-    return Expanded(
+  Widget emptyJob() {
+    return SizedBox(
+      height: Get.height * 0.45,
       child: Center(
         child: AppText(
           text: "No jobs available",

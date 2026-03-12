@@ -259,9 +259,10 @@ Widget actionButton({
       Expanded(
         child: GestureDetector(
           onTap: () {
-            Get.put(
-              ProChatController(),
-            ).onCreateChatRoomEvent(receiverID: receiverID);
+            final chatController = Get.isRegistered<ProChatController>()
+                ? Get.find<ProChatController>()
+                : Get.put(ProChatController());
+            chatController.onCreateChatRoomEvent(receiverID: receiverID);
             Get.toNamed(
               Routes.PRO_CHAT,
               parameters: {

@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 class ProHomeBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<ProHomeController>(() => ProHomeController());
+    if (!Get.isRegistered<ProHomeController>()) {
+      Get.lazyPut<ProHomeController>(() => ProHomeController());
+    }
   }
 }

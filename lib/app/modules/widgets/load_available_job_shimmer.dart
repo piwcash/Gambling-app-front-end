@@ -10,31 +10,29 @@ class LoadAvailableJobShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        shrinkWrap: true,
-        padding: EdgeInsets.zero,
-        itemCount: 2,
-        itemBuilder: (context, index) => CommonMaterialCard(
-          child: Shimmer.fromColors(
-            baseColor: Colors.grey.shade300,
-            highlightColor: Colors.grey.shade100,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _headerRow(),
-                yHeight(8.h),
-                _shimmerBox(width: 200.w, height: 10.h),
-                yHeight(20.h),
-                _infoSection(),
-                yHeight(20.h),
-                _buttonRow(),
-              ],
-            ),
+    return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
+      shrinkWrap: true,
+      padding: EdgeInsets.zero,
+      itemCount: 2,
+      itemBuilder: (context, index) => CommonMaterialCard(
+        child: Shimmer.fromColors(
+          baseColor: Colors.grey.shade300,
+          highlightColor: Colors.grey.shade100,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _headerRow(),
+              yHeight(8.h),
+              _shimmerBox(width: 200.w, height: 10.h),
+              yHeight(20.h),
+              _infoSection(),
+              yHeight(20.h),
+              _buttonRow(),
+            ],
           ),
-        ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
-      ),
+        ),
+      ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
     );
   }
 

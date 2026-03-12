@@ -1,6 +1,3 @@
-// import 'package:capturepro/app/modules/home/bindings/home_binding.dart'
-//     hide HomeBinding;
-// import 'package:capturepro/app/modules/home/views/home_view.dart' hide HomeView;
 import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_binding.dart';
 import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_view.dart';
 import 'package:capturepro/app/modules/common_modules/login/login_binding.dart';
@@ -35,7 +32,7 @@ import 'package:capturepro/app/modules/otp_verification/otp_verification_binding
 import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_listing_view.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_screen/pro_agreement_view.dart';
+import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_screen/pro_agreement_detail_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bid_screen/pro_accept_bid_list_view.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
@@ -172,7 +169,7 @@ abstract class AppPages {
     ),
     GetPage(
       name: Routes.PRO_AGREEMENT,
-      page: () => const ProAgreementView(),
+      page: () => const ProAgreementDetailView(),
       binding: ProAgreementBinding(),
     ),
     GetPage(

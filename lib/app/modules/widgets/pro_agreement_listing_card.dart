@@ -30,11 +30,11 @@ class ProAgreementListingCard extends StatelessWidget {
                 AppAssets.iconsFileText.svg(),
                 xWidth(7.spMin),
                 SectionTitleText(
-                  text: data?.category?.capitalize ?? "",
+                  text: data?.title?.capitalize ?? "",
                   size: 18.spMin,
                 ),
                 Spacer(),
-                statusB(title: "Active", color: Colors.red),
+                statusB(title: "Active", color: AppColors.darkGreen008236),
               ],
             ),
             yHeight(10.spMin),

@@ -501,6 +501,8 @@ abstract class AppStrings {
 
   static const posted = 'Posted';
   static const reviews = 'Reviews';
+  static const accepted = 'Accepted';
+  static const rejected = 'Rejected';
 
   static const currentBid = 'Current Bids';
   static const bidsReceive = 'Bids Received';

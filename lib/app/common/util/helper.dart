@@ -155,6 +155,7 @@ String formatDeadline(String? date) {
 }
 
 String formatStringNumber(String value) {
+  print(value);
   final number = int.tryParse(value) ?? 0;
   return NumberFormat('#,###').format(number);
 }
@@ -169,4 +170,9 @@ String formatChatTime(String? time) {
 String formatDateSplash(String date) {
   DateTime dateTime = DateTime.parse(date);
   return DateFormat('dd/MM/yyyy').format(dateTime);
+}
+
+String dateFormatSlash(String date) {
+  DateTime dateTime = DateTime.parse(date);
+  return DateFormat('yyy-MM-dd').format(dateTime);
 }

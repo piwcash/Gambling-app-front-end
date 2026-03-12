@@ -44,6 +44,7 @@ class ProChatController extends GetxController
     recentChatListener();
     createRoomListner();
     joinRoomListner();
+    unReadMessageListener();
     unReadMessageEvent();
     sendMessageListener();
     sendFileListener();
@@ -113,6 +114,14 @@ class ProChatController extends GetxController
     });
   }
 
+  Future<void> refreshChatOverview({bool includeRequests = false}) async {
+    rentChatEvent();
+    unReadMessageEvent();
+    if (includeRequests) {
+      recentChatRequestListEvent();
+    }
+  }
+
   /// ACCEPT ROOM
   Future<void> acceptRoomEvent({String? roomID}) async {
     socket.emit(SocketEmitterKeys.acceptRoomtEvent, {
@@ -160,7 +169,6 @@ class ProChatController extends GetxController
   /// CREATE ROOM LISTENER
   void createRoomListner() {
     socket.off(SocketListenerKeys.createRoomListener);
-
     socket.on(SocketListenerKeys.createRoomListener, (data) {
       printLog("Create Room Listener: $data");
       if (data != null) {
@@ -196,6 +204,7 @@ class ProChatController extends GetxController
           chatList.insert(0, newMessage);
         }
         messageController.clear();
+        refreshChatOverview();
         update();
       } catch (e) {
         Get.snackbar("Error", e.toString());
@@ -211,8 +220,7 @@ class ProChatController extends GetxController
       printLog("Accept Room Listener: $data");
 
       /// Refresh both lists
-      rentChatEvent();
-      recentChatRequestListEvent();
+      refreshChatOverview(includeRequests: true);
       update();
     });
   }
@@ -284,6 +292,11 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.leaveRoomListner);
     socket.on(SocketListenerKeys.leaveRoomListner, (data) {
       printLog("Leave Room Listner: $data");
+      roomID = null;
+      roomChatModel = null;
+      chatList.clear();
+      messageController.clear();
+      refreshChatOverview(includeRequests: true);
       update();
     });
   }
@@ -293,6 +306,7 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.unreadMessageCountListener);
     socket.on(SocketListenerKeys.unreadMessageCountListener, (data) {
       printLog("Unread message count listner: $data");
+      rentChatEvent();
       update();
     });
   }
@@ -308,6 +322,7 @@ class ProChatController extends GetxController
         if (!exists) {
           chatList.insert(0, newMessage);
         }
+        refreshChatOverview();
         update();
       } catch (e) {
         Get.snackbar("Error", e.toString());
@@ -352,6 +367,7 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.recentChatRequestListener);
     socket.off(SocketListenerKeys.acceptRoomListener);
     socket.off(SocketListenerKeys.leaveRoomListner);
+    socket.off(SocketListenerKeys.unreadMessageCountListener);
     super.onClose();
   }
 }

@@ -20,7 +20,7 @@ class ProChatView extends StatefulWidget {
 }
 
 class _ProChatViewState extends State<ProChatView> {
-  final ProChatController controller = Get.put(ProChatController());
+  final ProChatController controller = Get.find<ProChatController>();
 
   @override
   Widget build(BuildContext context) {
