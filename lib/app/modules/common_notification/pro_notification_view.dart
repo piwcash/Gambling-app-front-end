@@ -5,10 +5,10 @@ import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../constants/app_colors.dart';
-import '../../../constants/app_strings.dart';
-import '../../widgets/app_text.dart';
-import '../../widgets/common_back_app_bar.dart';
+import '../../constants/app_colors.dart';
+import '../../constants/app_strings.dart';
+import '../widgets/app_text.dart';
+import '../widgets/common_back_app_bar.dart';
 import 'pro_notification_controller.dart';
 
 class ProNotificationView extends GetView<ProNotificationController> {
