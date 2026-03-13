@@ -10,11 +10,78 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../models/customer_accept_bid_model.dart';
+
 class CustomerAgreementCardWidget extends StatelessWidget {
-  const CustomerAgreementCardWidget({super.key});
+  final AllAgreements? agreementData;
+
+
+
+  const CustomerAgreementCardWidget({
+    super.key,
+    required this.agreementData,
+  });
+
+  // Keep these separate because the API fields will be different.
+  // TODO: Replace with actual fields from AllAgreements once you share them.
+  bool get _isYourSignatureActive {
+    // Example:
+    // return agreementData?.isCustomerSigned == true;
+    return false;
+  }
+
+  bool get _isProSignatureActive {
+    // Example:
+    // return agreementData?.isProSigned == true;
+    return false;
+  }
+
+  Widget _signatureOption({
+    required bool isActive,
+    required String label,
+    double gap = 10,
+  }) {
+    return Row(
+      children: [
+        (isActive ? AppAssets.iconsMilestoneCheck : AppAssets.iconsUncheckedCircle)
+            .svg(),
+        xWidth(gap.w),
+        AppText(
+          text: label,
+          textSize: 16,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+          color: isActive
+              ? AppColors.darkGrey515D6C
+              : AppColors.darkGrey515D6C.withValues(alpha: 0.6),
+        ),
+      ],
+    );
+  }
+
+  Widget status() {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        color: AppColors.blue1447E6.withValues(alpha: .05),
+        border: Border.all(color: AppColors.blue1447E6.withValues(alpha: .3)),
+      ),
+      padding: const EdgeInsets.all(5),
+      child: AppText(
+        text: agreementData?.requestStatus?.toString()??"",
+        textSize: 12.spMin,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        fontWeight: FontWeight.w500,
+        color: AppColors.blue1447E6,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final isYourActive = _isYourSignatureActive;
+    final isProActive = _isProSignatureActive;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: CommonMaterialCard(
@@ -27,8 +94,11 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               children: [
                 AppAssets.iconsFileText.svg(),
                 xWidth(7.spMin),
-                SectionTitleText(text: "Bathroom Remodel", size: 18.spMin),
-                Spacer(),
+                SectionTitleText(
+                  text: agreementData?.title?.capitalize ?? "",
+                  size: 18.spMin,
+                ),
+                const Spacer(),
                 status(),
               ],
             ),
@@ -37,7 +107,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(width: context.width * 0.08),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                   child: Icon(
                     Icons.circle,
@@ -52,7 +122,10 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                   color: AppColors.grey6A7282,
                 ),
                 xWidth(5.spMin),
-                SectionTitleText(text: "\$876", size: 14.spMin),
+                SectionTitleText(
+                  text: agreementData?.totalAmount ?? "",
+                  size: 14.spMin,
+                ),
               ],
             ),
             yHeight(10.spMin),
@@ -60,7 +133,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(width: context.width * 0.08),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                   child: Icon(
                     Icons.circle,
@@ -75,12 +148,16 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                   color: AppColors.grey6A7282,
                 ),
                 xWidth(5.spMin),
-                SectionTitleText(text: "Kitchen Renovation", size: 12.spMin),
+                SectionTitleText(
+                  text: agreementData?.category?.capitalize ?? "",
+                  size: 12.spMin,
+                ),
               ],
             ),
             yHeight(5.w),
             AppAssets.iconsLine.svg(),
             yHeight(5.w),
+
             // User data
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -97,7 +174,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                     RichText(
                       text: TextSpan(
                         children: userTextSpan(
-                          userName: "Sarah Johnson",
+                          userName: agreementData?.providerName?.capitalize ?? "",
                           services: ' (Customer)',
                         ),
                       ),
@@ -137,7 +214,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                           color: AppColors.darkGrey515D6C,
                         ),
                         yHeight(5.spMin),
-                        SectionTitleText(text: "2025-02-10", size: 14.spMin),
+                        SectionTitleText(text: "No payment date", size: 14.spMin),
                       ],
                     ),
                   ],
@@ -156,7 +233,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                           color: AppColors.darkGrey515D6C,
                         ),
                         yHeight(5.spMin),
-                        SectionTitleText(text: "2025-02-23", size: 14.spMin),
+                        SectionTitleText(text: "No release date", size: 14.spMin),
                       ],
                     ),
                   ],
@@ -168,45 +245,31 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => Get.toNamed(Routes.PRO_AGREEMENT),
+                    onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
                     child: AppAssets.iconsDetail.svg(),
                   ),
                 ),
                 Expanded(child: AppAssets.iconsDownloadpdf.svg()),
               ],
             ),
+
+            // Signatures (separate API flags)
             yHeight(10.spMin),
             Padding(
               padding: const EdgeInsets.all(5.0),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      AppAssets.iconsMilestoneCheck.svg(),
-                      xWidth(8.w),
-                      AppText(
-                        text: 'Your signature',
-                        textSize: 16,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.darkGrey515D6C,
-                      ),
-                    ],
+                  _signatureOption(
+                    isActive: agreementData?.customerSignature ?? false,
+                    label: 'Your signature',
+                    gap: 8,
                   ),
                   xWidth(32),
-                  Row(
-                    children: [
-                      AppAssets.iconsUncheckedCircle.svg(),
-                      xWidth(10.w),
-                      AppText(
-                        text: 'Pro Signature',
-                        textSize: 16,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.darkGrey515D6C,
-                      ),
-                    ],
+                  _signatureOption(
+                    isActive: agreementData!.providerSignature?.isBool ?? true,
+                    label: 'Pro Signature',
+                    gap: 10,
                   ),
                 ],
               ),
@@ -217,3 +280,4 @@ class CustomerAgreementCardWidget extends StatelessWidget {
     );
   }
 }
+

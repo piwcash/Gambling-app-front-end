@@ -6,11 +6,13 @@ import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../common/constants.dart';
 import '../../../../routes/app_pages.dart';
 
 class RecentAgreementViewTile extends StatelessWidget {
+  final String imageUrl;
   final AcceptedBids? data;
-  const RecentAgreementViewTile({super.key, this.data});
+  const RecentAgreementViewTile({super.key, this.data, required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +35,11 @@ class RecentAgreementViewTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 0, left: 0),
                       child: CustomCacheNetworkImage(
-                        img: AppStrings.userNetworkImg,
-                        width: 62,
-                        height: 62,
+                        img: imageUrl == ""
+                            ? ""
+                            : "${Constants.profilePhotoPathUrl}/$imageUrl",
                         shape: ImageShape.circle,
+                        size: 45.w,
                       ),
                     ),
                     xWidth(10.w),
@@ -106,7 +109,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: " \$950",
+                                text: data?.bidAmount?.toString()?? "",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -128,7 +131,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: " Electrical & Plumbing",
+                                text: data?.project?.category ??"",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,

@@ -95,7 +95,8 @@ class CustomerAgreementView extends StatelessWidget {
                                 .customerAcceptBidModel
                                 ?.data
                                 ?.acceptedBids?[index];
-                            return RecentAgreementViewTile(data: data);
+
+                            return RecentAgreementViewTile(data: data, imageUrl: '',);
                           },
                           separatorBuilder: (context, index) {
                             return xWidth(10.w);
@@ -124,9 +125,20 @@ class CustomerAgreementView extends StatelessWidget {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             padding: EdgeInsets.symmetric(horizontal: 13.w),
-                            itemCount: 2,
+                            itemCount:
+                            controller.
+                                customerAcceptBidModel
+                                ?.data
+                                ?.allAgreements
+                                ?.length ??
+                                0,
                             itemBuilder: (context, index) {
-                              return CustomerAgreementCardWidget();
+
+                              var agreementdata = controller
+                                  .customerAcceptBidModel
+                                  ?.data
+                                  ?.allAgreements?[index];
+                              return CustomerAgreementCardWidget(agreementData: agreementdata);
                             },
                           ),
                         ],
