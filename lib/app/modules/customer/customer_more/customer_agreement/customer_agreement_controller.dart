@@ -19,7 +19,6 @@ class CustomerAgreementController extends GetxController {
       GlobalKey<SfSignaturePadState>();
 
   final ApiHelper _apiHelper = ApiHelper.to;
-
   CustomerAcceptBidModel? customerAcceptBidModel;
 
   // Tab bar
