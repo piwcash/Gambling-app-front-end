@@ -272,6 +272,9 @@ abstract class AppStrings {
   static const date = 'Date';
   static const selectTime = 'Select time';
 
+  static const signatureDescription =
+      'By signing below, both parties acknowledge that they have read, understood, and agree to be bound by the terms and conditions of this agreement.';
+
   static const uploadIMag = 'Start Date';
 
   static const completionDate = 'Expected Completion Date';

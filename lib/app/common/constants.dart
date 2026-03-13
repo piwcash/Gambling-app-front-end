@@ -85,4 +85,8 @@ abstract class Constants {
   static const String proAgreementDetailUrl = "api/provider/agreement/details";
 
   static const String proAcceptAgreementUrl = "api/provider/agreements/action";
+
+  static const String generateAgreementUrl = "api/user/generate/agreement";
+
+  static const String acceptBidUrl = "api/user/accepted/bids";
 }

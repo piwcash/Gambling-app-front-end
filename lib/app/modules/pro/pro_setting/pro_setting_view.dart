@@ -49,8 +49,12 @@ class ProSettingView extends GetView<ProSettingController> {
                               children: [
                                 AppText(
                                   text:
-                                      controller.profileModel?.data!.fullName ??
-                                      "",
+                                      controller
+                                          .profileModel
+                                          ?.data!
+                                          .fullName
+                                          ?.capitalize ??
+                                      "Not update",
                                   textSize: 18.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,

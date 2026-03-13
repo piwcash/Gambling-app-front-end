@@ -82,13 +82,12 @@ class ProAgreementController extends GetxController {
         signaturToFile,
         filename: signaturToFile!.split('/').last,
       ),
-      "id": "24",
-      "status": "1",
+      "id": id,
+      "status": status,
     });
     CustomLoaders.showLoading();
     update();
     try {
-      print("IMages ====>$formData");
       final response = await _apiHelper.postApi(
         Constants.proAcceptAgreementUrl,
         formData,
@@ -115,7 +114,7 @@ class ProAgreementController extends GetxController {
     File imgFile = File(filePath);
     await imgFile.writeAsBytes(pngBytes);
     signaturToFile = imgFile.path;
-
+    Get.back();
     return imgFile;
   }
 }

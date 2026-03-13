@@ -34,7 +34,7 @@ class ProAgreementListingCard extends StatelessWidget {
                   size: 18.spMin,
                 ),
                 Spacer(),
-                statusB(title: "Active", color: AppColors.darkGreen008236),
+                statusB(statusCode: data?.requestStatus),
               ],
             ),
             yHeight(10.spMin),
@@ -157,19 +157,29 @@ var dotSize = SizedBox(
   height: 10,
   child: Icon(Icons.circle, size: 5, color: AppColors.grey6A7282),
 );
-Widget statusB({String? title, Color? color}) {
+Widget statusB({int? statusCode}) {
   return Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: color!.withValues(alpha: .4)),
+      border: Border.all(
+        color: (statusCode == 0)
+            ? AppColors.grey733E0A.withValues(alpha: .4)
+            : AppColors.darkGreen008236.withValues(alpha: .4),
+      ),
     ),
     padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
     child: AppText(
-      text: title!,
+      text: (statusCode == 0)
+          ? "Pending signature"
+          : (statusCode == 1)
+          ? "Active"
+          : "Reject",
       textSize: 12.spMin,
       fontFamily: AppStrings.fontFamilyRocGrotesk,
       fontWeight: FontWeight.w500,
-      color: color,
+      color: (statusCode == 0)
+          ? AppColors.grey733E0A
+          : AppColors.darkGreen008236,
     ),
   );
 }

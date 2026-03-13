@@ -250,6 +250,7 @@ class ProChatController extends GetxController
       try {
         recentChatRequestModel = RecentChatRequestModel.fromJson(data);
         isLoadChatRequestList = false;
+        update();
       } catch (e) {
         printLog("Request parse error: $e");
       }
@@ -363,7 +364,6 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.createRoomListener);
     socket.off(SocketListenerKeys.joinRoomListener);
     socket.off(SocketListenerKeys.sendMessageListener);
-    socket.off(SocketListenerKeys.recentChatListener);
     socket.off(SocketListenerKeys.recentChatRequestListener);
     socket.off(SocketListenerKeys.acceptRoomListener);
     socket.off(SocketListenerKeys.leaveRoomListner);

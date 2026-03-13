@@ -1,15 +1,16 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/customer_accept_bid_model.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../routes/app_pages.dart';
 
 class RecentAgreementViewTile extends StatelessWidget {
-  const RecentAgreementViewTile({super.key});
+  final AcceptedBids? data;
+  const RecentAgreementViewTile({super.key, this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +48,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                           Row(
                             children: [
                               AppText(
-                                text: "sarah johson",
+                                text: data?.user?.fullName?.capitalize ?? "",
                                 textSize: 18.spMin,
                                 fontWeight: FontWeight.w500,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,

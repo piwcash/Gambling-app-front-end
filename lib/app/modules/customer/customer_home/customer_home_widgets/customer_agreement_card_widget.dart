@@ -166,12 +166,13 @@ class CustomerAgreementCardWidget extends StatelessWidget {
             yHeight(20.spMin),
             Row(
               children: [
-                GestureDetector(
-                  onTap: () => Get.toNamed(Routes.PRO_AGREEMENT),
-                  child: AppAssets.iconsDetail.svg(),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed(Routes.PRO_AGREEMENT),
+                    child: AppAssets.iconsDetail.svg(),
+                  ),
                 ),
-                Spacer(),
-                AppAssets.iconsDownloadpdf.svg(width: 180, height: 43),
+                Expanded(child: AppAssets.iconsDownloadpdf.svg()),
               ],
             ),
             yHeight(10.spMin),

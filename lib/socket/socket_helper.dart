@@ -47,6 +47,12 @@ class SocketHelper {
     _socket?.onError((data) {
       printLog('❌ SOCKET ERROR: $data');
     });
+
+    /// DEBUG ALL EVENTS
+    _socket?.onAny((event, data) {
+      printLog("SOCKET EVENT: $event");
+      printLog("SOCKET DATA: $data");
+    });
   }
 
   Io.Socket getSocket() {

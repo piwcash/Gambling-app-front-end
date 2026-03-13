@@ -32,7 +32,6 @@ class _ProChatViewState extends State<ProChatView> {
         profile: Get.parameters['profile'] ?? "",
         onBack: () {
           controller.leaveRoomEvent();
-          controller.rentChatEvent();
           Get.back();
         },
       ),
