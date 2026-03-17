@@ -17,9 +17,11 @@ class CustomerAgreementCardWidget extends StatelessWidget {
 
 
 
+
   const CustomerAgreementCardWidget({
     super.key,
     required this.agreementData,
+
   });
 
   // Keep these separate because the API fields will be different.

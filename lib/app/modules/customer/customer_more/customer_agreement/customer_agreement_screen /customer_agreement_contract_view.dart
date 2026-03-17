@@ -3,26 +3,29 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
+import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../common/util/exports.dart';
-import '../../../../../routes/app_pages.dart';
+import '../customer_agreement_controller.dart';
 
-class CustomerAgreementContractView extends StatelessWidget {
+class CustomerAgreementContractView
+    extends GetView<CustomerAgreementController> {
   const CustomerAgreementContractView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.greyF9FAFB,
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
+    return GetBuilder<CustomerAgreementController>(
+      builder: (controller) => Scaffold(
+        backgroundColor: AppColors.greyF9FAFB,
+        body: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
               CommonBackAppBar(
                 title: 'Agreements & Contracts',
                 backgroundColor: AppColors.white,
@@ -78,38 +81,44 @@ class CustomerAgreementContractView extends StatelessWidget {
                           textSize: 18,
                         ),
                         yHeight(16),
-                        AppText(
-                          text: 'Start Date *',
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w500,
-                          textSize: 16,
+                        CustomTitleTextfieldWidget(
+                          controller: controller.startDateController,
+                          title: 'Start Date *',
+                          hintText: AppStrings.mmddyyyy,
+                          readOnly: true,
+                          onTapOnTextfield: () async {
+                            FocusScope.of(context).unfocus();
+                            final selectedDate = await showCustomDatePicker(
+                              context,
+                              false,
+                              initialDate: DateTime.now(),
+                            );
+                            if (selectedDate != null) {
+                              controller.startDateController.text = DateFormat(
+                                'MM-dd-yyyy',
+                              ).format(selectedDate);
+                            }
+                          },
                         ),
-                        yHeight(8),
-                        CustomTextFieldWidget(
-                          hintText: 'November 25th, 2025',
-                          hintStyle: TextStyle(
-                            color: AppColors.black0A0A0A,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        yHeight(16),
-                        AppText(
-                          text: 'Expected End Date *',
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w500,
-                          textSize: 16,
-                        ),
-                        yHeight(8),
-                        CustomTextFieldWidget(
-                          hintText: 'December 18th, 2025',
-                          hintStyle: TextStyle(
-                            color: AppColors.black0A0A0A,
-                            fontFamily: AppStrings.fontFamilyRocGrotesk,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          borderRadius: BorderRadius.circular(8),
+                        yHeight(1),
+                        CustomTitleTextfieldWidget(
+                          controller: controller.endDateController,
+                          title: 'Expected End Date *',
+                          hintText: AppStrings.mmddyyyy,
+                          readOnly: true,
+                          onTapOnTextfield: () async {
+                            FocusScope.of(context).unfocus();
+                            final selectedDate = await showCustomDatePicker(
+                              context,
+                              false,
+                              initialDate: DateTime.now(),
+                            );
+                            if (selectedDate != null) {
+                              controller.endDateController.text = DateFormat(
+                                'MM-dd-yyyy',
+                              ).format(selectedDate);
+                            }
+                          },
                         ),
                       ],
                     ),
@@ -132,7 +141,7 @@ class CustomerAgreementContractView extends StatelessWidget {
                           textSize: 20,
                         ),
                         AppText(
-                          text: '\$950',
+                          text: _withCurrency(controller.agreementAmount),
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
                           fontWeight: FontWeight.w500,
                           textSize: 20,
@@ -148,12 +157,106 @@ class CustomerAgreementContractView extends StatelessWidget {
                       textSize: 16,
                       color: AppColors.grey6A7282,
                     ),
+                    yHeight(8),
+                    AppText(
+                      text: 'Add Payment Milestone',
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w500,
+                      textSize: 18,
+                    ),
                   ],
                 ),
               ),
 
               yHeight(16),
 
+              // Payment Milestones Section
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: DottedBorder(
+                  options: RoundedRectDottedBorderOptions(
+                    dashPattern: const [8, 8],
+                    strokeWidth: 2,
+                    color: AppColors.greyD1D5DC,
+                    radius: const Radius.circular(10),
+                  ),
+
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(color: AppColors.pinkFCF9FA),
+                    child: Padding(
+                      padding: const EdgeInsets.all(2.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Add Payment Milestone Container
+                          Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: AppColors.pinkFCF9FA,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      AppText(
+                                        text: 'Due upon completion of...',
+                                        fontFamily:
+                                            AppStrings.fontFamilyRocGrotesk,
+                                        fontWeight: FontWeight.w500,
+                                        textSize: 16,
+                                        color: AppColors.grey6A7282,
+                                      ),
+                                      Spacer(),
+                                      AppAssets.iconsCancel.svg(
+                                        color: AppColors.black,
+                                      ),
+                                    ],
+                                  ),
+                                  yHeight(8),
+                                  CustomTextFieldWidget(
+                                    hintText:
+                                        'e.g., Buying materials, Installing floor, Final inspection',
+                                    maxLines: 3,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  yHeight(16),
+                                  AppText(
+                                    text: 'Payment Amount',
+                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                    fontWeight: FontWeight.w500,
+                                    textSize: 16,
+                                  ),
+                                  yHeight(8),
+                                  CustomTextFieldWidget(
+                                    textAlign: TextAlign.start,
+                                    prefixIconPadding: EdgeInsets.only(
+                                      left: 12,
+                                      right: 3,
+                                    ),
+                                    prefixIcon: AppAssets.iconsDollarSign.svg(
+                                      width: 24,
+                                      height: 24,
+                                      color: AppColors.grey6A7282,
+                                    ),
+                                    hintText: '0.00',
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              yHeight(10.h),
               // Payment Milestones Section
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -298,7 +401,7 @@ class CustomerAgreementContractView extends StatelessWidget {
                               textSize: 16,
                             ),
                             AppText(
-                              text: '\$3,200',
+                              text: _withCurrency(controller.agreementAmount),
                               fontFamily: AppStrings.fontFamilyRocGrotesk,
                               fontWeight: FontWeight.w500,
                               textSize: 18,
@@ -310,7 +413,7 @@ class CustomerAgreementContractView extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: AppText(
                             text:
-                                'You have \$3,200 remaining to allocate to \nmilestones.',
+                                'You have ${_withCurrency(controller.agreementAmount)} remaining to allocate to \nmilestones.',
                             lineHeight: 1.5,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w400,
@@ -382,23 +485,29 @@ class CustomerAgreementContractView extends StatelessWidget {
                       borderColor: AppColors.greyD1D5DC,
                     ),
                     yHeight(16),
-                    GestureDetector(
-                      onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
-
-                      child: CustomButton(
-                        width: double.infinity,
-                        height: 54,
-                        title: 'Generate Agreement',
-                        backGroundColor: AppColors.yellowFDC700,
-                      ),
+                    CustomButton(
+                      width: double.infinity,
+                      height: 54,
+                      title: 'Generate Agreement',
+                      backGroundColor: AppColors.yellowFDC700,
+                      onTap: controller.generateAgreementForSelectedBid,
                     ),
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+String _withCurrency(String amount) {
+  if (amount.isEmpty) {
+    return "\$0";
+  }
+
+  return amount.startsWith("\$") ? amount : "\$$amount";
 }

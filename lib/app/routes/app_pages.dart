@@ -75,6 +75,7 @@ import '../modules/customer/customer_home/customer_home_screen/customer_active_j
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
 import '../modules/customer/customer_more/customer_agreement/customer_agreement_binding.dart';
 import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
+import '../modules/customer/customer_more/customer_agreement/customer_agreement_view.dart';
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
@@ -180,6 +181,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
       page: () => const CustomerAgreementDetailView(),
+      binding: CustomerAgreementBinding(),
+    ),
+    GetPage(
+      name: Routes.CUSTOMER_AGREEMENT,
+      page: () => const CustomerAgreementView(),
       binding: CustomerAgreementBinding(),
     ),
     GetPage(

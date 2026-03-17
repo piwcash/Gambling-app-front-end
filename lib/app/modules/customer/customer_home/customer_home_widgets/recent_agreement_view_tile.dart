@@ -7,7 +7,7 @@ import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../common/constants.dart';
-import '../../../../routes/app_pages.dart';
+import '../../customer_more/customer_agreement/customer_agreement_controller.dart';
 
 class RecentAgreementViewTile extends StatelessWidget {
   final String imageUrl;
@@ -152,7 +152,36 @@ class RecentAgreementViewTile extends StatelessWidget {
             width: 330,
             height: 43,
             child: GestureDetector(
-              onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
+              onTap: () {
+                final projectId = data?.project?.id;
+                final bidId = data?.id;
+                final receiverId = data?.user?.id;
+
+                if (projectId == null) {
+                  Get.snackbar("Error", "Project id is missing.");
+                  return;
+                }
+                if (bidId == null) {
+                  Get.snackbar("Error", "Bid id is missing.");
+                  return;
+                }
+                if (receiverId == null) {
+                  Get.snackbar("Error", "Receiver id is missing.");
+                  return;
+                }
+
+                final agreementController =
+                    Get.isRegistered<CustomerAgreementController>()
+                    ? Get.find<CustomerAgreementController>()
+                    : Get.put(CustomerAgreementController());
+
+                agreementController.customerAcceptBidCall(
+                  flow: AgreementEntryFlow.bidAction,
+                  projectId: projectId,
+                  bidId: bidId,
+                  receiverId: receiverId,
+                );
+              },
               child: AppAssets.iconsAgreementButton.svg(),
             ),
           ),

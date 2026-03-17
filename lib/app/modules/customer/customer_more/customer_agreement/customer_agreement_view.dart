@@ -10,7 +10,7 @@ import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import 'customer_agreement_controller.dart';
 
-class CustomerAgreementView extends StatelessWidget {
+class CustomerAgreementView extends GetView<CustomerAgreementController> {
   const CustomerAgreementView({super.key});
 
   @override
@@ -20,7 +20,6 @@ class CustomerAgreementView extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: GetBuilder<CustomerAgreementController>(
-          init: CustomerAgreementController(),
           builder: (controller) => Column(
             children: [
               CommonBackAppBar(

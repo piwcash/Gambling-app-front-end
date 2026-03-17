@@ -10,6 +10,7 @@ abstract class Routes {
   static const PRO_AGREEMENT = _Paths.PRO_AGREEMENT;
   static const CUSTOMER_AGREEMENT_DETAIL_VIEW =
       _Paths.CUSTOMER_AGREEMENT_DETAIL_VIEW;
+  static const CUSTOMER_AGREEMENT = _Paths.CUSTOMER_AGREEMENT;
   static const PRO_BIDS = _Paths.PRO_BIDS;
   static const PRO_SETTING = _Paths.PRO_SETTING;
   static const SETTINGPRO = _Paths.SETTINGPRO;
@@ -68,6 +69,9 @@ abstract class Routes {
   static const CUSTOMER_VIEW_BID = _Paths.CUSTOMER_VIEW_BID;
   static const CUSTOMER_QUOTES_LIST = _Paths.CUSTOMER_QUOTES_LIST;
   static const PRO_AGREEMENT_LISTING = _Paths.PRO_AGREEMENT_LISTING;
+
+
+
 }
 
 abstract class _Paths {
@@ -80,6 +84,7 @@ abstract class _Paths {
   static const PRO_AGREEMENT = '/pro_agreement';
   static const CUSTOMER_AGREEMENT_DETAIL_VIEW =
       '/customer_agreement_detail_view';
+  static const CUSTOMER_AGREEMENT = '/customer_agreement';
   static const PRO_BIDS = '/pro_bids';
   static const PRO_SETTING = '/pro_setting';
   static const SETTINGPRO = '/settingpro';
