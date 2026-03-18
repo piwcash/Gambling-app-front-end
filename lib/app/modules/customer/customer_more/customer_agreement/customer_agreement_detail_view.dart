@@ -4,10 +4,8 @@ import 'package:get/get.dart';
 import '../../../../common/util/exports.dart';
 import '../../../../constants/app_colors.dart';
 import '../../../../constants/app_strings.dart';
-import '../../../widgets/action_card_button.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
-import 'customer_agreement_screen /customer_digital_signature_widget.dart';
 import 'customer_agreement_screen /customer_preview_agreement_widget.dart';
 
 class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {

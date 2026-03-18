@@ -181,7 +181,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     ] else ...{
                       ListView.builder(
                         padding: const EdgeInsets.only(top: 10),
-                        itemCount: controller.activeJobs.length,
+                        itemCount: 2,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {

@@ -96,7 +96,7 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                                 ?.data
                                 ?.acceptedBids?[index];
 
-                            return RecentAgreementViewTile(data: data, imageUrl: '',);
+                            return RecentAgreementViewTile(data: data);
                           },
                           separatorBuilder: (context, index) {
                             return xWidth(10.w);

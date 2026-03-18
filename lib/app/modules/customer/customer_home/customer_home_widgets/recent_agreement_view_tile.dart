@@ -10,15 +10,13 @@ import '../../../../common/constants.dart';
 import '../../customer_more/customer_agreement/customer_agreement_controller.dart';
 
 class RecentAgreementViewTile extends StatelessWidget {
-  final String imageUrl;
   final AcceptedBids? data;
-  const RecentAgreementViewTile({super.key, this.data, required this.imageUrl});
+  const RecentAgreementViewTile({super.key, this.data});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: context.width * 0.86,
-
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
@@ -35,9 +33,8 @@ class RecentAgreementViewTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 0, left: 0),
                       child: CustomCacheNetworkImage(
-                        img: imageUrl == ""
-                            ? ""
-                            : "${Constants.profilePhotoPathUrl}/$imageUrl",
+                        img:
+                          "${Constants.profilePhotoPathUrl}/${data?.user?.photo ?? ""}",
                         shape: ImageShape.circle,
                         size: 45.w,
                       ),
@@ -90,13 +87,10 @@ class RecentAgreementViewTile extends StatelessWidget {
                                   color: AppColors.blue4A5565,
                                 ),
                               ),
-                              xWidth(
-                                10.spMin,
-                              ), // Add spacing between star and trophy sections
+                              xWidth(10.spMin),
                             ],
                           ),
                           yHeight(5.spMin),
-
                           Row(
                             children: [
                               AppAssets.iconsDot.svg(width: 4),
@@ -109,7 +103,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: data?.bidAmount?.toString()?? "",
+                                text: data?.bidAmount?.toString() ?? "",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -118,7 +112,6 @@ class RecentAgreementViewTile extends StatelessWidget {
                             ],
                           ),
                           yHeight(4.spMin),
-
                           Row(
                             children: [
                               AppAssets.iconsDot.svg(),
@@ -131,7 +124,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: data?.project?.category ??"",
+                                text: data?.project?.category ?? "",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -171,10 +164,14 @@ class RecentAgreementViewTile extends StatelessWidget {
                 }
 
                 final agreementController =
-                    Get.isRegistered<CustomerAgreementController>()
+                Get.isRegistered<CustomerAgreementController>()
                     ? Get.find<CustomerAgreementController>()
                     : Get.put(CustomerAgreementController());
 
+                // Initialize from accepted bid first
+                agreementController.initializeFromAcceptedBid(data);
+
+                // Then make the API call
                 agreementController.customerAcceptBidCall(
                   flow: AgreementEntryFlow.bidAction,
                   projectId: projectId,

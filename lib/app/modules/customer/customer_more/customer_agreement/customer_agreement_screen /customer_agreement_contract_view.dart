@@ -1,4 +1,5 @@
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_screen%20/Customer_digital_signature_sheet.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
@@ -155,11 +156,16 @@ class CustomerAgreementContractView
                         textSize: 16,
                         color: AppColors.grey6A7282,
                       ),
+                      yHeight(8),
+                      AppText(
+                        text: 'Add New Milestone',
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        textSize: 16,
+                      ),
                     ],
                   ),
                 ),
-
-                yHeight(16),
 
                 // Payment Milestones List
                 Obx(
@@ -203,12 +209,6 @@ class CustomerAgreementContractView
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            AppText(
-                              text: 'Add New Milestone',
-                              fontFamily: AppStrings.fontFamilyRocGrotesk,
-                              fontWeight: FontWeight.w500,
-                              textSize: 16,
-                            ),
                             yHeight(16),
                             AppText(
                               text: 'What should be completed? *',
@@ -463,6 +463,7 @@ class CustomerAgreementContractView
                           ),
                           yHeight(11),
                           CustomTextFieldWidget(
+                            controller: controller.termsController,
                             hintText:
                             'Add any specific terms, requirements, or conditions for this project...',
                             maxLines: 4,
@@ -495,7 +496,25 @@ class CustomerAgreementContractView
                         height: 54,
                         title: 'Generate Agreement',
                         backGroundColor: AppColors.yellowFDC700,
-                        onTap: controller.generateAgreementForSelectedBid,
+                        onTap: () async {
+                          // Validate before showing signature sheet
+                          if (controller.paymentMilestones.isEmpty) {
+                            Get.snackbar(
+                              'Error',
+                              'Please add at least one payment milestone',
+                            );
+                            return;
+                          }
+
+                          // Show signature sheet
+                          await showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (_) =>
+                            const CustomerDigitalSignatureSheet(),
+                          );
+                        },
                       ),
                     ],
                   ),

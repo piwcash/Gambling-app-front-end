@@ -1,3 +1,5 @@
+import '../modules/customer/customer_more/customer_payment/payment_milstone_widget.dart';
+
 class CustomerGenerateAgreementModel {
   int? status;
   String? message;
@@ -45,46 +47,49 @@ class Data {
   String? startDate;
   String? endDate;
   String? totalAmount;
-  Null? customerSignature;
-  Null? customerSignedOn;
-  Null? providerSignature;
-  Null? providerSignedOn;
+  dynamic customerSignature;
+  dynamic customerSignedOn;
+  dynamic providerSignature;
+  dynamic providerSignedOn;
   String? termsConditions;
   int? requestStatus;
   String? createdAt;
   String? updatedAt;
+  List<MilestoneData>? milestones;
 
-  Data(
-      {this.id,
-        this.agreementId,
-        this.bidId,
-        this.projectId,
-        this.senderId,
-        this.receiverId,
-        this.customerName,
-        this.customerEmail,
-        this.customerLocation,
-        this.providerName,
-        this.providerEmail,
-        this.providerLocation,
-        this.title,
-        this.category,
-        this.subcategory,
-        this.description,
-        this.location,
-        this.lat,
-        this.long,
-        this.startDate,
-        this.endDate,
-        this.totalAmount,
-        this.customerSignature,
-        this.customerSignedOn,
-        this.providerSignature,
-        this.providerSignedOn,
-        this.termsConditions,
-        this.requestStatus,
-        this.createdAt,
-        this.updatedAt});
+  Data({
+    this.id,
+    this.agreementId,
+    this.bidId,
+    this.projectId,
+    this.senderId,
+    this.receiverId,
+    this.customerName,
+    this.customerEmail,
+    this.customerLocation,
+    this.providerName,
+    this.providerEmail,
+    this.providerLocation,
+    this.title,
+    this.category,
+    this.subcategory,
+    this.description,
+    this.location,
+    this.lat,
+    this.long,
+    this.startDate,
+    this.endDate,
+    this.totalAmount,
+    this.customerSignature,
+    this.customerSignedOn,
+    this.providerSignature,
+    this.providerSignedOn,
+    this.termsConditions,
+    this.requestStatus,
+    this.createdAt,
+    this.updatedAt,
+    this.milestones,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -117,6 +122,13 @@ class Data {
     requestStatus = json['request_status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+
+    if (json['milestones'] != null) {
+      milestones = <MilestoneData>[];
+      json['milestones'].forEach((v) {
+        milestones!.add(MilestoneData.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -151,6 +163,31 @@ class Data {
     data['request_status'] = this.requestStatus;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+
+    if (this.milestones != null) {
+      data['milestones'] = this.milestones!.map((v) => v.toJson()).toList();
+    }
+
+    return data;
+  }
+}
+
+
+class MilestoneData {
+  String? milestoneDescription;
+  String? amount;
+
+  MilestoneData({this.milestoneDescription, this.amount});
+
+  MilestoneData.fromJson(Map<String, dynamic> json) {
+    milestoneDescription = json['milestone_description'];
+    amount = json['amount'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['milestone_description'] = this.milestoneDescription;
+    data['amount'] = this.amount;
     return data;
   }
 }

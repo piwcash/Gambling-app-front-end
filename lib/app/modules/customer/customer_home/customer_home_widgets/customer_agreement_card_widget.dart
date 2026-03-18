@@ -10,32 +10,31 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../common/constants.dart';
 import '../../../../models/customer_accept_bid_model.dart';
+import '../../customer_more/customer_agreement/customer_agreement_controller.dart';
 
 class CustomerAgreementCardWidget extends StatelessWidget {
   final AllAgreements? agreementData;
 
-
-
-
   const CustomerAgreementCardWidget({
     super.key,
     required this.agreementData,
-
   });
 
   // Keep these separate because the API fields will be different.
-  // TODO: Replace with actual fields from AllAgreements once you share them.
   bool get _isYourSignatureActive {
     // Example:
     // return agreementData?.isCustomerSigned == true;
-    return false;
+    return agreementData?.customerSignature != null &&
+        agreementData?.customerSignature != false;
   }
 
   bool get _isProSignatureActive {
     // Example:
     // return agreementData?.isProSigned == true;
-    return false;
+    return agreementData?.providerSignature != null &&
+        agreementData?.providerSignature != false;
   }
 
   Widget _signatureOption({
@@ -70,7 +69,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(5),
       child: AppText(
-        text: agreementData?.requestStatus?.toString()??"",
+        text: agreementData?.requestStatus?.toString() ?? "",
         textSize: 12.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w500,
@@ -165,9 +164,11 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 CustomCacheNetworkImage(
-                  img: AppStrings.userNetworkImg,
+                  img:
+
+                      "${Constants.profilePhotoPathUrl}/${agreementData?.receiverUser?.photo ?? ""}",
                   shape: ImageShape.circle,
-                  size: 50.w,
+                  size: 45.w,
                 ),
                 xWidth(10.spMin),
                 Column(
@@ -247,7 +248,13 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
+                    onTap: () {
+                      final controller =
+                      Get.find<CustomerAgreementController>();
+                      controller.customerAgreementDetailCall(
+                        id: agreementData?.id.toString(),
+                      );
+                    },
                     child: AppAssets.iconsDetail.svg(),
                   ),
                 ),
@@ -263,13 +270,13 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _signatureOption(
-                    isActive: agreementData?.customerSignature ?? false,
+                    isActive: isYourActive,
                     label: 'Your signature',
                     gap: 8,
                   ),
                   xWidth(32),
                   _signatureOption(
-                    isActive: agreementData!.providerSignature?.isBool ?? true,
+                    isActive: isProActive,
                     label: 'Pro Signature',
                     gap: 10,
                   ),
@@ -282,4 +289,3 @@ class CustomerAgreementCardWidget extends StatelessWidget {
     );
   }
 }
-

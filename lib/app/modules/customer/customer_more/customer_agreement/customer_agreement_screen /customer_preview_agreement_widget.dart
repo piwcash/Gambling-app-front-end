@@ -1,17 +1,15 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/models/customer_accept_bid_model.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../widgets/custom_button.dart';
+import '../../../../widgets/common_signature.dart';
 
 class CustomerPreviewAgreementWidget
     extends GetView<CustomerAgreementController> {
-  final AllAgreements? agreements;
-  const CustomerPreviewAgreementWidget({super.key, this.agreements});
+  const CustomerPreviewAgreementWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +48,7 @@ class CustomerPreviewAgreementWidget
                   yHeight(5.h),
                   partiesSubText(
                     icon: AppAssets.iconsUser.svg(),
-                    text: agreements?.bidId?.toString()??'',
+                    text: _orPlaceholder(controller.agreementCustomerName),
                   ),
                   partiesSubText(
                     icon: AppAssets.iconsEmail.svg(),
@@ -71,7 +69,7 @@ class CustomerPreviewAgreementWidget
                   yHeight(5.h),
                   partiesSubText(
                     icon: AppAssets.iconsUser.svg(),
-                    text: controller.agreementProviderName,
+                    text: _orPlaceholder(controller.agreementProviderName),
                   ),
                   partiesSubText(
                     icon: AppAssets.iconsEmail.svg(),
@@ -88,7 +86,7 @@ class CustomerPreviewAgreementWidget
                   yHeight(20.h),
                   scopeOfWorkSub(
                     title: AppStrings.projectTitle,
-                    subtitle: controller.agreementTitle,
+                    subtitle: _orPlaceholder(controller.agreementTitle),
                   ),
                   yHeight(20.h),
                   scopeOfWorkSub(
@@ -169,7 +167,7 @@ class CustomerPreviewAgreementWidget
                             color: AppColors.blue4A5565,
                           ),
                           AppText(
-                            text: _withCurrency(controller.agreementAmount),
+                            text: _withCurrency(controller.agreementsAmount),
                             textSize: 24.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -178,46 +176,142 @@ class CustomerPreviewAgreementWidget
                         ],
                       ),
                       yHeight(20.h),
+                      // ✅ Milestones Section
+                      if (controller.activeGeneratedAgreement?.milestones != null &&
+                          controller.activeGeneratedAgreement!.milestones!.isNotEmpty) ...[
+                        AppText(
+                          text: "Payment Milestones",
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.blue101828,
+                        ),
+                        yHeight(12.h),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount:
+                          controller.activeGeneratedAgreement!.milestones!.length,
+                          itemBuilder: (context, index) {
+                            final milestone =
+                            controller.activeGeneratedAgreement!.milestones![index];
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 12.0.h),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    text: '${index + 1}.',
+                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                    fontWeight: FontWeight.w400,
+                                    textSize: 14.spMin,
+                                    color: AppColors.grey6A7282,
+                                  ),
+                                  xWidth(12.spMin),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        AppText(
+                                          text: milestone.milestoneDescription ?? '',
+                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w400,
+                                          textSize: 14.spMin,
+                                          color: AppColors.blue101828,
+                                        ),
+                                        yHeight(4.spMin),
+                                        AppText(
+                                          text:
+                                          '\$${milestone.amount ?? "0"}',
+                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w600,
+                                          textSize: 14.spMin,
+                                          color: AppColors.darkGreen008236,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                        yHeight(15.h),
+                      ],
                       scopeOfWorkSub(
                         title: "Terms & Conditions",
-                        subtitle: controller.agreementTerms,
+                        subtitle: _orPlaceholder(controller.agreementTerms),
                       ),
                     ],
                   ),
                 ),
               ),
             ).paddingOnly(bottom: 10),
-            _agreementCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _sectionTitle("4. Signatures"),
-                  yHeight(15.h),
-                  AppText(
-                    text:
-                        "By signing below, both parties acknowledge that they have read, understood, and agree to be bound by the terms and conditions of this agreement.",
-                    textSize: 14.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.darkGrey515D6C,
+            // 4. Signature
+            Material(
+              borderRadius: BorderRadius.circular(15),
+              elevation: 1,
+              child: Container(
+                width: Get.width,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: "4. Signatures",
+                        textSize: 20.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue101828,
+                      ),
+                      yHeight(15.h),
+                      AppText(
+                        text: AppStrings.signatureDescription,
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.darkGrey515D6C,
+                      ),
+                      yHeight(15.h),
+                      SignatureCard(
+                        title: AppStrings.customerSignature,
+                        signedDate: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.customerSignedOn ??
+                              controller.customerAgreementDetail?.data
+                                  ?.customerSignedOn,
+                        ),
+                        signature: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.customerSignature ??
+                              controller.customerAgreementDetail?.data
+                                  ?.customerSignature,
+                        ),
+                      ),
+                      yHeight(15.h),
+                      SignatureCard(
+                        title: AppStrings.professionalSignature,
+                        signedDate: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.providerSignedOn ??
+                              controller.customerAgreementDetail?.data
+                                  ?.providerSignedOn,
+                        ),
+                        signature: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.providerSignature ??
+                              controller.customerAgreementDetail?.data
+                                  ?.providerSignature,
+                        ),
+                      ),
+                    ],
                   ),
-                  yHeight(15.h),
-                  _signatureRow(
-                    title: AppStrings.customerSignature,
-                    name: controller.agreementCustomerName,
-                    signedDate: _orPlaceholder(
-                      controller.activeGeneratedAgreement?.customerSignedOn,
-                    ),
-                  ),
-                  yHeight(15.h),
-                  _signatureRow(
-                    title: AppStrings.professionalSignature,
-                    name: controller.agreementProviderName,
-                    signedDate: _orPlaceholder(
-                      controller.activeGeneratedAgreement?.providerSignedOn,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ).paddingOnly(bottom: 15),
             CustomButton(
@@ -351,41 +445,6 @@ Widget scopeOfWorkSub({required String title, required String subtitle}) {
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w500,
         color: AppColors.blue101828,
-      ),
-    ],
-  );
-}
-
-Widget _signatureRow({
-  required String title,
-  required String name,
-  required String signedDate,
-}) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      AppText(
-        text: title,
-        textSize: 16.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.blue101828,
-      ),
-      yHeight(6.h),
-      AppText(
-        text: name,
-        textSize: 14.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.blue101828,
-      ),
-      yHeight(4.h),
-      AppText(
-        text: "Signed on: $signedDate",
-        textSize: 14.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w400,
-        color: AppColors.darkGrey515D6C,
       ),
     ],
   );
