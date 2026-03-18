@@ -93,6 +93,13 @@ class ProAgreementController extends GetxController {
         formData,
       );
       ApiResponse.getResponse(response);
+      signaturToFile = null;
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      if (Get.key.currentState?.canPop() ?? false) {
+        Get.back();
+      }
       CustomLoaders.closeDialog();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

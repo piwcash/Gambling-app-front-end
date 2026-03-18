@@ -1,8 +1,10 @@
 import 'dart:convert';
 
-GenerateAgreement generateAgreementFromJson(String str) => GenerateAgreement.fromJson(json.decode(str));
+GenerateAgreement generateAgreementFromJson(String str) =>
+    GenerateAgreement.fromJson(json.decode(str));
 
-String generateAgreementToJson(GenerateAgreement data) => json.encode(data.toJson());
+String generateAgreementToJson(GenerateAgreement data) =>
+    json.encode(data.toJson());
 
 class GenerateAgreement {
   int status;
@@ -15,11 +17,12 @@ class GenerateAgreement {
     required this.data,
   });
 
-  factory GenerateAgreement.fromJson(Map<String, dynamic> json) => GenerateAgreement(
-    status: json["status"],
-    message: json["message"],
-    data: Data.fromJson(json["data"]),
-  );
+  factory GenerateAgreement.fromJson(Map<String, dynamic> json) =>
+      GenerateAgreement(
+        status: json["status"],
+        message: json["message"],
+        data: Data.fromJson(json["data"]),
+      );
 
   Map<String, dynamic> toJson() => {
     "status": status,
@@ -146,8 +149,10 @@ class Data {
     "location": location,
     "lat": lat,
     "long": long,
-    "start_date": "${startDate.year.toString().padLeft(4, '0')}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}",
-    "end_date": "${endDate.year.toString().padLeft(4, '0')}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')}",
+    "start_date":
+        "${startDate.year.toString().padLeft(4, '0')}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}",
+    "end_date":
+        "${endDate.year.toString().padLeft(4, '0')}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')}",
     "total_amount": totalAmount,
     "customer_signature": customerSignature,
     "customer_signed_on": customerSignedOn,

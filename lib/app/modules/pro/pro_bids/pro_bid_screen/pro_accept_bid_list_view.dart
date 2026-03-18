@@ -19,7 +19,6 @@ class ProAcceptBidListView extends GetView<ProBidsController> {
         builder: (controller) => Column(
           children: [
             yHeight(10.h),
-
             if (controller.myJobListModel?.data?.isEmpty ?? true)
               Expanded(
                 child: Center(

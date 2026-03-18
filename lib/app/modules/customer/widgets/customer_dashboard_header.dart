@@ -1,3 +1,5 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/common_notification/pro_notification_controller.dart';
@@ -58,7 +60,11 @@ class CustomerDashboardHeader extends StatelessWidget {
 
                       // Profile
                       CustomCacheNetworkImage(
-                        img: AppStrings.userNetworkImg,
+                        img:
+                            (UserStorage.getUser()?.data?.photo?.isNotEmpty ??
+                                false)
+                            ? "${Constants.profilePhotoPathUrl}/${UserStorage.getUser()?.data?.photo}"
+                            : "",
                         shape: ImageShape.circle,
                         size: 30.w,
                       ),
