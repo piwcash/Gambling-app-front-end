@@ -6,6 +6,7 @@ import 'package:capturepro/app/models/customer_accept_bid_model.dart';
 import 'package:capturepro/app/models/generate_agreement_model.dart' as agreement_model;
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_screen%20/customer_agreement_contract_view.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
 
@@ -14,24 +15,68 @@ import '../../../widgets/custom_loader.dart';
 
 enum AgreementEntryFlow { menu, bidAction }
 
+// PaymentMilestone class - Serializable
+class PaymentMilestone {
+  String description;
+  String amount;
+
+  PaymentMilestone({
+    required this.description,
+    required this.amount,
+  });
+
+  // Convert to JSON for API calls
+  Map<String, dynamic> toJson() {
+    return {
+      'description': description,
+      'amount': amount,
+    };
+  }
+
+  // Convert from JSON
+  factory PaymentMilestone.fromJson(Map<String, dynamic> json) {
+    return PaymentMilestone(
+      description: json['description'] ?? '',
+      amount: json['amount'] ?? '0',
+    );
+  }
+}
+
 class CustomerAgreementController extends GetxController {
   CustomerAgreementController();
 
+  // ============ Date Controllers ============
   final TextEditingController startDateController = TextEditingController();
   final TextEditingController endDateController = TextEditingController();
+
+  // ============ Milestone Form Controllers ============
+  final TextEditingController milestoneDescriptionController =
+  TextEditingController();
+  final TextEditingController milestoneAmountController =
+  TextEditingController();
+
+  // ============ Agreement Properties ============
+  String agreementAmount = '0';
 
   Rx<DateTime?> selectedStartDate = Rx<DateTime?>(null);
   Rx<DateTime?> selectedEndDate = Rx<DateTime?>(null);
 
+  // ============ Milestone Management ============
+  RxList<PaymentMilestone> paymentMilestones = <PaymentMilestone>[].obs;
+  RxString milestoneValidationError = ''.obs;
+  RxBool isAddingMilestone = false.obs;
+
+  // ============ Checkbox Properties ============
   bool acceptTerms = false;
   bool paymentTerms = false;
   bool legalBinding = false;
 
   final GlobalKey<SfSignaturePadState> signaturePadKey =
-      GlobalKey<SfSignaturePadState>();
+  GlobalKey<SfSignaturePadState>();
 
   final ApiHelper _apiHelper = ApiHelper.to;
 
+  // ============ API Response Models ============
   CustomerAcceptBidModel? customerAcceptBidModel;
   agreement_model.CustomerGenerateAgreementModel? customerGenerateAgreementModel;
   int? selectedProjectId;
@@ -39,28 +84,197 @@ class CustomerAgreementController extends GetxController {
   int? selectedReceiverId;
   AcceptedBids? selectedAcceptedBid;
 
-  // Tab bar
+  @override
+  void onClose() {
+    startDateController.dispose();
+    endDateController.dispose();
+    milestoneDescriptionController.dispose();
+    milestoneAmountController.dispose();
+    super.onClose();
+  }
 
+  // ============ Checkbox Methods ============
 
-  // Update accept terms
   void updateAcceptTerms() {
     acceptTerms = !acceptTerms;
     update();
   }
 
-  // Update payment terms
   void updatePaymentTerms() {
     paymentTerms = !paymentTerms;
     update();
   }
 
-  // Update legal binding
   void updateLegalBinding() {
     legalBinding = !legalBinding;
     update();
   }
 
-  // Customer Accept Bid Call
+  // ============ Validation Methods ============
+
+  /// Validate milestone form inputs
+  bool _validateMilestoneForm() {
+    milestoneValidationError.value = '';
+
+    final description = milestoneDescriptionController.text.trim();
+    final amountText = milestoneAmountController.text.trim();
+
+    if (description.isEmpty) {
+      milestoneValidationError.value = 'Please describe what this milestone covers';
+      return false;
+    }
+
+    if (amountText.isEmpty) {
+      milestoneValidationError.value = 'Please enter a payment amount';
+      return false;
+    }
+
+    final amount = double.tryParse(amountText);
+    if (amount == null || amount <= 0) {
+      milestoneValidationError.value = 'Please enter a valid amount greater than 0';
+      return false;
+    }
+
+    final remaining = double.tryParse(remainingAmount) ?? 0;
+    if (amount > remaining) {
+      milestoneValidationError.value =
+      'Amount exceeds remaining balance of ${_formatCurrency(remaining.toString())}';
+      return false;
+    }
+
+    return true;
+  }
+
+  // ============ Payment Milestone Methods ============
+
+  /// Add a new milestone with validation
+  void addPaymentMilestone() {
+    if (!_validateMilestoneForm()) {
+      return;
+    }
+
+    try {
+      isAddingMilestone.value = true;
+
+      final description = milestoneDescriptionController.text.trim();
+      final amount = milestoneAmountController.text.trim();
+
+      paymentMilestones.add(
+        PaymentMilestone(
+          description: description,
+          amount: amount,
+        ),
+      );
+
+      // Clear form
+      _clearMilestoneForm();
+      milestoneValidationError.value = '';
+      isAddingMilestone.value = false;
+
+      update();
+
+      // Show success message
+      Get.snackbar(
+        'Success',
+        'Milestone added successfully',
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 2),
+      );
+    } catch (e) {
+      isAddingMilestone.value = false;
+      Get.snackbar('Error', 'Failed to add milestone: $e');
+    }
+  }
+
+  /// Clear the milestone form
+  void _clearMilestoneForm() {
+    milestoneDescriptionController.clear();
+    milestoneAmountController.clear();
+  }
+
+  /// Remove a milestone by index with confirmation
+  void removeMilestone(int index) {
+    if (index < 0 || index >= paymentMilestones.length) return;
+
+    final milestone = paymentMilestones[index];
+
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Remove Milestone?'),
+        content: Text(
+          'Are you sure you want to remove this milestone?\n\n${milestone.description}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              paymentMilestones.removeAt(index);
+              update();
+              Get.back();
+              Get.snackbar(
+                'Removed',
+                'Milestone removed',
+                snackPosition: SnackPosition.BOTTOM,
+                duration: const Duration(seconds: 2),
+              );
+            },
+            child: const Text('Remove', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Update milestone description
+  void updateMilestoneDescription(int index, String description) {
+    if (index >= 0 && index < paymentMilestones.length) {
+      paymentMilestones[index].description = description;
+      update();
+    }
+  }
+
+  /// Update milestone amount
+  void updateMilestoneAmount(int index, String amount) {
+    if (index >= 0 && index < paymentMilestones.length) {
+      paymentMilestones[index].amount = amount;
+      update();
+    }
+  }
+
+  /// Get milestone number for display
+  String getMilestoneNumber(int index) {
+    return 'Milestone ${index + 1}';
+  }
+
+  /// Calculate total milestone amount
+  String get totalMilestoneAmount {
+    double total = 0;
+    for (var milestone in paymentMilestones) {
+      total += double.tryParse(milestone.amount) ?? 0;
+    }
+    return total.toStringAsFixed(2);
+  }
+
+  /// Calculate remaining amount
+  String get remainingAmount {
+    double total = double.tryParse(agreementAmount) ?? 0;
+    double spent = double.tryParse(totalMilestoneAmount) ?? 0;
+    double remaining = total - spent;
+    return remaining.toStringAsFixed(2);
+  }
+
+  /// Format currency value
+  String _formatCurrency(String amount) {
+    if (amount.isEmpty) return '\$0.00';
+    final value = double.tryParse(amount) ?? 0;
+    return '\$${value.toStringAsFixed(2)}';
+  }
+
+  // ============ Customer Accept Bid Call ============
+
   Future<void> customerAcceptBidCall({
     required AgreementEntryFlow flow,
     int? projectId,
@@ -74,7 +288,7 @@ class CustomerAgreementController extends GetxController {
       final body = <String, dynamic>{
         "project_id": projectId,
         "bid_id": bidId,
-        "receiver_id": receiverId, // keep only if backend requires it
+        "receiver_id": receiverId,
       };
 
       final response = await _apiHelper.postApi(Constants.acceptBidUrl, body);
@@ -112,21 +326,20 @@ class CustomerAgreementController extends GetxController {
   }
 
   AcceptedBids? _findSelectedAcceptedBid(int? bidId) {
-    if (bidId == null) {
-      return null;
-    }
+    if (bidId == null) return null;
 
     for (final acceptedBid
-        in customerAcceptBidModel?.data?.acceptedBids ?? <AcceptedBids>[]) {
+    in customerAcceptBidModel?.data?.acceptedBids ?? <AcceptedBids>[]) {
       if (acceptedBid.id == bidId) {
         return acceptedBid;
       }
     }
-
     return null;
   }
 
-  // Customer Generate Agreement Call
+  // ============ Agreement Generation Methods ============
+
+  /// Customer Generate Agreement Call
   Future<void> customerGenerateAgreementCall({
     required int projectId,
     int? bidId,
@@ -135,10 +348,12 @@ class CustomerAgreementController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      final body = <String, dynamic>{"project_id": projectId};
-      if (bidId != null) {
-        body["bid_id"] = bidId;
-      }
+      final body = <String, dynamic>{
+        "project_id": projectId,
+        "milestones": paymentMilestones.map((m) => m.toJson()).toList(),
+        if (bidId != null) "bid_id": bidId,
+        if (receiverId != null) "receiver_id": receiverId,
+      };
 
       final response = await _apiHelper.postApi(
         Constants.generateAgreementUrl,
@@ -149,8 +364,8 @@ class CustomerAgreementController extends GetxController {
 
       customerGenerateAgreementModel =
           agreement_model.CustomerGenerateAgreementModel.fromJson(
-        response.body,
-      );
+            response.body,
+          );
       _hydrateContractFields();
 
       CustomLoaders.closeDialog();
@@ -183,39 +398,41 @@ class CustomerAgreementController extends GetxController {
     );
   }
 
+  // ============ Agreement Getters ============
+
   agreement_model.Data? get activeGeneratedAgreement =>
       customerGenerateAgreementModel?.data;
 
   String get agreementTitle =>
       activeGeneratedAgreement?.title ??
-      selectedAcceptedBid?.project?.title ??
-      "Service Agreement";
+          selectedAcceptedBid?.project?.title ??
+          "Service Agreement";
 
   String get agreementCategory =>
       activeGeneratedAgreement?.category ??
-      selectedAcceptedBid?.project?.category ??
-      "";
+          selectedAcceptedBid?.project?.category ??
+          "";
 
   String get agreementSubcategory =>
       activeGeneratedAgreement?.subcategory ??
-      selectedAcceptedBid?.project?.subcategory ??
-      "";
+          selectedAcceptedBid?.project?.subcategory ??
+          "";
 
   String get agreementDescription =>
       activeGeneratedAgreement?.description ??
-      selectedAcceptedBid?.description ??
-      selectedAcceptedBid?.project?.description ??
-      "";
+          selectedAcceptedBid?.description ??
+          selectedAcceptedBid?.project?.description ??
+          "";
 
   String get agreementLocation =>
       activeGeneratedAgreement?.location ??
-      selectedAcceptedBid?.project?.location ??
-      "";
+          selectedAcceptedBid?.project?.location ??
+          "";
 
-  String get agreementAmount =>
+  String get agreementsAmount =>
       activeGeneratedAgreement?.totalAmount ??
-      selectedAcceptedBid?.bidAmount?.toString() ??
-      "";
+          selectedAcceptedBid?.bidAmount?.toString() ??
+          "";
 
   String get agreementCustomerName =>
       activeGeneratedAgreement?.customerName ?? "Customer";
@@ -228,41 +445,43 @@ class CustomerAgreementController extends GetxController {
 
   String get agreementProviderName =>
       activeGeneratedAgreement?.providerName ??
-      selectedAcceptedBid?.user?.fullName ??
-      "Professional";
+          selectedAcceptedBid?.user?.fullName ??
+          "Professional";
 
   String get agreementProviderEmail =>
-      activeGeneratedAgreement?.providerEmail ?? selectedAcceptedBid?.user?.email ?? "";
+      activeGeneratedAgreement?.providerEmail ??
+          selectedAcceptedBid?.user?.email ??
+          "";
 
   String get agreementIdLabel =>
       activeGeneratedAgreement?.agreementId?.isNotEmpty == true
-      ? activeGeneratedAgreement!.agreementId!
-      : "Pending";
+          ? activeGeneratedAgreement!.agreementId!
+          : "Pending";
 
   String get agreementCreatedAt =>
       activeGeneratedAgreement?.createdAt ??
-      selectedAcceptedBid?.createdAt ??
-      "";
+          selectedAcceptedBid?.createdAt ??
+          "";
 
   String get agreementStartDate =>
       activeGeneratedAgreement?.startDate ??
-      selectedAcceptedBid?.project?.date ??
-      "";
+          selectedAcceptedBid?.project?.date ??
+          "";
 
   String get agreementEndDate =>
       activeGeneratedAgreement?.endDate ??
-      selectedAcceptedBid?.project?.endDate ??
-      "";
+          selectedAcceptedBid?.project?.endDate ??
+          "";
 
   String get agreementTerms =>
       activeGeneratedAgreement?.termsConditions?.isNotEmpty == true
-      ? activeGeneratedAgreement!.termsConditions!
-      : "No additional terms added.";
+          ? activeGeneratedAgreement!.termsConditions!
+          : "No additional terms added.";
 
   String get signatureStatusText =>
       activeGeneratedAgreement?.requestStatus == 1
-      ? "Signed"
-      : "Pending signature";
+          ? "Signed"
+          : "Pending signature";
 
   void _hydrateContractFields() {
     final startDate = agreementStartDate;

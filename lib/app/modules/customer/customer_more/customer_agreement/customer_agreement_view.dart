@@ -5,6 +5,7 @@ import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../constants/app_assets.dart';
+import '../../../../routes/app_pages.dart';
 import '../../../pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';

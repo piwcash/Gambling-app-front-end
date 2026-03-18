@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/customer_accept_bid_model.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,8 @@ import '../../../../widgets/custom_button.dart';
 
 class CustomerPreviewAgreementWidget
     extends GetView<CustomerAgreementController> {
-  const CustomerPreviewAgreementWidget({super.key});
+  final AllAgreements? agreements;
+  const CustomerPreviewAgreementWidget({super.key, this.agreements});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,7 @@ class CustomerPreviewAgreementWidget
                   yHeight(5.h),
                   partiesSubText(
                     icon: AppAssets.iconsUser.svg(),
-                    text: controller.agreementCustomerName,
+                    text: agreements?.bidId?.toString()??'',
                   ),
                   partiesSubText(
                     icon: AppAssets.iconsEmail.svg(),
