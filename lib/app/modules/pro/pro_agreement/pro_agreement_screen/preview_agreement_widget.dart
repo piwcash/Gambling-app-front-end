@@ -267,12 +267,86 @@ class PreviewAgreementWidget extends StatelessWidget {
                         ),
                         yHeight(10.h),
                         AppAssets.iconsPaymentScript.svg(),
+                        yHeight(10.h),
+                        if (data?.milestones?.isNotEmpty ?? true)
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: data?.milestones?.length ?? 0,
+                            itemBuilder: (context, index) {
+                              var mileData = data?.milestones![index];
+                              return Container(
+                                width: context.width,
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: AppColors.greenB9F8CF,
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(18.0),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          AppText(
+                                            text: "Milestone ${index + 1}",
+                                            textSize: 16.spMin,
+                                            fontFamily:
+                                                AppStrings.fontFamilyRocGrotesk,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.black4556C,
+                                          ),
+                                          AppText(
+                                            text:
+                                                "\$${double.parse(mileData?.amount ?? "").toStringAsFixed(0)}",
+                                            textSize: 18.spMin,
+                                            fontFamily:
+                                                AppStrings.fontFamilyRocGrotesk,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColors.green00A63E,
+                                          ),
+                                        ],
+                                      ),
+                                      AppText(
+                                        text: "Due upon completion of:",
+                                        textSize: 16.spMin,
+                                        fontFamily:
+                                            AppStrings.fontFamilyRocGrotesk,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppColors.black4556C,
+                                      ).paddingSymmetric(
+                                        vertical: 10.h,
+                                        horizontal: 10.w,
+                                      ),
+                                      AppText(
+                                        text:
+                                            mileData
+                                                ?.milestoneDescription
+                                                ?.capitalize ??
+                                            "",
+                                        textSize: 16.spMin,
+                                        fontFamily:
+                                            AppStrings.fontFamilyRocGrotesk,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.black,
+                                      ).paddingOnly(bottom: 8.h, left: 10.w),
+                                    ],
+                                  ),
+                                ),
+                              ).paddingSymmetric(vertical: 5.w);
+                            },
+                          ),
                       ],
                     ),
                   ),
                 ),
               ).paddingOnly(bottom: 10),
-
               // 4. Signature
               Material(
                 borderRadius: BorderRadius.circular(15),

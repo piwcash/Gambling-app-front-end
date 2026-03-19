@@ -19,7 +19,6 @@ class ProAcceptBidListView extends GetView<ProBidsController> {
         builder: (controller) => Column(
           children: [
             yHeight(10.h),
-
             if (controller.myJobListModel?.data?.isEmpty ?? true)
               Expanded(
                 child: Center(
@@ -33,23 +32,26 @@ class ProAcceptBidListView extends GetView<ProBidsController> {
               )
             else
               Expanded(
-                child: ListView.builder(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  itemCount: controller.myJobListModel!.data!.length,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    final job = controller.myJobListModel!.data![index];
-                    return BidAcceptLisitngCard(
-                      title: job.title?.capitalize ?? "",
-                      status: job.status.toString(),
-                      postedBy: "Sarah",
-                      budget:
-                          "\$${job.minAmount ?? 0} - \$${job.maxAmount ?? 0}",
-                      location: job.location ?? "",
-                      createDate: job.createdAt ?? "",
-                      jobID: job.id.toString(),
-                    );
-                  },
+                child: RefreshIndicator(
+                  onRefresh: controller.myJobLisingCall,
+                  child: ListView.builder(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    itemCount: controller.myJobListModel!.data!.length,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      final job = controller.myJobListModel!.data![index];
+                      return BidAcceptLisitngCard(
+                        title: job.title?.capitalize ?? "",
+                        status: job.status.toString(),
+                        postedBy: "Sarah",
+                        budget:
+                            "\$${job.minAmount ?? 0} - \$${job.maxAmount ?? 0}",
+                        location: job.location ?? "",
+                        createDate: job.createdAt ?? "",
+                        jobID: job.id.toString(),
+                      );
+                    },
+                  ),
                 ),
               ),
           ],

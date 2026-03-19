@@ -116,32 +116,40 @@ class ProAgreementListingCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      AppAssets.iconsMilestoneCheck.svg(),
-                      xWidth(8.w),
-                      AppText(
-                        text: 'Your signature',
-                        textSize: 16,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.darkGrey515D6C,
-                      ),
-                    ],
+                  Expanded(
+                    child: Row(
+                      children: [
+                        (data?.providerSignature == null)
+                            ? AppAssets.iconsUncheckedCircle.svg()
+                            : AppAssets.iconsMilestoneCheck.svg(),
+                        xWidth(8.w),
+                        AppText(
+                          text: 'Your signature',
+                          textSize: 16,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.darkGrey515D6C,
+                        ),
+                      ],
+                    ),
                   ),
-                  xWidth(32),
-                  Row(
-                    children: [
-                      AppAssets.iconsUncheckedCircle.svg(),
-                      xWidth(10.w),
-                      AppText(
-                        text: 'Pro Signature',
-                        textSize: 16,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.darkGrey515D6C,
-                      ),
-                    ],
+                  xWidth(15),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        (data?.customerSignature == null)
+                            ? AppAssets.iconsUncheckedCircle.svg()
+                            : AppAssets.iconsMilestoneCheck.svg(),
+                        xWidth(10.w),
+                        AppText(
+                          text: 'User Signature',
+                          textSize: 16,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.darkGrey515D6C,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

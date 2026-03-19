@@ -215,7 +215,6 @@ class ProChatController extends GetxController
   /// ACCEPT ROOM LISTENER
   void acceptRoomListener() {
     socket.off(SocketListenerKeys.acceptRoomListener);
-
     socket.on(SocketListenerKeys.acceptRoomListener, (data) {
       printLog("Accept Room Listener: $data");
 
@@ -228,12 +227,12 @@ class ProChatController extends GetxController
   /// RECENT CHAT LISTENER
   void recentChatListener() {
     socket.off(SocketListenerKeys.recentChatListener);
-
     socket.on(SocketListenerKeys.recentChatListener, (data) {
       printLog("Recent Chat Listener: $data");
       try {
         recentChatModel = RecentChatModel.fromJson(data);
         isLoadRecentChat = false;
+        acceptRoomListener();
       } catch (e) {
         printLog("RecentChat parse error: $e");
       }

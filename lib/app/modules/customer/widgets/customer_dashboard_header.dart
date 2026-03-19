@@ -1,12 +1,14 @@
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/common_notification/pro_notification_controller.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
-import 'package:get/route_manager.dart';
-import 'package:get/utils.dart';
+import 'package:get/get.dart';
 
 class CustomerDashboardHeader extends StatelessWidget {
   final bool isMoreView;
@@ -26,14 +28,23 @@ class CustomerDashboardHeader extends StatelessWidget {
               children: [
                 // App logo
                 AppAssets.logoAppLogo2.png(width: context.width * 0.25),
-
                 // More actions
                 Row(
                   children: [
-                    // Notification
-                    InkWell(
-                      onTap: () => Get.toNamed(Routes.PRO_NOTIFICATION),
-                      child: AppAssets.iconsBell.svg(width: 22.w),
+                    GetBuilder<ProNotificationController>(
+                      builder: (notificationController) {
+                        int unreadCount =
+                            notificationController
+                                .notificationListModel
+                                ?.unreadNotificationCount ??
+                            0;
+                        return InkWell(
+                          onTap: () => Get.toNamed(Routes.PRO_NOTIFICATION),
+                          child: unreadCount == 0
+                              ? AppAssets.iconsNoNotification.svg(width: 22.w)
+                              : AppAssets.iconsBell.svg(width: 22.w),
+                        );
+                      },
                     ),
 
                     xWidth(10.w),
@@ -49,7 +60,11 @@ class CustomerDashboardHeader extends StatelessWidget {
 
                       // Profile
                       CustomCacheNetworkImage(
-                        img: AppStrings.userNetworkImg,
+                        img:
+                            (UserStorage.getUser()?.data?.photo?.isNotEmpty ??
+                                false)
+                            ? "${Constants.profilePhotoPathUrl}/${UserStorage.getUser()?.data?.photo}"
+                            : "",
                         shape: ImageShape.circle,
                         size: 30.w,
                       ),

@@ -47,22 +47,25 @@ class ProAgreementListingView extends GetView<ProAgreementController> {
               ),
             } else ...{
               Expanded(
-                child: ListView.builder(
-                  itemCount:
-                      controller.proAgreementListModel?.data?.length ?? 0,
-                  padding: EdgeInsets.zero,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    var data = controller.proAgreementListModel?.data?[index];
-                    return GestureDetector(
-                      onTap: () => controller.agreementDetailCall(
-                        id: data?.id.toString(),
-                      ),
-                      child: ProAgreementListingCard(data: data),
-                    );
-                  },
-                ).paddingSymmetric(horizontal: 15),
+                child: RefreshIndicator(
+                  onRefresh: controller.agreementListCall,
+                  child: ListView.builder(
+                    itemCount:
+                        controller.proAgreementListModel?.data?.length ?? 0,
+                    padding: EdgeInsets.zero,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      var data = controller.proAgreementListModel?.data?[index];
+                      return GestureDetector(
+                        onTap: () => controller.agreementDetailCall(
+                          id: data?.id.toString(),
+                        ),
+                        child: ProAgreementListingCard(data: data),
+                      );
+                    },
+                  ).paddingSymmetric(horizontal: 15),
+                ),
               ),
             },
           ],
