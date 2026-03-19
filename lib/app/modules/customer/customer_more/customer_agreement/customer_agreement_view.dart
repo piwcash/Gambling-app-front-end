@@ -5,7 +5,6 @@ import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../constants/app_assets.dart';
-import '../../../../routes/app_pages.dart';
 import '../../../pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
@@ -126,19 +125,20 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                             physics: NeverScrollableScrollPhysics(),
                             padding: EdgeInsets.symmetric(horizontal: 13.w),
                             itemCount:
-                            controller.
-                                customerAcceptBidModel
-                                ?.data
-                                ?.allAgreements
-                                ?.length ??
+                                controller
+                                    .customerAcceptBidModel
+                                    ?.data
+                                    ?.allAgreements
+                                    ?.length ??
                                 0,
                             itemBuilder: (context, index) {
-
                               var agreementdata = controller
                                   .customerAcceptBidModel
                                   ?.data
                                   ?.allAgreements?[index];
-                              return CustomerAgreementCardWidget(agreementData: agreementdata);
+                              return CustomerAgreementCardWidget(
+                                agreementData: agreementdata,
+                              );
                             },
                           ),
                         ],

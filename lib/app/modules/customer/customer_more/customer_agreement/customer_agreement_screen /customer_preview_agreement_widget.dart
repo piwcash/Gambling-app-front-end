@@ -167,7 +167,9 @@ class CustomerPreviewAgreementWidget
                             color: AppColors.blue4A5565,
                           ),
                           AppText(
-                            text: _withCurrency("\$${double.parse(controller.agreementsAmount.toString() ?? "").toStringAsFixed(0)}"),
+                            text: _withCurrency(
+                              "\$${double.parse(controller.agreementsAmount.toString()).toStringAsFixed(0)}",
+                            ),
                             textSize: 24.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -177,8 +179,12 @@ class CustomerPreviewAgreementWidget
                       ),
                       yHeight(20.h),
                       // ✅ Milestones Section
-                      if (controller.activeGeneratedAgreement?.milestones != null &&
-                          controller.activeGeneratedAgreement!.milestones!.isNotEmpty) ...[
+                      if (controller.activeGeneratedAgreement?.milestones !=
+                              null &&
+                          controller
+                              .activeGeneratedAgreement!
+                              .milestones!
+                              .isNotEmpty) ...[
                         AppText(
                           text: "Payment Milestones",
                           textSize: 16.spMin,
@@ -190,11 +196,14 @@ class CustomerPreviewAgreementWidget
                         ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount:
-                          controller.activeGeneratedAgreement!.milestones!.length,
+                          itemCount: controller
+                              .activeGeneratedAgreement!
+                              .milestones!
+                              .length,
                           itemBuilder: (context, index) {
-                            final milestone =
-                            controller.activeGeneratedAgreement!.milestones![index];
+                            final milestone = controller
+                                .activeGeneratedAgreement!
+                                .milestones![index];
                             return Padding(
                               padding: EdgeInsets.only(bottom: 12.0.h),
                               child: Row(
@@ -210,20 +219,24 @@ class CustomerPreviewAgreementWidget
                                   xWidth(12.spMin),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         AppText(
-                                          text: milestone.milestoneDescription ?? '',
-                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          text:
+                                              milestone.milestoneDescription ??
+                                              '',
+                                          fontFamily:
+                                              AppStrings.fontFamilyRocGrotesk,
                                           fontWeight: FontWeight.w400,
                                           textSize: 14.spMin,
                                           color: AppColors.blue101828,
                                         ),
                                         yHeight(4.spMin),
                                         AppText(
-                                          text:
-                                          '\$${milestone.amount ?? "0"}',
-                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          text: '\$${milestone.amount ?? "0"}',
+                                          fontFamily:
+                                              AppStrings.fontFamilyRocGrotesk,
                                           fontWeight: FontWeight.w600,
                                           textSize: 14.spMin,
                                           color: AppColors.darkGreen008236,
@@ -281,15 +294,21 @@ class CustomerPreviewAgreementWidget
                       SignatureCard(
                         title: AppStrings.customerSignature,
                         signedDate: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.customerSignedOn ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.customerSignedOn ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.customerSignedOn,
                         ),
                         signature: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.customerSignature ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.customerSignature ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.customerSignature,
                         ),
                       ),
@@ -297,15 +316,21 @@ class CustomerPreviewAgreementWidget
                       SignatureCard(
                         title: AppStrings.professionalSignature,
                         signedDate: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.providerSignedOn ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.providerSignedOn ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.providerSignedOn,
                         ),
                         signature: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.providerSignature ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.providerSignature ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.providerSignature,
                         ),
                       ),
@@ -391,7 +416,8 @@ Widget _serviceAgreement(CustomerAgreementController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       AppText(
-        text: "Agreement ID: ${controller.agreementIdLabel}",
+        text:
+            "Agreement ID: ${controller.agreementIdLabel.length >= 9 ? controller.agreementIdLabel.substring(0, 9) : controller.agreementIdLabel}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
@@ -399,7 +425,7 @@ Widget _serviceAgreement(CustomerAgreementController controller) {
       ),
       yHeight(10.spMin),
       AppText(
-        text: "Created: ${_orPlaceholder(controller.agreementCreatedAt)}",
+        text: "Created: ${dateFormatSlash(controller.agreementCreatedAt)}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
