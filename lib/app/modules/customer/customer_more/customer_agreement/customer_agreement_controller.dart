@@ -1,5 +1,5 @@
 import 'dart:ui';
-
+import 'package:flutter/foundation.dart';
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
@@ -134,6 +134,7 @@ class CustomerAgreementController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
+      debugPrint('📥 Fetching agreement detail for ID: $id');
       final response = await _apiHelper.postApi(
         Constants.customerAgreementDetailUrl,
         {"id": id},
@@ -141,11 +142,14 @@ class CustomerAgreementController extends GetxController {
       ApiResponse.getResponse(response);
       customerAgreementDetail =
           CustomerAgreementDetailModel.fromJson(response.body);
+      debugPrint('✅ Agreement detail fetched successfully');
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW);
     } on ApiError catch (e) {
+      debugPrint('❌ ApiError in customerAgreementDetailCall: ${e.message}');
       Get.snackbar("Error", e.message);
     } catch (e) {
+      debugPrint('❌ Exception in customerAgreementDetailCall: $e');
       Get.snackbar("Error", e.toString());
     } finally {
       CustomLoaders.closeDialog();
@@ -157,25 +161,33 @@ class CustomerAgreementController extends GetxController {
 
   /// Initialize agreement from accepted bid
   void initializeFromAcceptedBid(AcceptedBids? bid) {
-    if (bid == null) return;
+    if (bid == null) {
+      debugPrint('⚠️ Warning: initializeFromAcceptedBid called with null bid');
+      return;
+    }
 
+    debugPrint('🔧 Initializing agreement from accepted bid: ${bid.id}');
     selectedAcceptedBid = bid;
 
     // Set agreement amount from bid
     agreementAmount = bid.bidAmount?.toString() ?? '0';
+    debugPrint('💰 Agreement amount set to: $agreementAmount');
 
     // Set start date from project date
     if (bid.project?.date != null && bid.project!.date!.isNotEmpty) {
       startDateController.text = bid.project!.date!;
+      debugPrint('📅 Start date set to: ${bid.project!.date}');
     }
 
     // Set end date from project endDate
     if (bid.project?.endDate != null && bid.project!.endDate!.isNotEmpty) {
       endDateController.text = bid.project!.endDate!;
+      debugPrint('📅 End date set to: ${bid.project!.endDate}');
     }
 
     // Clear milestones for fresh start
     paymentMilestones.clear();
+    debugPrint('🧹 Milestones cleared for fresh start');
 
     update();
   }
@@ -208,11 +220,13 @@ class CustomerAgreementController extends GetxController {
     if (description.isEmpty) {
       milestoneValidationError.value =
       'Please describe what this milestone covers';
+      debugPrint('❌ Validation failed: Empty milestone description');
       return false;
     }
 
     if (amountText.isEmpty) {
       milestoneValidationError.value = 'Please enter a payment amount';
+      debugPrint('❌ Validation failed: Empty milestone amount');
       return false;
     }
 
@@ -220,6 +234,7 @@ class CustomerAgreementController extends GetxController {
     if (amount == null || amount <= 0) {
       milestoneValidationError.value =
       'Please enter a valid amount greater than 0';
+      debugPrint('❌ Validation failed: Invalid amount - $amountText');
       return false;
     }
 
@@ -227,39 +242,49 @@ class CustomerAgreementController extends GetxController {
     if (amount > remaining) {
       milestoneValidationError.value =
       'Amount exceeds remaining balance of ${_formatCurrency(remaining.toString())}';
+      debugPrint(
+          '❌ Validation failed: Amount $amount exceeds remaining $remaining');
       return false;
     }
 
+    debugPrint('✅ Milestone validation passed');
     return true;
   }
 
   /// Validate agreement form before submission
   bool _validateAgreementForm() {
     if (startDateController.text.isEmpty) {
+      debugPrint('❌ Validation failed: Start date is empty');
       Get.snackbar('Error', 'Please select a start date');
       return false;
     }
 
     if (endDateController.text.isEmpty) {
+      debugPrint('❌ Validation failed: End date is empty');
       Get.snackbar('Error', 'Please select an end date');
       return false;
     }
 
     if (paymentMilestones.isEmpty) {
+      debugPrint('❌ Validation failed: No payment milestones added');
       Get.snackbar('Error', 'Please add at least one payment milestone');
       return false;
     }
 
     if (!acceptTerms || !paymentTerms || !legalBinding) {
+      debugPrint(
+          '❌ Validation failed: Not all terms accepted - acceptTerms: $acceptTerms, paymentTerms: $paymentTerms, legalBinding: $legalBinding');
       Get.snackbar('Error', 'Please accept all terms and conditions');
       return false;
     }
 
     if (signatureToFile == null || signatureToFile!.isEmpty) {
+      debugPrint('❌ Validation failed: No signature provided');
       Get.snackbar('Error', 'Please provide your signature');
       return false;
     }
 
+    debugPrint('✅ Agreement form validation passed');
     return true;
   }
 
@@ -277,12 +302,20 @@ class CustomerAgreementController extends GetxController {
       final description = milestoneDescriptionController.text.trim();
       final amount = milestoneAmountController.text.trim();
 
+      debugPrint(
+          '➕ Adding milestone: $description - Amount: $amount');
+
       paymentMilestones.add(
         PaymentMilestone(
           description: description,
           amount: amount,
         ),
       );
+
+      debugPrint(
+          '✅ Milestone added. Total milestones: ${paymentMilestones.length}');
+      debugPrint('💰 Total milestone amount: $totalMilestoneAmount');
+      debugPrint('💵 Remaining amount: $remainingAmount');
 
       // Clear form
       _clearMilestoneForm();
@@ -300,6 +333,7 @@ class CustomerAgreementController extends GetxController {
       );
     } catch (e) {
       isAddingMilestone.value = false;
+      debugPrint('❌ Error adding milestone: $e');
       Get.snackbar('Error', 'Failed to add milestone: $e');
     }
   }
@@ -312,7 +346,11 @@ class CustomerAgreementController extends GetxController {
 
   /// Remove a milestone by index with confirmation
   void removeMilestone(int index) {
-    if (index < 0 || index >= paymentMilestones.length) return;
+    if (index < 0 || index >= paymentMilestones.length) {
+      debugPrint(
+          '⚠️ Warning: Invalid milestone index - $index (total: ${paymentMilestones.length})');
+      return;
+    }
 
     final milestone = paymentMilestones[index];
 
@@ -330,6 +368,9 @@ class CustomerAgreementController extends GetxController {
           TextButton(
             onPressed: () {
               paymentMilestones.removeAt(index);
+              debugPrint('🗑️ Milestone removed at index: $index');
+              debugPrint(
+                  '📊 Updated total: ${paymentMilestones.length} milestones');
               update();
               Get.back();
               Get.snackbar(
@@ -350,6 +391,7 @@ class CustomerAgreementController extends GetxController {
   void updateMilestoneDescription(int index, String description) {
     if (index >= 0 && index < paymentMilestones.length) {
       paymentMilestones[index].description = description;
+      debugPrint('✏️ Updated milestone $index description to: $description');
       update();
     }
   }
@@ -358,6 +400,10 @@ class CustomerAgreementController extends GetxController {
   void updateMilestoneAmount(int index, String amount) {
     if (index >= 0 && index < paymentMilestones.length) {
       paymentMilestones[index].amount = amount;
+      debugPrint(
+          '✏️ Updated milestone $index amount to: $amount');
+      debugPrint('💰 New total milestone amount: $totalMilestoneAmount');
+      debugPrint('💵 New remaining amount: $remainingAmount');
       update();
     }
   }
@@ -396,9 +442,11 @@ class CustomerAgreementController extends GetxController {
   /// Capture signature from signature pad and save as file
   Future<File?> getSignatureFile() async {
     try {
+      debugPrint('📸 Capturing signature from signature pad...');
       final image = await signaturePadKey.currentState?.toImage();
       final byteData = await image?.toByteData(format: ui.ImageByteFormat.png);
       if (byteData == null) {
+        debugPrint('❌ Failed to capture signature: byteData is null');
         Get.snackbar('Error', 'Failed to capture signature');
         return null;
       }
@@ -409,9 +457,11 @@ class CustomerAgreementController extends GetxController {
       File imgFile = File(filePath);
       await imgFile.writeAsBytes(pngBytes);
       signatureToFile = imgFile.path;
+      debugPrint('✅ Signature saved to: $filePath (${pngBytes.length} bytes)');
       Get.back();
       return imgFile;
     } catch (e) {
+      debugPrint('❌ Error capturing signature: $e');
       Get.snackbar('Error', 'Failed to capture signature: $e');
       return null;
     }
@@ -421,6 +471,7 @@ class CustomerAgreementController extends GetxController {
   void clearSignature() {
     signaturePadKey.currentState?.clear();
     signatureToFile = null;
+    debugPrint('🧹 Signature cleared');
     update();
   }
 
@@ -436,6 +487,8 @@ class CustomerAgreementController extends GetxController {
     update();
 
     try {
+      debugPrint(
+          '📤 Sending accept bid request - projectId: $projectId, bidId: $bidId, receiverId: $receiverId');
       final body = <String, dynamic>{
         "project_id": projectId,
         "bid_id": bidId,
@@ -452,6 +505,10 @@ class CustomerAgreementController extends GetxController {
       selectedReceiverId = receiverId;
       selectedAcceptedBid = _findSelectedAcceptedBid(bidId);
 
+      debugPrint('✅ Bid accepted successfully');
+      debugPrint(
+          '📊 Selected bid: ${selectedAcceptedBid?.id}, Amount: ${selectedAcceptedBid?.bidAmount}');
+
       // Initialize form with accepted bid data
       initializeFromAcceptedBid(selectedAcceptedBid);
       _hydrateContractFields();
@@ -461,8 +518,10 @@ class CustomerAgreementController extends GetxController {
 
       update();
     } on ApiError catch (e) {
+      debugPrint('❌ ApiError in customerAcceptBidCall: ${e.message}');
       Get.snackbar("Error", e.message);
     } catch (e) {
+      debugPrint('❌ Exception in customerAcceptBidCall: $e');
       Get.snackbar("Error", e.toString());
     } finally {
       CustomLoaders.closeDialog();
@@ -472,22 +531,29 @@ class CustomerAgreementController extends GetxController {
 
   void _navigateAfterAcceptBid(AgreementEntryFlow flow) {
     if (flow == AgreementEntryFlow.menu) {
+      debugPrint('🔀 Navigating to menu flow');
       Get.toNamed(Routes.CUSTOMER_AGREEMENT);
       return;
     }
 
+    debugPrint('🔀 Navigating to bid action flow');
     Get.to(() => const CustomerAgreementContractView());
   }
 
   AcceptedBids? _findSelectedAcceptedBid(int? bidId) {
-    if (bidId == null) return null;
+    if (bidId == null) {
+      debugPrint('⚠️ Warning: _findSelectedAcceptedBid called with null bidId');
+      return null;
+    }
 
     for (final acceptedBid
     in customerAcceptBidModel?.data?.acceptedBids ?? <AcceptedBids>[]) {
       if (acceptedBid.id == bidId) {
+        debugPrint('🔍 Found accepted bid: ${acceptedBid.id}');
         return acceptedBid;
       }
     }
+    debugPrint('⚠️ Warning: Accepted bid not found for bidId: $bidId');
     return null;
   }
 
@@ -506,7 +572,6 @@ class CustomerAgreementController extends GetxController {
   ///   "customer_signature": (file),
   ///   "milestones": [{"milestone_description": "...", "amount": "..."}, ...]
   /// }
-  /// Customer Generate Agreement Call with signature file
   Future<void> customerGenerateAgreementCall({
     required int projectId,
     int? bidId,
@@ -515,6 +580,20 @@ class CustomerAgreementController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
+      debugPrint('═════════════════════════════════════════');
+      debugPrint('📤 GENERATING AGREEMENT');
+      debugPrint('═════════════════════════════════════════');
+      debugPrint('📊 Request Parameters:');
+      debugPrint('  - Project ID: $projectId');
+      debugPrint('  - Bid ID: $bidId');
+      debugPrint('  - Receiver ID: $receiverId');
+      debugPrint('  - Start Date: ${startDateController.text}');
+      debugPrint('  - End Date: ${endDateController.text}');
+      debugPrint('  - Total Amount: $agreementAmount');
+      debugPrint('  - Terms: ${termsController.text.isEmpty ? 'None' : 'Provided'}');
+      debugPrint('  - Signature File: ${signatureToFile ?? 'Not provided'}');
+      debugPrint('  - Number of Milestones: ${paymentMilestones.length}');
+
       // Create FormData
       FormData formData = FormData({
         "project_id": projectId.toString(),
@@ -547,11 +626,14 @@ class CustomerAgreementController extends GetxController {
       }
 
       // ✅ LOG WHAT WE'RE SENDING
-      print('=== MILESTONES BEING SENT ===');
+      debugPrint('');
+      debugPrint('📋 FORM DATA BEING SENT:');
+      debugPrint('═════════════════════════════════════════');
       for (var field in formData.fields) {
-        print('${field.key}: ${field.value}');
+        debugPrint('${field.key}: ${field.value}');
       }
-      print('=============================');
+      debugPrint('═════════════════════════════════════════');
+      debugPrint('');
 
       final response = await _apiHelper.postApi(
         Constants.generateAgreementUrl,
@@ -561,9 +643,12 @@ class CustomerAgreementController extends GetxController {
       ApiResponse.getResponse(response);
 
       // ✅ LOG WHAT WE RECEIVED
-      print('=== API RESPONSE ===');
-      print(jsonEncode(response.body));
-      print('===================');
+      debugPrint('');
+      debugPrint('📥 API RESPONSE RECEIVED:');
+      debugPrint('═════════════════════════════════════════');
+      debugPrint(jsonEncode(response.body));
+      debugPrint('═════════════════════════════════════════');
+      debugPrint('');
 
       customerGenerateAgreementModel =
           agreement_model.CustomerGenerateAgreementModel.fromJson(
@@ -571,13 +656,25 @@ class CustomerAgreementController extends GetxController {
           );
       _hydrateContractFields();
 
+      debugPrint('✅ Agreement generated successfully');
+      debugPrint(
+          '📄 Agreement ID: ${customerGenerateAgreementModel?.data?.agreementId}');
+      debugPrint('═════════════════════════════════════════');
+
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW);
       update();
     } on ApiError catch (e) {
+      debugPrint('❌ ApiError in customerGenerateAgreementCall:');
+      debugPrint('   Message: ${e.message}');
+      debugPrint('═════════════════════════════════════════');
       Get.snackbar("Error", e.message);
       CustomLoaders.closeDialog();
     } catch (e) {
+      debugPrint('❌ Exception in customerGenerateAgreementCall:');
+      debugPrint('   Error: $e');
+      debugPrint('   Type: ${e.runtimeType}');
+      debugPrint('═════════════════════════════════════════');
       Get.snackbar("Error", e.toString());
       CustomLoaders.closeDialog();
     } finally {
@@ -588,11 +685,14 @@ class CustomerAgreementController extends GetxController {
 
   /// Submit agreement with signature from digital signature sheet
   Future<void> submitAgreementWithSignature() async {
+    debugPrint('🔐 Submitting agreement with signature');
     if (!_validateAgreementForm()) {
+      debugPrint('❌ Agreement form validation failed');
       return;
     }
 
     if (selectedProjectId == null) {
+      debugPrint('❌ Project ID is missing');
       Get.snackbar("Error", "Project id is missing.");
       return;
     }
@@ -605,6 +705,8 @@ class CustomerAgreementController extends GetxController {
         bidId: selectedBidId,
         receiverId: selectedReceiverId,
       );
+    } catch (e) {
+      debugPrint('❌ Error submitting agreement: $e');
     } finally {
       isSubmittingAgreement.value = false;
     }
@@ -612,11 +714,14 @@ class CustomerAgreementController extends GetxController {
 
   /// Generate agreement for a selected bid
   Future<void> generateAgreementForSelectedBid() async {
+    debugPrint('📝 Generating agreement for selected bid');
     if (selectedProjectId == null) {
+      debugPrint('❌ Project ID is missing');
       Get.snackbar("Error", "Project id is missing.");
       return;
     }
     if (selectedBidId == null) {
+      debugPrint('❌ Bid ID is missing');
       Get.snackbar("Error", "Bid id is missing.");
       return;
     }
@@ -742,9 +847,11 @@ class CustomerAgreementController extends GetxController {
 
     if (startDateController.text.isEmpty || activeGeneratedAgreement != null) {
       startDateController.text = startDate;
+      debugPrint('🔄 Hydrated start date: $startDate');
     }
     if (endDateController.text.isEmpty || activeGeneratedAgreement != null) {
       endDateController.text = endDate;
+      debugPrint('🔄 Hydrated end date: $endDate');
     }
   }
 }

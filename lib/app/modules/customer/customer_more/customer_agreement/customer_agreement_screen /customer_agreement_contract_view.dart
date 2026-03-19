@@ -596,6 +596,7 @@ class CustomerAgreementContractView
                   ),
                   AppText(
                     text: _withCurrency(milestone.amount),
+
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w600,
                     textSize: 16,

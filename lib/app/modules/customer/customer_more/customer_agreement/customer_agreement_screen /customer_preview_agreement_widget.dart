@@ -167,7 +167,7 @@ class CustomerPreviewAgreementWidget
                             color: AppColors.blue4A5565,
                           ),
                           AppText(
-                            text: _withCurrency(controller.agreementsAmount),
+                            text: _withCurrency("\$${double.parse(controller.agreementsAmount.toString() ?? "").toStringAsFixed(0)}"),
                             textSize: 24.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
