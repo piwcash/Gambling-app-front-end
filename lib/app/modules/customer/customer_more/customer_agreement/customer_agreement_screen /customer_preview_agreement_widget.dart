@@ -1,328 +1,358 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../widgets/common_signature.dart';
 import '../../../../widgets/custom_button.dart';
+import '../../../../widgets/common_signature.dart';
 
-
-
-class CustomerPreviewAgreementWidget extends StatelessWidget {
+class CustomerPreviewAgreementWidget
+    extends GetView<CustomerAgreementController> {
   const CustomerPreviewAgreementWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // SERVICE AGREEMENT
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+    return GetBuilder<CustomerAgreementController>(
+      builder: (controller) => SingleChildScrollView(
+        child: Column(
+          children: [
+            _agreementCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _serviceAgreementHeader(controller),
+                  yHeight(10.h),
+                  _serviceAgreement(controller),
+                ],
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _serviceAgreementHeader(),
-                    yHeight(10.h),
-                    _serviceAgreement(),
-                  ],
+            ).paddingOnly(bottom: 10),
+            _agreementCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: AppStrings.PartiesAgreement,
+                    textSize: 20.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  yHeight(35.h),
+                  AppText(
+                    text: AppStrings.customer,
+                    textSize: 16.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.blue4A5565,
+                  ),
+                  yHeight(5.h),
+                  partiesSubText(
+                    icon: AppAssets.iconsUser.svg(),
+                    text: _orPlaceholder(controller.agreementCustomerName),
+                  ),
+                  partiesSubText(
+                    icon: AppAssets.iconsEmail.svg(),
+                    text: _orPlaceholder(controller.agreementCustomerEmail),
+                  ),
+                  partiesSubText(
+                    icon: AppAssets.iconsLocation.svg(),
+                    text: _orPlaceholder(controller.agreementCustomerLocation),
+                  ),
+                  yHeight(30.h),
+                  AppText(
+                    text: AppStrings.professionalServices,
+                    textSize: 16.spMin,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.blue4A5565,
+                  ),
+                  yHeight(5.h),
+                  partiesSubText(
+                    icon: AppAssets.iconsUser.svg(),
+                    text: _orPlaceholder(controller.agreementProviderName),
+                  ),
+                  partiesSubText(
+                    icon: AppAssets.iconsEmail.svg(),
+                    text: _orPlaceholder(controller.agreementProviderEmail),
+                  ),
+                ],
+              ),
+            ).paddingOnly(bottom: 15),
+            _agreementCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _sectionTitle(AppStrings.scopeOfWork),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.projectTitle,
+                    subtitle: _orPlaceholder(controller.agreementTitle),
+                  ),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.category,
+                    subtitle: _combineCategory(
+                      controller.agreementCategory,
+                      controller.agreementSubcategory,
+                    ),
+                  ),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.location,
+                    subtitle: _orPlaceholder(controller.agreementLocation),
+                  ),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.description,
+                    subtitle: _orPlaceholder(controller.agreementDescription),
+                  ),
+                ],
+              ),
+            ).paddingOnly(bottom: 15),
+            _agreementCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _sectionTitle(AppStrings.projectTimeLine),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.starDate,
+                    subtitle: _orPlaceholder(controller.agreementStartDate),
+                  ),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.completionDate,
+                    subtitle: _orPlaceholder(controller.agreementEndDate),
+                  ),
+                  yHeight(20.h),
+                  scopeOfWorkSub(
+                    title: AppStrings.location,
+                    subtitle: _orPlaceholder(controller.agreementLocation),
+                  ),
+                  yHeight(20.h),
+                  AppText(
+                    text: AppStrings.serviceProviderAgrees,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.darkGrey515D6C,
+                  ),
+                ],
+              ),
+            ).paddingOnly(bottom: 15),
+            Material(
+              borderRadius: BorderRadius.circular(15),
+              elevation: 1,
+              child: Container(
+                width: Get.width,
+                decoration: BoxDecoration(
+                  color: AppColors.greenB9F8CF.withValues(alpha: .2),
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: AppColors.greenB9F8CF, width: 1),
                 ),
-              ),
-            ),
-          ).paddingOnly(bottom: 10),
-          // PARTIES TO THE AGREEMENT
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.whiteE9ECED, width: 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.PartiesAgreement,
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    yHeight(35.h),
-                    AppText(
-                      text: AppStrings.customer,
-                      textSize: 16.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.blue4A5565,
-                    ),
-                    yHeight(5.h),
-                    partiesSubText(
-                      icon: AppAssets.iconsUser.svg(),
-                      text: "Jane Doe",
-                    ),
-                    partiesSubText(
-                      icon: AppAssets.iconsEmail.svg(),
-                      text: "jane.doe@example.com",
-                    ),
-                    partiesSubText(
-                      icon: AppAssets.iconsLocation.svg(),
-                      text: "123 Main St, New York, NY 10001",
-                    ),
-                    yHeight(30.h),
-                    AppText(
-                      text: AppStrings.professionalServices,
-                      textSize: 16.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.blue4A5565,
-                    ),
-                    yHeight(5.h),
-                    partiesSubText(
-                      icon: AppAssets.iconsUser.svg(),
-                      text: "Jane Doe",
-                    ),
-                    partiesSubText(
-                      icon: AppAssets.iconsEmail.svg(),
-                      text: "jane.doe@example.com",
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ).paddingOnly(bottom: 15),
-
-          // 1. SCOPE OF WORK
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.whiteE9ECED, width: 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.scopeOfWork,
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blue101828,
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.projectTitle,
-                      subtitle: "Bathroom Remodel",
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.category,
-                      subtitle: "Construction & Renovation",
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.location,
-                      subtitle: "Brooklyn, NY",
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.description,
-                      subtitle:
-                      "Bathroom renovation with new fixtures and tiling",
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ).paddingOnly(bottom: 15),
-
-          // 2. PROJECT TIMELINE
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.whiteE9ECED, width: 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.projectTimeLine,
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blue101828,
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.starDate,
-                      subtitle: "2024-11-20",
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.completionDate,
-                      subtitle: "2024-12-05",
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.location,
-                      subtitle: "Brooklyn, NY",
-                    ),
-                    yHeight(20.h),
-                    AppText(
-                      text: AppStrings.serviceProviderAgrees,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.darkGrey515D6C,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ).paddingOnly(bottom: 15),
-
-          // 3. Payment Terms
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                color: AppColors.greenB9F8CF.withValues(alpha: .2),
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.greenB9F8CF, width: 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: "3. Payment Terms",
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blue101828,
-                    ),
-                    yHeight(20.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _sectionTitle("3. Payment Terms"),
+                      yHeight(20.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          AppText(
+                            text: AppStrings.totalAmount,
+                            textSize: 16.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.blue4A5565,
+                          ),
+                          AppText(
+                            text: _withCurrency("\$${double.parse(controller.agreementsAmount.toString() ?? "").toStringAsFixed(0)}"),
+                            textSize: 24.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.blue101828,
+                          ),
+                        ],
+                      ),
+                      yHeight(20.h),
+                      // ✅ Milestones Section
+                      if (controller.activeGeneratedAgreement?.milestones != null &&
+                          controller.activeGeneratedAgreement!.milestones!.isNotEmpty) ...[
                         AppText(
-                          text: AppStrings.totalAmount,
+                          text: "Payment Milestones",
                           textSize: 16.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.blue4A5565,
-                        ),
-                        AppText(
-                          text: "\$4,500",
-                          textSize: 24.spMin,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
                           fontWeight: FontWeight.w500,
                           color: AppColors.blue101828,
                         ),
+                        yHeight(12.h),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount:
+                          controller.activeGeneratedAgreement!.milestones!.length,
+                          itemBuilder: (context, index) {
+                            final milestone =
+                            controller.activeGeneratedAgreement!.milestones![index];
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 12.0.h),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    text: '${index + 1}.',
+                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                    fontWeight: FontWeight.w400,
+                                    textSize: 14.spMin,
+                                    color: AppColors.grey6A7282,
+                                  ),
+                                  xWidth(12.spMin),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        AppText(
+                                          text: milestone.milestoneDescription ?? '',
+                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w400,
+                                          textSize: 14.spMin,
+                                          color: AppColors.blue101828,
+                                        ),
+                                        yHeight(4.spMin),
+                                        AppText(
+                                          text:
+                                          '\$${milestone.amount ?? "0"}',
+                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w600,
+                                          textSize: 14.spMin,
+                                          color: AppColors.darkGreen008236,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                        yHeight(15.h),
                       ],
-                    ),
-                    yHeight(20.h),
-                    scopeOfWorkSub(
-                      title: AppStrings.paymentStructure,
-                      subtitle: "50% upfront, 50% upon completion",
-                    ),
-                    yHeight(10.h),
-                    AppAssets.iconsPaymentScript.svg(),
-                  ],
+                      scopeOfWorkSub(
+                        title: "Terms & Conditions",
+                        subtitle: _orPlaceholder(controller.agreementTerms),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ).paddingOnly(bottom: 10),
-
-          // 4. Signature
-          Material(
-            borderRadius: BorderRadius.circular(15),
-            elevation: 1,
-            child: Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: AppColors.whiteE9ECED, width: 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(15),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: "4. Signatures",
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blue101828,
-                    ),
-                    yHeight(15.h),
-                    AppText(
-                      text:
-                      "By signing below, both parties acknowledge that they have read, understood, and agree to be bound by the terms and conditions of this agreement.",
-                      textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.darkGrey515D6C,
-                    ),
-
-                    yHeight(15.h),
-                    SignatureCard(
-                      title: AppStrings.customerSignature,
-                      name: "John Deo",
-                      signedDate: "11/18/2025",
-                    ),
-                    yHeight(15.h),
-                    SignatureCard(
-                      title: AppStrings.professionalSignature,
-                      name: "John Deo",
-                      signedDate: "11/18/2025",
-                    ),
-                  ],
+            ).paddingOnly(bottom: 10),
+            // 4. Signature
+            Material(
+              borderRadius: BorderRadius.circular(15),
+              elevation: 1,
+              child: Container(
+                width: Get.width,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: "4. Signatures",
+                        textSize: 20.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blue101828,
+                      ),
+                      yHeight(15.h),
+                      AppText(
+                        text: AppStrings.signatureDescription,
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.darkGrey515D6C,
+                      ),
+                      yHeight(15.h),
+                      SignatureCard(
+                        title: AppStrings.customerSignature,
+                        signedDate: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.customerSignedOn ??
+                              controller.customerAgreementDetail?.data
+                                  ?.customerSignedOn,
+                        ),
+                        signature: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.customerSignature ??
+                              controller.customerAgreementDetail?.data
+                                  ?.customerSignature,
+                        ),
+                      ),
+                      yHeight(15.h),
+                      SignatureCard(
+                        title: AppStrings.professionalSignature,
+                        signedDate: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.providerSignedOn ??
+                              controller.customerAgreementDetail?.data
+                                  ?.providerSignedOn,
+                        ),
+                        signature: _orPlaceholder(
+                          controller.activeGeneratedAgreement
+                              ?.providerSignature ??
+                              controller.customerAgreementDetail?.data
+                                  ?.providerSignature,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            ).paddingOnly(bottom: 15),
+            CustomButton(
+              title: AppStrings.changeOrder,
+              fontFamily: AppStrings.fontFamilyRocGrotesk,
+              textSize: 18.spMin,
+              textFontWeight: FontWeight.w500,
             ),
-          ).paddingOnly(bottom: 15),
-          // Change order
-          CustomButton(
-            title: AppStrings.changeOrder,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            textSize: 18.spMin,
-            textFontWeight: FontWeight.w500,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Services AgreemenT ---
-Widget _serviceAgreementHeader() {
+Widget _agreementCard({required Widget child}) {
+  return Material(
+    borderRadius: BorderRadius.circular(15),
+    elevation: 1,
+    child: Container(
+      width: Get.width,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: AppColors.whiteE9ECED, width: 1),
+      ),
+      child: Padding(padding: const EdgeInsets.all(15), child: child),
+    ),
+  );
+}
+
+Widget _sectionTitle(String title) {
+  return AppText(
+    text: title,
+    textSize: 20.spMin,
+    fontFamily: AppStrings.fontFamilyRocGrotesk,
+    fontWeight: FontWeight.w500,
+    color: AppColors.blue101828,
+  );
+}
+
+Widget _serviceAgreementHeader(CustomerAgreementController controller) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -333,13 +363,12 @@ Widget _serviceAgreementHeader() {
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w500,
       ),
-      _signatureStatus(),
+      _signatureStatus(controller.signatureStatusText),
     ],
   );
 }
 
-/// Signature status
-Widget _signatureStatus() {
+Widget _signatureStatus(String text) {
   return Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
@@ -348,7 +377,7 @@ Widget _signatureStatus() {
     ),
     padding: const EdgeInsets.all(5),
     child: AppText(
-      text: "Pending signature",
+      text: text,
       textSize: 12.spMin,
       fontFamily: AppStrings.fontFamilyRocGrotesk,
       fontWeight: FontWeight.w500,
@@ -357,12 +386,12 @@ Widget _signatureStatus() {
   );
 }
 
-/// Service agreement
-Widget _serviceAgreement() {
+Widget _serviceAgreement(CustomerAgreementController controller) {
   return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       AppText(
-        text: "Agreement ID: AGR-2",
+        text: "Agreement ID: ${controller.agreementIdLabel}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
@@ -370,7 +399,7 @@ Widget _serviceAgreement() {
       ),
       yHeight(10.spMin),
       AppText(
-        text: "Created: 2024-11-10",
+        text: "Created: ${_orPlaceholder(controller.agreementCreatedAt)}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
@@ -380,24 +409,24 @@ Widget _serviceAgreement() {
   );
 }
 
-// PARTIES SECTION ---
 Widget partiesSubText({required Widget icon, required String text}) {
   return Row(
     children: [
       icon,
       xWidth(8.w),
-      AppText(
-        text: text,
-        textSize: 16.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.blue101828,
+      Expanded(
+        child: AppText(
+          text: text,
+          textSize: 16.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.blue101828,
+        ),
       ),
     ],
   ).paddingSymmetric(vertical: 8);
 }
 
-// 1. Scope of work
 Widget scopeOfWorkSub({required String title, required String subtitle}) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -419,4 +448,31 @@ Widget scopeOfWorkSub({required String title, required String subtitle}) {
       ),
     ],
   );
+}
+
+String _orPlaceholder(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return "Not available";
+  }
+  return value;
+}
+
+String _withCurrency(String amount) {
+  if (amount.isEmpty) {
+    return "\$0";
+  }
+  return amount.startsWith("\$") ? amount : "\$$amount";
+}
+
+String _combineCategory(String category, String subcategory) {
+  if (category.isEmpty && subcategory.isEmpty) {
+    return "Not available";
+  }
+  if (subcategory.isEmpty) {
+    return category;
+  }
+  if (category.isEmpty) {
+    return subcategory;
+  }
+  return "$category • $subcategory";
 }

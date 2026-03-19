@@ -6,7 +6,8 @@ import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../routes/app_pages.dart';
+import '../../../../common/constants.dart';
+import '../../customer_more/customer_agreement/customer_agreement_controller.dart';
 
 class RecentAgreementViewTile extends StatelessWidget {
   final AcceptedBids? data;
@@ -16,7 +17,6 @@ class RecentAgreementViewTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: context.width * 0.86,
-
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12.r),
@@ -33,10 +33,10 @@ class RecentAgreementViewTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 0, left: 0),
                       child: CustomCacheNetworkImage(
-                        img: AppStrings.userNetworkImg,
-                        width: 62,
-                        height: 62,
+                        img:
+                          "${Constants.profilePhotoPathUrl}/${data?.user?.photo ?? ""}",
                         shape: ImageShape.circle,
+                        size: 45.w,
                       ),
                     ),
                     xWidth(10.w),
@@ -87,13 +87,10 @@ class RecentAgreementViewTile extends StatelessWidget {
                                   color: AppColors.blue4A5565,
                                 ),
                               ),
-                              xWidth(
-                                10.spMin,
-                              ), // Add spacing between star and trophy sections
+                              xWidth(10.spMin),
                             ],
                           ),
                           yHeight(5.spMin),
-
                           Row(
                             children: [
                               AppAssets.iconsDot.svg(width: 4),
@@ -106,7 +103,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: " \$950",
+                                text: data?.bidAmount?.toString() ?? "",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -115,7 +112,6 @@ class RecentAgreementViewTile extends StatelessWidget {
                             ],
                           ),
                           yHeight(4.spMin),
-
                           Row(
                             children: [
                               AppAssets.iconsDot.svg(),
@@ -128,7 +124,7 @@ class RecentAgreementViewTile extends StatelessWidget {
                                 color: AppColors.blue4A5565,
                               ),
                               AppText(
-                                text: " Electrical & Plumbing",
+                                text: data?.project?.category ?? "",
                                 textSize: 14.spMin,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -149,7 +145,40 @@ class RecentAgreementViewTile extends StatelessWidget {
             width: 330,
             height: 43,
             child: GestureDetector(
-              onTap: () => Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW),
+              onTap: () {
+                final projectId = data?.project?.id;
+                final bidId = data?.id;
+                final receiverId = data?.user?.id;
+
+                if (projectId == null) {
+                  Get.snackbar("Error", "Project id is missing.");
+                  return;
+                }
+                if (bidId == null) {
+                  Get.snackbar("Error", "Bid id is missing.");
+                  return;
+                }
+                if (receiverId == null) {
+                  Get.snackbar("Error", "Receiver id is missing.");
+                  return;
+                }
+
+                final agreementController =
+                Get.isRegistered<CustomerAgreementController>()
+                    ? Get.find<CustomerAgreementController>()
+                    : Get.put(CustomerAgreementController());
+
+                // Initialize from accepted bid first
+                agreementController.initializeFromAcceptedBid(data);
+
+                // Then make the API call
+                agreementController.customerAcceptBidCall(
+                  flow: AgreementEntryFlow.bidAction,
+                  projectId: projectId,
+                  bidId: bidId,
+                  receiverId: receiverId,
+                );
+              },
               child: AppAssets.iconsAgreementButton.svg(),
             ),
           ),

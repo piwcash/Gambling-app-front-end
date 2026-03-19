@@ -5,12 +5,13 @@ import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../constants/app_assets.dart';
+import '../../../../routes/app_pages.dart';
 import '../../../pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import 'customer_agreement_controller.dart';
 
-class CustomerAgreementView extends StatelessWidget {
+class CustomerAgreementView extends GetView<CustomerAgreementController> {
   const CustomerAgreementView({super.key});
 
   @override
@@ -20,7 +21,6 @@ class CustomerAgreementView extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: GetBuilder<CustomerAgreementController>(
-          init: CustomerAgreementController(),
           builder: (controller) => Column(
             children: [
               CommonBackAppBar(
@@ -95,6 +95,7 @@ class CustomerAgreementView extends StatelessWidget {
                                 .customerAcceptBidModel
                                 ?.data
                                 ?.acceptedBids?[index];
+
                             return RecentAgreementViewTile(data: data);
                           },
                           separatorBuilder: (context, index) {
@@ -124,9 +125,20 @@ class CustomerAgreementView extends StatelessWidget {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             padding: EdgeInsets.symmetric(horizontal: 13.w),
-                            itemCount: 2,
+                            itemCount:
+                            controller.
+                                customerAcceptBidModel
+                                ?.data
+                                ?.allAgreements
+                                ?.length ??
+                                0,
                             itemBuilder: (context, index) {
-                              return CustomerAgreementCardWidget();
+
+                              var agreementdata = controller
+                                  .customerAcceptBidModel
+                                  ?.data
+                                  ?.allAgreements?[index];
+                              return CustomerAgreementCardWidget(agreementData: agreementdata);
                             },
                           ),
                         ],

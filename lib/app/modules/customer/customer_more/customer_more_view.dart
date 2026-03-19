@@ -16,6 +16,7 @@ import 'customer_more_controller.dart';
 class CustomerMoreView extends GetView<CustomerMoreController> {
   const CustomerMoreView({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -107,9 +108,13 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                     icon: AppAssets.iconsFileText.svg(),
                     title: AppStrings.agreement,
                     onTap: () {
-                      Get.put(
-                        CustomerAgreementController(),
-                      ).customerAcceptBidCall();
+                      final agreementController =
+                          Get.isRegistered<CustomerAgreementController>()
+                          ? Get.find<CustomerAgreementController>()
+                          : Get.put(CustomerAgreementController());
+                      agreementController.customerAcceptBidCall(
+                        flow: AgreementEntryFlow.menu,
+                      );
                     },
                   ),
                   yHeight(10.h),
