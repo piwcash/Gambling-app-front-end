@@ -79,9 +79,7 @@ class CameraHelper {
               } else {
                 if (await isCameraEnabled()) {
                   Navigator.of(context!).pop(); // Close sheet
-
                   await Future.delayed(const Duration(milliseconds: 300));
-
                   getImageWithCropping(ImageSource.camera, fileType);
                 }
               }

@@ -189,7 +189,11 @@ class ProRecentChatView extends GetView<ProChatController> {
               Expanded(child: AppAssets.iconsDecline.svg()),
               Expanded(
                 child: GestureDetector(
-                  onTap: () => controller.acceptRoomEvent(roomID: roomID),
+                  onTap: () {
+                    controller.acceptRoomEvent(roomID: roomID);
+                    controller.rentChatEvent();
+                    controller.update();
+                  },
                   child: AppAssets.iconsAccepted.svg(),
                 ),
               ),

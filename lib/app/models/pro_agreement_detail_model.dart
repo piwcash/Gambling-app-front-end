@@ -56,6 +56,7 @@ class Data {
   Project? project;
   SenderUser? senderUser;
   Bid? bid;
+  List<Milestones>? milestones;
 
   Data({
     this.id,
@@ -124,6 +125,12 @@ class Data {
     requestStatus = json['request_status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    if (json['milestones'] != null) {
+      milestones = <Milestones>[];
+      json['milestones'].forEach((v) {
+        milestones!.add(Milestones.fromJson(v));
+      });
+    }
     project = json['project'] != null
         ? Project.fromJson(json['project'])
         : null;
@@ -165,6 +172,9 @@ class Data {
     data['request_status'] = this.requestStatus;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+    if (this.milestones != null) {
+      data['milestones'] = this.milestones!.map((v) => v.toJson()).toList();
+    }
     if (this.project != null) {
       data['project'] = this.project!.toJson();
     }
@@ -332,6 +342,56 @@ class Bid {
     data['bid_amount'] = this.bidAmount;
     data['description'] = this.description;
     data['status'] = this.status;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    return data;
+  }
+}
+
+class Milestones {
+  int? id;
+  int? aID;
+  String? milestoneDescription;
+  String? amount;
+  Null paymentReleasedOn;
+  int? releaseRequest;
+  int? paymentStatus;
+  String? createdAt;
+  String? updatedAt;
+
+  Milestones({
+    this.id,
+    this.aID,
+    this.milestoneDescription,
+    this.amount,
+    this.paymentReleasedOn,
+    this.releaseRequest,
+    this.paymentStatus,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Milestones.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    aID = json['AID'];
+    milestoneDescription = json['milestone_description'];
+    amount = json['amount'];
+    paymentReleasedOn = json['payment_released_on'];
+    releaseRequest = json['release_request'];
+    paymentStatus = json['payment_status'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['AID'] = this.aID;
+    data['milestone_description'] = this.milestoneDescription;
+    data['amount'] = this.amount;
+    data['payment_released_on'] = this.paymentReleasedOn;
+    data['release_request'] = this.releaseRequest;
+    data['payment_status'] = this.paymentStatus;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     return data;
