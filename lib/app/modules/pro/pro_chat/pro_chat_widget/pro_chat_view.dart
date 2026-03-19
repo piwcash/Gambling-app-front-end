@@ -27,7 +27,7 @@ class _ProChatViewState extends State<ProChatView> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: CommonChatAppBar(
-        title: Get.parameters["userName"]?.capitalize ?? "",
+        title: Get.parameters["userName"]?.capitalize ?? "Not update",
         actions: [AppAssets.iconsMenu.svg().paddingOnly(right: 8)],
         profile: Get.parameters['profile'] ?? "",
         onBack: () {

@@ -49,18 +49,7 @@ class ProRecentChatView extends GetView<ProChatController> {
                 RecentChatRequestShimmer()
               else if ((controller.recentChatRequestModel?.data?.isEmpty ??
                   true))
-                SizedBox(
-                  height: 140,
-                  child: Center(
-                    child: AppText(
-                      text: "No chat request",
-                      textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.grey6A7282,
-                    ),
-                  ),
-                )
+                SizedBox()
               else
                 SizedBox(
                   height: 140,
@@ -103,34 +92,40 @@ class ProRecentChatView extends GetView<ProChatController> {
                 )
               else
                 Expanded(
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    itemCount: controller.recentChatModel?.data?.length ?? 0,
-                    itemBuilder: (context, index) {
-                      var data = controller.recentChatModel?.data?[index];
-                      return ChatListItem(
-                        imageUrl: data?.photo ?? "",
-                        name: data?.fullName ?? "",
-                        lastMessage: data?.message ?? "",
-                        time: timeAgoChat(data?.createdAt ?? ""),
-                        unreadCount: data?.unreadCount ?? 0,
-                        messageType: data?.messageType ?? "",
-                        isOnline: true,
-                        onTap: () {
-                          controller.roomID = data?.roomID ?? "";
-                          controller.jointRoomEvent(roomID: data?.roomID);
-                          controller.readMessageEvent();
-                          Get.toNamed(
-                            Routes.PRO_CHAT,
-                            parameters: {
-                              "userName": data?.fullName ?? "",
-                              "profile": data?.photo ?? "",
-                              "receiverID": data?.receiverID.toString() ?? "",
-                            },
-                          );
-                        },
-                      );
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      controller.rentChatEvent();
+                      controller.recentChatRequestListEvent();
                     },
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: controller.recentChatModel?.data?.length ?? 0,
+                      itemBuilder: (context, index) {
+                        var data = controller.recentChatModel?.data?[index];
+                        return ChatListItem(
+                          imageUrl: data?.photo ?? "",
+                          name: data?.fullName ?? "Not update",
+                          lastMessage: data?.message ?? "",
+                          time: timeAgoChat(data?.createdAt ?? ""),
+                          unreadCount: data?.unreadCount ?? 0,
+                          messageType: data?.messageType ?? "",
+                          isOnline: true,
+                          onTap: () {
+                            controller.roomID = data?.roomID ?? "";
+                            controller.jointRoomEvent(roomID: data?.roomID);
+                            controller.readMessageEvent();
+                            Get.toNamed(
+                              Routes.PRO_CHAT,
+                              parameters: {
+                                "userName": data?.fullName ?? "Not update",
+                                "profile": data?.photo ?? "",
+                                "receiverID": data?.receiverID.toString() ?? "",
+                              },
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ),
                 ),
             ],
@@ -168,7 +163,7 @@ class ProRecentChatView extends GetView<ProChatController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: userName?.capitalize ?? "",
+                      text: userName?.capitalize ?? "Not update",
                       textSize: 18.spMin,
                     ),
                     yHeight(5.h),
@@ -191,7 +186,6 @@ class ProRecentChatView extends GetView<ProChatController> {
                 child: GestureDetector(
                   onTap: () {
                     controller.acceptRoomEvent(roomID: roomID);
-                    controller.rentChatEvent();
                     controller.update();
                   },
                   child: AppAssets.iconsAccepted.svg(),
