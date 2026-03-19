@@ -27,123 +27,133 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                 backgroundColor: AppColors.greyF9FAFB,
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: CustomTextFieldWidget(
-                          hintText: AppStrings.whatDoYouNeedHelp,
-                          prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
-                          padding: EdgeInsets.zero,
-                          borderRadius: BorderRadius.circular(50.r),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppText(
-                              text: 'Ready to Generate Agreement',
-                              textSize: 14,
-                            ),
-                            Spacer(),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.blue1447E633.withValues(
-                                  alpha: 0.1,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: AppColors.blue1447E633,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(8, 4, 9, 4),
-                                child: AppText(
-                                  text:
-                                      '${controller.customerAcceptBidModel?.data?.acceptedBids?.length ?? 0} Accepted Bids',
-                                  textSize: 12,
-                                  color: AppColors.blue1447E6,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      // Horizontal ListView for agreements
-                      SizedBox(
-                        width: context.width,
-                        height: context.height * 0.170.h,
-                        child: ListView.separated(
-                          itemCount:
-                              controller
-                                  .customerAcceptBidModel
-                                  ?.data
-                                  ?.acceptedBids
-                                  ?.length ??
-                              0,
-                          shrinkWrap: true,
-                          physics: BouncingScrollPhysics(),
-                          scrollDirection: Axis.horizontal,
-                          padding: EdgeInsets.symmetric(horizontal: 13.w),
-                          itemBuilder: (context, index) {
-                            var data = controller
-                                .customerAcceptBidModel
-                                ?.data
-                                ?.acceptedBids?[index];
-
-                            return RecentAgreementViewTile(data: data);
-                          },
-                          separatorBuilder: (context, index) {
-                            return xWidth(10.w);
-                          },
-                        ),
-                      ),
-                      yHeight(20.w),
-
-                      // Transaction History Section
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 13.w,
-                              vertical: 10,
-                            ),
-                            child: SectionTitleText(
-                              text: AppStrings.allAgreement,
-                              size: 20.spMin,
-                            ),
+                child: RefreshIndicator(
+                  onRefresh: () => controller.customerAcceptBidCall(
+                    flow: AgreementEntryFlow.menu,
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: CustomTextFieldWidget(
+                            hintText: AppStrings.whatDoYouNeedHelp,
+                            prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
+                            padding: EdgeInsets.zero,
+                            borderRadius: BorderRadius.circular(50.r),
                           ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText(
+                                text: 'Ready to Generate Agreement',
+                                textSize: 14,
+                              ),
+                              Spacer(),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.blue1447E633.withValues(
+                                    alpha: 0.1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: AppColors.blue1447E633,
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    8,
+                                    4,
+                                    9,
+                                    4,
+                                  ),
+                                  child: AppText(
+                                    text:
+                                        '${controller.customerAcceptBidModel?.data?.acceptedBids?.length ?? 0} Accepted Bids',
+                                    textSize: 12,
+                                    color: AppColors.blue1447E6,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
 
-                          // History listing
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.symmetric(horizontal: 13.w),
+                        // Horizontal ListView for agreements
+                        SizedBox(
+                          width: context.width,
+                          height: context.height * 0.170.h,
+                          child: ListView.separated(
                             itemCount:
                                 controller
                                     .customerAcceptBidModel
                                     ?.data
-                                    ?.allAgreements
+                                    ?.acceptedBids
                                     ?.length ??
                                 0,
+                            shrinkWrap: true,
+                            physics: BouncingScrollPhysics(),
+                            scrollDirection: Axis.horizontal,
+                            padding: EdgeInsets.symmetric(horizontal: 13.w),
                             itemBuilder: (context, index) {
-                              var agreementdata = controller
+                              var data = controller
                                   .customerAcceptBidModel
                                   ?.data
-                                  ?.allAgreements?[index];
-                              return CustomerAgreementCardWidget(
-                                agreementData: agreementdata,
-                              );
+                                  ?.acceptedBids?[index];
+
+                              return RecentAgreementViewTile(data: data);
+                            },
+                            separatorBuilder: (context, index) {
+                              return xWidth(10.w);
                             },
                           ),
-                        ],
-                      ),
-                    ],
+                        ),
+                        yHeight(20.w),
+
+                        // Transaction History Section
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 13.w,
+                                vertical: 10,
+                              ),
+                              child: SectionTitleText(
+                                text: AppStrings.allAgreement,
+                                size: 20.spMin,
+                              ),
+                            ),
+
+                            // History listing
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              padding: EdgeInsets.symmetric(horizontal: 13.w),
+                              itemCount:
+                                  controller
+                                      .customerAcceptBidModel
+                                      ?.data
+                                      ?.allAgreements
+                                      ?.length ??
+                                  0,
+                              itemBuilder: (context, index) {
+                                var agreementdata = controller
+                                    .customerAcceptBidModel
+                                    ?.data
+                                    ?.allAgreements?[index];
+                                return CustomerAgreementCardWidget(
+                                  agreementData: agreementdata,
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

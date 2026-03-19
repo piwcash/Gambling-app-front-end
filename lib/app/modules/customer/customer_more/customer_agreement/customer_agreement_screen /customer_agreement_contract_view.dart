@@ -46,7 +46,7 @@ class CustomerAgreementContractView
                       yHeight(5),
                       AppText(
                         text:
-                        'Adjust dates, payment milestones, and add specific terms for this project',
+                            'Adjust dates, payment milestones, and add specific terms for this project',
                         fontFamily: AppStrings.fontFamilySFPro,
                         fontWeight: FontWeight.w400,
                         textSize: 14,
@@ -148,7 +148,7 @@ class CustomerAgreementContractView
                       yHeight(8),
                       AppText(
                         text:
-                        'Define payment stages with "due upon \ncompletion of ..." for each milestone',
+                            'Define payment stages with "due upon \ncompletion of ..." for each milestone',
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w400,
                         textSize: 16,
@@ -167,9 +167,13 @@ class CustomerAgreementContractView
 
                 // Payment Milestones List
                 Obx(
-                      () => Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  () => Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 10,
+                    ),
                     child: ListView.builder(
+                      padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: controller.paymentMilestones.length,
@@ -217,9 +221,9 @@ class CustomerAgreementContractView
                             yHeight(8),
                             CustomTextFieldWidget(
                               controller:
-                              controller.milestoneDescriptionController,
+                                  controller.milestoneDescriptionController,
                               hintText:
-                              'e.g., Buying materials, Installing floor, Final inspection',
+                                  'e.g., Buying materials, Installing floor, Final inspection',
                               maxLines: 3,
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -252,20 +256,24 @@ class CustomerAgreementContractView
                             ),
                             // Validation Error Display
                             Obx(
-                                  () => controller.milestoneValidationError.value
-                                  .isNotEmpty
+                              () =>
+                                  controller
+                                      .milestoneValidationError
+                                      .value
+                                      .isNotEmpty
                                   ? Padding(
-                                padding: const EdgeInsets.only(top: 8.0),
-                                child: AppText(
-                                  text: controller
-                                      .milestoneValidationError.value,
-                                  fontFamily: AppStrings
-                                      .fontFamilyRocGrotesk,
-                                  fontWeight: FontWeight.w400,
-                                  textSize: 12,
-                                  color: Colors.red,
-                                ),
-                              )
+                                      padding: const EdgeInsets.only(top: 8.0),
+                                      child: AppText(
+                                        text: controller
+                                            .milestoneValidationError
+                                            .value,
+                                        fontFamily:
+                                            AppStrings.fontFamilyRocGrotesk,
+                                        fontWeight: FontWeight.w400,
+                                        textSize: 12,
+                                        color: Colors.red,
+                                      ),
+                                    )
                                   : const SizedBox.shrink(),
                             ),
                             yHeight(16),
@@ -283,21 +291,21 @@ class CustomerAgreementContractView
                               ),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   AppText(
                                     text: 'Remaining to allocate:',
-                                    fontFamily: AppStrings
-                                        .fontFamilyRocGrotesk,
+                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
                                     fontWeight: FontWeight.w400,
                                     textSize: 14,
                                   ),
                                   Obx(
-                                        () => AppText(
+                                    () => AppText(
                                       text: _withCurrency(
-                                          controller.remainingAmount),
-                                      fontFamily: AppStrings
-                                          .fontFamilyRocGrotesk,
+                                        controller.remainingAmount,
+                                      ),
+                                      fontFamily:
+                                          AppStrings.fontFamilyRocGrotesk,
                                       fontWeight: FontWeight.w600,
                                       textSize: 14,
                                       color: AppColors.blue1E2939,
@@ -308,25 +316,25 @@ class CustomerAgreementContractView
                             ),
                             yHeight(16),
                             Obx(
-                                  () => CustomButton(
+                              () => CustomButton(
                                 width: double.infinity,
                                 height: 48,
                                 prefixWidget: controller.isAddingMilestone.value
                                     ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor:
-                                    AlwaysStoppedAnimation<Color>(
-                                      AppColors.white,
-                                    ),
-                                  ),
-                                )
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                AppColors.white,
+                                              ),
+                                        ),
+                                      )
                                     : AppAssets.iconsAdd.svg(
-                                  width: 24,
-                                  height: 24,
-                                ),
+                                        width: 24,
+                                        height: 24,
+                                      ),
                                 title: 'Add Milestone',
                                 textColor: AppColors.white,
                                 backGroundColor: AppColors.black,
@@ -369,9 +377,10 @@ class CustomerAgreementContractView
                                 textSize: 18,
                               ),
                               Obx(
-                                    () => AppText(
+                                () => AppText(
                                   text: _withCurrency(
-                                      controller.totalMilestoneAmount),
+                                    controller.totalMilestoneAmount,
+                                  ),
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,
                                   textSize: 18,
@@ -390,15 +399,18 @@ class CustomerAgreementContractView
                                 textSize: 16,
                               ),
                               Obx(
-                                    () => AppText(
+                                () => AppText(
                                   text: _withCurrency(
-                                      controller.remainingAmount),
+                                    controller.remainingAmount,
+                                  ),
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w500,
                                   textSize: 18,
-                                  color: double.tryParse(
-                                      controller.remainingAmount) ==
-                                      0
+                                  color:
+                                      double.tryParse(
+                                            controller.remainingAmount,
+                                          ) ==
+                                          0
                                       ? AppColors.green0D542B
                                       : AppColors.black0A0A0A,
                                 ),
@@ -409,10 +421,12 @@ class CustomerAgreementContractView
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Obx(
-                                  () => AppText(
-                                text: double.tryParse(
-                                    controller.remainingAmount) ==
-                                    0
+                              () => AppText(
+                                text:
+                                    double.tryParse(
+                                          controller.remainingAmount,
+                                        ) ==
+                                        0
                                     ? 'Perfect! All funds are allocated to milestones.'
                                     : 'You have ${_withCurrency(controller.remainingAmount)} remaining to allocate to milestones.',
                                 lineHeight: 1.5,
@@ -463,7 +477,7 @@ class CustomerAgreementContractView
                           CustomTextFieldWidget(
                             controller: controller.termsController,
                             hintText:
-                            'Add any specific terms, requirements, or conditions for this project...',
+                                'Add any specific terms, requirements, or conditions for this project...',
                             maxLines: 4,
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -510,7 +524,7 @@ class CustomerAgreementContractView
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
                             builder: (_) =>
-                            const CustomerDigitalSignatureSheet(),
+                                const CustomerDigitalSignatureSheet(),
                           );
                         },
                       ),
@@ -560,9 +574,7 @@ class CustomerAgreementContractView
                   const Spacer(),
                   GestureDetector(
                     onTap: () => controller.removeMilestone(index),
-                    child: AppAssets.iconsCancel.svg(
-                      color: AppColors.black,
-                    ),
+                    child: AppAssets.iconsCancel.svg(color: AppColors.black),
                   ),
                 ],
               ),

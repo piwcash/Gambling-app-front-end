@@ -653,7 +653,7 @@ class CustomerAgreementController extends GetxController {
       debugPrint('═════════════════════════════════════════');
 
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW);
+      Get.toNamed(Routes.CUSTOMER_AGREEMENT);
       update();
     } on ApiError catch (e) {
       debugPrint('❌ ApiError in customerGenerateAgreementCall:');

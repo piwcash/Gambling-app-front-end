@@ -2,8 +2,6 @@ import 'package:capturepro/app/modules/customer/customer_more/customer_agreement
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../common/util/exports.dart';
-import '../../../../constants/app_colors.dart';
-import '../../../../constants/app_strings.dart';
 import '../../../widgets/app_text.dart';
 import '../../../widgets/common_back_app_bar.dart';
 import 'customer_agreement_screen /customer_preview_agreement_widget.dart';
@@ -22,7 +20,7 @@ class CustomerAgreementDetailView extends GetView<CustomerAgreementController> {
           children: [
             yHeight(20.spMin),
             AppText(
-              text: controller.agreementTitle,
+              text: controller.agreementTitle.capitalize ?? "",
               textSize: 18.spMin,
               fontFamily: AppStrings.fontFamilySFPro,
               fontWeight: FontWeight.w500,
