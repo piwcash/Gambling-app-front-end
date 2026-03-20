@@ -90,7 +90,7 @@ class ProHomeView extends GetView<ProHomeController> {
                                     return JobAvailableWidget(
                                       title: data.title?.capitalize ?? "",
                                       category: data.category ?? "",
-                                      postedBy: "Sarah",
+                                      postedBy: data.user?.fullName ?? "",
                                       budget:
                                           "\$${data.minAmount ?? 0} - \$${data.maxAmount ?? 0}",
                                       location: data.location,
