@@ -8,7 +8,7 @@ import 'package:capturepro/app/modules/widgets/recent_chat_shimmer.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../customer/widgets/customer_dashboard_header.dart';
+import '../../widgets/common_chat_searchbar.dart';
 import '../../widgets/custom_cache_network_image_widget.dart';
 import 'pro_chat_controller.dart';
 import 'pro_chat_widget/pro_recent_chat_list_item.dart';
@@ -18,7 +18,6 @@ class ProRecentChatView extends GetView<ProChatController> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(ProChatController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
@@ -35,7 +34,7 @@ class ProRecentChatView extends GetView<ProChatController> {
                     bottom: Radius.circular(20.r),
                   ),
                 ),
-                child: CustomerDashboardHeader(),
+                child: CommonChatSearchbar(),
               ),
               yHeight(10.h),
               AppText(
