@@ -1,7 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
 import 'package:flutter/material.dart';
-
 import '../../../constants/app_assets.dart';
 import '../../widgets/app_text.dart';
 
@@ -79,7 +78,6 @@ class QAQuestionCard extends StatelessWidget {
                         textSize: 18.spMin,
                       ),
                       xWidth(3.w),
-
                       if (isFastResponse) _badge("Fast Response", Colors.blue),
                       if (isTrending) ...[
                         const SizedBox(width: 3),

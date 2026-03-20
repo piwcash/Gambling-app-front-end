@@ -1,4 +1,4 @@
- import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_controller.dart';
@@ -53,9 +53,10 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                   child: Center(
                     child: AppText(
                       text: "No Bids Found",
-                      textSize: 16.spMin,
+                      textSize: 14.spMin,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w400,
+                      color: AppColors.grey6A7282,
                     ),
                   ),
                 ),

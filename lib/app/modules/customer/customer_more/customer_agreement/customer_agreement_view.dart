@@ -33,6 +33,8 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                   ),
                   child: SingleChildScrollView(
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -83,34 +85,55 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                         ),
 
                         // Horizontal ListView for agreements
-                        SizedBox(
-                          width: context.width,
-                          height: context.height * 0.170.h,
-                          child: ListView.separated(
-                            itemCount:
-                                controller
+                        if (controller
+                                .customerAcceptBidModel
+                                ?.data
+                                ?.acceptedBids
+                                ?.isEmpty ??
+                            true) ...{
+                          SizedBox(
+                            width: context.width,
+                            height: context.height * 0.170.h,
+                            child: Center(
+                              child: AppText(
+                                text: "No request agreement",
+                                textSize: 14.spMin,
+                                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.grey6A7282,
+                              ),
+                            ),
+                          ),
+                        } else ...{
+                          SizedBox(
+                            width: context.width,
+                            height: context.height * 0.170.h,
+                            child: ListView.separated(
+                              itemCount:
+                                  controller
+                                      .customerAcceptBidModel
+                                      ?.data
+                                      ?.acceptedBids
+                                      ?.length ??
+                                  0,
+                              shrinkWrap: true,
+                              physics: BouncingScrollPhysics(),
+                              scrollDirection: Axis.horizontal,
+                              padding: EdgeInsets.symmetric(horizontal: 13.w),
+                              itemBuilder: (context, index) {
+                                var data = controller
                                     .customerAcceptBidModel
                                     ?.data
-                                    ?.acceptedBids
-                                    ?.length ??
-                                0,
-                            shrinkWrap: true,
-                            physics: BouncingScrollPhysics(),
-                            scrollDirection: Axis.horizontal,
-                            padding: EdgeInsets.symmetric(horizontal: 13.w),
-                            itemBuilder: (context, index) {
-                              var data = controller
-                                  .customerAcceptBidModel
-                                  ?.data
-                                  ?.acceptedBids?[index];
+                                    ?.acceptedBids?[index];
 
-                              return RecentAgreementViewTile(data: data);
-                            },
-                            separatorBuilder: (context, index) {
-                              return xWidth(10.w);
-                            },
+                                return RecentAgreementViewTile(data: data);
+                              },
+                              separatorBuilder: (context, index) {
+                                return xWidth(10.w);
+                              },
+                            ),
                           ),
-                        ),
+                        },
                         yHeight(20.w),
 
                         // Transaction History Section
@@ -127,29 +150,47 @@ class CustomerAgreementView extends GetView<CustomerAgreementController> {
                                 size: 20.spMin,
                               ),
                             ),
-
-                            // History listing
-                            ListView.builder(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              padding: EdgeInsets.symmetric(horizontal: 13.w),
-                              itemCount:
-                                  controller
-                                      .customerAcceptBidModel
-                                      ?.data
-                                      ?.allAgreements
-                                      ?.length ??
-                                  0,
-                              itemBuilder: (context, index) {
-                                var agreementdata = controller
+                            if (controller
                                     .customerAcceptBidModel
                                     ?.data
-                                    ?.allAgreements?[index];
-                                return CustomerAgreementCardWidget(
-                                  agreementData: agreementdata,
-                                );
-                              },
-                            ),
+                                    ?.allAgreements
+                                    ?.isEmpty ??
+                                true) ...{
+                              Center(
+                                child: AppText(
+                                  text: "No request agreement",
+                                  textSize: 14.spMin,
+                                  fontFamily: AppStrings.fontFamilyRocGrotesk,
+                                  fontWeight: FontWeight.w400,
+                                  color: AppColors.grey6A7282,
+                                ),
+                              ).paddingSymmetric(
+                                vertical: context.height * .15,
+                              ),
+                            } else ...{
+                              // History listing
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.symmetric(horizontal: 13.w),
+                                itemCount:
+                                    controller
+                                        .customerAcceptBidModel
+                                        ?.data
+                                        ?.allAgreements
+                                        ?.length ??
+                                    0,
+                                itemBuilder: (context, index) {
+                                  var agreementdata = controller
+                                      .customerAcceptBidModel
+                                      ?.data
+                                      ?.allAgreements?[index];
+                                  return CustomerAgreementCardWidget(
+                                    agreementData: agreementdata,
+                                  );
+                                },
+                              ),
+                            },
                           ],
                         ),
                       ],

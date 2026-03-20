@@ -449,7 +449,6 @@ class CustomerAgreementController extends GetxController {
       await imgFile.writeAsBytes(pngBytes);
       signatureToFile = imgFile.path;
       debugPrint('✅ Signature saved to: $filePath (${pngBytes.length} bytes)');
-      Get.back();
       return imgFile;
     } catch (e) {
       debugPrint('❌ Error capturing signature: $e');

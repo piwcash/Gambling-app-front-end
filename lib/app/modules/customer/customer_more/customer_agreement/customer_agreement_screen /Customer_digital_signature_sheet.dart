@@ -37,17 +37,17 @@ class CustomerDigitalSignatureSheet
                   children: [
                     // Agreement Summary Section
                     _buildAgreementSummary(controller),
-                    yHeight(20.spMin),
+                    yHeight(10.spMin),
                     AppAssets.iconsLine.svg(),
-                    yHeight(20.spMin),
+                    yHeight(10.spMin),
                     // Milestones Summary
                     _buildMilestonesSummary(controller),
-                    yHeight(20.spMin),
+                    yHeight(15.spMin),
                     AppAssets.iconsLine.svg(),
-                    yHeight(20.spMin),
+                    yHeight(15.spMin),
                     // Signature Area Title
                     _title(AppStrings.drawYourSignatrue),
-                    yHeight(20.spMin),
+                    yHeight(10.spMin),
                     // Signature Area
                     _signatureArea(controller),
                     yHeight(15.spMin),
@@ -60,7 +60,7 @@ class CustomerDigitalSignatureSheet
                     ),
                     yHeight(15.spMin),
                     AppAssets.iconsLine.svg(),
-                    yHeight(20.spMin),
+                    yHeight(10.spMin),
                     // Agreement confirmation
                     _title(AppStrings.agreementConfirmation),
                     yHeight(20.spMin),
@@ -124,7 +124,7 @@ class CustomerDigitalSignatureSheet
                     ),
                     yHeight(10.spMin),
                   ],
-                ).paddingSymmetric(horizontal: 15, vertical: 15),
+                ).paddingSymmetric(horizontal: 18.w, vertical: 15),
               ),
             ),
           ],
@@ -178,6 +178,7 @@ class CustomerDigitalSignatureSheet
         yHeight(12.spMin),
         ListView.builder(
           shrinkWrap: true,
+          padding: EdgeInsets.zero,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: controller.paymentMilestones.length,
           itemBuilder: (context, index) {

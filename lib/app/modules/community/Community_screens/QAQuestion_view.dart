@@ -10,7 +10,6 @@ import '../community_widgets/community_Q&A_widget.dart';
 class QnATabView extends GetView<CommunityController> {
   const QnATabView({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -22,9 +21,7 @@ class QnATabView extends GetView<CommunityController> {
         yHeight(8.h),
         _askCommunityButton(context),
         yHeight(8.h),
-        Expanded(
-          child: _questionsList(),
-        ),
+        Expanded(child: _questionsList()),
       ],
     );
   }
@@ -43,7 +40,6 @@ class QnATabView extends GetView<CommunityController> {
           ),
           xWidth(8.w),
           Expanded(
-
             child: TextField(
               decoration: InputDecoration(
                 hintText: "Ask the community",
@@ -93,6 +89,7 @@ class QnATabView extends GetView<CommunityController> {
       ),
     );
   }
+
   Widget _subTabsWidget() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(9, 4, 9, 4),
@@ -118,8 +115,9 @@ class QnATabView extends GetView<CommunityController> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: isActive ? AppColors.yellowFDC700 : AppColors
-                          .white,
+                      color: isActive
+                          ? AppColors.yellowFDC700
+                          : AppColors.white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: isActive
@@ -149,8 +147,7 @@ class QnATabView extends GetView<CommunityController> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: GestureDetector(
-        onTap:
-            () {
+        onTap: () {
           showModalBottomSheet(
             context: context,
             backgroundColor: Colors.transparent,
@@ -165,19 +162,12 @@ class QnATabView extends GetView<CommunityController> {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.greyD1D5DC,
-              width: 1,
-            ),
+            border: Border.all(color: AppColors.greyD1D5DC, width: 1),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.add,
-                size: 20,
-                color: AppColors.black,
-              ),
+              Icon(Icons.add, size: 20, color: AppColors.black),
               xWidth(6.spMin),
               AppText(
                 text: 'Ask the Community',

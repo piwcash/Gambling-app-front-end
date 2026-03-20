@@ -128,7 +128,6 @@ class ProChatController extends GetxController
       "userID": UserStorage.getUser()?.data?.id,
       "roomID": roomID,
     });
-    rentChatEvent();
   }
 
   /// LEAVE ROOM EVENT

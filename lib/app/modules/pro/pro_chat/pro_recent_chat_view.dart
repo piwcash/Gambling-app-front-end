@@ -18,6 +18,7 @@ class ProRecentChatView extends GetView<ProChatController> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(ProChatController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
