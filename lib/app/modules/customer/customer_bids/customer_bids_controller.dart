@@ -3,6 +3,7 @@ import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/customer_bid_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../widgets/custom_loader.dart';
 
@@ -10,11 +11,21 @@ class CustomerBidsController extends GetxController {
   final ApiHelper _apiHelper = ApiHelper.to;
   bool isLoadUserJob = false;
   CustomerBidModel? customerBidModel;
+  List<Data> filteredReceivedBids = [];
+  TextEditingController searchReceivedBid = TextEditingController();
 
   @override
   void onInit() {
     super.onInit();
+    searchReceivedBid.addListener(filterReceivedBidByUserName);
     userFetchBidList();
+  }
+
+  @override
+  void onClose() {
+    searchReceivedBid.removeListener(filterReceivedBidByUserName);
+    searchReceivedBid.dispose();
+    super.onClose();
   }
 
   // User fetch bid list
@@ -25,6 +36,7 @@ class CustomerBidsController extends GetxController {
       final response = await _apiHelper.postApi(Constants.userGetBidUrl, {});
       ApiResponse.getResponse(response);
       customerBidModel = CustomerBidModel.fromJson(response.body);
+      filterReceivedBidByUserName();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -58,5 +70,20 @@ class CustomerBidsController extends GetxController {
       CustomLoaders.closeDialog();
       update();
     }
+  }
+
+  void filterReceivedBidByUserName() {
+    final query = searchReceivedBid.text.trim().toLowerCase();
+    final allBids = customerBidModel?.data ?? [];
+
+    if (query.isEmpty) {
+      filteredReceivedBids = List<Data>.from(allBids);
+    } else {
+      filteredReceivedBids = allBids.where((bid) {
+        final userName = (bid.user?.fullName ?? "").toLowerCase();
+        return userName.contains(query);
+      }).toList();
+    }
+    update();
   }
 }

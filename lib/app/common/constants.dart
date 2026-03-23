@@ -16,6 +16,7 @@ abstract class Constants {
 
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
+  static const String fcmToken = 'fcmToken';
   static const String email = 'email';
 
   static const String dummyImageUrl =

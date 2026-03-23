@@ -1,6 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
-import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
@@ -9,6 +8,7 @@ import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/constants.dart';
+import '../../widgets/customer_bid_header.dart';
 import '../../widgets/customer_bid_shimmer.dart';
 import 'customer_bids_controller.dart';
 
@@ -34,8 +34,9 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                     bottom: Radius.circular(20.r),
                   ),
                 ),
-                child: CustomerDashboardHeader(),
+                child: CustomerBidHeader(),
               ),
+
               yHeight(10.h),
               // Title
               AppText(
@@ -48,7 +49,7 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
               // List of received bids
               if (controller.isLoadUserJob) ...{
                 CustomerBidShimmer(),
-              } else if ((controller.customerBidModel?.data ?? []).isEmpty) ...{
+              } else if (controller.filteredReceivedBids.isEmpty) ...{
                 Expanded(
                   child: Center(
                     child: AppText(
@@ -63,10 +64,10 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
               } else ...{
                 Expanded(
                   child: ListView.builder(
-                    itemCount: controller.customerBidModel?.data?.length,
+                    itemCount: controller.filteredReceivedBids.length,
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
-                      var data = controller.customerBidModel?.data?[index];
+                      var data = controller.filteredReceivedBids[index];
                       return CommonMaterialCard(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,33 +75,33 @@ class CustomerBidsView extends GetView<CustomerBidsController> {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                profileImage(data?.user?.photo),
+                                profileImage(data.user?.photo),
                                 xWidth(10.w),
                                 Expanded(
                                   child: userInfo(
-                                    userName: data?.user?.fullName ?? "",
-                                    category: data?.project?.title ?? "",
+                                    userName: data.user?.fullName ?? "",
+                                    category: data.project?.title ?? "",
                                   ),
                                 ),
                                 xWidth(6.w),
                                 Flexible(
                                   child: priceSection(
-                                    offerBid: data?.bidAmount ?? 0,
+                                    offerBid: data.bidAmount ?? 0,
                                   ),
                                 ),
                               ],
                             ),
                             SizedBox(height: 15.h),
-                            description(description: data?.description ?? ""),
+                            description(description: data.description ?? ""),
                             SizedBox(height: 15.h),
                             actionButton(
-                              status: data?.status ?? 0,
+                              status: data.status ?? 0,
                               controller: controller,
-                              projectID: data?.projectId.toString() ?? "",
-                              bidID: data?.id.toString() ?? "",
-                              userName: data?.user?.fullName ?? "",
-                              profile: data?.user?.photo ?? "",
-                              receiverID: data?.user?.id.toString() ?? "",
+                              projectID: data.projectId.toString(),
+                              bidID: data.id.toString(),
+                              userName: data.user?.fullName ?? "",
+                              profile: data.user?.photo ?? "",
+                              receiverID: data.user?.id.toString() ?? "",
                             ),
                           ],
                         ),

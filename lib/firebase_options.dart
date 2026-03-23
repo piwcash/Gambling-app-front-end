@@ -70,9 +70,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '964046967558',
     projectId: 'capturepro-110e2',
     storageBucket: 'capturepro-110e2.firebasestorage.app',
-    androidClientId: '964046967558-meh9jdgpeuv4k1u4aklo04s42lbejd4h.apps.googleusercontent.com',
-    iosClientId: '964046967558-idjjvdjh4mdikjdfe95i7pd3pkah3m2v.apps.googleusercontent.com',
+    androidClientId:
+        '964046967558-meh9jdgpeuv4k1u4aklo04s42lbejd4h.apps.googleusercontent.com',
+    iosClientId:
+        '964046967558-idjjvdjh4mdikjdfe95i7pd3pkah3m2v.apps.googleusercontent.com',
     iosBundleId: 'com.cap.capturepro',
   );
-
 }
