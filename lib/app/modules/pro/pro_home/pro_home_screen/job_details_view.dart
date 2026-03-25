@@ -45,7 +45,8 @@ class JobDetailsView extends GetView<ProBidsController> {
                     ],
                   ),
                   AppText(
-                    text: "Posted by Sarah M",
+                    text:
+                        "Posted by ${controller.jobDetailModel?.data?.user?.fullName?.capitalize ?? ""}",
                     textSize: 16.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w400,

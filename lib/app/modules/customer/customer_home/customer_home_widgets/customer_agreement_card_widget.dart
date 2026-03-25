@@ -6,7 +6,6 @@ import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_pa
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,10 +16,7 @@ import '../../customer_more/customer_agreement/customer_agreement_controller.dar
 class CustomerAgreementCardWidget extends StatelessWidget {
   final AllAgreements? agreementData;
 
-  const CustomerAgreementCardWidget({
-    super.key,
-    required this.agreementData,
-  });
+  const CustomerAgreementCardWidget({super.key, required this.agreementData});
 
   // Keep these separate because the API fields will be different.
   bool get _isYourSignatureActive {
@@ -44,7 +40,9 @@ class CustomerAgreementCardWidget extends StatelessWidget {
   }) {
     return Row(
       children: [
-        (isActive ? AppAssets.iconsMilestoneCheck : AppAssets.iconsUncheckedCircle)
+        (isActive
+                ? AppAssets.iconsMilestoneCheck
+                : AppAssets.iconsUncheckedCircle)
             .svg(),
         xWidth(gap.w),
         AppText(
@@ -63,17 +61,29 @@ class CustomerAgreementCardWidget extends StatelessWidget {
   Widget status() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        color: AppColors.blue1447E6.withValues(alpha: .05),
-        border: Border.all(color: AppColors.blue1447E6.withValues(alpha: .3)),
+        borderRadius: BorderRadius.circular(8),
+        color: (agreementData?.requestStatus == 0)
+            ? AppColors.grey733E0A.withValues(alpha: .07)
+            : AppColors.darkGreen008236.withValues(alpha: .07),
+        border: Border.all(
+          color: (agreementData?.requestStatus == 0)
+              ? AppColors.grey733E0A.withValues(alpha: .07)
+              : AppColors.darkGreen008236.withValues(alpha: .07),
+        ),
       ),
       padding: const EdgeInsets.all(5),
       child: AppText(
-        text: agreementData?.requestStatus?.toString() ?? "",
+        text: agreementData?.requestStatus == 0
+            ? "Pending signature"
+            : agreementData?.requestStatus == 1
+            ? "Active"
+            : "Reject",
         textSize: 12.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w500,
-        color: AppColors.blue1447E6,
+        color: (agreementData?.requestStatus == 0)
+            ? AppColors.grey733E0A
+            : AppColors.darkGreen008236,
       ),
     );
   }
@@ -124,7 +134,9 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                 ),
                 xWidth(5.spMin),
                 SectionTitleText(
-                  text: agreementData?.totalAmount ?? "",
+                  text: double.parse(
+                    agreementData?.totalAmount ?? "",
+                  ).toStringAsFixed(0),
                   size: 14.spMin,
                 ),
               ],
@@ -165,7 +177,6 @@ class CustomerAgreementCardWidget extends StatelessWidget {
               children: [
                 CustomCacheNetworkImage(
                   img:
-
                       "${Constants.profilePhotoPathUrl}/${agreementData?.receiverUser?.photo ?? ""}",
                   shape: ImageShape.circle,
                   size: 45.w,
@@ -177,7 +188,8 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                     RichText(
                       text: TextSpan(
                         children: userTextSpan(
-                          userName: agreementData?.providerName?.capitalize ?? "",
+                          userName:
+                              agreementData?.providerName?.capitalize ?? "",
                           services: ' (Customer)',
                         ),
                       ),
@@ -217,7 +229,10 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                           color: AppColors.darkGrey515D6C,
                         ),
                         yHeight(5.spMin),
-                        SectionTitleText(text: "No payment date", size: 14.spMin),
+                        SectionTitleText(
+                          text: "No payment date",
+                          size: 14.spMin,
+                        ),
                       ],
                     ),
                   ],
@@ -236,7 +251,10 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                           color: AppColors.darkGrey515D6C,
                         ),
                         yHeight(5.spMin),
-                        SectionTitleText(text: "No release date", size: 14.spMin),
+                        SectionTitleText(
+                          text: "No release date",
+                          size: 14.spMin,
+                        ),
                       ],
                     ),
                   ],
@@ -250,7 +268,7 @@ class CustomerAgreementCardWidget extends StatelessWidget {
                   child: GestureDetector(
                     onTap: () {
                       final controller =
-                      Get.find<CustomerAgreementController>();
+                          Get.find<CustomerAgreementController>();
                       controller.customerAgreementDetailCall(
                         id: agreementData?.id.toString(),
                       );

@@ -1,8 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:capturepro/app/constants/app_colors.dart';
+import 'package:capturepro/app/common/util/helper.dart';
+import 'package:capturepro/app/common/util/push_notification_service.dart';
 import 'package:capturepro/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:capturepro/app/data/api_helper.dart';
@@ -11,6 +14,16 @@ import 'package:capturepro/app/data/interface_controller/api_interface_controlle
 import 'package:capturepro/app/modules/widgets/custom_error_widget.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (_) {}
+  printLog("Background notification received: ${message.messageId}");
+}
 
 abstract class Initializer {
   static void init(VoidCallback runApp) {
@@ -43,6 +56,8 @@ abstract class Initializer {
           options: DefaultFirebaseOptions.currentPlatform,
         );
       }
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      await PushNotificationService.init();
       _initScreenPreference();
     } catch (err) {
       rethrow;

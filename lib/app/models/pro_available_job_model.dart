@@ -47,6 +47,7 @@ class Data {
   String? createdAt;
   String? updatedAt;
   List<Files>? files;
+  User? user;
 
   Data({
     this.id,
@@ -68,6 +69,7 @@ class Data {
     this.createdAt,
     this.updatedAt,
     this.files,
+    this.user,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -89,6 +91,7 @@ class Data {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
     if (json['files'] != null) {
       files = <Files>[];
       json['files'].forEach((v) {
@@ -119,6 +122,9 @@ class Data {
     data['updated_at'] = this.updatedAt;
     if (this.files != null) {
       data['files'] = this.files!.map((v) => v.toJson()).toList();
+    }
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
     }
     return data;
   }
@@ -162,6 +168,34 @@ class Files {
     data['status'] = this.status;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+    return data;
+  }
+}
+
+class User {
+  int? id;
+  String? email;
+  String? fullName;
+  String? photo;
+  int? status;
+
+  User({this.id, this.email, this.fullName, this.photo, this.status});
+
+  User.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    email = json['email'] ?? "";
+    fullName = json['full_name'] ?? "";
+    photo = json['photo'] ?? "";
+    status = json['status'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['email'] = this.email;
+    data['full_name'] = this.fullName;
+    data['photo'] = this.photo;
+    data['status'] = this.status;
     return data;
   }
 }

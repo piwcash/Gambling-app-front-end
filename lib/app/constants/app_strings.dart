@@ -20,7 +20,6 @@ abstract class AppStrings {
   static const String askHere = 'Ask here...';
   static const String fontFamilyUrbanist = 'Urbanist';
   static const String fontFamilyChivo = 'Chivo';
-
   static const String ok = 'Ok';
   static const String error = 'Error';
   static const String noInternet = 'No internet. Please try again later.';

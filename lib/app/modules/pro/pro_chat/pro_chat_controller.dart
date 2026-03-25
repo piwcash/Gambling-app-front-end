@@ -24,6 +24,8 @@ class ProChatController extends GetxController
   String? receiverID;
   List<Chat> chatList = [];
   TextEditingController messageController = TextEditingController();
+  TextEditingController chatSearchText = TextEditingController();
+
   late CameraHelper cameraHelper;
   RoomChatModel? roomChatModel;
   RecentChatModel? recentChatModel;
@@ -33,6 +35,8 @@ class ProChatController extends GetxController
   bool isLoadChatList = true;
   bool isLoadRecentChat = true;
   bool isLoadChatRequestList = true;
+  Timer? _searchDebounce;
+  String searchQuery = "";
 
   @override
   void onInit() {
@@ -56,6 +60,19 @@ class ProChatController extends GetxController
   void onSuccessFile(String file, String fileType, String thumbnail) {
     uploadFile(file);
     update();
+  }
+
+  void onSearchChanged(String? value) {
+    searchQuery = (value ?? "").trim();
+    _searchDebounce?.cancel();
+
+    _searchDebounce = Timer(const Duration(milliseconds: 450), () {
+      isLoadRecentChat = true;
+      isLoadChatRequestList = true;
+      rentChatEvent();
+      recentChatRequestListEvent();
+      update();
+    });
   }
 
   /// CREATE ROOM
@@ -101,7 +118,7 @@ class ProChatController extends GetxController
   Future<void> rentChatEvent() async {
     socket.emit(SocketEmitterKeys.recentChatListEvent, {
       "userID": UserStorage.getUser()?.data?.id,
-      "search": "",
+      "search": searchQuery,
       "type": "all",
     });
   }

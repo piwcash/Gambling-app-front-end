@@ -8,11 +8,11 @@ class CustomerAgreementDetailModel {
   CustomerAgreementDetailModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     message = json['message'];
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['status'] = this.status;
     data['message'] = this.message;
     if (this.data != null) {
@@ -45,52 +45,55 @@ class Data {
   String? startDate;
   String? endDate;
   String? totalAmount;
-  String? customerSignature;      // ✅ Changed from Null? to String?
-  String? customerSignedOn;       // ✅ Changed from Null? to String?
-  String? providerSignature;      // ✅ Changed from Null? to String?
-  String? providerSignedOn;       // ✅ Changed from Null? to String?
-  String? termsConditions;        // ✅ Changed from Null? to String?
+  String? customerSignature; // ✅ Changed from Null? to String?
+  String? customerSignedOn; // ✅ Changed from Null? to String?
+  String? providerSignature; // ✅ Changed from Null? to String?
+  String? providerSignedOn; // ✅ Changed from Null? to String?
+  String? termsConditions; // ✅ Changed from Null? to String?
   int? requestStatus;
   String? createdAt;
   String? updatedAt;
   Project? project;
   ReceiverUser? receiverUser;
   Bid? bid;
+  List<Milestones>? milestones;
 
-  Data(
-      {this.id,
-        this.agreementId,
-        this.bidId,
-        this.projectId,
-        this.senderId,
-        this.receiverId,
-        this.customerName,
-        this.customerEmail,
-        this.customerLocation,
-        this.providerName,
-        this.providerEmail,
-        this.providerLocation,
-        this.title,
-        this.category,
-        this.subcategory,
-        this.description,
-        this.location,
-        this.lat,
-        this.long,
-        this.startDate,
-        this.endDate,
-        this.totalAmount,
-        this.customerSignature,
-        this.customerSignedOn,
-        this.providerSignature,
-        this.providerSignedOn,
-        this.termsConditions,
-        this.requestStatus,
-        this.createdAt,
-        this.updatedAt,
-        this.project,
-        this.receiverUser,
-        this.bid});
+  Data({
+    this.id,
+    this.agreementId,
+    this.bidId,
+    this.projectId,
+    this.senderId,
+    this.receiverId,
+    this.customerName,
+    this.customerEmail,
+    this.customerLocation,
+    this.providerName,
+    this.providerEmail,
+    this.providerLocation,
+    this.title,
+    this.category,
+    this.subcategory,
+    this.description,
+    this.location,
+    this.lat,
+    this.long,
+    this.startDate,
+    this.endDate,
+    this.totalAmount,
+    this.customerSignature,
+    this.customerSignedOn,
+    this.providerSignature,
+    this.providerSignedOn,
+    this.termsConditions,
+    this.requestStatus,
+    this.createdAt,
+    this.updatedAt,
+    this.project,
+    this.receiverUser,
+    this.milestones,
+    this.bid,
+  });
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -123,16 +126,23 @@ class Data {
     requestStatus = json['request_status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    project =
-    json['project'] != null ? new Project.fromJson(json['project']) : null;
-    receiverUser = json['receiver_user'] != null
-        ? new ReceiverUser.fromJson(json['receiver_user'])
+    if (json['milestones'] != null) {
+      milestones = <Milestones>[];
+      json['milestones'].forEach((v) {
+        milestones!.add(Milestones.fromJson(v));
+      });
+    }
+    project = json['project'] != null
+        ? Project.fromJson(json['project'])
         : null;
-    bid = json['bid'] != null ? new Bid.fromJson(json['bid']) : null;
+    receiverUser = json['receiver_user'] != null
+        ? ReceiverUser.fromJson(json['receiver_user'])
+        : null;
+    bid = json['bid'] != null ? Bid.fromJson(json['bid']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['agreement_id'] = this.agreementId;
     data['bid_id'] = this.bidId;
@@ -163,6 +173,7 @@ class Data {
     data['request_status'] = this.requestStatus;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+
     if (this.project != null) {
       data['project'] = this.project!.toJson();
     }
@@ -175,7 +186,6 @@ class Data {
     return data;
   }
 }
-
 
 class Project {
   int? id;
@@ -197,25 +207,26 @@ class Project {
   String? createdAt;
   String? updatedAt;
 
-  Project(
-      {this.id,
-        this.userId,
-        this.title,
-        this.category,
-        this.subcategory,
-        this.description,
-        this.location,
-        this.lat,
-        this.long,
-        this.minAmount,
-        this.maxAmount,
-        this.date,
-        this.endDate,
-        this.deadlineDate,
-        this.isDeleted,
-        this.status,
-        this.createdAt,
-        this.updatedAt});
+  Project({
+    this.id,
+    this.userId,
+    this.title,
+    this.category,
+    this.subcategory,
+    this.description,
+    this.location,
+    this.lat,
+    this.long,
+    this.minAmount,
+    this.maxAmount,
+    this.date,
+    this.endDate,
+    this.deadlineDate,
+    this.isDeleted,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Project.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -239,7 +250,7 @@ class Project {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['user_id'] = this.userId;
     data['title'] = this.title;
@@ -280,7 +291,7 @@ class ReceiverUser {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['email'] = this.email;
     data['full_name'] = this.fullName;
@@ -300,15 +311,16 @@ class Bid {
   String? createdAt;
   String? updatedAt;
 
-  Bid(
-      {this.id,
-        this.projectId,
-        this.userId,
-        this.bidAmount,
-        this.description,
-        this.status,
-        this.createdAt,
-        this.updatedAt});
+  Bid({
+    this.id,
+    this.projectId,
+    this.userId,
+    this.bidAmount,
+    this.description,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Bid.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -322,7 +334,7 @@ class Bid {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['project_id'] = this.projectId;
     data['user_id'] = this.userId;
@@ -332,5 +344,41 @@ class Bid {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     return data;
+  }
+}
+
+class Milestones {
+  int? id;
+  int? aID;
+  String? milestoneDescription;
+  String? amount;
+  Null paymentReleasedOn;
+  int? releaseRequest;
+  int? paymentStatus;
+  String? createdAt;
+  String? updatedAt;
+
+  Milestones({
+    this.id,
+    this.aID,
+    this.milestoneDescription,
+    this.amount,
+    this.paymentReleasedOn,
+    this.releaseRequest,
+    this.paymentStatus,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Milestones.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    aID = json['AID'];
+    milestoneDescription = json['milestone_description'];
+    amount = json['amount'];
+    paymentReleasedOn = json['payment_released_on'];
+    releaseRequest = json['release_request'];
+    paymentStatus = json['payment_status'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
   }
 }

@@ -1,18 +1,15 @@
-import 'dart:ui';
-import 'package:flutter/foundation.dart';
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/customer_accept_bid_model.dart';
-import 'package:capturepro/app/models/generate_agreement_model.dart' as agreement_model;
+import 'package:capturepro/app/models/generate_agreement_model.dart'
+    as agreement_model;
 import 'package:capturepro/app/models/customer_agreement_detail_model.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_agreement/customer_agreement_screen%20/customer_agreement_contract_view.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
-import 'dart:typed_data';
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -28,17 +25,11 @@ class PaymentMilestone {
   String description;
   String amount;
 
-  PaymentMilestone({
-    required this.description,
-    required this.amount,
-  });
+  PaymentMilestone({required this.description, required this.amount});
 
   // Convert to JSON for API calls with correct key names
   Map<String, dynamic> toJson() {
-    return {
-      'milestone_description': description,
-      'amount': amount,
-    };
+    return {'milestone_description': description, 'amount': amount};
   }
 
   // Convert from JSON
@@ -59,9 +50,9 @@ class CustomerAgreementController extends GetxController {
 
   // ============ Milestone Form Controllers ============
   final TextEditingController milestoneDescriptionController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController milestoneAmountController =
-  TextEditingController();
+      TextEditingController();
 
   // ============ Terms Controller ============
   final TextEditingController termsController = TextEditingController();
@@ -84,7 +75,7 @@ class CustomerAgreementController extends GetxController {
 
   // ============ Signature Properties ============
   final GlobalKey<SfSignaturePadState> signaturePadKey =
-  GlobalKey<SfSignaturePadState>();
+      GlobalKey<SfSignaturePadState>();
   String? customerSignatureBase64;
   String? signatureToFile;
   RxBool isSubmittingAgreement = false.obs;
@@ -93,7 +84,8 @@ class CustomerAgreementController extends GetxController {
 
   // ============ API Response Models ============
   CustomerAcceptBidModel? customerAcceptBidModel;
-  agreement_model.CustomerGenerateAgreementModel? customerGenerateAgreementModel;
+  agreement_model.CustomerGenerateAgreementModel?
+  customerGenerateAgreementModel;
   CustomerAgreementDetailModel? customerAgreementDetail;
   int? selectedProjectId;
   int? selectedBidId;
@@ -140,8 +132,9 @@ class CustomerAgreementController extends GetxController {
         {"id": id},
       );
       ApiResponse.getResponse(response);
-      customerAgreementDetail =
-          CustomerAgreementDetailModel.fromJson(response.body);
+      customerAgreementDetail = CustomerAgreementDetailModel.fromJson(
+        response.body,
+      );
       debugPrint('✅ Agreement detail fetched successfully');
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW);
@@ -197,7 +190,8 @@ class CustomerAgreementController extends GetxController {
     return {
       'title': selectedAcceptedBid?.project?.title ?? 'Service Agreement',
       'category': selectedAcceptedBid?.project?.category ?? '',
-      'description': selectedAcceptedBid?.description ??
+      'description':
+          selectedAcceptedBid?.description ??
           selectedAcceptedBid?.project?.description ??
           '',
       'providerName': selectedAcceptedBid?.user?.fullName ?? 'Professional',
@@ -219,7 +213,7 @@ class CustomerAgreementController extends GetxController {
 
     if (description.isEmpty) {
       milestoneValidationError.value =
-      'Please describe what this milestone covers';
+          'Please describe what this milestone covers';
       debugPrint('❌ Validation failed: Empty milestone description');
       return false;
     }
@@ -233,7 +227,7 @@ class CustomerAgreementController extends GetxController {
     final amount = double.tryParse(amountText);
     if (amount == null || amount <= 0) {
       milestoneValidationError.value =
-      'Please enter a valid amount greater than 0';
+          'Please enter a valid amount greater than 0';
       debugPrint('❌ Validation failed: Invalid amount - $amountText');
       return false;
     }
@@ -241,9 +235,10 @@ class CustomerAgreementController extends GetxController {
     final remaining = double.tryParse(remainingAmount) ?? 0;
     if (amount > remaining) {
       milestoneValidationError.value =
-      'Amount exceeds remaining balance of ${_formatCurrency(remaining.toString())}';
+          'Amount exceeds remaining balance of ${_formatCurrency(remaining.toString())}';
       debugPrint(
-          '❌ Validation failed: Amount $amount exceeds remaining $remaining');
+        '❌ Validation failed: Amount $amount exceeds remaining $remaining',
+      );
       return false;
     }
 
@@ -273,7 +268,8 @@ class CustomerAgreementController extends GetxController {
 
     if (!acceptTerms || !paymentTerms || !legalBinding) {
       debugPrint(
-          '❌ Validation failed: Not all terms accepted - acceptTerms: $acceptTerms, paymentTerms: $paymentTerms, legalBinding: $legalBinding');
+        '❌ Validation failed: Not all terms accepted - acceptTerms: $acceptTerms, paymentTerms: $paymentTerms, legalBinding: $legalBinding',
+      );
       Get.snackbar('Error', 'Please accept all terms and conditions');
       return false;
     }
@@ -302,18 +298,15 @@ class CustomerAgreementController extends GetxController {
       final description = milestoneDescriptionController.text.trim();
       final amount = milestoneAmountController.text.trim();
 
-      debugPrint(
-          '➕ Adding milestone: $description - Amount: $amount');
+      debugPrint('➕ Adding milestone: $description - Amount: $amount');
 
       paymentMilestones.add(
-        PaymentMilestone(
-          description: description,
-          amount: amount,
-        ),
+        PaymentMilestone(description: description, amount: amount),
       );
 
       debugPrint(
-          '✅ Milestone added. Total milestones: ${paymentMilestones.length}');
+        '✅ Milestone added. Total milestones: ${paymentMilestones.length}',
+      );
       debugPrint('💰 Total milestone amount: $totalMilestoneAmount');
       debugPrint('💵 Remaining amount: $remainingAmount');
 
@@ -348,7 +341,8 @@ class CustomerAgreementController extends GetxController {
   void removeMilestone(int index) {
     if (index < 0 || index >= paymentMilestones.length) {
       debugPrint(
-          '⚠️ Warning: Invalid milestone index - $index (total: ${paymentMilestones.length})');
+        '⚠️ Warning: Invalid milestone index - $index (total: ${paymentMilestones.length})',
+      );
       return;
     }
 
@@ -361,16 +355,14 @@ class CustomerAgreementController extends GetxController {
           'Are you sure you want to remove this milestone?\n\n${milestone.description}',
         ),
         actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text('Cancel'),
-          ),
+          TextButton(onPressed: () => Get.back(), child: const Text('Cancel')),
           TextButton(
             onPressed: () {
               paymentMilestones.removeAt(index);
               debugPrint('🗑️ Milestone removed at index: $index');
               debugPrint(
-                  '📊 Updated total: ${paymentMilestones.length} milestones');
+                '📊 Updated total: ${paymentMilestones.length} milestones',
+              );
               update();
               Get.back();
               Get.snackbar(
@@ -400,8 +392,7 @@ class CustomerAgreementController extends GetxController {
   void updateMilestoneAmount(int index, String amount) {
     if (index >= 0 && index < paymentMilestones.length) {
       paymentMilestones[index].amount = amount;
-      debugPrint(
-          '✏️ Updated milestone $index amount to: $amount');
+      debugPrint('✏️ Updated milestone $index amount to: $amount');
       debugPrint('💰 New total milestone amount: $totalMilestoneAmount');
       debugPrint('💵 New remaining amount: $remainingAmount');
       update();
@@ -488,7 +479,8 @@ class CustomerAgreementController extends GetxController {
 
     try {
       debugPrint(
-          '📤 Sending accept bid request - projectId: $projectId, bidId: $bidId, receiverId: $receiverId');
+        '📤 Sending accept bid request - projectId: $projectId, bidId: $bidId, receiverId: $receiverId',
+      );
       final body = <String, dynamic>{
         "project_id": projectId,
         "bid_id": bidId,
@@ -507,7 +499,8 @@ class CustomerAgreementController extends GetxController {
 
       debugPrint('✅ Bid accepted successfully');
       debugPrint(
-          '📊 Selected bid: ${selectedAcceptedBid?.id}, Amount: ${selectedAcceptedBid?.bidAmount}');
+        '📊 Selected bid: ${selectedAcceptedBid?.id}, Amount: ${selectedAcceptedBid?.bidAmount}',
+      );
 
       // Initialize form with accepted bid data
       initializeFromAcceptedBid(selectedAcceptedBid);
@@ -547,7 +540,7 @@ class CustomerAgreementController extends GetxController {
     }
 
     for (final acceptedBid
-    in customerAcceptBidModel?.data?.acceptedBids ?? <AcceptedBids>[]) {
+        in customerAcceptBidModel?.data?.acceptedBids ?? <AcceptedBids>[]) {
       if (acceptedBid.id == bidId) {
         debugPrint('🔍 Found accepted bid: ${acceptedBid.id}');
         return acceptedBid;
@@ -590,7 +583,9 @@ class CustomerAgreementController extends GetxController {
       debugPrint('  - Start Date: ${startDateController.text}');
       debugPrint('  - End Date: ${endDateController.text}');
       debugPrint('  - Total Amount: $agreementAmount');
-      debugPrint('  - Terms: ${termsController.text.isEmpty ? 'None' : 'Provided'}');
+      debugPrint(
+        '  - Terms: ${termsController.text.isEmpty ? 'None' : 'Provided'}',
+      );
       debugPrint('  - Signature File: ${signatureToFile ?? 'Not provided'}');
       debugPrint('  - Number of Milestones: ${paymentMilestones.length}');
 
@@ -618,10 +613,7 @@ class CustomerAgreementController extends GetxController {
             'milestones[$i][milestone_description]',
             paymentMilestones[i].description,
           ),
-          MapEntry(
-            'milestones[$i][amount]',
-            paymentMilestones[i].amount,
-          ),
+          MapEntry('milestones[$i][amount]', paymentMilestones[i].amount),
         ]);
       }
 
@@ -650,19 +642,18 @@ class CustomerAgreementController extends GetxController {
       debugPrint('═════════════════════════════════════════');
       debugPrint('');
 
-      customerGenerateAgreementModel =
-          agreement_model.CustomerGenerateAgreementModel.fromJson(
-            response.body,
-          );
+      customerGenerateAgreementModel = agreement_model
+          .CustomerGenerateAgreementModel.fromJson(response.body);
       _hydrateContractFields();
 
       debugPrint('✅ Agreement generated successfully');
       debugPrint(
-          '📄 Agreement ID: ${customerGenerateAgreementModel?.data?.agreementId}');
+        '📄 Agreement ID: ${customerGenerateAgreementModel?.data?.agreementId}',
+      );
       debugPrint('═════════════════════════════════════════');
 
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW);
+      Get.toNamed(Routes.CUSTOMER_AGREEMENT);
       update();
     } on ApiError catch (e) {
       debugPrint('❌ ApiError in customerGenerateAgreementCall:');
@@ -740,102 +731,103 @@ class CustomerAgreementController extends GetxController {
 
   String get agreementTitle =>
       activeGeneratedAgreement?.title ??
-          selectedAcceptedBid?.project?.title ??
-          customerAgreementDetail?.data?.title ??
-          "Service Agreement";
+      selectedAcceptedBid?.project?.title ??
+      customerAgreementDetail?.data?.title ??
+      "Service Agreement";
 
   String get agreementCategory =>
       activeGeneratedAgreement?.category ??
-          selectedAcceptedBid?.project?.category ??
-          customerAgreementDetail?.data?.category ??
-          "";
+      selectedAcceptedBid?.project?.category ??
+      customerAgreementDetail?.data?.category ??
+      "";
 
   String get agreementSubcategory =>
       activeGeneratedAgreement?.subcategory ??
-          selectedAcceptedBid?.project?.subcategory ??
-          customerAgreementDetail?.data?.subcategory ??
-          "";
+      selectedAcceptedBid?.project?.subcategory ??
+      customerAgreementDetail?.data?.subcategory ??
+      "";
 
   String get agreementDescription =>
       activeGeneratedAgreement?.description ??
-          selectedAcceptedBid?.description ??
-          selectedAcceptedBid?.project?.description ??
-          customerAgreementDetail?.data?.description ??
-          "";
+      selectedAcceptedBid?.description ??
+      selectedAcceptedBid?.project?.description ??
+      customerAgreementDetail?.data?.description ??
+      "";
 
   String get agreementLocation =>
       activeGeneratedAgreement?.location ??
-          selectedAcceptedBid?.project?.location ??
-          customerAgreementDetail?.data?.location ??
-          "";
+      selectedAcceptedBid?.project?.location ??
+      customerAgreementDetail?.data?.location ??
+      "";
 
   String get agreementsAmount =>
       activeGeneratedAgreement?.totalAmount ??
-          selectedAcceptedBid?.bidAmount?.toString() ??
-          customerAgreementDetail?.data?.totalAmount ??
-          "";
+      selectedAcceptedBid?.bidAmount?.toString() ??
+      customerAgreementDetail?.data?.totalAmount ??
+      "";
 
   String get agreementCustomerName =>
       activeGeneratedAgreement?.customerName ??
-          customerAgreementDetail?.data?.customerName ??
-          "Customer";
+      customerAgreementDetail?.data?.customerName ??
+      "Customer";
 
   String get agreementCustomerEmail =>
       activeGeneratedAgreement?.customerEmail ??
-          customerAgreementDetail?.data?.customerEmail ??
-          "";
+      customerAgreementDetail?.data?.customerEmail ??
+      "";
 
   String get agreementCustomerLocation =>
       activeGeneratedAgreement?.customerLocation ??
-          customerAgreementDetail?.data?.customerLocation ??
-          agreementLocation;
+      customerAgreementDetail?.data?.customerLocation ??
+      agreementLocation;
 
   String get agreementProviderName =>
       activeGeneratedAgreement?.providerName ??
-          selectedAcceptedBid?.user?.fullName ??
-          customerAgreementDetail?.data?.providerName ??
-          "Professional";
+      selectedAcceptedBid?.user?.fullName ??
+      customerAgreementDetail?.data?.providerName ??
+      "Professional";
 
   String get agreementProviderEmail =>
       activeGeneratedAgreement?.providerEmail ??
-          selectedAcceptedBid?.user?.email ??
-          customerAgreementDetail?.data?.providerEmail ??
-          "";
+      selectedAcceptedBid?.user?.email ??
+      customerAgreementDetail?.data?.providerEmail ??
+      "";
 
   String get agreementIdLabel =>
       activeGeneratedAgreement?.agreementId?.isNotEmpty == true
-          ? activeGeneratedAgreement!.agreementId!
-          : customerAgreementDetail?.data?.agreementId?.isNotEmpty == true
-          ? customerAgreementDetail!.data!.agreementId!
-          : "Pending";
+      ? activeGeneratedAgreement!.agreementId!
+      : customerAgreementDetail?.data?.agreementId?.isNotEmpty == true
+      ? customerAgreementDetail!.data!.agreementId!
+      : "Pending";
 
   String get agreementCreatedAt =>
       activeGeneratedAgreement?.createdAt ??
-          selectedAcceptedBid?.createdAt ??
-          customerAgreementDetail?.data?.createdAt ??
-          "";
+      selectedAcceptedBid?.createdAt ??
+      customerAgreementDetail?.data?.createdAt ??
+      "";
 
   String get agreementStartDate =>
       activeGeneratedAgreement?.startDate ??
-          selectedAcceptedBid?.project?.date ??
-          customerAgreementDetail?.data?.startDate ??
-          "";
+      selectedAcceptedBid?.project?.date ??
+      customerAgreementDetail?.data?.startDate ??
+      "";
 
   String get agreementEndDate =>
       activeGeneratedAgreement?.endDate ??
-          selectedAcceptedBid?.project?.endDate ??
-          customerAgreementDetail?.data?.endDate ??
-          "";
+      selectedAcceptedBid?.project?.endDate ??
+      customerAgreementDetail?.data?.endDate ??
+      "";
 
   String get agreementTerms =>
       activeGeneratedAgreement?.termsConditions?.isNotEmpty == true
-          ? activeGeneratedAgreement!.termsConditions!
-          : customerAgreementDetail?.data?.termsConditions?.isNotEmpty == true
-          ? customerAgreementDetail!.data!.termsConditions!
-          : "No additional terms added.";
+      ? activeGeneratedAgreement!.termsConditions!
+      : customerAgreementDetail?.data?.termsConditions?.isNotEmpty == true
+      ? customerAgreementDetail!.data!.termsConditions!
+      : "No additional terms added.";
 
   String get signatureStatusText {
-    final status = activeGeneratedAgreement?.requestStatus ??
+    final status =
+        activeGeneratedAgreement?.requestStatus ??
         customerAgreementDetail?.data?.requestStatus;
     return status == 1 ? "Signed" : "Pending signature";
   }

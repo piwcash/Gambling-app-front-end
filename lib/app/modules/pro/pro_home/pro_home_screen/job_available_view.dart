@@ -45,7 +45,7 @@ class JobAvailableWidget extends StatelessWidget {
               _headerRow(),
               yHeight(5.h),
               AppText(
-                text: "Posted by $postedBy",
+                text: "Posted by ${postedBy.capitalize}",
                 textSize: 16.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,

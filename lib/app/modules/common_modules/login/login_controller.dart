@@ -3,6 +3,7 @@ import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
 import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/common/util/helper.dart';
+import 'package:capturepro/app/common/util/push_notification_service.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
@@ -42,11 +43,12 @@ class LoginController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
+      final fcmToken = await PushNotificationService.getFcmToken();
       final response = await _apiHelper.postApi(Constants.loginUrl, {
         "email": emailTextController.text,
         "password": pswdTextController.text,
         "device_type": Platform.isAndroid ? "android" : "ios",
-        "device_token": "",
+        "device_token": fcmToken,
         "role": (Storage.getValue(Constants.role) == Roles.pro.name)
             ? "provider"
             : "user",
@@ -103,9 +105,9 @@ class LoginController extends GetxController {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
-      print('Authorization Code: ${credential.authorizationCode}');
+      printLog('Authorization Code: ${credential.authorizationCode}');
     } catch (e) {
-      print('Apple Sign-In Error: $e');
+      printLog('Apple Sign-In Error: $e');
     }
   }
 
@@ -118,11 +120,12 @@ class LoginController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
+      final fcmToken = await PushNotificationService.getFcmToken();
       final response = await _apiHelper.postApi(Constants.socialLoginUrl, {
         "social_id": id,
         "social_type": socialType,
         "device_type": Platform.isAndroid ? "android" : "ios",
-        "device_token": "",
+        "device_token": fcmToken,
         "role": (Storage.getValue(Constants.role) == Roles.pro.name)
             ? "provider"
             : "user",

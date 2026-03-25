@@ -86,7 +86,9 @@ class CustomerPreviewAgreementWidget
                   yHeight(20.h),
                   scopeOfWorkSub(
                     title: AppStrings.projectTitle,
-                    subtitle: _orPlaceholder(controller.agreementTitle),
+                    subtitle: _orPlaceholder(
+                      controller.agreementTitle.capitalize,
+                    ),
                   ),
                   yHeight(20.h),
                   scopeOfWorkSub(
@@ -167,7 +169,9 @@ class CustomerPreviewAgreementWidget
                             color: AppColors.blue4A5565,
                           ),
                           AppText(
-                            text: _withCurrency("\$${double.parse(controller.agreementsAmount.toString() ?? "").toStringAsFixed(0)}"),
+                            text: _withCurrency(
+                              "\$${double.parse(controller.agreementsAmount.toString()).toStringAsFixed(0)}",
+                            ),
                             textSize: 24.spMin,
                             fontFamily: AppStrings.fontFamilyRocGrotesk,
                             fontWeight: FontWeight.w500,
@@ -176,72 +180,98 @@ class CustomerPreviewAgreementWidget
                         ],
                       ),
                       yHeight(20.h),
-                      // ✅ Milestones Section
-                      if (controller.activeGeneratedAgreement?.milestones != null &&
-                          controller.activeGeneratedAgreement!.milestones!.isNotEmpty) ...[
-                        AppText(
-                          text: "Payment Milestones",
-                          textSize: 16.spMin,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.blue101828,
-                        ),
-                        yHeight(12.h),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount:
-                          controller.activeGeneratedAgreement!.milestones!.length,
-                          itemBuilder: (context, index) {
-                            final milestone =
-                            controller.activeGeneratedAgreement!.milestones![index];
-                            return Padding(
-                              padding: EdgeInsets.only(bottom: 12.0.h),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  AppText(
-                                    text: '${index + 1}.',
-                                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                    fontWeight: FontWeight.w400,
-                                    textSize: 14.spMin,
-                                    color: AppColors.grey6A7282,
-                                  ),
-                                  xWidth(12.spMin),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        AppText(
-                                          text: milestone.milestoneDescription ?? '',
-                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                          fontWeight: FontWeight.w400,
-                                          textSize: 14.spMin,
-                                          color: AppColors.blue101828,
-                                        ),
-                                        yHeight(4.spMin),
-                                        AppText(
-                                          text:
-                                          '\$${milestone.amount ?? "0"}',
-                                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                                          fontWeight: FontWeight.w600,
-                                          textSize: 14.spMin,
-                                          color: AppColors.darkGreen008236,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        yHeight(15.h),
-                      ],
                       scopeOfWorkSub(
                         title: "Terms & Conditions",
                         subtitle: _orPlaceholder(controller.agreementTerms),
                       ),
+                      yHeight(10.h),
+                      if (controller
+                              .customerAgreementDetail
+                              ?.data
+                              ?.milestones
+                              ?.isNotEmpty ??
+                          true)
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount:
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
+                                  ?.milestones
+                                  ?.length ??
+                              0,
+                          itemBuilder: (context, index) {
+                            var mileData = controller
+                                .customerAgreementDetail
+                                ?.data
+                                ?.milestones![index];
+                            return Container(
+                              width: context.width,
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: AppColors.greenB9F8CF,
+                                ),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(18.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        AppText(
+                                          text: "Milestone ${index + 1}",
+                                          textSize: 16.spMin,
+                                          fontFamily:
+                                              AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.black4556C,
+                                        ),
+                                        AppText(
+                                          text:
+                                              "\$${double.parse(mileData?.amount ?? "").toStringAsFixed(0)}",
+                                          textSize: 18.spMin,
+                                          fontFamily:
+                                              AppStrings.fontFamilyRocGrotesk,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.green00A63E,
+                                        ),
+                                      ],
+                                    ),
+                                    AppText(
+                                      text: "Due upon completion of:",
+                                      textSize: 16.spMin,
+                                      fontFamily:
+                                          AppStrings.fontFamilyRocGrotesk,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.black4556C,
+                                    ).paddingSymmetric(
+                                      vertical: 10.h,
+                                      horizontal: 10.w,
+                                    ),
+                                    AppText(
+                                      text:
+                                          mileData
+                                              ?.milestoneDescription
+                                              ?.capitalize ??
+                                          "",
+                                      textSize: 16.spMin,
+                                      fontFamily:
+                                          AppStrings.fontFamilyRocGrotesk,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.black,
+                                    ).paddingOnly(bottom: 8.h, left: 10.w),
+                                  ],
+                                ),
+                              ),
+                            ).paddingSymmetric(vertical: 5.w);
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -281,15 +311,21 @@ class CustomerPreviewAgreementWidget
                       SignatureCard(
                         title: AppStrings.customerSignature,
                         signedDate: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.customerSignedOn ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.customerSignedOn ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.customerSignedOn,
                         ),
                         signature: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.customerSignature ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.customerSignature ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.customerSignature,
                         ),
                       ),
@@ -297,15 +333,21 @@ class CustomerPreviewAgreementWidget
                       SignatureCard(
                         title: AppStrings.professionalSignature,
                         signedDate: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.providerSignedOn ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.providerSignedOn ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.providerSignedOn,
                         ),
                         signature: _orPlaceholder(
-                          controller.activeGeneratedAgreement
-                              ?.providerSignature ??
-                              controller.customerAgreementDetail?.data
+                          controller
+                                  .activeGeneratedAgreement
+                                  ?.providerSignature ??
+                              controller
+                                  .customerAgreementDetail
+                                  ?.data
                                   ?.providerSignature,
                         ),
                       ),
@@ -391,7 +433,8 @@ Widget _serviceAgreement(CustomerAgreementController controller) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       AppText(
-        text: "Agreement ID: ${controller.agreementIdLabel}",
+        text:
+            "Agreement ID: ${controller.agreementIdLabel.length >= 9 ? controller.agreementIdLabel.substring(0, 9) : controller.agreementIdLabel}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
@@ -399,7 +442,7 @@ Widget _serviceAgreement(CustomerAgreementController controller) {
       ),
       yHeight(10.spMin),
       AppText(
-        text: "Created: ${_orPlaceholder(controller.agreementCreatedAt)}",
+        text: "Created: ${dateFormatSlash(controller.agreementCreatedAt)}",
         textSize: 16.spMin,
         fontFamily: AppStrings.fontFamilyRocGrotesk,
         fontWeight: FontWeight.w400,
