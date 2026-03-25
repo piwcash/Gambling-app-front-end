@@ -112,7 +112,7 @@ class Data {
     data['id'] = this.id;
     data['roomID'] = this.roomID;
     data['senderID'] = this.senderID;
-    data['receiverID'] = this.receiverID;
+    data['j'] = this.receiverID;
     data['senderStatus'] = this.senderStatus;
     data['receiverStatus'] = this.receiverStatus;
     data['status'] = this.status;

@@ -53,6 +53,7 @@ class _FilterScreenState extends State<FilterScreen> {
                       color: AppColors.blue101828,
                     ),
                     yHeight(15.spMin),
+
                     CustomCheckboxRichText(
                       borderColor: AppColors.greyD1D5DC,
                       value: selectedCategory == AppStrings.plumbing,
@@ -61,55 +62,55 @@ class _FilterScreenState extends State<FilterScreen> {
                       },
                       textSpans: title(AppStrings.plumbing),
                     ),
-                    yHeight(12.spMin),
-                    CustomCheckboxRichText(
-                      borderColor: AppColors.greyD1D5DC,
-                      onChanged: (val) {
-                        setState(
-                          () => selectedCategory = AppStrings.electrical,
-                        );
-                      },
-                      value: selectedCategory == AppStrings.electrical,
-                      textSpans: title(AppStrings.electrical),
-                    ),
-                    yHeight(12.spMin),
-                    CustomCheckboxRichText(
-                      borderColor: AppColors.greyD1D5DC,
-                      value: selectedCategory == AppStrings.painting,
-                      onChanged: (val) {
-                        setState(() => selectedCategory = AppStrings.painting);
-                      },
-                      textSpans: title(AppStrings.painting),
-                    ),
-                    yHeight(12.spMin),
-                    CustomCheckboxRichText(
-                      borderColor: AppColors.greyD1D5DC,
-                      value: selectedCategory == AppStrings.landscaping,
-                      onChanged: (val) {
-                        setState(
-                          () => selectedCategory = AppStrings.landscaping,
-                        );
-                      },
-                      textSpans: title(AppStrings.landscaping),
-                    ),
-                    yHeight(12.spMin),
-                    CustomCheckboxRichText(
-                      borderColor: AppColors.greyD1D5DC,
-                      value: selectedCategory == AppStrings.carpentry,
-                      onChanged: (val) {
-                        setState(() => selectedCategory = AppStrings.carpentry);
-                      },
-                      textSpans: title(AppStrings.carpentry),
-                    ),
-                    yHeight(12.spMin),
-                    CustomCheckboxRichText(
-                      borderColor: AppColors.greyD1D5DC,
-                      value: selectedCategory == AppStrings.cleaning,
-                      onChanged: (val) {
-                        setState(() => selectedCategory = AppStrings.cleaning);
-                      },
-                      textSpans: title(AppStrings.cleaning),
-                    ),
+                    // yHeight(12.spMin),
+                    // CustomCheckboxRichText(
+                    //   borderColor: AppColors.greyD1D5DC,
+                    //   onChanged: (val) {
+                    //     setState(
+                    //       () => selectedCategory = AppStrings.electrical,
+                    //     );
+                    //   },
+                    //   value: selectedCategory == AppStrings.electrical,
+                    //   textSpans: title(AppStrings.electrical),
+                    // ),
+                    // yHeight(12.spMin),
+                    // CustomCheckboxRichText(
+                    //   borderColor: AppColors.greyD1D5DC,
+                    //   value: selectedCategory == AppStrings.painting,
+                    //   onChanged: (val) {
+                    //     setState(() => selectedCategory = AppStrings.painting);
+                    //   },
+                    //   textSpans: title(AppStrings.painting),
+                    // ),
+                    // yHeight(12.spMin),
+                    // CustomCheckboxRichText(
+                    //   borderColor: AppColors.greyD1D5DC,
+                    //   value: selectedCategory == AppStrings.landscaping,
+                    //   onChanged: (val) {
+                    //     setState(
+                    //       () => selectedCategory = AppStrings.landscaping,
+                    //     );
+                    //   },
+                    //   textSpans: title(AppStrings.landscaping),
+                    // ),
+                    // yHeight(12.spMin),
+                    // CustomCheckboxRichText(
+                    //   borderColor: AppColors.greyD1D5DC,
+                    //   value: selectedCategory == AppStrings.carpentry,
+                    //   onChanged: (val) {
+                    //     setState(() => selectedCategory = AppStrings.carpentry);
+                    //   },
+                    //   textSpans: title(AppStrings.carpentry),
+                    // ),
+                    // yHeight(12.spMin),
+                    // CustomCheckboxRichText(
+                    //   borderColor: AppColors.greyD1D5DC,
+                    //   value: selectedCategory == AppStrings.cleaning,
+                    //   onChanged: (val) {
+                    //     setState(() => selectedCategory = AppStrings.cleaning);
+                    //   },
+                    //   textSpans: title(AppStrings.cleaning),
+                    // ),
                   ],
                 ),
               ),
