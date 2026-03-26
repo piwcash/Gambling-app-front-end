@@ -3,14 +3,27 @@ import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/pro_available_job_model.dart';
+import 'package:capturepro/app/modules/widgets/custom_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../pro_create_business_details/pro_create_business_details_controller.dart';
 
 class ProHomeController extends GetxController {
   final ApiHelper _apiHelper = ApiHelper.to;
   bool isLoadJob = false;
   AvailableJobModel? availableJobModel;
   TextEditingController searchAvailableJob = TextEditingController();
+  String? selectedCategory;
+  String? selectedBudget;
+  String? selectedPostedTime;
+  int? selectedCategoryIndex;
+
+  void selectCategory(int index, String? categoryName) {
+    selectedCategoryIndex = index;
+    selectedCategory = categoryName;
+    update();
+  }
 
   List<Data> get filteredAvailableJobs {
     final query = searchAvailableJob.text.trim().toLowerCase();
@@ -31,6 +44,18 @@ class ProHomeController extends GetxController {
   void onInit() {
     super.onInit();
     getAvailableJobCall();
+    Get.put(ProCreateBusinessDetailsController());
+  }
+
+  // Filter validation
+
+  bool filterValidation() {
+    if (selectedBudget == null &&
+        selectedCategory == null &&
+        selectedPostedTime == null) {
+      Get.snackbar("Filter", "Please select any category");
+    }
+    return true;
   }
 
   // Get available job call
@@ -48,6 +73,37 @@ class ProHomeController extends GetxController {
       Get.snackbar("Error", e.toString());
     } finally {
       isLoadJob = false;
+      update();
+    }
+  }
+
+  // Filter call
+  Future<void> filterCall() async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.availableJobUrl, {
+        "date_filter": selectedPostedTime ?? "",
+        "min_price": selectedBudget == null
+            ? ""
+            : selectedBudget!.replaceAll("\$", "").split(" - ")[0],
+        "max_price": selectedBudget == null
+            ? ""
+            : selectedBudget!.replaceAll("\$", "").split(" - ")[1],
+        "category": selectedCategory ?? "",
+        "pageNo": "",
+      });
+      ApiResponse.getResponse(response);
+      availableJobModel = AvailableJobModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      Get.back();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }

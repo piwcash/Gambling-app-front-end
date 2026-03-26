@@ -19,6 +19,8 @@ class ProAvailableJobHearder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ProHomeController proHomeController = Get.find<ProHomeController>();
+
     return SafeArea(
       child: CommonPaddingContainer(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
@@ -74,14 +76,12 @@ class ProAvailableJobHearder extends StatelessWidget {
               yHeight(15.h),
               // Search field
               CustomTextFieldWidget(
-                controller: Get.put(ProHomeController()).searchAvailableJob,
+                controller: proHomeController.searchAvailableJob,
                 hintText: AppStrings.whatDoYouNeedHelp,
                 prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
                 padding: EdgeInsets.zero,
                 borderRadius: BorderRadius.circular(50.r),
-                onChanged: Get.put(
-                  ProHomeController(),
-                ).onSearchAvailableJobChanged,
+                onChanged: proHomeController.onSearchAvailableJobChanged,
               ),
             },
           ],

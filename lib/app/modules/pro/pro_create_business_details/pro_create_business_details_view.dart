@@ -1,6 +1,7 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/pro/pro_create_business_details/pro_create_business_details_controller.dart';
+import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_dropdown_title_textfield.dart';
 import 'package:capturepro/app/modules/widgets/pro_profile_step_appbar_widget.dart';
@@ -71,9 +72,9 @@ class ProCreateBusinessDetailsView
                         label: category.categoryName ?? '',
                       );
                     }).toList(),
-
                     onDropdownChanged: (CategoryData? newValue) {
                       controller.selectCategory(newValue);
+                      controller.selectedSubCategories.clear();
                     },
                   ),
                 ),
@@ -109,10 +110,49 @@ class ProCreateBusinessDetailsView
                         }).toList(),
                         onDropdownChanged: (SubcategoryData? newValue) {
                           controller.selectedSubCategory(newValue);
+                          controller.addSubCategory(newValue!);
                         },
                       ),
                     ),
                   );
+                }),
+
+                Obx(() {
+                  return Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: controller.selectedSubCategories.map((
+                      subCategory,
+                    ) {
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.greyE5E7EB,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AppText(
+                              text: subCategory.subcategoryName ?? "",
+                              textSize: 12.spMin,
+                              color: AppColors.blue4A5565,
+                              fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            ),
+                            xWidth(5),
+                            GestureDetector(
+                              onTap: () =>
+                                  controller.removeSubCategory(subCategory),
+                              child: Icon(Icons.close, size: 16),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                  ).paddingOnly(bottom: 5.h);
                 }),
 
                 //SERVICE AREA
