@@ -8,112 +8,160 @@ import '../../../../common/util/exports.dart';
 import '../../../../constants/app_assets.dart';
 import '../../../widgets/app_text.dart';
 
-class PaymentMilestonesPage extends StatelessWidget {
+class PaymentMilestonesPage extends StatefulWidget {
   const PaymentMilestonesPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final milestones = <MilestoneData>[
-      MilestoneData(
+  State<PaymentMilestonesPage> createState() => _PaymentMilestonesPageState();
+}
+
+class _PaymentMilestonesPageState extends State<PaymentMilestonesPage> {
+  List<MilestoneApiData> milestones = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchMilestones();
+  }
+
+  Future<void> _fetchMilestones() async {
+    // Simulate network delay
+    await Future.delayed(const Duration(milliseconds: 500));
+
+    try {
+      // Mock data - Replace this with actual API call later
+      setState(() {
+        milestones = _getMockMilestones();
+        isLoading = false;
+      });
+    } catch (e) {
+      setState(() => isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e')),
+      );
+    }
+  }
+
+  /// Mock data - Replace with actual API call
+  List<MilestoneApiData> _getMockMilestones() {
+    return [
+      MilestoneApiData(
+        id: 1,
         number: 1,
-        status: MilestoneStatus.released,
-        amountText: '\$2,000',
-        dueDescription: 'Buying materials',
-        footerText: 'Released on 2024-11-20',
+        status: 3, // Released
+        amount: '\$2,000',
+        description: 'Buying materials',
+        releasedDate: DateTime(2024, 11, 20),
       ),
-      MilestoneData(
+      MilestoneApiData(
+        id: 2,
         number: 2,
-        status: MilestoneStatus.inEscrow,
-        amountText: '\$1,500',
-        dueDescription: 'Demolition and preparation',
-        primaryAction: MilestoneActionData(
-          label: 'Release Payment',
-          type: MilestoneActionType.outlineWarning,
-          onTap:
-              () {
-            showModalBottomSheet(
-              context: context,
-              backgroundColor: Colors.transparent,
-              isScrollControlled: true,
-              builder: (_) => const ReleasePaymentSheet(),
-            );
-          },
-        ),
+        status: 2, // In Escrow
+        amount: '\$1,500',
+        description: 'Demolition and preparation',
       ),
-      MilestoneData(
+      MilestoneApiData(
+        id: 3,
         number: 3,
-        status: MilestoneStatus.releaseRequested,
-        amountText: '\$2,500',
-        dueDescription: 'Installing cabinets and countertops',
-        requestInfo: MilestoneRequestInfo(
-          title: 'John Smith has requested release of this payment',
-          subtitle: 'Requested on 2024-11-23',
-        ),
-        primaryAction: MilestoneActionData(
-          label: 'Approve & Release',
-          type: MilestoneActionType.filledPrimary,
-          onTap:
-              () {
-            showModalBottomSheet(
-              context: context,
-              backgroundColor: Colors.transparent,
-              isScrollControlled: true,
-              builder: (_) => const ReleasePaymentSheet(),
-            );
-          },
-        ),
-        secondaryAction: MilestoneActionData(
-          label: 'Decline',
-          type: MilestoneActionType.outlineNeutral,
-          onTap: () {},
-        ),
+        status: 1, // Release Requested
+        amount: '\$2,500',
+        description: 'Installing cabinets and countertops',
+        requesterName: 'John Smith',
+        requestDate: DateTime(2024, 11, 23),
       ),
-      MilestoneData(
+      MilestoneApiData(
+        id: 4,
         number: 4,
-        status: MilestoneStatus.pending,
-        amountText: '\$1,500',
-        dueDescription: 'Final inspection and cleanup',
+        status: 0, // Pending
+        amount: '\$1,500',
+        description: 'Final inspection and cleanup',
+      ),
+      MilestoneApiData(
+        id: 5,
+        number: 5,
+        status: 3, // Released
+        amount: '\$2,000',
+        description: 'Buying ',
+        releasedDate: DateTime(2024, 11, 20),
       ),
     ];
+  }
 
+  void _handlePrimaryAction(MilestoneApiData milestone) {
+    if (milestone.status == 1 || milestone.status == 2) {
+      showModalBottomSheet(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isScrollControlled: true,
+        builder: (_) => const ReleasePaymentSheet(),
+      );
+    }
+  }
+
+  void _handleSecondaryAction(MilestoneApiData milestone) {
+    // Handle decline logic
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Declined milestone ${milestone.number}')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(
-        0xFFF7F8FA,
-      ), // swap to AppColors if you have it
+      backgroundColor: const Color(0xFFF7F8FA),
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Header
               Row(
                 children: [
-                  AppText(
-                    text: 'Payment Milestones',
-                    textSize: 20.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.black,
-                    onClose: () => Get.back(),
+                  Expanded(
+                    child: AppText(
+                      text: 'Payment Milestones',
+                      textSize: 20.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.black,
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () => Get.back(),
+                    borderRadius: BorderRadius.circular(999.r),
+                    child: Padding(
+                      padding: EdgeInsets.all(8.w),
+                      child: Icon(
+                        Icons.close,
+                        size: 20.spMin,
+                        color: AppColors.black,
+                      ),
+                    ),
                   ),
                 ],
               ),
-
               SizedBox(height: 8.h),
               AppText(
                 text:
-                    'Adjust dates, payment milestones, and add\nspecific terms for this project',
+                'Adjust dates, payment milestones, and add\nspecific terms for this project',
                 textSize: 13.spMin,
                 height: 1.35,
                 fontFamily: AppStrings.fontFamilyChivo,
                 fontWeight: FontWeight.w400,
                 color: AppColors.grey6A7282,
               ),
-
               SizedBox(height: 10.h),
-              Divider(height: 1,
-                  color: AppColors.grey6A7282.withValues(alpha: 0.25)),
+              Divider(
+                height: 1,
+                color: AppColors.grey6A7282.withValues(alpha: 0.25),
+              ),
               SizedBox(height: 12.h),
+
+              // Section header with total
               Row(
                 children: [
                   Expanded(
@@ -126,7 +174,7 @@ class PaymentMilestonesPage extends StatelessWidget {
                     ),
                   ),
                   AppText(
-                    text: '\$950',
+                    text: _calculateTotal(),
                     textSize: 15.spMin,
                     fontFamily: AppStrings.fontFamilyRocGrotesk,
                     fontWeight: FontWeight.w500,
@@ -134,11 +182,10 @@ class PaymentMilestonesPage extends StatelessWidget {
                   ),
                 ],
               ),
-
               SizedBox(height: 6.h),
               AppText(
                 text:
-                    'Define payment stages with "due upon completion\nof..." for each milestone',
+                'Define payment stages with "due upon completion\nof..." for each milestone',
                 textSize: 13.spMin,
                 height: 1.35,
                 fontFamily: AppStrings.fontFamilyChivo,
@@ -147,9 +194,8 @@ class PaymentMilestonesPage extends StatelessWidget {
               ),
               SizedBox(height: 12.h),
 
-              // Section container ("Payment Stages")
+              // Payment Stages container
               Container(
-
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -162,15 +208,18 @@ class PaymentMilestonesPage extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     ...milestones.map(
-                      (m) => Padding(
+                          (milestone) => Padding(
                         padding: EdgeInsets.only(bottom: 10.h),
-                        child: MilestoneCardWidget(data: m),
+                        child: DynamicMilestoneCard(
+                          data: milestone,
+                          onPrimaryAction: _handlePrimaryAction,
+                          onSecondaryAction: _handleSecondaryAction,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-
               SizedBox(height: 14.h),
 
               // Info panel at bottom
@@ -188,54 +237,16 @@ class PaymentMilestonesPage extends StatelessWidget {
       ),
     );
   }
-}
 
-class TopBar extends StatelessWidget {
-  final String title;
-  final VoidCallback onClose;
-
-  const TopBar({super.key, required this.title, required this.onClose});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: AppText(
-            text: title,
-            textSize: 20.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w800,
-            color: AppColors.black,
-          ),
-        ),
-
-        // If you have an asset close icon, use it here.
-        // Otherwise keep the Material icon.
-        InkWell(
-          onTap: onClose,
-          borderRadius: BorderRadius.circular(999.r),
-          child: Padding(
-            padding: EdgeInsets.all(8.w),
-            child: Icon(Icons.close, size: 20.spMin, color: AppColors.black),
-          ),
-        ),
-
-
-        InkWell(
-          onTap: onClose,
-          borderRadius: BorderRadius.circular(999.r),
-          child: Padding(
-            padding: EdgeInsets.all(8.w),
-            child:
-            AppAssets.iconsCross.svg( // <-- replace with your actual asset key
-
-              color: AppColors.black0A0A0A,
-            ),
-          ),
-        ),
-      ],
-    );
+  String _calculateTotal() {
+    double total = 0;
+    for (var milestone in milestones) {
+      final amount =
+          double.tryParse(milestone.amount.replaceAll(RegExp(r'[^\d.]'), '')) ??
+              0;
+      total += amount;
+    }
+    return '\$${total.toStringAsFixed(0)}';
   }
 }
 
@@ -249,7 +260,7 @@ class _InfoPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF), // map to AppColors if available
+        color: const Color(0xFFEFF6FF),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: const Color(0xFFBFDBFE)),
       ),
@@ -272,7 +283,7 @@ class _InfoPanel extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           ...bullets.map(
-            (b) => Padding(
+                (b) => Padding(
               padding: EdgeInsets.only(bottom: 8.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

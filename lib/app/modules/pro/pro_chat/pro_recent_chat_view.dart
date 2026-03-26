@@ -23,6 +23,7 @@ class ProRecentChatView extends GetView<ProChatController> {
       body: SafeArea(
         top: false,
         child: GetBuilder<ProChatController>(
+          init: ProChatController(),
           builder: (controller) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
