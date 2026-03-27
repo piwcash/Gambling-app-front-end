@@ -151,6 +151,12 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                     title: AppStrings.badges,
                     onTap: () => Get.toNamed(Routes.CUSTOMER_BADGE),
                   ),
+                  yHeight(10.h),
+                  itemList(
+                    icon: AppAssets.iconsAwards.svg(),
+                    title: 'heel',
+                    onTap: () => Get.toNamed(Routes.CUSTOMER_CATEGORY_VIEW),
+                  ),
 
                   yHeight(10.h),
                   itemList(

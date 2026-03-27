@@ -50,7 +50,7 @@ class CommunityView extends GetView<CommunityController> {
                   children: const [
                     ProjectsTabView(),
                     QnATabView(),
-                    ProSpotlightTabView(),
+                    SpotlightTabView(),
                     CostGuideView(),
                   ],
                 );

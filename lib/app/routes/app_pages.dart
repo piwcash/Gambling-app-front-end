@@ -6,6 +6,8 @@ import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_bind
 import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view.dart';
 import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_binding.dart';
 import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_view.dart';
+import 'package:capturepro/app/modules/common_notification/pro_notification_binding.dart';
+import 'package:capturepro/app/modules/common_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/community/community_binding.dart';
 import 'package:capturepro/app/modules/community/community_view.dart';
 import 'package:capturepro/app/modules/community/community_widgets/spotlight_profile_management.dart';
@@ -50,8 +52,6 @@ import 'package:capturepro/app/modules/pro/pro_home/pro_home_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_home/pro_home_screen/job_details_view.dart';
 import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_view.dart';
-import 'package:capturepro/app/modules/common_notification/pro_notification_binding.dart';
-import 'package:capturepro/app/modules/common_notification/pro_notification_view.dart';
 import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_binding.dart';
@@ -71,7 +71,9 @@ import 'package:capturepro/app/modules/splash/splash_view.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
 import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
 import 'package:get/get.dart';
+
 import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
+import '../modules/customer/customer_home/customer_home_screen/customer_category_view.dart';
 import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
 import '../modules/customer/customer_more/customer_agreement/customer_agreement_binding.dart';
 import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
@@ -79,6 +81,9 @@ import '../modules/customer/customer_more/customer_agreement/customer_agreement_
 import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
 import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
 import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
+import '../modules/pro/pro_setting/pro_setting_screen/pro_community/pro_commuity_view.dart';
+import '../modules/pro/pro_setting/pro_setting_screen/pro_community/pro_community_binding.dart';
+
 part 'app_routes.dart';
 
 abstract class AppPages {
@@ -223,6 +228,11 @@ abstract class AppPages {
       page: () => const CustomerActiveJobView(),
       binding: CustomerActiveJobBinding(),
     ),
+    GetPage(
+      name: Routes.CUSTOMER_CATEGORY_VIEW,
+      page: () => const CustomerCategoryView(),
+
+    ),
 
     GetPage(
       name: Routes.CUSTOMER_BIDS,
@@ -251,6 +261,13 @@ abstract class AppPages {
       name: Routes.COMMUNITY,
       page: () => CommunityView(),
       binding: CommunityBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_COMMUNITY,
+      page: () => const ProCommunityView(),
+      bindings: [
+        ProCommunityBinding(),
+      ],
     ),
 
     GetPage(

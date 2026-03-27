@@ -95,4 +95,6 @@ abstract class Constants {
   static const String notificationListUrl = "api/notifications/list";
 
   static const String readNotification = "api/read/notifications";
+
+  static const String getRecentJobViewUrl = "api/user/recent/profile/view";
 }

@@ -7,8 +7,8 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import '../../../routes/app_pages.dart';
 import '../../widgets/app_text.dart';
 
-class ProSpotlightCard extends StatelessWidget {
-  const ProSpotlightCard({
+class SpotlightCard extends StatelessWidget {
+  const SpotlightCard({
     super.key,
     required this.name,
     required this.category,

@@ -14,6 +14,7 @@ import 'package:capturepro/app/modules/widgets/surety_bond_section_widget.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'pro_review_and_submit_controller.dart';
 
 class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
@@ -35,7 +36,7 @@ class ProReviewAndSubmitView extends GetView<ProReviewAndSubmitController> {
         padding: EdgeInsets.symmetric(horizontal: 18.w),
         child: SingleChildScrollView(
           child: GetBuilder<ProReviewAndSubmitController>(
-            init: controller,
+            init: ProReviewAndSubmitController(),
             builder: (controller) => Column(
               children: [
                 if (controller.isLoadReviewSubmit.value) ...{
