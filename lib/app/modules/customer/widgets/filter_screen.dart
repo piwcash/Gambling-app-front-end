@@ -100,24 +100,17 @@ class _FilterScreenState extends State<FilterScreen> {
                         value:
                             controller.selectedBudget ==
                             AppStrings.zeroToHundred,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedBudget =
-                                AppStrings.zeroToHundred,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.budgetToggle(AppStrings.zeroToHundred),
                         textSpans: title(AppStrings.zeroToHundred),
                       ),
                       yHeight(12.spMin),
                       CustomCheckboxRichText(
                         borderRadius: 10,
                         borderColor: AppColors.greyD1D5DC,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedBudget =
-                                AppStrings.hundredToFiveHun,
-                          );
-                        },
+                        onChanged: (val) => controller.budgetToggle(
+                          AppStrings.hundredToFiveHun,
+                        ),
                         value:
                             controller.selectedBudget ==
                             AppStrings.hundredToFiveHun,
@@ -130,12 +123,10 @@ class _FilterScreenState extends State<FilterScreen> {
                         value:
                             controller.selectedBudget ==
                             AppStrings.fiveHunToOneThousand,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedBudget =
-                                AppStrings.fiveHunToOneThousand,
-                          );
-                        },
+                        onChanged: (val) => controller.budgetToggle(
+                          AppStrings.fiveHunToOneThousand,
+                        ),
+
                         textSpans: title(AppStrings.fiveHunToOneThousand),
                       ),
                       yHeight(12.spMin),
@@ -144,12 +135,9 @@ class _FilterScreenState extends State<FilterScreen> {
                         borderColor: AppColors.greyD1D5DC,
                         value:
                             controller.selectedBudget == AppStrings.onethousand,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedBudget =
-                                AppStrings.onethousand,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.budgetToggle(AppStrings.onethousand),
+
                         textSpans: title(AppStrings.onethousand),
                       ),
                     ],
@@ -174,12 +162,8 @@ class _FilterScreenState extends State<FilterScreen> {
                         borderColor: AppColors.greyD1D5DC,
                         value:
                             controller.selectedPostedTime == AppStrings.anytime,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedPostedTime =
-                                AppStrings.anytime,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.togglePostedTime(AppStrings.anytime),
                         textSpans: title(AppStrings.anytime),
                       ),
                       yHeight(12.spMin),
@@ -188,12 +172,8 @@ class _FilterScreenState extends State<FilterScreen> {
                         borderColor: AppColors.greyD1D5DC,
                         value:
                             controller.selectedPostedTime == AppStrings.Today,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedPostedTime =
-                                AppStrings.Today,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.togglePostedTime(AppStrings.Today),
                         textSpans: title(AppStrings.Today),
                       ),
                       yHeight(12.spMin),
@@ -203,12 +183,8 @@ class _FilterScreenState extends State<FilterScreen> {
                         value:
                             controller.selectedPostedTime ==
                             AppStrings.thisWeek,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedPostedTime =
-                                AppStrings.thisWeek,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.togglePostedTime(AppStrings.thisWeek),
                         textSpans: title(AppStrings.thisWeek),
                       ),
                       yHeight(12.spMin),
@@ -218,12 +194,8 @@ class _FilterScreenState extends State<FilterScreen> {
                         value:
                             controller.selectedPostedTime ==
                             AppStrings.thisMonth,
-                        onChanged: (val) {
-                          setState(
-                            () => controller.selectedPostedTime =
-                                AppStrings.thisMonth,
-                          );
-                        },
+                        onChanged: (val) =>
+                            controller.togglePostedTime(AppStrings.thisMonth),
                         textSpans: title(AppStrings.thisMonth),
                       ),
                     ],

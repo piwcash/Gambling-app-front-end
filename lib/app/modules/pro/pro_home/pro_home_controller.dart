@@ -77,6 +77,19 @@ class ProHomeController extends GetxController {
     }
   }
 
+  // Budget ranges
+
+  void budgetToggle(String value) {
+    selectedBudget = selectedBudget == value ? null : value;
+    update();
+  }
+
+  // Budget ranges
+  void togglePostedTime(String value) {
+    selectedPostedTime = selectedPostedTime == value ? null : value;
+    update();
+  }
+
   // Filter call
   Future<void> filterCall() async {
     try {
@@ -84,11 +97,15 @@ class ProHomeController extends GetxController {
       update();
       final response = await _apiHelper.postApi(Constants.availableJobUrl, {
         "date_filter": selectedPostedTime ?? "",
-        "min_price": selectedBudget == null
+        "min_price": (selectedBudget == null)
             ? ""
+            : (selectedBudget == "\$1000")
+            ? "0"
             : selectedBudget!.replaceAll("\$", "").split(" - ")[0],
         "max_price": selectedBudget == null
             ? ""
+            : (selectedBudget == "\$1000")
+            ? selectedBudget!.replaceAll("\$", "").split(" - ")
             : selectedBudget!.replaceAll("\$", "").split(" - ")[1],
         "category": selectedCategory ?? "",
         "pageNo": "",
