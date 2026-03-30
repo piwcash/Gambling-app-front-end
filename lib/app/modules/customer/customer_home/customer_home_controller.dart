@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 
 import '../../../models/active_job_model.dart';
 import '../../../models/customer_job_detail_model.dart' as JobDetails;
+import '../../../models/pro_business_detail_model.dart' hide Data;
 import '../../../models/recent_job_model.dart';
 import '../../widgets/custom_loader.dart';
 
@@ -22,6 +23,9 @@ class CustomerHomeController extends GetxController {
   CategoryModel? categoryModel;
   ActiveJobModel? activeJobModel;
   JobDetails.CustomerJobDetailsModel? customerJobDetailsModel;
+
+  /// Pro business detail model (for profile screen)
+  ProBusinessDetailModel? proBusinessDetailModel;
 
   /// ---------------- LOADING STATES ----------------
   RxBool isLoadCategory = false.obs;
@@ -139,7 +143,6 @@ class CustomerHomeController extends GetxController {
       ApiResponse.getResponse(response);
 
       recentJobModel = RecentJobModel.fromJson(response.body);
-
       recentJobs.value = recentJobModel?.data ?? [];
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -147,6 +150,75 @@ class CustomerHomeController extends GetxController {
       Get.snackbar("Error", e.toString());
     } finally {
       isLoadingRecentJobs.value = false;
+      update();
+    }
+  }
+
+  /// ============================================================
+  /// ================= RECENT JOB API (DELETE) ==================
+  /// ============================================================
+  ///
+  /// Deletes a recent job view entry by user_id and updates local list.
+  ///
+  /// NOTE: Update Constants.deleteRecentJobViewUrl and request payload
+  /// according to your backend contract.
+  Future<void> deleteRecentJobByUserId(int userId) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+
+      final response = await _apiHelper.postApi(
+        Constants.deleteProfileViewUrl,
+        {'user_id': userId},
+      );
+
+      ApiResponse.getResponse(response);
+
+      // remove locally (fast UI update)
+      recentJobs.removeWhere((job) => job.user?.id == userId);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  /// ============================================================
+  /// ================= PRO BUSINESS DETAIL API ==================
+  /// ============================================================
+  ///
+  /// Calls proBusinessDetail API, stores response, then navigates to detail
+  /// screen and passes user_id in arguments.
+  Future<void> proBusinessDetail(int userId) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+
+      final response = await _apiHelper.postApi(
+        Constants.proBusinessDetailUrl,
+        {'user_id': userId},
+      );
+
+      ApiResponse.getResponse(response);
+
+      proBusinessDetailModel = ProBusinessDetailModel.fromJson(response.body);
+
+      CustomLoaders.closeDialog();
+
+      // Navigate AFTER success, pass user_id
+      Get.toNamed(
+        Routes.CUSTOMER_PROS_DETAIL,
+        arguments: {'user_id': userId},
+      );
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }
@@ -224,7 +296,6 @@ class CustomerHomeController extends GetxController {
       ApiResponse.getResponse(response);
 
       activeJobModel = ActiveJobModel.fromJson(response.body);
-
       activeJobs.value = activeJobModel?.data ?? [];
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -256,9 +327,11 @@ class CustomerHomeController extends GetxController {
       );
 
       ApiResponse.getResponse(response);
+
       customerJobDetailsModel = JobDetails.CustomerJobDetailsModel.fromJson(
         response.body,
       );
+
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW);
     } on ApiError catch (e) {
