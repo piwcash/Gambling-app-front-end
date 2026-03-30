@@ -9,8 +9,8 @@ import '../community_widgets/community_spotlight_widget.dart';
 
 /// Pro Spotlight tab (matches the UI schema in your screenshot).
 /// Plug this into your `IndexedStack` (you already did: `ProSpotlightTabView()`).
-class ProSpotlightTabView extends GetView<CommunityController> {
-  const ProSpotlightTabView({super.key});
+class SpotlightTabView extends GetView<CommunityController> {
+  const SpotlightTabView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +173,7 @@ class ProSpotlightTabView extends GetView<CommunityController> {
       itemCount: 2,
       separatorBuilder: (_, __) => yHeight(14.h),
       itemBuilder: (context, index) {
-        return ProSpotlightCard(
+        return SpotlightCard(
           isFeatured: index == 0,
           name: index == 0 ? "Daniel M, Builders" : "Apex Roofing Solutions",
           category: index == 0

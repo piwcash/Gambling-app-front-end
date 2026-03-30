@@ -85,6 +85,13 @@ class ProSettingView extends GetView<ProSettingController> {
                     onTap: () => Get.toNamed(Routes.PAYMENT_TRANSACTION),
                   ),
                   yHeight(10.h),
+                  // PAYMENT AND TRANSACTION
+                  itemList(
+                      icon: AppAssets.iconsCommunity.svg(),
+                      title: AppStrings.community,
+                      onTap: () => Get.toNamed(Routes.PRO_COMMUNITY)
+                  ),
+                  yHeight(10.h),
                   // Checking customer OR pro interfaces
 
                   // ASK QUESTION

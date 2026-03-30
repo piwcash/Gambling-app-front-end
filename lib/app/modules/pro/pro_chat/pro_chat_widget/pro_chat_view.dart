@@ -36,7 +36,9 @@ class _ProChatViewState extends State<ProChatView> {
         },
       ),
       body: GetBuilder<ProChatController>(
+
         builder: (controller) => Column(
+
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Align(

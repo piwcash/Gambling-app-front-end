@@ -3,6 +3,7 @@ import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../widgets/app_text.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/title_textfield_widget.dart';
@@ -130,6 +131,7 @@ class ProBidsView extends GetView<ProBidsController> {
             ),
             yHeight(10.w),
             AppAssets.iconsSuccessBid.svg(),
+            yHeight(5.spMin),
             Material(
               elevation: 1,
               shadowColor: AppColors.black,

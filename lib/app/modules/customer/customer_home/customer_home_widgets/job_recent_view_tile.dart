@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/recent_job_model.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -8,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class JobRecentViewTile extends StatelessWidget {
-  const JobRecentViewTile({super.key});
+  const JobRecentViewTile({super.key, required RecentJobData recentJob});
 
   @override
   Widget build(BuildContext context) {

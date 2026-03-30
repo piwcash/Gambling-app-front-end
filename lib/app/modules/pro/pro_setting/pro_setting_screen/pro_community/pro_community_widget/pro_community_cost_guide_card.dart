@@ -2,9 +2,9 @@
 
 import 'package:flutter/material.dart';
 
-import '../../common/util/exports.dart';
-import '../../constants/app_assets.dart';
-import '../widgets/app_text.dart';
+import '../../../../../../common/util/exports.dart';
+import '../../../../../../constants/app_assets.dart';
+import '../../../../../widgets/app_text.dart';
 
 // -------------------------
 // Data Models
@@ -21,12 +21,12 @@ enum BulletType { check, cross }
 // -------------------------
 // Header Card
 // -------------------------
-class GuidelinesHeaderCard extends StatelessWidget {
+class ProGuidelinesHeaderCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final Widget? icon;
 
-  const GuidelinesHeaderCard({
+  const ProGuidelinesHeaderCard({
     super.key,
     required this.title,
     required this.subtitle,

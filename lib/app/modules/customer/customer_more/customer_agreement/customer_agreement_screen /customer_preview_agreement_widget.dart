@@ -356,12 +356,7 @@ class CustomerPreviewAgreementWidget
                 ),
               ),
             ).paddingOnly(bottom: 15),
-            CustomButton(
-              title: AppStrings.changeOrder,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              textSize: 18.spMin,
-              textFontWeight: FontWeight.w500,
-            ),
+
           ],
         ),
       ),
@@ -517,5 +512,5 @@ String _combineCategory(String category, String subcategory) {
   if (category.isEmpty) {
     return subcategory;
   }
-  return "$category • $subcategory";
+  return "$category ˆ $subcategory";
 }

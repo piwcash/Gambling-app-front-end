@@ -18,8 +18,7 @@ class QnATabView extends GetView<CommunityController> {
         const Divider(),
         yHeight(4.h),
         _subTabsWidget(),
-        yHeight(8.h),
-        _askCommunityButton(context),
+
         yHeight(8.h),
         Expanded(child: _questionsList()),
       ],
@@ -143,45 +142,7 @@ class QnATabView extends GetView<CommunityController> {
     );
   }
 
-  Widget _askCommunityButton(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: GestureDetector(
-        onTap: () {
-          showModalBottomSheet(
-            context: context,
-            backgroundColor: Colors.transparent,
-            isScrollControlled: true,
-            builder: (_) => AskCommunitySheet(),
-          );
-        },
-        child: Container(
-          width: double.infinity,
-          height: 40,
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.greyD1D5DC, width: 1),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.add, size: 20, color: AppColors.black),
-              xWidth(6.spMin),
-              AppText(
-                text: 'Ask the Community',
-                textSize: 15.spMin,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w500,
-                color: AppColors.black,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+
 
   Widget _questionsList() {
     return GetBuilder<CommunityController>(

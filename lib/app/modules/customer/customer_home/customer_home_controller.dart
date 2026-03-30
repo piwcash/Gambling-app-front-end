@@ -6,8 +6,10 @@ import 'package:capturepro/app/models/catergory_model.dart';
 import 'package:capturepro/app/models/subcategory_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:get/get.dart';
+
 import '../../../models/active_job_model.dart';
 import '../../../models/customer_job_detail_model.dart' as JobDetails;
+import '../../../models/recent_job_model.dart';
 import '../../widgets/custom_loader.dart';
 
 class CustomerHomeController extends GetxController {
@@ -16,6 +18,7 @@ class CustomerHomeController extends GetxController {
 
   /// ---------------- MODELS ----------------
   SubcategoryModel? subcategoryModel;
+  RecentJobModel? recentJobModel;
   CategoryModel? categoryModel;
   ActiveJobModel? activeJobModel;
   JobDetails.CustomerJobDetailsModel? customerJobDetailsModel;
@@ -24,9 +27,12 @@ class CustomerHomeController extends GetxController {
   RxBool isLoadCategory = false.obs;
   RxBool isLoadingActiveJobs = false.obs;
   RxBool isLoadingJobDetails = false.obs;
+  RxBool isLoadingRecentJobs = false.obs;
 
   /// ---------------- ACTIVE JOB LIST ----------------
   RxList<Data> activeJobs = <Data>[].obs;
+  RxList<CategoryData> categories = <CategoryData>[].obs;
+  RxList<RecentJobData> recentJobs = <RecentJobData>[].obs;
 
   /// ---------------- STATIC LIST DATA ----------------
   List describesSpaceList = [
@@ -60,9 +66,55 @@ class CustomerHomeController extends GetxController {
     super.onInit();
     fetchCategories();
     fetchActiveJobs();
+    fetchRecentJobs();
   }
 
-  /// ---------------- SORT SELECTION ----------------
+  /// ============================================================
+  /// ================= CATEGORY GETTERS =========================
+  /// ============================================================
+
+  /// Get first 6 categories for home view
+  List<CategoryData> get homeDisplayCategories {
+    final allCategories = categoryModel?.data ?? [];
+    return allCategories.length > 6
+        ? allCategories.sublist(0, 6)
+        : allCategories;
+  }
+
+  /// Get all categories for category view
+  List<CategoryData> get allCategories {
+    return categoryModel?.data ?? [];
+  }
+
+  /// Check if categories are available
+  bool get hasCategories => (categoryModel?.data?.isNotEmpty ?? false);
+
+  /// ============================================================
+  /// ================= ACTIVE JOB GETTERS =======================
+  /// ============================================================
+
+  /// Check if active jobs are available
+  bool get hasActiveJobs => activeJobs.isNotEmpty;
+
+  /// Get first 2 active jobs for home view
+  List<Data> get homeDisplayActiveJobs {
+    return activeJobs.length > 2 ? activeJobs.sublist(0, 2) : activeJobs;
+  }
+
+  /// Get all active jobs
+  List<Data> get allActiveJobs => activeJobs;
+
+  /// ============================================================
+  /// ================= RECENT JOB GETTERS =======================
+  /// ============================================================
+
+  /// Check if recent jobs data exists
+  bool get hasRecentJobs => recentJobs.isNotEmpty;
+
+  /// ============================================================
+  /// ================= SORT SELECTION ==========================
+  /// ============================================================
+
   void selectSortBy(int index) {
     sortByIndex.value = index;
     update();
@@ -71,6 +123,32 @@ class CustomerHomeController extends GetxController {
   void selectProjectType(int index) {
     projectTypeIndex.value = index;
     update();
+  }
+
+  /// ============================================================
+  /// ================= RECENT JOB API (GET) ====================
+  /// ============================================================
+
+  Future<void> fetchRecentJobs() async {
+    try {
+      isLoadingRecentJobs.value = true;
+      update();
+
+      final response = await _apiHelper.getApi(Constants.getRecentJobViewUrl);
+
+      ApiResponse.getResponse(response);
+
+      recentJobModel = RecentJobModel.fromJson(response.body);
+
+      recentJobs.value = recentJobModel?.data ?? [];
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadingRecentJobs.value = false;
+      update();
+    }
   }
 
   /// ============================================================
@@ -87,6 +165,7 @@ class CustomerHomeController extends GetxController {
       ApiResponse.getResponse(response);
 
       categoryModel = CategoryModel.fromJson(response.body);
+      categories.value = categoryModel?.data ?? [];
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -95,6 +174,10 @@ class CustomerHomeController extends GetxController {
       isLoadCategory.value = false;
       update();
     }
+  }
+
+  Future<void> refreshCategories() async {
+    await fetchCategories();
   }
 
   /// ---------------- FETCH SUBCATEGORY ----------------
@@ -133,7 +216,6 @@ class CustomerHomeController extends GetxController {
       isLoadingActiveJobs.value = true;
       update();
 
-      // Active jobs is POST method
       final response = await _apiHelper.postApi(Constants.getActiveJobsUrl, {
         // Add required params here if backend needs them
         // e.g. 'status': 'active',
@@ -179,7 +261,6 @@ class CustomerHomeController extends GetxController {
       );
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW);
-      // Get.toNamed(Routes.JOB_DETAILS);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -190,7 +271,9 @@ class CustomerHomeController extends GetxController {
     }
   }
 
-  /// ---------------- HELPER GETTERS FOR JOB DETAILS ----------------
+  /// ============================================================
+  /// ================= JOB DETAILS HELPERS ======================
+  /// ============================================================
 
   /// Get job details data
   JobDetails.Data? get jobDetailsData => customerJobDetailsModel?.data;

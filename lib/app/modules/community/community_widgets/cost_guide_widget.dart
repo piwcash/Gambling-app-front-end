@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../common/util/exports.dart';
 import '../community_controller.dart';
-import '../community_cost_guide_card.dart';
+import 'community_cost_guide_card.dart';
 
 class CostGuideContent extends GetView<CommunityController> {
   const CostGuideContent({super.key});

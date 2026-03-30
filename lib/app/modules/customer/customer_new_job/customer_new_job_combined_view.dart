@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:capturepro/app/common/util/extensions.dart';
 import 'package:capturepro/app/common/util/helper.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
@@ -380,6 +381,7 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
                 controller: controller.minAmountController,
                 title: AppStrings.min,
                 hintText: "\$100.00",
+                readOnly: true,
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 onChanged: (value) {
                   controller.updateMinAmount(value);
@@ -392,6 +394,7 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
                 controller: controller.maxAmountController,
                 title: AppStrings.max,
                 hintText: "\$1000.00",
+                readOnly: true,
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
                 onChanged: (value) {
                   controller.updateMaxAmount(value);
