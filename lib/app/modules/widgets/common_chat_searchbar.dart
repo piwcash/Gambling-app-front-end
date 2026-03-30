@@ -45,11 +45,7 @@ class CommonChatSearchbar extends StatelessWidget {
                         );
                       },
                     ),
-                    xWidth(10.w),
-                    InkWell(
-                      onTap: () => Get.toNamed(Routes.FILTER),
-                      child: AppAssets.iconsFilter.svg(width: 22.w),
-                    ),
+
                     if (!isMoreView) ...{
                       xWidth(10.w),
 

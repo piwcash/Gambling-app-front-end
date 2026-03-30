@@ -37,6 +37,18 @@ class ProCreateBusinessDetailsController extends GetxController {
     fetchCategories();
   }
 
+  RxList<SubcategoryData> selectedSubCategories = <SubcategoryData>[].obs;
+
+  void addSubCategory(SubcategoryData value) {
+    if (!selectedSubCategories.contains(value)) {
+      selectedSubCategories.add(value);
+    }
+  }
+
+  void removeSubCategory(SubcategoryData value) {
+    selectedSubCategories.remove(value);
+  }
+
   // Create Profile validation
   bool createProfileValid() {
     if (businessNameController.text.isEmpty) {
@@ -119,7 +131,7 @@ class ProCreateBusinessDetailsController extends GetxController {
         "business_name": businessNameController.text,
         "hourly_rate": roleController.text,
         "specialization": categoryController.text,
-        "subcategory": subCategoryController.text,
+        "subcategory": selectedSubCategories.join(','),
         "location": serviceAreaController.text,
       });
       ApiResponse.getResponse(response);

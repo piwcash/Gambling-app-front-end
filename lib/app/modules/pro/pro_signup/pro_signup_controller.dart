@@ -49,14 +49,10 @@ class ProSignupController extends GetxController {
         "email_alerts": "0",
       });
       final data = ApiResponse.getResponse(response);
-      // Save user model
       final signupModel = SignupModel.fromJson(data);
       Storage.saveValue(Constants.token, signupModel.token ?? '');
-
       await Storage.saveValue('signup_data', signupModel.toJson());
-      // Close loader BEFORE navigation
       CustomLoaders.closeDialog();
-      // Navigate to next screen
       Get.toNamed(Routes.PRO_COMPLETE_PROFILE);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

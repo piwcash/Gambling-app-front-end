@@ -48,7 +48,7 @@ abstract class Constants {
   static const String otpVerifyUrl = "api/otpVerify";
 
   static const String resetPasswordUrl = "api/resetPassword";
-
+ 
   static const String updateProfileUrl = "api/updateProfile";
 
   static const String uploadLicenseUrl = "api/uploadLicense";
@@ -92,6 +92,7 @@ abstract class Constants {
   static const String acceptBidUrl = "api/user/accepted/bids";
 
   static const String customerAgreementDetailUrl = "api/user/agreement/details";
+
   static const String notificationListUrl = "api/notifications/list";
 
   static const String readNotification = "api/read/notifications";

@@ -129,8 +129,7 @@ class ProBidsView extends GetView<ProBidsController> {
                 ),
               ],
             ),
-            yHeight(10.spMin),
-
+            yHeight(10.w),
             AppAssets.iconsSuccessBid.svg(),
             yHeight(5.spMin),
             Material(
@@ -146,10 +145,9 @@ class ProBidsView extends GetView<ProBidsController> {
               elevation: 1,
               shadowColor: AppColors.black,
               borderRadius: BorderRadius.circular(20),
-              child: AppAssets.iconsPlateformFee.svg(height: 220)
-                  .paddingSymmetric(
-                horizontal: 20,
-              ),
+              child: AppAssets.iconsPlateformFee
+                  .svg(height: 220)
+                  .paddingSymmetric(horizontal: 20),
             ),
           ],
         ).paddingSymmetric(horizontal: 18, vertical: 20),

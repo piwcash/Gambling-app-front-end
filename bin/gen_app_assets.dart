@@ -28,7 +28,6 @@ void main() {
   buffer.writeln('}');
   outFile.createSync(recursive: true);
   outFile.writeAsStringSync(buffer.toString());
-
   print('✅ AppAssets updated');
 }
 
