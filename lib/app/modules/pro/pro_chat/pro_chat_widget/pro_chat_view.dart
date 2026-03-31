@@ -36,9 +36,7 @@ class _ProChatViewState extends State<ProChatView> {
         },
       ),
       body: GetBuilder<ProChatController>(
-
         builder: (controller) => Column(
-
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Align(
@@ -118,6 +116,12 @@ class _ProChatViewState extends State<ProChatView> {
                       if (receiverID.isEmpty) return;
                       if (isPro) {
                         controller.receiverID = receiverID.toString();
+                        controller.senderIDs = controller
+                            .roomChatModel
+                            ?.data
+                            ?.room
+                            ?.receiverID
+                            .toString();
                       } else {
                         controller.receiverID = receiverID.toString();
                       }
@@ -140,7 +144,15 @@ class _ProChatViewState extends State<ProChatView> {
                         : Get.parameters["receiverID"] ?? "";
                     if (receiverID.isEmpty) return;
                     if (isPro) {
-                      controller.sendMessageEventPro(receiverID: receiverID);
+                      controller.sendMessageEventPro(
+                        receiverID: receiverID,
+                        senderID: controller
+                            .roomChatModel
+                            ?.data
+                            ?.room
+                            ?.receiverID
+                            .toString(),
+                      );
                     } else {
                       controller.sendMessageEventUser(receiverID: receiverID);
                     }

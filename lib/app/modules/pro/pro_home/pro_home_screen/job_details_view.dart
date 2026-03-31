@@ -1,5 +1,6 @@
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_controller.dart';
+import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_controller.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
@@ -174,20 +175,56 @@ class JobDetailsView extends GetView<ProBidsController> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: CustomButton(
-                          height: 43,
-                          title: AppStrings.messageCustomer,
-                          backGroundColor: AppColors.white,
-                          borderRadius: 12,
-                          borderWidth: 1,
-                          textSize: 15.spMin,
-                          textFontWeight: FontWeight.w500,
-                          borderColor: AppColors.greyD1D5DC,
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        ),
-                      ),
                       if (Get.parameters['comingFrom'] != "hide_bid") ...{
+                        Expanded(
+                          child: CustomButton(
+                            height: 43,
+                            title: AppStrings.messageCustomer,
+                            backGroundColor: AppColors.white,
+                            borderRadius: 12,
+                            borderWidth: 1,
+                            textSize: 15.spMin,
+                            textFontWeight: FontWeight.w500,
+                            borderColor: AppColors.greyD1D5DC,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            onTap: () {
+                              final chatController =
+                                  Get.isRegistered<ProChatController>()
+                                  ? Get.find<ProChatController>()
+                                  : Get.put(ProChatController());
+                              chatController.onCreateChatRoomEvent(
+                                receiverID:
+                                    controller.jobDetailModel?.data?.user?.id
+                                        .toString() ??
+                                    "",
+                              );
+                              Get.toNamed(
+                                Routes.PRO_CHAT,
+                                parameters: {
+                                  "userName":
+                                      controller
+                                          .jobDetailModel
+                                          ?.data
+                                          ?.user
+                                          ?.fullName ??
+                                      "",
+                                  "profile":
+                                      controller
+                                          .jobDetailModel
+                                          ?.data
+                                          ?.user
+                                          ?.photo ??
+                                      "",
+                                  "receiverID":
+                                      controller.jobDetailModel?.data?.user?.id
+                                          .toString() ??
+                                      "",
+                                },
+                              );
+                            },
+                          ),
+                        ),
+
                         6.horizontalSpace,
                         Expanded(
                           child: CustomButton(

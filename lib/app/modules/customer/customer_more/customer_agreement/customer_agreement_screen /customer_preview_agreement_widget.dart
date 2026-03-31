@@ -4,7 +4,6 @@ import 'package:capturepro/app/modules/customer/customer_more/customer_agreement
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../widgets/custom_button.dart';
 import '../../../../widgets/common_signature.dart';
 
 class CustomerPreviewAgreementWidget
@@ -356,7 +355,6 @@ class CustomerPreviewAgreementWidget
                 ),
               ),
             ).paddingOnly(bottom: 15),
-
           ],
         ),
       ),

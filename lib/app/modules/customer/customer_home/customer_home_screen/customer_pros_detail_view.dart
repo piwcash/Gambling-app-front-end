@@ -4,6 +4,7 @@ import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_back_app_bar.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
+import 'package:capturepro/app/modules/widgets/dynamic_reviews_card.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
@@ -57,9 +58,21 @@ class CustomerProsDetailView extends StatelessWidget {
                     color: AppColors.black364153,
                     lineHeight: 1.4,
                   ),
-                  yHeight(10.h),
-                  AppAssets.iconsProsDescription.svg(),
-                  yHeight(10.h),
+
+                  Row(
+                    children: [
+                      AppAssets.iconsCircleCheckorange.svg(),
+                      xWidth(8.w),
+                      AppText(
+                        text: AppStrings.cleaningServices,
+                        textSize: 14.spMin,
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.black364153,
+                        lineHeight: 1.4,
+                      ),
+                    ],
+                  ).paddingSymmetric(horizontal: 8, vertical: 12.h),
 
                   // Year experience and happy client, satisfaction
                   Row(
@@ -162,7 +175,12 @@ class CustomerProsDetailView extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
 
-                  AppAssets.iconsRatingImg.svg(),
+                  DynamicReviewsCard(
+                    averageRating: 4.5,
+                    totalReviews: 89,
+                    ratingCounts: const {5: 80, 4: 70, 3: 60, 2: 30, 1: 11},
+                  ),
+
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
