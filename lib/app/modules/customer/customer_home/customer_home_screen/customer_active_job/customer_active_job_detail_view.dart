@@ -4,6 +4,7 @@ import 'package:capturepro/app/modules/widgets/all_quotes_recieved_sheet.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../../common/util/exports.dart';
 import '../../../../widgets/app_text.dart';
 import '../../../../widgets/common_back_app_bar.dart';
@@ -46,12 +47,8 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                           children: [
                             Expanded(
                               child: AppText(
-                                text:
-                                    controller
-                                        .jobDetailsData
-                                        ?.title
-                                        .capitalize ??
-                                    "",
+                                text: controller.jobDetailsData?.title
+                                    .capitalize ?? "",
                                 textSize: 18.spMin,
                                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                                 fontWeight: FontWeight.w500,
@@ -69,6 +66,7 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                           color: AppColors.grey6A7282,
                         ),
                         yHeight(20.spMin),
+
                         // Budget || Location || Timeline
                         Row(
                           children: [
@@ -82,7 +80,9 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                                 yHeight(10.spMin),
                                 AppText(
                                   text:
-                                      "\$${controller.jobDetailsData?.minAmount ?? 0} - \$${controller.jobDetailsData?.maxAmount ?? 0}",
+                                  "\$${controller.jobDetailsData?.minAmount ??
+                                      0} - \$${controller.jobDetailsData
+                                      ?.maxAmount ?? 0}",
                                   textSize: 16.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w400,
@@ -96,8 +96,7 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                                 yHeight(10.spMin),
                                 AppText(
                                   text: _formatDate(
-                                    controller.jobDetailsData!.deadlineDate,
-                                  ),
+                                      controller.jobDetailsData!.deadlineDate),
                                   textSize: 16.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w400,
@@ -115,8 +114,8 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                                 ),
                                 yHeight(10.spMin),
                                 AppText(
-                                  text:
-                                      controller.jobDetailsData?.location ?? "",
+                                  text: controller.jobDetailsData?.location ??
+                                      "",
                                   maxLength: 20,
                                   overflow: TextOverflow.ellipsis,
                                   textSize: 16.spMin,
@@ -132,8 +131,7 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                                 yHeight(10.spMin),
                                 AppText(
                                   text: _formatTimeAgo(
-                                    controller.jobDetailsData!.createdAt,
-                                  ),
+                                      controller.jobDetailsData!.createdAt),
                                   textSize: 16.spMin,
                                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                                   fontWeight: FontWeight.w400,
@@ -143,9 +141,10 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                             ),
                           ],
                         ),
+
                         AppAssets.iconsLine.svg().paddingSymmetric(
-                          vertical: 20,
-                        ),
+                            vertical: 20),
+
                         AppText(
                           text: AppStrings.jobDescription,
                           textSize: 18.spMin,
@@ -155,12 +154,8 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
                         ),
                         yHeight(10.spMin),
                         AppText(
-                          text:
-                              controller
-                                  .jobDetailsData
-                                  ?.description
-                                  .capitalize ??
-                              "",
+                          text: controller.jobDetailsData?.description
+                              .capitalize ?? "",
                           lineHeight: 1.2,
                           textSize: 14.spMin,
                           fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -171,87 +166,99 @@ class CustomerActiveJobDetailView extends GetView<CustomerHomeController> {
 
                         // Display quotes received
                         if (controller.hasBids) ...[
-                          AppText(text: AppStrings.quoteRecieve),
+                          AppText(
+                            text: "${controller.bidsCount} Quotes Received",
+                          ),
                           yHeight(10.h),
                           yHeight(5.spMin),
-                          ...controller.jobBids
-                              .take(1)
-                              .map(
-                                (bid) => Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    CustomCacheNetworkImage(
-                                      img:
-                                          "${Constants.profilePhotoPathUrl}/${bid.user.photo}",
-                                      shape: ImageShape.circle,
-                                      size: 50.w,
-                                    ),
 
-                                    xWidth(10.spMin),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                          ...controller.jobBids.take(1).map((bid) {
+                            final int? userId = bid.user.id;
+
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                // Tap image/name area -> 2 APIs -> navigate
+                                Expanded(
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () {
+                                      if (userId == null) return;
+                                      controller.openProProfileFromBid(userId);
+                                    },
+                                    child: Row(
                                       children: [
-                                        AppText(
-                                          text: bid.user.fullName,
-                                          textSize: 16.spMin,
+                                        CustomCacheNetworkImage(
+                                          img: "${Constants
+                                              .profilePhotoPathUrl}/${bid.user
+                                              .photo}",
+                                          shape: ImageShape.circle,
+                                          size: 50.w,
                                         ),
-                                        yHeight(5.spMin),
-                                        Row(
+                                        xWidth(10.spMin),
+                                        Column(
+                                          crossAxisAlignment: CrossAxisAlignment
+                                              .start,
                                           children: [
-                                            AppAssets.iconsShineStar.png(
-                                              width: 14,
-                                              height: 14,
+                                            AppText(
+                                              text: bid.user.fullName
+                                                  .capitalize ?? '',
+                                              textSize: 16.spMin,
                                             ),
-                                            xWidth(4.spMin),
-                                            textTitle(
-                                              title: '4.5',
-                                              size: 14,
-                                              fontWeight: FontWeight.w500,
-                                              color: AppColors.black0A0A0A,
+                                            yHeight(5.spMin),
+                                            Row(
+                                              children: [
+                                                AppAssets.iconsShineStar.png(
+                                                    width: 14, height: 14),
+                                                xWidth(4.spMin),
+                                                textTitle(
+                                                  title: '4.5',
+                                                  size: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AppColors.black0A0A0A,
+                                                ),
+                                                xWidth(4.spMin),
+                                                textTitle(
+                                                  title: '(83 review)',
+                                                  size: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                                xWidth(10.spMin),
+                                                AppAssets.iconsMilestoneCheck
+                                                    .svg(width: 16, height: 16),
+                                                xWidth(4.spMin),
+                                                textTitle(
+                                                  title: '${bid
+                                                      .bidAmount} jobs',
+                                                  size: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: AppColors.black0A0A0A,
+                                                ),
+                                              ],
                                             ),
-                                            xWidth(4.spMin),
-                                            textTitle(
-                                              title: '(83 review)',
-                                              size: 14,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                            xWidth(10.spMin),
-                                            AppAssets.iconsMilestoneCheck.svg(
-                                              width: 16,
-                                              height: 16,
-                                            ),
-                                            xWidth(4.spMin),
-                                            textTitle(
-                                              title:
-                                                  '${bid.agreementsCount} jobs',
-                                              size: 14,
-                                              fontWeight: FontWeight.w500,
-                                              color: AppColors.black0A0A0A,
-                                            ),
-
-                                            yHeight(10.spMin),
                                           ],
                                         ),
                                       ],
                                     ),
-                                    Spacer(),
-                                    GestureDetector(
-                                      onTap: () async {
-                                        await showModalBottomSheet(
-                                          context: context,
-                                          isScrollControlled: true,
-                                          backgroundColor: Colors.transparent,
-                                          builder: (_) =>
-                                              const AllQuotesRecievedSheet(),
-                                        );
-                                      },
-                                      child: AppAssets.iconsArrowRight.svg(),
-                                    ),
-                                  ],
+                                  ),
                                 ),
-                              ),
+
+                                // Arrow keeps bottom sheet
+                                GestureDetector(
+                                  onTap: () async {
+                                    await showModalBottomSheet(
+                                      context: context,
+                                      isScrollControlled: true,
+                                      backgroundColor: Colors.transparent,
+                                      builder: (
+                                          _) => const AllQuotesRecievedSheet(),
+                                    );
+                                  },
+                                  child: AppAssets.iconsArrowRight.svg(),
+                                ),
+                              ],
+                            );
+                          }),
                         ] else ...[
                           AppText(
                             text: "No quotes received yet",

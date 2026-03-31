@@ -8,6 +8,7 @@ import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'customer_home_controller.dart';
 import 'customer_home_widgets/cagetory_item.dart';
 
@@ -39,13 +40,13 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                       children: [
                         CustomerDashboardHeader(),
                         // ==================== RECENT JOBS SECTION ====================
-                        // if (controller.hasRecentJobs) ...{
+                        if (controller.hasRecentJobs) ...{
                         yHeight(10.h),
                         CommonPaddingContainer(
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: AppText(
-                              text: AppStrings.houseCleanersViewRecently,
+                              text: AppStrings.prosRecentlyView,
                               textSize: 18.spMin,
                             ),
                           ),
@@ -58,7 +59,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                             children: [
                               Expanded(
                                 child: ListView.separated(
-                                  itemCount: 3,
+                                  itemCount: controller.recentJobs.length,
                                   shrinkWrap: true,
                                   physics: const BouncingScrollPhysics(),
                                   scrollDirection: Axis.horizontal,
@@ -66,7 +67,9 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                                     horizontal: 13.w,
                                   ),
                                   itemBuilder: (context, index) {
-                                    return JobRecentViewTile();
+                                    return JobRecentViewTile(
+                                        recentJob: controller
+                                            .recentJobs[index]);
                                   },
                                   separatorBuilder: (context, index) {
                                     return xWidth(10.w);
@@ -76,7 +79,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                             ],
                           ),
                         ),
-                        // },
+                        },
                       ],
                     ),
                   ),

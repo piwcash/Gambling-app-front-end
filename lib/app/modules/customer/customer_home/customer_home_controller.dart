@@ -157,11 +157,7 @@ class CustomerHomeController extends GetxController {
   /// ============================================================
   /// ================= RECENT JOB API (DELETE) ==================
   /// ============================================================
-  ///
-  /// Deletes a recent job view entry by user_id and updates local list.
-  ///
-  /// NOTE: Update Constants.deleteRecentJobViewUrl and request payload
-  /// according to your backend contract.
+
   Future<void> deleteRecentJobByUserId(int userId) async {
     try {
       CustomLoaders.showLoading();
@@ -174,7 +170,6 @@ class CustomerHomeController extends GetxController {
 
       ApiResponse.getResponse(response);
 
-      // remove locally (fast UI update)
       recentJobs.removeWhere((job) => job.user?.id == userId);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -189,9 +184,7 @@ class CustomerHomeController extends GetxController {
   /// ============================================================
   /// ================= PRO BUSINESS DETAIL API ==================
   /// ============================================================
-  ///
-  /// Calls proBusinessDetail API, stores response, then navigates to detail
-  /// screen and passes user_id in arguments.
+
   Future<void> proBusinessDetail(int userId) async {
     try {
       CustomLoaders.showLoading();
@@ -208,7 +201,52 @@ class CustomerHomeController extends GetxController {
 
       CustomLoaders.closeDialog();
 
-      // Navigate AFTER success, pass user_id
+      Get.toNamed(
+        Routes.CUSTOMER_PROS_DETAIL,
+        arguments: {'user_id': userId},
+      );
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  /// ============================================================
+  /// ========== ADD PROFILE VIEW + PRO DETAIL (2 APIs) ===========
+  /// ============================================================
+
+  /// When user taps pro image/name:
+  /// 1) Add profile view API (user_id)
+  /// 2) Pro business detail API (user_id)
+  /// 3) Navigate to pro detail page
+  Future<void> openProProfileFromBid(int userId) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+
+      // 1) Add profile view API
+      // NOTE: Replace Constants.addProfileViewUrl with your actual constant if different.
+      await _apiHelper.postApi(
+        Constants.addProfileViewUrl,
+        {'user_id': userId},
+      );
+
+      // 2) Pro business detail API
+      final response = await _apiHelper.postApi(
+        Constants.proBusinessDetailUrl,
+        {'user_id': userId},
+      );
+
+      ApiResponse.getResponse(response);
+      proBusinessDetailModel = ProBusinessDetailModel.fromJson(response.body);
+
+      CustomLoaders.closeDialog();
+
+      // 3) Navigate
       Get.toNamed(
         Routes.CUSTOMER_PROS_DETAIL,
         arguments: {'user_id': userId},
@@ -252,7 +290,6 @@ class CustomerHomeController extends GetxController {
     await fetchCategories();
   }
 
-  /// ---------------- FETCH SUBCATEGORY ----------------
   Future<void> fetchSubCategories(String? categoryName) async {
     try {
       CustomLoaders.showLoading();
@@ -288,10 +325,7 @@ class CustomerHomeController extends GetxController {
       isLoadingActiveJobs.value = true;
       update();
 
-      final response = await _apiHelper.postApi(Constants.getActiveJobsUrl, {
-        // Add required params here if backend needs them
-        // e.g. 'status': 'active',
-      });
+      final response = await _apiHelper.postApi(Constants.getActiveJobsUrl, {});
 
       ApiResponse.getResponse(response);
 
@@ -307,7 +341,6 @@ class CustomerHomeController extends GetxController {
     }
   }
 
-  /// ---------------- PULL TO REFRESH ----------------
   Future<void> refreshActiveJobs() async {
     await fetchActiveJobs();
   }
@@ -348,22 +381,12 @@ class CustomerHomeController extends GetxController {
   /// ================= JOB DETAILS HELPERS ======================
   /// ============================================================
 
-  /// Get job details data
   JobDetails.Data? get jobDetailsData => customerJobDetailsModel?.data;
-
-  /// Get bids for current job
   List<JobDetails.Bid> get jobBids => jobDetailsData?.bids ?? [];
-
-  /// Get bids count
   int get bidsCount => jobDetailsData?.bidsCount ?? 0;
-
-  /// Check if job has any bids
   bool get hasBids => bidsCount > 0;
-
-  /// Get job files
   List<dynamic> get jobFiles => jobDetailsData?.files ?? [];
 
-  /// Get specific bid by ID
   JobDetails.Bid? getBidById(int bidId) {
     try {
       return jobBids.firstWhere((bid) => bid.id == bidId);
@@ -372,24 +395,20 @@ class CustomerHomeController extends GetxController {
     }
   }
 
-  /// Get agreements for a specific bid
   List<JobDetails.Agreement> getAgreementsForBid(int bidId) {
     final bid = getBidById(bidId);
     return bid?.agreements ?? [];
   }
 
-  /// Get user details from a bid
   JobDetails.User? getUserFromBid(int bidId) {
     final bid = getBidById(bidId);
     return bid?.user;
   }
 
-  /// Get active bids (status == 1, for example)
   List<JobDetails.Bid> getActiveBids() {
     return jobBids.where((bid) => bid.status == 1).toList();
   }
 
-  /// Get pending agreements count for a bid
   int getPendingAgreementsCount(int bidId) {
     final agreements = getAgreementsForBid(bidId);
     return agreements.where((agreement) => agreement.requestStatus == 0).length;
