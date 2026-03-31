@@ -45,7 +45,6 @@ class CustomerActiveJobView extends GetView<CustomerHomeController> {
                       ),
                     );
                   }
-
                   return RefreshIndicator(
                     onRefresh: controller.refreshActiveJobs,
                     child: ListView.builder(
