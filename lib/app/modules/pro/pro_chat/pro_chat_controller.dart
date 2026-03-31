@@ -22,6 +22,8 @@ class ProChatController extends GetxController
 
   String? roomID;
   String? receiverID;
+  String? senderIDs;
+
   List<Chat> chatList = [];
   TextEditingController messageController = TextEditingController();
   TextEditingController chatSearchText = TextEditingController();
@@ -103,12 +105,18 @@ class ProChatController extends GetxController
     });
   }
 
-  Future<void> sendMessageEventPro({String? receiverID}) async {
+  Future<void> sendMessageEventPro({
+    String? receiverID,
+    String? senderID,
+  }) async {
     if (roomID == null) return;
+    print("receiverid __>$receiverID");
+    print("senderid -->${UserStorage.getUser()?.data?.id}");
+    print("sender -->$senderID");
     socket.emit(SocketEmitterKeys.sendMessageEvent, {
       "roomID": roomID,
       "senderID": UserStorage.getUser()?.data?.id,
-      "receiverID": receiverID,
+      "receiverID": receiverID == senderID ? receiverID : senderID,
       "message": messageController.text.trim(),
       "messageType": "text",
     });
@@ -175,7 +183,7 @@ class ProChatController extends GetxController
     socket.emit(SocketEmitterKeys.sendingFileEvent, {
       "roomID": roomID,
       "senderID": UserStorage.getUser()?.data?.id,
-      "receiverID": receiverID,
+      "receiverID": receiverID == senderIDs ? receiverID : senderIDs,
       "files": [generateImg.value],
       "messageType": "file",
     });

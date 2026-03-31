@@ -8,7 +8,6 @@ import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import 'customer_home_controller.dart';
 import 'customer_home_widgets/cagetory_item.dart';
 
@@ -40,46 +39,44 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                       children: [
                         CustomerDashboardHeader(),
                         // ==================== RECENT JOBS SECTION ====================
-                        if (controller.hasRecentJobs) ...{
-                          yHeight(10.h),
-                          CommonPaddingContainer(
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: AppText(
-                                text: AppStrings.houseCleanersViewRecently,
-                                textSize: 18.spMin,
-                              ),
+                        // if (controller.hasRecentJobs) ...{
+                        yHeight(10.h),
+                        CommonPaddingContainer(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: AppText(
+                              text: AppStrings.houseCleanersViewRecently,
+                              textSize: 18.spMin,
                             ),
                           ),
-                          yHeight(13.h),
-                          SizedBox(
-                            width: context.width,
-                            height: context.height * 0.170,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: ListView.separated(
-                                    itemCount: controller.recentJobs.length,
-                                    shrinkWrap: true,
-                                    physics: const BouncingScrollPhysics(),
-                                    scrollDirection: Axis.horizontal,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 13.w,
-                                    ),
-                                    itemBuilder: (context, index) {
-                                      return JobRecentViewTile(
-                                        recentJob: controller.recentJobs[index],
-                                      );
-                                    },
-                                    separatorBuilder: (context, index) {
-                                      return xWidth(10.w);
-                                    },
+                        ),
+                        yHeight(13.h),
+                        SizedBox(
+                          width: context.width,
+                          height: context.height * 0.170,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: ListView.separated(
+                                  itemCount: 3,
+                                  shrinkWrap: true,
+                                  physics: const BouncingScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 13.w,
                                   ),
+                                  itemBuilder: (context, index) {
+                                    return JobRecentViewTile();
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return xWidth(10.w);
+                                  },
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        },
+                        ),
+                        // },
                       ],
                     ),
                   ),
@@ -126,53 +123,50 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     yHeight(10.spMin),
 
                     // ==================== CATEGORIES GRID ====================
-                    Obx(
-                          () {
-                        if (controller.isLoadCategory.value) {
-                          return CategoryShimmer();
-                        }
+                    Obx(() {
+                      if (controller.isLoadCategory.value) {
+                        return CategoryShimmer();
+                      }
 
-                        if (!controller.hasCategories) {
-                          return Center(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 20.h),
-                              child: AppText(
-                                text: "No categories available",
-                                textSize: 14,
-                                color: AppColors.blue4A5565,
-                                fontWeight: FontWeight.w400,
-                              ),
+                      if (!controller.hasCategories) {
+                        return Center(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 20.h),
+                            child: AppText(
+                              text: "No categories available",
+                              textSize: 14,
+                              color: AppColors.blue4A5565,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        );
+                      }
+
+                      return GridView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 13,
+                              mainAxisSpacing: 13,
+                              childAspectRatio: .73,
+                            ),
+                        itemCount: controller.homeDisplayCategories.length,
+                        itemBuilder: (context, index) {
+                          final data = controller.homeDisplayCategories[index];
+                          return InkWell(
+                            onTap: () => controller.fetchSubCategories(
+                              data.categoryName,
+                            ),
+                            child: CategoryItem(
+                              categoryName: data.categoryName ?? "",
                             ),
                           );
-                        }
-
-                        return GridView.builder(
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 13,
-                            mainAxisSpacing: 13,
-                            childAspectRatio: .73,
-                          ),
-                          itemCount: controller.homeDisplayCategories.length,
-                          itemBuilder: (context, index) {
-                            final data =
-                            controller.homeDisplayCategories[index];
-                            return InkWell(
-                              onTap: () =>
-                                  controller
-                                      .fetchSubCategories(data.categoryName),
-                              child: CategoryItem(
-                                categoryName: data.categoryName ?? "",
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
+                        },
+                      );
+                    }),
 
                     yHeight(12.spMin),
 
@@ -219,42 +213,40 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     ),
 
                     // ==================== ACTIVE JOBS LIST ====================
-                    Obx(
-                          () {
-                        if (controller.isLoadingActiveJobs.value) {
-                          return const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 24),
-                            child: Center(child: CircularProgressIndicator()),
-                          );
-                        }
-
-                        if (!controller.hasActiveJobs) {
-                          return Padding(
-                            padding: EdgeInsets.symmetric(vertical: 24.h),
-                            child: Center(
-                              child: AppText(
-                                text: "No active jobs available",
-                                textSize: 14,
-                                color: AppColors.blue4A5565,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          );
-                        }
-
-                        return ListView.builder(
-                          padding: const EdgeInsets.only(top: 10),
-                          itemCount: controller.homeDisplayActiveJobs.length,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return ActiveJobWidget(
-                              job: controller.homeDisplayActiveJobs[index],
-                            );
-                          },
+                    Obx(() {
+                      if (controller.isLoadingActiveJobs.value) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 24),
+                          child: Center(child: CircularProgressIndicator()),
                         );
-                      },
-                    ),
+                      }
+
+                      if (!controller.hasActiveJobs) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 24.h),
+                          child: Center(
+                            child: AppText(
+                              text: "No active jobs available",
+                              textSize: 14,
+                              color: AppColors.blue4A5565,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        );
+                      }
+
+                      return ListView.builder(
+                        padding: const EdgeInsets.only(top: 10),
+                        itemCount: controller.homeDisplayActiveJobs.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return ActiveJobWidget(
+                            job: controller.homeDisplayActiveJobs[index],
+                          );
+                        },
+                      );
+                    }),
                   ],
                 ).paddingSymmetric(horizontal: 20),
               ],

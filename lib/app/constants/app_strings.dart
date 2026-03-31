@@ -476,6 +476,8 @@ abstract class AppStrings {
       "Welcome! I'm Alicia and I've been providing professional cleaning services for over 8 years. My goal is to make your home sparkle while giving you more time to focus on what matters most. I take pride in my attention to detail and use only eco-friendly cleaning products that are safe for your family and pets.";
 
   static const withAWeek = 'With A Week';
+  static const cleaningServices = 'Professional cleaning service';
+
   static const flexible = 'Flexible';
   static const price = 'Price';
   static const available = 'Available:';
