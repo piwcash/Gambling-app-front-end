@@ -3,6 +3,7 @@ import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/common_notification/pro_notification_controller.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:capturepro/app/modules/widgets/custom_text_field.dart';
@@ -51,7 +52,7 @@ class CustomerDashboardHeader extends StatelessWidget {
                       xWidth(10.w),
                       // Filters
                       InkWell(
-                        onTap: () => Get.toNamed(Routes.FILTER),
+                        // onTap: () => Get.toNamed(Routes.FILTER),
                         child: AppAssets.iconsFilter.svg(width: 22.w),
                       ),
                     },
@@ -82,6 +83,9 @@ class CustomerDashboardHeader extends StatelessWidget {
                 prefixIcon: AppAssets.iconsMagnifyingGlass.svg(),
                 padding: EdgeInsets.zero,
                 borderRadius: BorderRadius.circular(50.r),
+                controller: Get.put(
+                  CustomerHomeController(),
+                ).cusActiveJobSearch,
               ),
             },
           ],

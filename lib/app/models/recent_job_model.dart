@@ -9,7 +9,7 @@ class RecentJobModel {
     if (json['data'] != null) {
       data = <RecentJobData>[];
       json['data'].forEach((v) {
-        data!.add(new RecentJobData.fromJson(v));
+        data!.add(RecentJobData.fromJson(v));
       });
     }
     status = json['status'];
@@ -17,7 +17,7 @@ class RecentJobModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -36,13 +36,15 @@ class RecentJobData {
   String? updatedAt;
   User? user;
 
-  RecentJobData({this.id,
+  RecentJobData({
+    this.id,
     this.viewerId,
     this.profileId,
     this.viewAt,
     this.createdAt,
     this.updatedAt,
-    this.user});
+    this.user,
+  });
 
   RecentJobData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -51,11 +53,11 @@ class RecentJobData {
     viewAt = json['view_at'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    user = json['user'] != null ? new User.fromJson(json['user']) : null;
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['viewer_id'] = this.viewerId;
     data['profile_id'] = this.profileId;
@@ -73,31 +75,31 @@ class User {
   int? id;
   String? fullName;
   String? email;
-  Null? socialId;
-  Null? socialType;
-  Null? deletedEmail;
-  Null? deletedSocialId;
+  Null socialId;
+  Null socialType;
+  Null deletedEmail;
+  Null deletedSocialId;
   int? isVerify;
   String? role;
   int? verificationRequest;
-  Null? deviceType;
-  Null? deviceToken;
+  Null deviceType;
+  Null deviceToken;
   String? mobile;
   String? businessName;
   int? hourlyRate;
   String? location;
-  Null? lat;
-  Null? long;
-  Null? addressLine1;
-  Null? addressLine2;
-  Null? city;
-  Null? state;
-  Null? country;
-  Null? postalCode;
+  Null lat;
+  Null long;
+  Null addressLine1;
+  Null addressLine2;
+  Null city;
+  Null state;
+  Null country;
+  Null postalCode;
   String? dob;
   String? photo;
-  Null? frontPhoto;
-  Null? backPhoto;
+  Null frontPhoto;
+  Null backPhoto;
   String? experience;
   String? bio;
   int? emailAlerts;
@@ -111,7 +113,8 @@ class User {
   String? createdAt;
   String? updatedAt;
 
-  User({this.id,
+  User({
+    this.id,
     this.fullName,
     this.email,
     this.socialId,
@@ -150,7 +153,8 @@ class User {
     this.step,
     this.status,
     this.createdAt,
-    this.updatedAt});
+    this.updatedAt,
+  });
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -196,7 +200,7 @@ class User {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['full_name'] = this.fullName;
     data['email'] = this.email;

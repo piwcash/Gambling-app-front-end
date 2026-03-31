@@ -88,7 +88,7 @@ class ActiveJobWidget extends GetView<CustomerHomeController> {
                       textFontWeight: FontWeight.w500,
                       textSize: 16.spMin,
                       title:
-                          "${AppStrings.viewQuote} (${(controller.bidsCount?.toString() ?? '')}) ",
+                          "${AppStrings.viewQuote} (${(controller.bidsCount.toString())}) ",
                       onTap: () => Get.toNamed(Routes.CUSTOMER_QUOTES_LIST),
                     ),
                   ),

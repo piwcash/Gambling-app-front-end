@@ -176,3 +176,8 @@ String dateFormatSlash(String date) {
   DateTime dateTime = DateTime.parse(date);
   return DateFormat('yyy-MM-dd').format(dateTime);
 }
+
+int extractNumber(String text) {
+  final match = RegExp(r'\d+').firstMatch(text);
+  return match != null ? int.parse(match.group(0)!) : 0;
+}

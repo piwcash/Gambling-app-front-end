@@ -1,13 +1,13 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/active_job_widget.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/job_recent_view_tile.dart';
-import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/category_shimmer.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../widgets/customer_dashboard_header.dart';
 import 'customer_home_controller.dart';
 import 'customer_home_widgets/cagetory_item.dart';
 
@@ -38,45 +38,48 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     child: Column(
                       children: [
                         CustomerDashboardHeader(),
+
                         // ==================== RECENT JOBS SECTION ====================
-                        // if (controller.hasRecentJobs) ...{
-                        yHeight(10.h),
-                        CommonPaddingContainer(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: AppText(
-                              text: AppStrings.houseCleanersViewRecently,
-                              textSize: 18.spMin,
+                        if (controller.hasRecentJobs) ...{
+                          yHeight(10.h),
+                          CommonPaddingContainer(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: AppText(
+                                text: AppStrings.houseCleanersViewRecently,
+                                textSize: 18.spMin,
+                              ),
                             ),
                           ),
-                        ),
-                        yHeight(13.h),
-                        SizedBox(
-                          width: context.width,
-                          height: context.height * 0.170,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: ListView.separated(
-                                  itemCount: 3,
-                                  shrinkWrap: true,
-                                  physics: const BouncingScrollPhysics(),
-                                  scrollDirection: Axis.horizontal,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 13.w,
+                          yHeight(13.h),
+                          SizedBox(
+                            width: context.width,
+                            height: context.height * 0.170,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: ListView.separated(
+                                    itemCount: controller.recentJobs.length,
+                                    shrinkWrap: true,
+                                    physics: const BouncingScrollPhysics(),
+                                    scrollDirection: Axis.horizontal,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 13.w,
+                                    ),
+                                    itemBuilder: (context, index) {
+                                      return JobRecentViewTile(
+                                        recentJob: controller.recentJobs[index],
+                                      );
+                                    },
+                                    separatorBuilder: (context, index) {
+                                      return xWidth(10.w);
+                                    },
                                   ),
-                                  itemBuilder: (context, index) {
-                                    return JobRecentViewTile();
-                                  },
-                                  separatorBuilder: (context, index) {
-                                    return xWidth(10.w);
-                                  },
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        // },
+                        },
                       ],
                     ),
                   ),

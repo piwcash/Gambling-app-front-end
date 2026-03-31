@@ -5,8 +5,8 @@ import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/catergory_model.dart';
 import 'package:capturepro/app/models/subcategory_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../models/active_job_model.dart';
 import '../../../models/customer_job_detail_model.dart' as JobDetails;
 import '../../../models/pro_business_detail_model.dart' hide Data;
@@ -23,6 +23,8 @@ class CustomerHomeController extends GetxController {
   CategoryModel? categoryModel;
   ActiveJobModel? activeJobModel;
   JobDetails.CustomerJobDetailsModel? customerJobDetailsModel;
+  TextEditingController cusActiveJobSearch = TextEditingController();
+  final RxString activeJobSearchQuery = ''.obs;
 
   /// Pro business detail model (for profile screen)
   ProBusinessDetailModel? proBusinessDetailModel;
@@ -68,9 +70,21 @@ class CustomerHomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    cusActiveJobSearch.addListener(_onActiveJobSearchChanged);
     fetchCategories();
     fetchActiveJobs();
     fetchRecentJobs();
+  }
+
+  void _onActiveJobSearchChanged() {
+    activeJobSearchQuery.value = cusActiveJobSearch.text.trim().toLowerCase();
+  }
+
+  @override
+  void onClose() {
+    cusActiveJobSearch.removeListener(_onActiveJobSearchChanged);
+    cusActiveJobSearch.dispose();
+    super.onClose();
   }
 
   /// ============================================================
@@ -98,11 +112,19 @@ class CustomerHomeController extends GetxController {
   /// ============================================================
 
   /// Check if active jobs are available
-  bool get hasActiveJobs => activeJobs.isNotEmpty;
+  bool get hasActiveJobs => homeDisplayActiveJobs.isNotEmpty;
 
   /// Get first 2 active jobs for home view
   List<Data> get homeDisplayActiveJobs {
-    return activeJobs.length > 2 ? activeJobs.sublist(0, 2) : activeJobs;
+    final query = activeJobSearchQuery.value;
+    final filteredJobs = query.isEmpty
+        ? activeJobs
+        : activeJobs.where((job) {
+            final title = (job.title ?? '').toLowerCase();
+            return title.contains(query);
+          }).toList();
+
+    return filteredJobs.length > 2 ? filteredJobs.sublist(0, 2) : filteredJobs;
   }
 
   /// Get all active jobs
@@ -203,16 +225,10 @@ class CustomerHomeController extends GetxController {
       );
 
       ApiResponse.getResponse(response);
-
       proBusinessDetailModel = ProBusinessDetailModel.fromJson(response.body);
-
       CustomLoaders.closeDialog();
-
       // Navigate AFTER success, pass user_id
-      Get.toNamed(
-        Routes.CUSTOMER_PROS_DETAIL,
-        arguments: {'user_id': userId},
-      );
+      Get.toNamed(Routes.CUSTOMER_PROS_DETAIL, arguments: {'user_id': userId});
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
