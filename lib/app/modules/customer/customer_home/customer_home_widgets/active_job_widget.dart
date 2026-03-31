@@ -6,6 +6,7 @@ import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../models/active_job_model.dart';
 
 class ActiveJobWidget extends GetView<CustomerHomeController> {
@@ -50,7 +51,7 @@ class ActiveJobWidget extends GetView<CustomerHomeController> {
 
               /// Created Date
               AppText(
-                text: AppStrings.postDayAgo,
+                text: 'poster on ${job.date?.toString() ?? ''}',
                 textSize: 14.spMin,
                 fontFamily: AppStrings.fontFamilyRocGrotesk,
                 fontWeight: FontWeight.w400,
@@ -86,7 +87,8 @@ class ActiveJobWidget extends GetView<CustomerHomeController> {
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       textFontWeight: FontWeight.w500,
                       textSize: 16.spMin,
-                      title: "${AppStrings.viewQuote} (5)",
+                      title:
+                          "${AppStrings.viewQuote} (${(controller.bidsCount?.toString() ?? '')}) ",
                       onTap: () => Get.toNamed(Routes.CUSTOMER_QUOTES_LIST),
                     ),
                   ),

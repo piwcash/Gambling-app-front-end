@@ -98,4 +98,11 @@ abstract class Constants {
   static const String readNotification = "api/read/notifications";
 
   static const String getRecentJobViewUrl = "api/user/recent/profile/view";
+
+  static const String addProfileViewUrl = "api/user/add/profile/view";
+
+  static const String deleteProfileViewUrl = "api/user/delete/profile/view";
+
+  static const String proBusinessDetailUrl =
+      "api/user/business/profile/details";
 }
