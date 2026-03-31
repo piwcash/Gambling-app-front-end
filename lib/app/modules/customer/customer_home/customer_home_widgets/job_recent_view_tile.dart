@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/constants.dart';
+import '../../../../routes/app_pages.dart';
+import '../../../pro/pro_chat/pro_chat_controller.dart';
 
 class JobRecentViewTile extends StatelessWidget {
   final RecentJobData recentJob;
@@ -140,7 +142,6 @@ class JobRecentViewTile extends StatelessWidget {
           ),
           Row(
             children: [
-
               /// VIEW PROFILE
               Expanded(
                 child: GestureDetector(
@@ -163,11 +164,32 @@ class JobRecentViewTile extends StatelessWidget {
                 ),
               ),
 
-              /// CONTACT (kept as-is per your request)
+              /// CONTACT
               Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    // Add contact logic
+                    final receiverID = user?.id?.toString() ?? "";
+                    final userName = user?.fullName ?? "";
+                    final profile = user?.photo ?? "";
+
+                    if (receiverID.isEmpty) {
+                      Get.snackbar("Error", "User id not found");
+                      return;
+                    }
+
+                    final chatController = Get.isRegistered<ProChatController>()
+                        ? Get.find<ProChatController>()
+                        : Get.put(ProChatController());
+                    chatController.onCreateChatRoomEvent(
+                        receiverID: receiverID);
+                    Get.toNamed(
+                      Routes.PRO_CHAT,
+                      parameters: {
+                        "userName": userName,
+                        "profile": profile,
+                        "receiverID": receiverID,
+                      },
+                    );
                   },
                   child: Padding(
                     padding: EdgeInsets.all(1.w),
