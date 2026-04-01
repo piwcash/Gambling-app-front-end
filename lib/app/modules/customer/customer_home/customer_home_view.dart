@@ -1,14 +1,13 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/active_job_widget.dart';
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_widgets/job_recent_view_tile.dart';
-import 'package:capturepro/app/modules/customer/widgets/customer_dashboard_header.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/category_shimmer.dart';
 import 'package:capturepro/app/modules/widgets/common_padding_container.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../widgets/customer_dashboard_header.dart';
 import 'customer_home_controller.dart';
 import 'customer_home_widgets/cagetory_item.dart';
 
@@ -39,6 +38,7 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                     child: Column(
                       children: [
                         CustomerDashboardHeader(),
+
                         // ==================== RECENT JOBS SECTION ====================
                         if (controller.hasRecentJobs) ...{
                         yHeight(10.h),
@@ -75,8 +75,8 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
                                     return xWidth(10.w);
                                   },
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         },

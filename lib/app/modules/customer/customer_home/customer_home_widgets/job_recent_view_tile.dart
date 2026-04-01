@@ -15,10 +15,7 @@ import '../../../pro/pro_chat/pro_chat_controller.dart';
 class JobRecentViewTile extends StatelessWidget {
   final RecentJobData recentJob;
 
-  const JobRecentViewTile({
-    super.key,
-    required this.recentJob,
-  });
+  const JobRecentViewTile({super.key, required this.recentJob});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +47,8 @@ class JobRecentViewTile extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
-                            text: user?.businessName?.capitalize ??
+                            text:
+                                user?.businessName?.capitalize ??
                                 user?.fullName?.capitalize ??
                                 "N/A",
                             textSize: 18.spMin,
@@ -135,11 +133,7 @@ class JobRecentViewTile extends StatelessWidget {
               ),
             ],
           ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: AppColors.greyD1D5DC,
-          ),
+          Divider(height: 1, thickness: 1, color: AppColors.greyD1D5DC),
           Row(
             children: [
               /// VIEW PROFILE
@@ -181,7 +175,8 @@ class JobRecentViewTile extends StatelessWidget {
                         ? Get.find<ProChatController>()
                         : Get.put(ProChatController());
                     chatController.onCreateChatRoomEvent(
-                        receiverID: receiverID);
+                      receiverID: receiverID,
+                    );
                     Get.toNamed(
                       Routes.PRO_CHAT,
                       parameters: {

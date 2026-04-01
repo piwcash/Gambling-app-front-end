@@ -6,13 +6,13 @@ class ProBusinessDetailModel {
   ProBusinessDetailModel({this.data, this.status, this.message});
 
   ProBusinessDetailModel.fromJson(Map<String, dynamic> json) {
-    data = json['data'] != null ? new Data.fromJson(json['data']) : null;
+    data = json['data'] != null ? Data.fromJson(json['data']) : null;
     status = json['status'];
     message = json['message'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     if (this.data != null) {
       data['data'] = this.data!.toJson();
     }
@@ -26,31 +26,31 @@ class Data {
   int? id;
   String? fullName;
   String? email;
-  Null? socialId;
-  Null? socialType;
-  Null? deletedEmail;
-  Null? deletedSocialId;
+  Null socialId;
+  Null socialType;
+  Null deletedEmail;
+  Null deletedSocialId;
   int? isVerify;
   String? role;
   int? verificationRequest;
-  Null? deviceType;
-  Null? deviceToken;
+  Null deviceType;
+  Null deviceToken;
   String? mobile;
   String? businessName;
   int? hourlyRate;
   String? location;
-  Null? lat;
-  Null? long;
-  Null? addressLine1;
-  Null? addressLine2;
-  Null? city;
-  Null? state;
-  Null? country;
-  Null? postalCode;
+  Null lat;
+  Null long;
+  Null addressLine1;
+  Null addressLine2;
+  Null city;
+  Null state;
+  Null country;
+  Null postalCode;
   String? dob;
   String? photo;
-  Null? frontPhoto;
-  Null? backPhoto;
+  Null frontPhoto;
+  Null backPhoto;
   String? experience;
   String? bio;
   int? emailAlerts;
@@ -151,7 +151,7 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['full_name'] = this.fullName;
     data['email'] = this.email;

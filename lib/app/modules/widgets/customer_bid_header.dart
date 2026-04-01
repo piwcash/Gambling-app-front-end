@@ -48,7 +48,7 @@ class CustomerBidHeader extends StatelessWidget {
                       },
                     ),
 
-                    if (!isMoreView) ...{
+                    if (isMoreView) ...{
                       xWidth(10.w),
                       // Filters
                       InkWell(

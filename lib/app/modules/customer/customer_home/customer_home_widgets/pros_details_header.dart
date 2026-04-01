@@ -1,11 +1,15 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/string_extensions.dart';
 import '../../../widgets/custom_cache_network_image_widget.dart';
 
 class ProsDetailHeader extends StatelessWidget {
-  const ProsDetailHeader({super.key});
+  final CustomerHomeController? controller;
+  const ProsDetailHeader({super.key, this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +17,8 @@ class ProsDetailHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CustomCacheNetworkImage(
-          img: AppStrings.userNetworkImg,
+          img:
+              "${Constants.profilePhotoPathUrl}/${controller?.proBusinessDetailModel?.data?.photo!}",
           size: 62.w,
           shape: ImageShape.circle,
         ),
@@ -22,7 +27,13 @@ class ProsDetailHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppText(
-              text: "DivineThyme Cleaning",
+              text:
+                  controller
+                      ?.proBusinessDetailModel
+                      ?.data
+                      ?.fullName!
+                      .capitalize ??
+                  "",
               textSize: 18.spMin,
               fontWeight: FontWeight.w500,
               fontFamily: AppStrings.fontFamilyRocGrotesk,
@@ -33,7 +44,8 @@ class ProsDetailHeader extends StatelessWidget {
                 AppAssets.iconsLocation.svg(width: 15, color: AppColors.black),
                 xWidth(5.spMin),
                 AppText(
-                  text: "Serves Shippenville, PA",
+                  text:
+                      controller?.proBusinessDetailModel?.data?.location ?? '',
                   textSize: 16.spMin,
                   fontWeight: FontWeight.w400,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,

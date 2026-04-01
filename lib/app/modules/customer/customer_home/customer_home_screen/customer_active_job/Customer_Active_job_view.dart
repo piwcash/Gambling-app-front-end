@@ -1,13 +1,9 @@
 import 'package:capturepro/app/modules/customer/customer_home/customer_home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../common/util/exports.dart';
-import '../../../../../constants/app_colors.dart';
 import '../../../widgets/customer_dashboard_header.dart';
 import '../../customer_home_widgets/active_job_widget.dart';
-
-
 
 class CustomerActiveJobView extends GetView<CustomerHomeController> {
   const CustomerActiveJobView({super.key});
@@ -28,7 +24,7 @@ class CustomerActiveJobView extends GetView<CustomerHomeController> {
                   bottom: Radius.circular(20.r),
                 ),
               ),
-              child: CustomerDashboardHeader(isMoreView: false),
+              child: CustomerDashboardHeader(isMoreView: true),
             ),
             Expanded(
               child: GetBuilder<CustomerHomeController>(
@@ -49,7 +45,6 @@ class CustomerActiveJobView extends GetView<CustomerHomeController> {
                       ),
                     );
                   }
-
                   return RefreshIndicator(
                     onRefresh: controller.refreshActiveJobs,
                     child: ListView.builder(
@@ -60,7 +55,7 @@ class CustomerActiveJobView extends GetView<CustomerHomeController> {
                         final job = controller.activeJobs[index];
                         return ActiveJobWidget(job: job);
                       },
-                    ),
+                    ).paddingSymmetric(horizontal: 18),
                   );
                 },
               ),
