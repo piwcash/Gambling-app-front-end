@@ -41,44 +41,44 @@ class CustomerHomeView extends GetView<CustomerHomeController> {
 
                         // ==================== RECENT JOBS SECTION ====================
                         if (controller.hasRecentJobs) ...{
-                          yHeight(10.h),
-                          CommonPaddingContainer(
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: AppText(
-                                text: AppStrings.houseCleanersViewRecently,
-                                textSize: 18.spMin,
-                              ),
+                        yHeight(10.h),
+                        CommonPaddingContainer(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: AppText(
+                              text: AppStrings.prosRecentlyView,
+                              textSize: 18.spMin,
                             ),
                           ),
-                          yHeight(13.h),
-                          SizedBox(
-                            width: context.width,
-                            height: context.height * 0.170,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: ListView.separated(
-                                    itemCount: controller.recentJobs.length,
-                                    shrinkWrap: true,
-                                    physics: const BouncingScrollPhysics(),
-                                    scrollDirection: Axis.horizontal,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 13.w,
-                                    ),
-                                    itemBuilder: (context, index) {
-                                      return JobRecentViewTile(
-                                        recentJob: controller.recentJobs[index],
-                                      );
-                                    },
-                                    separatorBuilder: (context, index) {
-                                      return xWidth(10.w);
-                                    },
+                        ),
+                        yHeight(13.h),
+                        SizedBox(
+                          width: context.width,
+                          height: context.height * 0.170,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: ListView.separated(
+                                  itemCount: controller.recentJobs.length,
+                                  shrinkWrap: true,
+                                  physics: const BouncingScrollPhysics(),
+                                  scrollDirection: Axis.horizontal,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 13.w,
                                   ),
+                                  itemBuilder: (context, index) {
+                                    return JobRecentViewTile(
+                                        recentJob: controller
+                                            .recentJobs[index]);
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return xWidth(10.w);
+                                  },
                                 ),
                               ],
                             ),
                           ),
+                        ),
                         },
                       ],
                     ),

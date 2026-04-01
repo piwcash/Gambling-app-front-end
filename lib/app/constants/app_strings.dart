@@ -36,8 +36,7 @@ abstract class AppStrings {
   static const String more = 'More';
   static const String earningOverview = 'Earnings Overview';
 
-  static const String houseCleanersViewRecently =
-      "House Cleaners you viewed recently";
+  static const String prosRecentlyView = "Pros you recently viewed ";
 
   static const emailAddress = 'Email Address';
   static const address = 'Address';
