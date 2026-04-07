@@ -75,6 +75,7 @@ class CustomerCategoryView extends GetView<CustomerHomeController> {
                               controller.fetchSubCategories(data.categoryName),
                           child: CategoryItem(
                             categoryName: data.categoryName ?? "",
+                            image: data.categoryPhoto ?? "",
                           ),
                         );
                       },

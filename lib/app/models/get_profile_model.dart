@@ -67,6 +67,7 @@ class Data {
   List<Specialization>? specialization;
   List<Documents>? documents;
   List<Bank>? bank;
+  List<Portfolio>? portfolio;
 
   Data({
     this.id,
@@ -113,6 +114,7 @@ class Data {
     this.specialization,
     this.documents,
     this.bank,
+    this.portfolio,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -175,6 +177,12 @@ class Data {
         bank!.add(Bank.fromJson(v));
       });
     }
+    if (json['portfolio'] != null) {
+      portfolio = <Portfolio>[];
+      json['portfolio'].forEach((v) {
+        portfolio!.add(Portfolio.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -230,6 +238,9 @@ class Data {
     }
     if (this.bank != null) {
       data['bank'] = this.bank!.map((v) => v.toJson()).toList();
+    }
+    if (this.portfolio != null) {
+      data['portfolio'] = this.portfolio!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -364,6 +375,43 @@ class Bank {
   }
 }
 
+class Portfolio {
+  int? id;
+  int? userId;
+  String? file;
+  String? type;
+  String? createdAt;
+  String? updatedAt;
+
+  Portfolio({
+    this.id,
+    this.userId,
+    this.file,
+    this.type,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Portfolio.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    file = json['file'];
+    type = json['type'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['user_id'] = this.userId;
+    data['file'] = this.file;
+    data['type'] = this.type;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    return data;
+  }
+}
 
 
 

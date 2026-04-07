@@ -47,10 +47,12 @@ class ProSettingController extends GetxController
   bool isLoadProfile = false;
   GetProfileModel? profileModel;
   RxString selectUpdateImg = "".obs;
+  RxString portfolioImage = "".obs;
   RxString profileImage = "".obs;
   String? imgLocalPath;
   RxString networkProfileImage = "".obs;
   late VoidCallback _phoneListener;
+  String? imagesPortfolio;
 
   @override
   void onInit() {
@@ -77,7 +79,11 @@ class ProSettingController extends GetxController
 
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
-    selectUpdateImg.value = file;
+    if (fileType == "portfolio") {
+      addPortfolioCall(files: file);
+    } else {
+      selectUpdateImg.value = file;
+    }
     update();
   }
 
@@ -298,6 +304,39 @@ class ProSettingController extends GetxController
         );
         phoneNumberUp.addListener(_phoneListener);
       }
+    }
+  }
+
+  // Add Portfolio API
+  Future<void> addPortfolioCall({String? files}) async {
+    try {
+      CustomLoaders.showLoading();
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData proDataForm = FormData.fromMap({
+        "images[]": files!.isNotEmpty
+            ? await MultipartFile.fromFile(
+                files,
+                filename: files.split('/').last,
+              )
+            : null,
+      });
+      await dio.post(
+        "${Constants.baseUrl}${Constants.addPortfolioUrl}",
+        data: proDataForm,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+      CustomLoaders.closeDialog();
+      getProfileApi();
+    } on DioException catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
     }
   }
 }

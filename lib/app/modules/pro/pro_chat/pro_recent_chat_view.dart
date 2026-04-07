@@ -94,6 +94,7 @@ class ProRecentChatView extends GetView<ProChatController> {
               else
                 Expanded(
                   child: RefreshIndicator(
+                    color: AppColors.black,
                     onRefresh: () async {
                       controller.rentChatEvent();
                       controller.recentChatRequestListEvent();

@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_controller.dart';
@@ -19,291 +20,318 @@ class ProProfileManagement extends GetView<ProSettingController> {
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: CommonBackAppBar(title: AppStrings.profileManagement),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // User data card
-            Stack(
-              children: [
-                CommonMaterialCard(
-                  child: Column(
+      body: GetBuilder<ProSettingController>(
+        builder: (controller) => SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // User data card
+              Stack(
+                children: [
+                  CommonMaterialCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            CustomCacheNetworkImage(
+                              img:
+                                  "${Constants.profilePhotoPathUrl}/${controller.profileModel?.data?.photo ?? ""}",
+                              shape: ImageShape.circle,
+                              size: 75.w,
+                            ),
+                            xWidth(17.spMin),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // user name
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    textTitle(
+                                      title:
+                                          controller
+                                              .profileModel
+                                              ?.data
+                                              ?.fullName ??
+                                          "",
+                                      size: 24,
+                                      color: AppColors.black0A0A0A,
+                                    ),
+                                    xWidth(5.spMin),
+                                    AppAssets.iconsVerify.svg(),
+                                  ],
+                                ),
+                                yHeight(3.spMin),
+                                textTitle(
+                                  title:
+                                      controller
+                                          .profileModel
+                                          ?.data
+                                          ?.businessName ??
+                                      "Not update",
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                yHeight(4.spMin),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    AppAssets.iconsLocationMag.svg(),
+                                    xWidth(4.spMin),
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 3),
+                                      child: textTitle(
+                                        title:
+                                            controller
+                                                .profileModel
+                                                ?.data
+                                                ?.location ??
+                                            "Not update",
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                yHeight(3.spMin),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    AppAssets.iconsBriefcaseGrey.svg(),
+                                    xWidth(4.spMin),
+                                    Padding(
+                                      padding: EdgeInsets.only(top: 5),
+                                      child: textTitle(
+                                        title:
+                                            'Experience:  ${controller.profileModel?.data?.experience}',
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        AppAssets.iconsLine.svg().paddingSymmetric(
+                          vertical: 20,
+                        ),
+                        Row(
+                          children: [
+                            cardContain(title: AppStrings.plumbing),
+                            xWidth(10.spMin),
+                            cardContain(title: AppStrings.electrical),
+                            xWidth(10.spMin),
+                            cardContain(title: AppStrings.carpentry),
+                            xWidth(10.spMin),
+                            cardContain(title: AppStrings.painting),
+                          ],
+                        ),
+                        yHeight(23.spMin),
+                        textTitle(
+                          size: 14.5,
+                          fontWeight: FontWeight.w400,
+                          title:
+                              controller.profileModel?.data?.bio ??
+                              "Not update",
+                        ),
+                        yHeight(15.spMin),
+                        CustomButton(
+                          height: 43,
+                          backGroundColor: AppColors.yellowFDC700,
+                          borderRadius: 12,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          textFontWeight: FontWeight.w500,
+                          textSize: 16.spMin,
+                          title: AppStrings.editProfile,
+                          onTap: () => Get.toNamed(Routes.PRO_EDIT_PROFILE),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    right: 15,
+                    top: 10,
+                    child: AppAssets.iconsSubCap.svg(),
+                  ),
+                ],
+              ).paddingSymmetric(horizontal: 18),
+              yHeight(15.spMin),
+              // Earning overview
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Padding(
+                  padding: const EdgeInsets.all(1),
+                  child: Row(
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          CustomCacheNetworkImage(
-                            img: AppStrings.userNetworkImg,
-                            shape: ImageShape.circle,
-                            size: 75.w,
-                          ),
-                          xWidth(17.spMin),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // user name
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  textTitle(
-                                    title: 'Jane Doe',
-                                    size: 24,
-                                    color: AppColors.black0A0A0A,
-                                  ),
-                                  xWidth(5.spMin),
-                                  AppAssets.iconsVerify.svg(),
-                                ],
-                              ),
-                              yHeight(3.spMin),
-                              textTitle(
-                                title: 'JD Professional Services',
-                                fontWeight: FontWeight.w400,
-                              ),
-                              yHeight(4.spMin),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  AppAssets.iconsLocationMag.svg(),
-                                  xWidth(4.spMin),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 3),
-                                    child: textTitle(
-                                      title: 'San Francisco, CA',
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              yHeight(3.spMin),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  AppAssets.iconsBriefcaseGrey.svg(),
-                                  xWidth(4.spMin),
-                                  Padding(
-                                    padding: EdgeInsets.only(top: 5),
-                                    child: textTitle(
-                                      title: 'Experience:  10 years',
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                      xWidth(18.spMin),
+                      overViewCard(
+                        topIcon: AppAssets.iconsBgBriefcase.svg(),
+                        primaryValue: "47",
+                        primaryLabel: "Total Bids Made",
+                        primaryValueColor: AppColors.blue101828,
+                        bottomIcon: AppAssets.iconsWinRate.svg(),
+                        bottomText: "49% win rate",
                       ),
-                      AppAssets.iconsLine.svg().paddingSymmetric(vertical: 20),
-                      Row(
-                        children: [
-                          cardContain(title: AppStrings.plumbing),
-                          xWidth(10.spMin),
-                          cardContain(title: AppStrings.electrical),
-                          xWidth(10.spMin),
-                          cardContain(title: AppStrings.carpentry),
-                          xWidth(10.spMin),
-                          cardContain(title: AppStrings.painting),
-                        ],
+                      xWidth(10.spMin),
+                      overViewCard(
+                        topIcon: AppAssets.iconsBgJobWin.svg(),
+                        primaryValue: "23",
+                        primaryLabel: "Jobs Won",
+                        primaryValueColor: AppColors.blue101828,
+                        bottomIcon: AppAssets.iconsWinRate.svg(),
+                        bottomText: "21 completed",
+                        showBar: false,
                       ),
-                      yHeight(23.spMin),
-                      textTitle(
-                        size: 14.5,
-                        fontWeight: FontWeight.w400,
-                        title:
-                            "Professional handyman with over 10 years of experience in home repairs, plumbing, electrical work, and general maintenance. Licensed and insured. Available for both residential and commercial projects.",
-                      ),
-                      yHeight(15.spMin),
-                      CustomButton(
-                        height: 43,
-                        backGroundColor: AppColors.yellowFDC700,
-                        borderRadius: 12,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        textFontWeight: FontWeight.w500,
-                        textSize: 16.spMin,
-                        title: AppStrings.editProfile,
-                        onTap: () => Get.toNamed(Routes.PRO_EDIT_PROFILE),
+                      xWidth(10.spMin),
+                      overViewCard(
+                        showStar: true,
+                        topIcon: AppAssets.iconsBgBriefcase.svg(),
+                        primaryValue: "\$12,450",
+                        primaryLabel: "Total Earnings",
+                        primaryValueColor: AppColors.blue101828,
+                        bottomIcon: AppAssets.iconsWinRate.svg(),
+                        bottomText: " 4.5 average rating",
+                        showBar: false,
                       ),
                     ],
                   ),
                 ),
-                Positioned(
-                  right: 15,
-                  top: 10,
-                  child: AppAssets.iconsSubCap.svg(),
-                ),
-              ],
-            ).paddingSymmetric(horizontal: 18),
-            yHeight(15.spMin),
-            // Earning overview
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Padding(
-                padding: const EdgeInsets.all(1),
-                child: Row(
+              ),
+
+              yHeight(15.spMin),
+              CommonMaterialCard(
+                child: AppAssets.iconsEarningOverview.svg(),
+              ).paddingSymmetric(horizontal: 18),
+              yHeight(15.spMin),
+
+              // Recent jobs
+              CommonMaterialCard(
+                child: Column(
                   children: [
-                    xWidth(18.spMin),
-                    overViewCard(
-                      topIcon: AppAssets.iconsBgBriefcase.svg(),
-                      primaryValue: "47",
-                      primaryLabel: "Total Bids Made",
-                      primaryValueColor: AppColors.blue101828,
-                      bottomIcon: AppAssets.iconsWinRate.svg(),
-                      bottomText: "49% win rate",
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        textTitle(
+                          title: AppStrings.availableJob,
+                          size: 20.spMin,
+                          color: AppColors.black,
+                        ),
+                        AppText(
+                          text: AppStrings.viewAll,
+                          textSize: 16.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.yellowA65F00,
+                          underline: true,
+                          underlineColor: AppColors.yellowA65F00,
+                        ),
+                      ],
                     ),
-                    xWidth(10.spMin),
-                    overViewCard(
-                      topIcon: AppAssets.iconsBgJobWin.svg(),
-                      primaryValue: "23",
-                      primaryLabel: "Jobs Won",
-                      primaryValueColor: AppColors.blue101828,
-                      bottomIcon: AppAssets.iconsWinRate.svg(),
-                      bottomText: "21 completed",
-                      showBar: false,
+                    yHeight(15.spMin),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        textTitle(
+                          title: "Interior House Painting",
+                          size: 14.spMin,
+                          color: AppColors.black,
+                        ),
+                        textTitle(
+                          title: "\$1,450",
+                          size: 14.spMin,
+                          color: AppColors.black,
+                        ),
+                      ],
                     ),
-                    xWidth(10.spMin),
-                    overViewCard(
-                      showStar: true,
-                      topIcon: AppAssets.iconsBgBriefcase.svg(),
-                      primaryValue: "\$12,450",
-                      primaryLabel: "Total Earnings",
-                      primaryValueColor: AppColors.blue101828,
-                      bottomIcon: AppAssets.iconsWinRate.svg(),
-                      bottomText: " 4.5 average rating",
-                      showBar: false,
+                    yHeight(5.spMin),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        status(
+                          title: "Completed",
+                          color: AppColors.darkGreen008236,
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            AppAssets.iconsStar.svg(width: 18),
+                            textTitle(
+                              title: "4.5",
+                              size: 14.spMin,
+                              color: AppColors.black,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    yHeight(20.spMin),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        textTitle(
+                          title: "Kitchen Sink Repair",
+                          size: 14.spMin,
+                          color: AppColors.black,
+                        ),
+                        textTitle(
+                          title: "\$1,450",
+                          size: 14.spMin,
+                          color: AppColors.black,
+                        ),
+                      ],
+                    ),
+                    yHeight(5.spMin),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        status(
+                          title: "in-progress",
+                          color: AppColors.blue1447E6,
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            AppAssets.iconsStar.svg(width: 18),
+                            textTitle(
+                              title: "4.5",
+                              size: 14.spMin,
+                              color: AppColors.black,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ),
-            ),
+              ).paddingSymmetric(horizontal: 18),
 
-            yHeight(15.spMin),
-            CommonMaterialCard(
-              child: AppAssets.iconsEarningOverview.svg(),
-            ).paddingSymmetric(horizontal: 18),
-            yHeight(15.spMin),
-
-            // Recent jobs
-            CommonMaterialCard(
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      textTitle(
-                        title: AppStrings.availableJob,
-                        size: 20.spMin,
-                        color: AppColors.black,
+              //  Portfolio
+              yHeight(25.spMin),
+              textTitle(
+                title: AppStrings.portffolio,
+                size: 20,
+                color: AppColors.black,
+              ).paddingSymmetric(horizontal: 18),
+              yHeight(10.spMin),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 20,
+                  mainAxisSpacing: 14,
+                  childAspectRatio: 1,
+                ),
+                itemCount:
+                    (controller.profileModel?.data?.portfolio?.length ?? 0) + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return GestureDetector(
+                      onTap: () => controller.cameraHelper.openImagePicker(
+                        fileType: 'portfolio',
                       ),
-                      AppText(
-                        text: AppStrings.viewAll,
-                        textSize: 16.spMin,
-                        fontFamily: AppStrings.fontFamilyRocGrotesk,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.yellowA65F00,
-                        underline: true,
-                        underlineColor: AppColors.yellowA65F00,
-                      ),
-                    ],
-                  ),
-                  yHeight(15.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      textTitle(
-                        title: "Interior House Painting",
-                        size: 14.spMin,
-                        color: AppColors.black,
-                      ),
-                      textTitle(
-                        title: "\$1,450",
-                        size: 14.spMin,
-                        color: AppColors.black,
-                      ),
-                    ],
-                  ),
-                  yHeight(5.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      status(
-                        title: "Completed",
-                        color: AppColors.darkGreen008236,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          AppAssets.iconsStar.svg(width: 18),
-                          textTitle(
-                            title: "4.5",
-                            size: 14.spMin,
-                            color: AppColors.black,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  yHeight(20.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      textTitle(
-                        title: "Kitchen Sink Repair",
-                        size: 14.spMin,
-                        color: AppColors.black,
-                      ),
-                      textTitle(
-                        title: "\$1,450",
-                        size: 14.spMin,
-                        color: AppColors.black,
-                      ),
-                    ],
-                  ),
-                  yHeight(5.spMin),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      status(title: "in-progress", color: AppColors.blue1447E6),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          AppAssets.iconsStar.svg(width: 18),
-                          textTitle(
-                            title: "4.5",
-                            size: 14.spMin,
-                            color: AppColors.black,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ).paddingSymmetric(horizontal: 18),
-
-            //  Portfolio
-            yHeight(25.spMin),
-            textTitle(
-              title: AppStrings.portffolio,
-              size: 20,
-              color: AppColors.black,
-            ).paddingSymmetric(horizontal: 18),
-            yHeight(10.spMin),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 20,
-                mainAxisSpacing: 14,
-                childAspectRatio: 1,
-              ),
-              itemCount: 6,
-              itemBuilder: (context, index) {
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    if (index == 0) ...{
-                      ClipRRect(
+                      child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: DottedBorder(
                           options: RectDottedBorderOptions(
@@ -314,23 +342,31 @@ class ProProfileManagement extends GetView<ProSettingController> {
                           child: Center(child: AppAssets.iconsUploadImg.svg()),
                         ),
                       ),
-                    } else ...{
-                      CustomCacheNetworkImage(
-                        borderRadius: 12,
-                        img: AppStrings.userImageUrl,
-                        fit: BoxFit.cover,
-                      ),
-                      Positioned(
-                        top: 6,
-                        right: 6,
-                        child: AppAssets.iconsX.svg(),
-                      ),
-                    },
-                  ],
-                );
-              },
-            ).paddingSymmetric(horizontal: 18),
-          ],
+                    );
+                  } else {
+                    final data =
+                        controller.profileModel?.data?.portfolio?[index - 1];
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CustomCacheNetworkImage(
+                          borderRadius: 12,
+                          img:
+                              '${Constants.profileDocumentPathUrl}/${data?.file ?? ""}',
+                          fit: BoxFit.cover,
+                        ),
+                        Positioned(
+                          top: 6,
+                          right: 6,
+                          child: GestureDetector(child: AppAssets.iconsX.svg()),
+                        ),
+                      ],
+                    );
+                  }
+                },
+              ).paddingSymmetric(horizontal: 18),
+            ],
+          ),
         ),
       ),
     );

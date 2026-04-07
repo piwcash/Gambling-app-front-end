@@ -87,7 +87,11 @@ class _CustomBottomNavBar extends StatelessWidget {
             onTap: onTap,
           ),
 
-          _buildCenterTab(index: 2, isActive: currentIndex == 2, onTap: onTap),
+          _buildCenterTab(
+            index: 2,
+            isActive: currentIndex == 2,
+            onTap: onTap,
+          ).paddingOnly(right: 25, left: 05),
 
           _buildTabItem(
             icon: AppAssets.iconsInbox,

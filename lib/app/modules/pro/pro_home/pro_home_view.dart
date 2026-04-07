@@ -71,6 +71,7 @@ class ProHomeView extends GetView<ProHomeController> {
                   child: controller.isLoadJob
                       ? LoadAvailableJobShimmer()
                       : RefreshIndicator(
+                          color: AppColors.black,
                           onRefresh: controller.getAvailableJobCall,
                           child: filteredJobs.isEmpty
                               ? ListView(

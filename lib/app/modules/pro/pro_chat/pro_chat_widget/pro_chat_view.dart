@@ -28,7 +28,7 @@ class _ProChatViewState extends State<ProChatView> {
       backgroundColor: AppColors.white,
       appBar: CommonChatAppBar(
         title: Get.parameters["userName"]?.capitalize ?? "Not update",
-        actions: [AppAssets.iconsMenu.svg().paddingOnly(right: 8)],
+        actions: [AppAssets.iconsMenu.svg(width: 24.w).paddingOnly(right: 8)],
         profile: Get.parameters['profile'] ?? "",
         onBack: () {
           controller.leaveRoomEvent();

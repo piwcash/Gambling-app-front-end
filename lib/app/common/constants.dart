@@ -14,6 +14,8 @@ abstract class Constants {
   static const String profileDocumentPathUrl =
       '${baseUrl}storage/app/public/uploads/documents';
 
+  static const String categoryPathUrl = '${baseUrl}public/assets/images/';
+
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
   static const String fcmToken = 'fcmToken';
@@ -48,7 +50,7 @@ abstract class Constants {
   static const String otpVerifyUrl = "api/otpVerify";
 
   static const String resetPasswordUrl = "api/resetPassword";
- 
+
   static const String updateProfileUrl = "api/updateProfile";
 
   static const String uploadLicenseUrl = "api/uploadLicense";
@@ -105,4 +107,6 @@ abstract class Constants {
 
   static const String proBusinessDetailUrl =
       "api/user/business/profile/details";
+
+  static const String addPortfolioUrl = "api/addPortfolio";
 }

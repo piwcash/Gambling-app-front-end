@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -6,7 +7,8 @@ import 'package:get/get.dart';
 
 class CategoryItem extends StatelessWidget {
   final String? categoryName;
-  const CategoryItem({super.key, this.categoryName});
+  final String? image;
+  const CategoryItem({super.key, this.categoryName, this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +18,9 @@ class CategoryItem extends StatelessWidget {
         CustomCacheNetworkImage(
           borderRadius: 7,
           fit: BoxFit.cover,
-          img: AppStrings.userImageUrl,
+          img: image!.isEmpty
+              ? AppStrings.userImageUrl
+              : "${Constants.categoryPathUrl}$image",
           width: context.width * 0.7,
           height: context.height * 0.13,
         ),
