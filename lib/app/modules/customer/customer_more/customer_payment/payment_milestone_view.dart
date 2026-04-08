@@ -37,9 +37,9 @@ class _PaymentMilestonesPageState extends State<PaymentMilestonesPage> {
       });
     } catch (e) {
       setState(() => isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
@@ -114,126 +114,126 @@ class _PaymentMilestonesPageState extends State<PaymentMilestonesPage> {
         child: isLoading
             ? const Center(child: CircularProgressIndicator())
             : SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header
-              Row(
-                children: [
-                  Expanded(
-                    child: AppText(
-                      text: 'Payment Milestones',
-                      textSize: 20.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.black,
-                    ),
-                  ),
-                  InkWell(
-                    onTap: () => Get.back(),
-                    borderRadius: BorderRadius.circular(999.r),
-                    child: Padding(
-                      padding: EdgeInsets.all(8.w),
-                      child: Icon(
-                        Icons.close,
-                        size: 20.spMin,
-                        color: AppColors.black,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 8.h),
-              AppText(
-                text:
-                'Adjust dates, payment milestones, and add\nspecific terms for this project',
-                textSize: 13.spMin,
-                height: 1.35,
-                fontFamily: AppStrings.fontFamilyChivo,
-                fontWeight: FontWeight.w400,
-                color: AppColors.grey6A7282,
-              ),
-              SizedBox(height: 10.h),
-              Divider(
-                height: 1,
-                color: AppColors.grey6A7282.withValues(alpha: 0.25),
-              ),
-              SizedBox(height: 12.h),
-
-              // Section header with total
-              Row(
-                children: [
-                  Expanded(
-                    child: AppText(
-                      text: 'Payment Milestones',
-                      textSize: 15.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
-                    ),
-                  ),
-                  AppText(
-                    text: _calculateTotal(),
-                    textSize: 15.spMin,
-                    fontFamily: AppStrings.fontFamilyRocGrotesk,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.black,
-                  ),
-                ],
-              ),
-              SizedBox(height: 6.h),
-              AppText(
-                text:
-                'Define payment stages with "due upon completion\nof..." for each milestone',
-                textSize: 13.spMin,
-                height: 1.35,
-                fontFamily: AppStrings.fontFamilyChivo,
-                fontWeight: FontWeight.w400,
-                color: AppColors.grey6A7282,
-              ),
-              SizedBox(height: 12.h),
-
-              // Payment Stages container
-              Container(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Header
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            text: 'Payment Milestones',
+                            textSize: 20.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.black,
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () => Get.back(),
+                          borderRadius: BorderRadius.circular(999.r),
+                          child: Padding(
+                            padding: EdgeInsets.all(8.w),
+                            child: Icon(
+                              Icons.close,
+                              size: 20.spMin,
+                              color: AppColors.black,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8.h),
                     AppText(
-                      text: 'Payment Stages',
-                      textSize: 18.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
+                      text:
+                          'Adjust dates, payment milestones, and add\nspecific terms for this project',
+                      textSize: 13.spMin,
+                      height: 1.35,
+                      fontFamily: AppStrings.fontFamilyChivo,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.grey6A7282,
                     ),
                     SizedBox(height: 10.h),
-                    ...milestones.map(
-                          (milestone) => Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: DynamicMilestoneCard(
-                          data: milestone,
-                          onPrimaryAction: _handlePrimaryAction,
-                          onSecondaryAction: _handleSecondaryAction,
+                    Divider(
+                      height: 1,
+                      color: AppColors.grey6A7282.withValues(alpha: 0.25),
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Section header with total
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            text: 'Payment Milestones',
+                            textSize: 15.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
                         ),
+                        AppText(
+                          text: _calculateTotal(),
+                          textSize: 15.spMin,
+                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.black,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6.h),
+                    AppText(
+                      text:
+                          'Define payment stages with "due upon completion\nof..." for each milestone',
+                      textSize: 13.spMin,
+                      height: 1.35,
+                      fontFamily: AppStrings.fontFamilyChivo,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.grey6A7282,
+                    ),
+                    SizedBox(height: 12.h),
+
+                    // Payment Stages container
+                    Container(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: 'Payment Stages',
+                            textSize: 18.spMin,
+                            fontFamily: AppStrings.fontFamilyRocGrotesk,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.black,
+                          ),
+                          SizedBox(height: 10.h),
+                          ...milestones.map(
+                            (milestone) => Padding(
+                              padding: EdgeInsets.only(bottom: 10.h),
+                              child: DynamicMilestoneCard(
+                                data: milestone,
+                                onPrimaryAction: _handlePrimaryAction,
+                                onSecondaryAction: _handleSecondaryAction,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+                    ),
+                    SizedBox(height: 14.h),
+
+                    // Info panel at bottom
+                    _InfoPanel(
+                      title: 'How milestone payments work:',
+                      bullets: const [
+                        'Payments are held in escrow until you approve each milestone',
+                        'The professional can request payment release when work is completed',
+                        'Review completed work before releasing each milestone',
+                      ],
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 14.h),
-
-              // Info panel at bottom
-              _InfoPanel(
-                title: 'How milestone payments work:',
-                bullets: const [
-                  'Payments are held in escrow until you approve each milestone',
-                  'The professional can request payment release when work is completed',
-                  'Review completed work before releasing each milestone',
-                ],
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -243,7 +243,7 @@ class _PaymentMilestonesPageState extends State<PaymentMilestonesPage> {
     for (var milestone in milestones) {
       final amount =
           double.tryParse(milestone.amount.replaceAll(RegExp(r'[^\d.]'), '')) ??
-              0;
+          0;
       total += amount;
     }
     return '\$${total.toStringAsFixed(0)}';
@@ -283,7 +283,7 @@ class _InfoPanel extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           ...bullets.map(
-                (b) => Padding(
+            (b) => Padding(
               padding: EdgeInsets.only(bottom: 8.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

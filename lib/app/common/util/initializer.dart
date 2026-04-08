@@ -12,6 +12,7 @@ import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_helper_impl.dart';
 import 'package:capturepro/app/data/interface_controller/api_interface_controller.dart';
 import 'package:capturepro/app/modules/widgets/custom_error_widget.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -46,6 +47,10 @@ abstract class Initializer {
     try {
       await _initStorage();
       WidgetsFlutterBinding.ensureInitialized();
+
+      Stripe.publishableKey =
+          "pk_test_51R9R0aIWmVScgzFBBGjyvJSvQQycJLRwcVyGwDisLYreI7krP72Vd4m50T1iO1is6ak0WwOWMsIu4a2g0GO373kT00pJaV0t5i";
+
       if (Platform.isAndroid) {
         await Firebase.initializeApp(
           name: "capturepro",
@@ -56,6 +61,9 @@ abstract class Initializer {
           options: DefaultFirebaseOptions.currentPlatform,
         );
       }
+
+      await Stripe.instance.applySettings();
+
       FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
       await PushNotificationService.init();
       _initScreenPreference();

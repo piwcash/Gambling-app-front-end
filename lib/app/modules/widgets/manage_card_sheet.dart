@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_payment/customer_payment_controller.dart';
 import 'package:capturepro/app/modules/widgets/add_card_sheet.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:get/get.dart';
 
 import '../../constants/app_assets.dart';
 
-class ManageCardSheet extends StatelessWidget {
+class ManageCardSheet extends GetView<CustomerPaymentController> {
   const ManageCardSheet({super.key});
 
   @override
@@ -32,110 +33,75 @@ class ManageCardSheet extends StatelessWidget {
 
     return SafeArea(
       top: false,
-      child: Container(
-        // Remove maxHeight constraint so it wraps content
-        padding: EdgeInsets.fromLTRB(20.w, 23.h, 20.w, 24.h),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22.r)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min, // <- wrap content height
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// Header
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: AppText(
-                    text: 'Payment Methods',
-                    color: AppColors.blue101828,
-                    textSize: 26.spMin,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppStrings.fontFamilySFPro,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                GestureDetector(
-                  onTap: Get.back,
-                  behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: EdgeInsets.all(4.w),
-                    child: Icon(
-                      Icons.close,
-                      size: 26,
-                      color: AppColors.blue4A5565,
+      child: GetBuilder<CustomerPaymentController>(
+        init: CustomerPaymentController(),
+        builder: (controller) => Container(
+          padding: EdgeInsets.fromLTRB(20.w, 23.h, 20.w, 24.h),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(22.r)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// Header
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppText(
+                      text: 'Payment Methods',
+                      color: AppColors.blue101828,
+                      textSize: 26.spMin,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: AppStrings.fontFamilySFPro,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                ),
-              ],
-            ),
-            SizedBox(height: 8.h),
-            AppText(
-              text: 'Manage your saved payment methods for\n quick checkout',
-              color: AppColors.blue4A5565,
-              lineHeight: 1.5,
-              textSize: 16.spMin,
-              fontWeight: FontWeight.w400,
-              fontFamily: AppStrings.fontFamilySFPro,
-            ),
-            SizedBox(height: 22.h),
-
-            /// List should NOT use Expanded if you want content-height sheet.
-            /// Use shrinkWrap ListView with NeverScrollableScrollPhysics.
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: paymentMethods.length,
-              separatorBuilder: (_, __) => SizedBox(height: 8.h),
-              itemBuilder: (context, index) {
-                final item = paymentMethods[index];
-                return _PaymentMethodTile(
-                  isDefault: item.isDefault,
-                  brandText: item.brandText,
-                  expiryText: item.expiryText,
-                  accent: item.accent,
-                  accentBg: item.accentBg,
-                  actionText: item.actionText,
-                  onActionTap: () async {
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (_) => const AddCardBottomSheet(),
-                    );
-                  },
-                  onDeleteTap: () {
-                    debugPrint('Delete tapped for ${item.brandText}');
-                  },
-                );
-              },
-            ),
-
-            SizedBox(height: 16.h),
-
-            /// Bottom buttons
-            Row(
-              children: [
-                Expanded(
-                  child: _BottomButton(
-                    text: 'Cancel',
-                    background: Colors.white,
-                    borderColor: const Color(0xFFE5E7EB),
-                    textColor: AppColors.blue101828,
+                  SizedBox(width: 8.w),
+                  GestureDetector(
                     onTap: Get.back,
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: EdgeInsets.all(4.w),
+                      child: Icon(
+                        Icons.close,
+                        size: 26,
+                        color: AppColors.blue4A5565,
+                      ),
+                    ),
                   ),
-                ),
-                SizedBox(width: 14.w),
-                Expanded(
-                  child: _BottomButton(
-                    text: 'Add New Card',
-                    background: const Color(0xFFF7C948),
-                    borderColor: const Color(0xFFF7C948),
-                    textColor: AppColors.blue101828,
-                    onTap: () async {
+                ],
+              ),
+              SizedBox(height: 8.h),
+              AppText(
+                text: 'Manage your saved payment methods for\n quick checkout',
+                color: AppColors.blue4A5565,
+                lineHeight: 1.5,
+                textSize: 16.spMin,
+                fontWeight: FontWeight.w400,
+                fontFamily: AppStrings.fontFamilySFPro,
+              ),
+              SizedBox(height: 22.h),
+
+              /// List should NOT use Expanded if you want content-height sheet.
+              /// Use shrinkWrap ListView with NeverScrollableScrollPhysics.
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: paymentMethods.length,
+                separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                itemBuilder: (context, index) {
+                  final item = paymentMethods[index];
+                  return _PaymentMethodTile(
+                    isDefault: item.isDefault,
+                    brandText: item.brandText,
+                    expiryText: item.expiryText,
+                    accent: item.accent,
+                    accentBg: item.accentBg,
+                    actionText: item.actionText,
+                    onActionTap: () async {
                       await showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
@@ -143,11 +109,49 @@ class ManageCardSheet extends StatelessWidget {
                         builder: (_) => const AddCardBottomSheet(),
                       );
                     },
+                    onDeleteTap: () {
+                      debugPrint('Delete tapped for ${item.brandText}');
+                    },
+                  );
+                },
+              ),
+
+              SizedBox(height: 16.h),
+
+              /// Bottom buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: _BottomButton(
+                      text: 'Cancel',
+                      background: Colors.white,
+                      borderColor: const Color(0xFFE5E7EB),
+                      textColor: AppColors.blue101828,
+                      onTap: Get.back,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  SizedBox(width: 14.w),
+                  Expanded(
+                    child: _BottomButton(
+                      text: 'Add New Card',
+                      background: const Color(0xFFF7C948),
+                      borderColor: const Color(0xFFF7C948),
+                      textColor: AppColors.blue101828,
+                      onTap: () async {
+                        await controller.saveCard();
+                        // await showModalBottomSheet(
+                        //   context: context,
+                        //   isScrollControlled: true,
+                        //   backgroundColor: Colors.transparent,
+                        //   builder: (_) => const AddCardBottomSheet(),
+                        // );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -196,7 +200,7 @@ class _PaymentMethodTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(15.w),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18.r),
@@ -213,8 +217,8 @@ class _PaymentMethodTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 60.w,
-            height: 60.w,
+            width: 50.w,
+            height: 50.w,
             decoration: BoxDecoration(
               color: accentBg,
               borderRadius: BorderRadius.circular(16.r),
@@ -286,10 +290,7 @@ class _PaymentMethodTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFF3F4F6),
                   borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color: const Color(0xFFD1D5DB),
-                    width: 1,
-                  ),
+                  border: Border.all(color: const Color(0xFFD1D5DB), width: 1),
                 ),
                 child: AppText(
                   text: actionText,
@@ -356,12 +357,12 @@ class _BottomButton extends StatelessWidget {
           border: Border.all(color: borderColor, width: 1.5),
           boxShadow: background != Colors.white
               ? [
-            BoxShadow(
-              color: background.withValues(alpha: 0.3),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ]
+                  BoxShadow(
+                    color: background.withValues(alpha: 0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
               : null,
         ),
         child: AppText(

@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/customer/customer_more/customer_more_controller.dart';
 import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:capturepro/app/modules/widgets/common_setting_card.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
@@ -10,7 +11,7 @@ import 'package:get/get.dart';
 
 import '../../../widgets/common_back_app_bar.dart';
 
-class CustomerProfileManagement extends StatelessWidget {
+class CustomerProfileManagement extends GetView<CustomerMoreController> {
   const CustomerProfileManagement({super.key});
 
   @override
@@ -45,7 +46,12 @@ class CustomerProfileManagement extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   textTitle(
-                                    title: 'Jane Doe',
+                                    title:
+                                        (controller
+                                            .profileModel
+                                            ?.data
+                                            ?.fullName) ??
+                                        "Not update",
                                     size: 24,
                                     color: AppColors.black0A0A0A,
                                   ),
@@ -66,7 +72,12 @@ class CustomerProfileManagement extends StatelessWidget {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 3),
                                     child: textTitle(
-                                      title: 'jane.doe@example.com',
+                                      title:
+                                          controller
+                                              .profileModel
+                                              ?.data
+                                              ?.email ??
+                                          "Not update",
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
@@ -84,7 +95,12 @@ class CustomerProfileManagement extends StatelessWidget {
                                   Padding(
                                     padding: EdgeInsets.only(top: 5),
                                     child: textTitle(
-                                      title: '+1 (555) 123-4567',
+                                      title:
+                                          controller
+                                              .profileModel
+                                              ?.data
+                                              ?.mobile ??
+                                          "Not update",
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
@@ -95,7 +111,6 @@ class CustomerProfileManagement extends StatelessWidget {
                         ],
                       ),
                       AppAssets.iconsLine.svg().paddingSymmetric(vertical: 10),
-
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -118,7 +133,7 @@ class CustomerProfileManagement extends StatelessWidget {
                           Padding(
                             padding: EdgeInsets.only(top: 5),
                             child: textTitle(
-                              title: '123 Main St, New York, NY 10001',
+                              title: controller.profileModel?.data?.location,
                               fontWeight: FontWeight.w500,
                               color: AppColors.black0A0A0A,
                             ),

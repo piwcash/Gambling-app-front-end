@@ -140,7 +140,7 @@ class Data {
     addressLine2 = json['address_line_2'];
     city = json['city'];
     state = json['state'];
-    country = json['country'] ?? "";
+    country = json['country'] ?? "Not update";
     postalCode = json['postal_code'];
     dob = json['dob'];
     photo = json['photo'];

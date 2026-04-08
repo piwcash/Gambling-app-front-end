@@ -42,7 +42,7 @@ class ProSettingController extends GetxController
   RxBool oldPasswordVisible = true.obs;
   RxBool newPasswordVisible = true.obs;
   RxBool confirmPasswordVisible = true.obs;
-  late CameraHelper cameraHelper;
+  late CameraHelper cameraHelper; 
   final ApiHelper _apiHelper = ApiHelper.to;
   bool isLoadProfile = false;
   GetProfileModel? profileModel;

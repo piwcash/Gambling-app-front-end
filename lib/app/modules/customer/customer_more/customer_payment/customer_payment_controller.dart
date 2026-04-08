@@ -1,0 +1,84 @@
+// ignore_for_file: depend_on_referenced_packages
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/data/api_helper.dart';
+import 'package:capturepro/app/data/api_response.dart';
+import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:get/get.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+
+class CustomerPaymentController extends GetxController {
+  RxBool isLoading = false.obs;
+  final ApiHelper _apiHelper = ApiHelper.to;
+
+  Future<String?> createSetupIntent() async {
+    try {
+      isLoading.value = true;
+      final response = await _apiHelper.postApi(Constants.setupIntentUrl, {});
+      ApiResponse.getResponse(response);
+      final body = response.body;
+      if (body is! Map) {
+        Get.snackbar("Error", "Invalid setup intent response");
+        return null;
+      }
+
+      final nestedData = body['data'];
+      final clientSecret =
+          body['client_secret'] ??
+          body['clientSecret'] ??
+          (nestedData is Map ? nestedData['client_secret'] : null) ??
+          (nestedData is Map ? nestedData['clientSecret'] : null);
+
+      if (clientSecret is String && clientSecret.isNotEmpty) {
+        return clientSecret;
+      }
+
+      Get.snackbar("Error", "Failed to create setup intent");
+      return null;
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+      return null;
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+      return null;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// Step 2: Confirm SetupIntent using Stripe
+  Future<void> saveCard() async {
+    try {
+      final clientSecret = await createSetupIntent();
+      if (clientSecret == null) return;
+      isLoading.value = true;
+      await Stripe.instance.initPaymentSheet(
+        paymentSheetParameters: SetupPaymentSheetParameters(
+          merchantDisplayName: 'CapturePro',
+          setupIntentClientSecret: clientSecret,
+        ),
+      );
+      await Stripe.instance.presentPaymentSheet();
+      final setupIntent = await Stripe.instance.retrieveSetupIntent(
+        clientSecret,
+      );
+      final paymentMethodId = setupIntent.paymentMethodId;
+      printLog("paymentMethodID ----->$paymentMethodId");
+      Get.snackbar("Success", "Card saved successfully");
+      Get.back();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } on StripeException catch (e) {
+      final stripeError = e.error;
+      final message =
+          stripeError.localizedMessage ??
+          stripeError.message ??
+          stripeError.code.name;
+      Get.snackbar("Stripe Error", message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+}

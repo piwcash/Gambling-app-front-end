@@ -109,4 +109,8 @@ abstract class Constants {
       "api/user/business/profile/details";
 
   static const String addPortfolioUrl = "api/addPortfolio";
+
+  static const String setupIntentUrl = "api/user/create/setup/intent";
+
+  static const String createPaymentIntentUrl = "api/user/create/payment/intent";
 }
