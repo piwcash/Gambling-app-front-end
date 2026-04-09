@@ -12,29 +12,9 @@ class ManageCardSheet extends GetView<CustomerPaymentController> {
 
   @override
   Widget build(BuildContext context) {
-    final paymentMethods = <_PaymentMethodModel>[
-      const _PaymentMethodModel(
-        isDefault: true,
-        brandText: 'Visa •••• 4242',
-        expiryText: 'Expires 12/25',
-        accent: Color(0xFFE07B00),
-        accentBg: Color(0xFFFFF4C4),
-        actionText: 'Default',
-      ),
-      const _PaymentMethodModel(
-        isDefault: false,
-        brandText: 'Visa •••• 4242',
-        expiryText: 'Expires 12/25',
-        accent: Color(0xFF1D5BFF),
-        accentBg: Color(0xFFDCE9FF),
-        actionText: 'Set Default',
-      ),
-    ];
-
     return SafeArea(
       top: false,
       child: GetBuilder<CustomerPaymentController>(
-        init: CustomerPaymentController(),
         builder: (controller) => Container(
           padding: EdgeInsets.fromLTRB(20.w, 23.h, 20.w, 24.h),
           decoration: BoxDecoration(
@@ -45,7 +25,6 @@ class ManageCardSheet extends GetView<CustomerPaymentController> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// Header
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -84,39 +63,49 @@ class ManageCardSheet extends GetView<CustomerPaymentController> {
                 fontFamily: AppStrings.fontFamilySFPro,
               ),
               SizedBox(height: 22.h),
+              if (controller.cartListingModel?.data?.isEmpty ?? true) ...{
+                Center(
+                  child: AppText(
+                    text: "No card found please add card.",
+                    color: AppColors.darkGrey515D6C,
+                    textSize: 15.spMin,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ).paddingOnly(bottom: 30.h),
+              } else ...{
+                /// List should NOT use Expanded if you want content-height sheet.
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: controller.cartListingModel?.data?.length ?? 0,
+                  separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                  itemBuilder: (context, index) {
+                    final item = controller.cartListingModel?.data![index];
+                    return PaymentMethodTile(
+                      isDefault: item?.isDefault == 0 ? false : true,
+                      brandText: item?.card?.displayBrand ?? "",
+                      last4Digit: item?.card?.last4 ?? "",
+                      expiryText:
+                          "${item?.card?.expMonth?.toString()}/${item?.card?.expYear != null ? (item!.card!.expYear! % 100).toString().padLeft(2, '0') : ''}",
+                      actionText: "Set Default",
+                      onActionTap: () async {
+                        await showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (_) => const AddCardBottomSheet(),
+                        );
+                      },
+                      onDeleteTap: () =>
+                          controller.deleteCardCall(paymentMethodID: item?.id),
+                    );
+                  },
+                ),
 
-              /// List should NOT use Expanded if you want content-height sheet.
-              /// Use shrinkWrap ListView with NeverScrollableScrollPhysics.
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: paymentMethods.length,
-                separatorBuilder: (_, __) => SizedBox(height: 8.h),
-                itemBuilder: (context, index) {
-                  final item = paymentMethods[index];
-                  return _PaymentMethodTile(
-                    isDefault: item.isDefault,
-                    brandText: item.brandText,
-                    expiryText: item.expiryText,
-                    accent: item.accent,
-                    accentBg: item.accentBg,
-                    actionText: item.actionText,
-                    onActionTap: () async {
-                      await showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (_) => const AddCardBottomSheet(),
-                      );
-                    },
-                    onDeleteTap: () {
-                      debugPrint('Delete tapped for ${item.brandText}');
-                    },
-                  );
-                },
-              ),
-
-              SizedBox(height: 16.h),
+                SizedBox(height: 16.h),
+              },
 
               /// Bottom buttons
               Row(
@@ -139,12 +128,6 @@ class ManageCardSheet extends GetView<CustomerPaymentController> {
                       textColor: AppColors.blue101828,
                       onTap: () async {
                         await controller.saveCard();
-                        // await showModalBottomSheet(
-                        //   context: context,
-                        //   isScrollControlled: true,
-                        //   backgroundColor: Colors.transparent,
-                        //   builder: (_) => const AddCardBottomSheet(),
-                        // );
                       },
                     ),
                   ),
@@ -158,41 +141,22 @@ class ManageCardSheet extends GetView<CustomerPaymentController> {
   }
 }
 
-class _PaymentMethodModel {
+class PaymentMethodTile extends StatelessWidget {
   final bool isDefault;
   final String brandText;
-  final String expiryText;
-  final Color accent;
-  final Color accentBg;
-  final String actionText;
-
-  const _PaymentMethodModel({
-    required this.isDefault,
-    required this.brandText,
-    required this.expiryText,
-    required this.accent,
-    required this.accentBg,
-    required this.actionText,
-  });
-}
-
-class _PaymentMethodTile extends StatelessWidget {
-  final bool isDefault;
-  final String brandText;
-  final String expiryText;
-  final Color accent;
-  final Color accentBg;
+  final String? last4Digit;
+  final String? expiryText;
   final String actionText;
   final VoidCallback onActionTap;
   final VoidCallback? onDeleteTap;
 
-  const _PaymentMethodTile({
+  const PaymentMethodTile({
+    super.key,
     required this.isDefault,
     required this.brandText,
     required this.expiryText,
-    required this.accent,
-    required this.accentBg,
     required this.actionText,
+    this.last4Digit,
     required this.onActionTap,
     this.onDeleteTap,
   });
@@ -220,7 +184,7 @@ class _PaymentMethodTile extends StatelessWidget {
             width: 50.w,
             height: 50.w,
             decoration: BoxDecoration(
-              color: accentBg,
+              color: Color(0xFFE07B00),
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: AppAssets.iconsOrangecard.svg(width: 30, height: 30),
@@ -235,53 +199,51 @@ class _PaymentMethodTile extends StatelessWidget {
                 Row(
                   children: [
                     AppText(
-                      text: brandText,
-                      color: AppColors.blue101828,
-                      textSize: 14.spMin,
-                      fontWeight: FontWeight.w500,
+                      text: "${brandText.capitalize!} •••• $last4Digit",
+                      color: AppColors.darkGrey515D6C,
+                      textSize: 16.spMin,
+                      fontWeight: FontWeight.w400,
                       fontFamily: AppStrings.fontFamilyRocGrotesk,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (isDefault) ...[
-                      SizedBox(width: 8.w),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 3.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF4C4),
-                          borderRadius: BorderRadius.circular(6.r),
-                          border: Border.all(
-                            color: const Color(0xFFE8C97A),
-                            width: 1,
-                          ),
-                        ),
-                        child: AppText(
-                          text: 'Default',
-                          textSize: 10.spMin,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF8A5A00),
-                          fontFamily: AppStrings.fontFamilyRocGrotesk,
+                    SizedBox(width: 8.w),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 3.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF4C4),
+                        borderRadius: BorderRadius.circular(6.r),
+                        border: Border.all(
+                          color: const Color(0xFFE8C97A),
+                          width: 1,
                         ),
                       ),
-                    ],
+                      child: AppText(
+                        text: 'Default',
+                        textSize: 10.spMin,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF8A5A00),
+                        fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      ),
+                    ),
                   ],
                 ),
                 SizedBox(height: 4.h),
                 AppText(
-                  text: expiryText,
-                  color: AppColors.blue4A5565,
-                  textSize: 20.spMin,
+                  text: "Expires $expiryText",
+                  color: AppColors.blue101828,
+                  textSize: 18.spMin,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyRocGrotesk,
                 ),
               ],
             ),
           ),
-          SizedBox(width: 10.w),
+          SizedBox(width: 8.w),
           // Show "Set Default" button only when NOT default
-          if (!isDefault) ...[
+          if (isDefault == true) ...[
             GestureDetector(
               onTap: onActionTap,
               behavior: HitTestBehavior.opaque,
@@ -301,7 +263,7 @@ class _PaymentMethodTile extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: 5.w),
           ],
           GestureDetector(
             onTap: onDeleteTap,

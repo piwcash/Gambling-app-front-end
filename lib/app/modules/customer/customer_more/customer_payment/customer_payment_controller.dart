@@ -4,12 +4,23 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/cart_listing_model.dart';
 import 'package:get/get.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+
+import '../../../widgets/custom_loader.dart';
 
 class CustomerPaymentController extends GetxController {
   RxBool isLoading = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
+  CartListingModel? cartListingModel;
+
+  @override
+  void onInit() {
+    super.onInit();
+    cartListingCall();
+    // fetchData();
+  }
 
   Future<String?> createSetupIntent() async {
     try {
@@ -79,6 +90,45 @@ class CustomerPaymentController extends GetxController {
       Get.snackbar("Error", e.toString());
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  // Cart Listing Call
+  Future<void> cartListingCall() async {
+    try {
+      update();
+      final response = await _apiHelper.getApi(Constants.cartListingUrl);
+      ApiResponse.getResponse(response);
+      cartListingModel = CartListingModel.fromJson(response.body);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      update();
+    }
+  }
+
+  // Delete Cart
+  Future<void> deleteCardCall({String? paymentMethodID}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.deleteCardUrl, {
+        "paymentMethodID": paymentMethodID,
+      });
+      ApiResponse.getResponse(response);
+      cartListingCall();
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
     }
   }
 }

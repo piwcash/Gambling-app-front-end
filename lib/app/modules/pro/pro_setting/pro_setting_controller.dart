@@ -42,7 +42,7 @@ class ProSettingController extends GetxController
   RxBool oldPasswordVisible = true.obs;
   RxBool newPasswordVisible = true.obs;
   RxBool confirmPasswordVisible = true.obs;
-  late CameraHelper cameraHelper; 
+  late CameraHelper cameraHelper;
   final ApiHelper _apiHelper = ApiHelper.to;
   bool isLoadProfile = false;
   GetProfileModel? profileModel;
@@ -133,7 +133,7 @@ class ProSettingController extends GetxController
     return true;
   }
 
-  /* *************  Starting api call     *********/
+  /* *************  Starting api call  *********/
   // Contact Us Api
   Future<void> contactUsCall() async {
     CustomLoaders.showLoading();
@@ -337,6 +337,27 @@ class ProSettingController extends GetxController
     } catch (e) {
       CustomLoaders.closeDialog();
       Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Payment Tracking Call
+  Future<void> paymentTrackingCall() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.paymentTrackingUrl, {
+        "pageNo": "",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.PAYMENT_TRANSACTION);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
     }
   }
 }
