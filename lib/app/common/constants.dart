@@ -119,4 +119,8 @@ abstract class Constants {
   static const String deleteCardUrl = "api/user/delete/card";
 
   static const String paymentTrackingUrl = "api/provider/payments/tracking";
+
+  static const String setDefaultCardUrl = "api/user/set/default/card";
+
+  static const String paymentTransactionUrl = "api/user/payments/transactions";
 }

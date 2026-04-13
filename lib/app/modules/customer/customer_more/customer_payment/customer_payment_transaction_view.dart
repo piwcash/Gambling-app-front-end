@@ -42,7 +42,8 @@ class CustomerPaymentTransactionView
                           width: context.width * .7,
                           icon: AppAssets.iconsPaymentTime.svg(),
                           title: "In Escrow",
-                          amount: "\$1,800",
+                          amount:
+                              "\$${controller.paymentAndTransactionModel?.data?.inEscrow ?? 0}",
                           subtitle: "Pending release",
                         ),
                         xWidth(15.spMin),
@@ -50,7 +51,8 @@ class CustomerPaymentTransactionView
                           width: context.width * .8,
                           icon: AppAssets.iconsPaymentDollar.svg(),
                           title: "Release",
-                          amount: "\$7,800",
+                          amount:
+                              "\$${controller.paymentAndTransactionModel?.data?.released ?? 0}",
                           subtitle: "Available for withdrawal",
                         ),
                         xWidth(15.spMin),
@@ -58,7 +60,8 @@ class CustomerPaymentTransactionView
                           width: context.width * .7,
                           icon: AppAssets.iconsPaymentTime.svg(),
                           title: "In Escrow",
-                          amount: "\$1,800",
+                          amount:
+                              "\$${controller.paymentAndTransactionModel?.data?.pending ?? 0}",
                           subtitle: "Pending release",
                         ),
                       ],

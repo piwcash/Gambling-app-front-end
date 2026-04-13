@@ -12,6 +12,7 @@ import '../../../common/util/exports.dart';
 import '../../customer/widgets/customer_dashboard_header.dart';
 import '../../widgets/common_setting_card.dart';
 import 'customer_more_controller.dart';
+import 'customer_payment/customer_payment_controller.dart';
 
 class CustomerMoreView extends GetView<CustomerMoreController> {
   const CustomerMoreView({super.key});
@@ -92,10 +93,10 @@ class CustomerMoreView extends GetView<CustomerMoreController> {
                   itemList(
                     icon: AppAssets.iconsCreditCard.svg(),
                     title: AppStrings.payementTransection,
-                    onTap: () =>
-                        Get.toNamed(Routes.CUSTOMER_PAYMENT_TRANSACTION),
+                    onTap: () => Get.put(
+                      CustomerPaymentController(),
+                    ).payementAndTransactionCall(),
                   ),
-
                   yHeight(10.h),
                   itemList(
                     icon: AppAssets.iconsCommunity.svg(),
