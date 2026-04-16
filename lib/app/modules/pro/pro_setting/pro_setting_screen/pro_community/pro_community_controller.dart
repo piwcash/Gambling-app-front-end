@@ -1,9 +1,19 @@
-import 'package:get/get.dart';
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/data/api_helper.dart';
+import 'package:capturepro/app/data/api_response.dart';
+import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:dio/dio.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile;
+
+import '../../../../../common/storage/storage.dart';
+import '../../../../widgets/custom_loader.dart';
 
 class ProCommunityController extends GetxController {
   // Main tabs
-  final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide '];
+  final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide'];
   final selectedTab = 0.obs;
+  RxString postImage = "".obs;
+  final ApiHelper _apiHelper = ApiHelper.to;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -37,7 +47,7 @@ class ProCommunityController extends GetxController {
   final selectedSpotlightTabIndex = 0.obs;
 
   // Sample projects data
-  List<Map<String, dynamic>> _allProjects = [
+  final List<Map<String, dynamic>> _allProjects = [
     {
       'id': 1,
       'title': 'Modern Kitchen Renovation',
@@ -151,7 +161,7 @@ class ProCommunityController extends GetxController {
   ];
 
   // Q&A data with categories
-  List<Map<String, dynamic>> _allQuestions = [
+  final List<Map<String, dynamic>> _allQuestions = [
     {
       'id': 1,
       'userName': 'Sarah Mitchell',
@@ -512,6 +522,63 @@ class ProCommunityController extends GetxController {
       }
 
       update(['questionsList']);
+    }
+  }
+
+  // Upload community post
+  Future<void> communityPostCall() async {
+    try {
+      CustomLoaders.showLoading();
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData formData = FormData.fromMap({
+        "photos[]": postImage.value.isNotEmpty
+            ? await MultipartFile.fromFile(
+                postImage.value,
+                filename: postImage.value.split('/').last,
+              )
+            : null,
+        "title": "1990-02-02",
+        "category": "1990-02-02",
+        "amount": "1990-02-02",
+        "complete_at": "1990-02-02",
+      });
+      await dio.post(
+        "${Constants.baseUrl}${Constants.addCommunityPostUrl}",
+        data: formData,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+      CustomLoaders.closeDialog();
+    } on DioException catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Delete community post
+  Future<void> deleteCommunityPost() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.deleteCommunityPost, {
+        "community_post_id": "",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
     }
   }
 }

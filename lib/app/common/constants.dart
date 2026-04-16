@@ -123,4 +123,9 @@ abstract class Constants {
   static const String setDefaultCardUrl = "api/user/set/default/card";
 
   static const String paymentTransactionUrl = "api/user/payments/transactions";
+
+  static const String addCommunityPostUrl = "api/provider/add/community/post";
+
+  static const String deleteCommunityPost =
+      "api/provider/delete/community/post";
 }

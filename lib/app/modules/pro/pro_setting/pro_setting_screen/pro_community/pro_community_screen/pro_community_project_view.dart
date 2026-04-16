@@ -58,9 +58,7 @@ class ProProjectsTabView extends GetView<CommunityController> {
           ),
           const Spacer(),
           GestureDetector(
-            onTap: () {
-              // TODO: Navigate to create post screen
-            },
+            onTap: () {},
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               decoration: BoxDecoration(

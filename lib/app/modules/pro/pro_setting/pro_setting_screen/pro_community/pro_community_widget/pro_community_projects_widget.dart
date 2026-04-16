@@ -31,12 +31,8 @@ class ProProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // Outer margin: horizontal 16 (like screenshot), vertical 6
       margin: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 6.h),
-
-      // Inner padding: tighter to match image
       padding: EdgeInsets.all(14.w),
-
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
@@ -53,13 +49,19 @@ class ProProjectCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// TITLE
-          AppText(
-            text: title,
-            textSize: 17.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w700,
-            color: AppColors.blue101828,
-            overflow: TextOverflow.ellipsis,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              AppText(
+                text: title,
+                textSize: 17.spMin,
+                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontWeight: FontWeight.w700,
+                color: AppColors.blue101828,
+                overflow: TextOverflow.ellipsis,
+              ),
+              AppAssets.iconsDelete.svg(),
+            ],
           ),
 
           SizedBox(height: 10.h),
