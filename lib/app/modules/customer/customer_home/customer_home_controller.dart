@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/enums.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
@@ -7,6 +8,7 @@ import 'package:capturepro/app/models/subcategory_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../common/storage/storage.dart';
 import '../../../models/active_job_model.dart';
 import '../../../models/customer_job_detail_model.dart' as JobDetails;
 import '../../../models/pro_business_detail_model.dart' hide Data;
@@ -72,8 +74,10 @@ class CustomerHomeController extends GetxController {
     super.onInit();
     cusActiveJobSearch.addListener(_onActiveJobSearchChanged);
     fetchCategories();
-    fetchActiveJobs();
-    fetchRecentJobs();
+    if (Storage.getValue(Constants.role) != Roles.pro.name) {
+      fetchActiveJobs();
+      fetchRecentJobs();
+    }
   }
 
   void _onActiveJobSearchChanged() {
@@ -221,10 +225,7 @@ class CustomerHomeController extends GetxController {
       proBusinessDetailModel = ProBusinessDetailModel.fromJson(response.body);
       CustomLoaders.closeDialog();
 
-      Get.toNamed(
-        Routes.CUSTOMER_PROS_DETAIL,
-        arguments: {'user_id': userId},
-      );
+      Get.toNamed(Routes.CUSTOMER_PROS_DETAIL, arguments: {'user_id': userId});
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
@@ -250,10 +251,9 @@ class CustomerHomeController extends GetxController {
 
       // 1) Add profile view API
       // NOTE: Replace Constants.addProfileViewUrl with your actual constant if different.
-      await _apiHelper.postApi(
-        Constants.addProfileViewUrl,
-        {'user_id': userId},
-      );
+      await _apiHelper.postApi(Constants.addProfileViewUrl, {
+        'user_id': userId,
+      });
 
       // 2) Pro business detail API
       final response = await _apiHelper.postApi(
@@ -267,10 +267,7 @@ class CustomerHomeController extends GetxController {
       CustomLoaders.closeDialog();
 
       // 3) Navigate
-      Get.toNamed(
-        Routes.CUSTOMER_PROS_DETAIL,
-        arguments: {'user_id': userId},
-      );
+      Get.toNamed(Routes.CUSTOMER_PROS_DETAIL, arguments: {'user_id': userId});
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {

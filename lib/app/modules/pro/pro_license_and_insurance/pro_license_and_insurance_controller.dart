@@ -15,9 +15,7 @@ class ProLicenseAndInsuranceController extends GetxController
   TextEditingController expirationDateController = TextEditingController();
   TextEditingController expirationDateInsuranceController =
       TextEditingController();
-
   TextEditingController insuranceProviderController = TextEditingController();
-
   TextEditingController policyNumberController = TextEditingController();
   TextEditingController coverageAmountController = TextEditingController();
   TextEditingController liabilityInsuranceExpiryDateController =
@@ -33,6 +31,7 @@ class ProLicenseAndInsuranceController extends GetxController
   String? imgLocalPathLicense;
   String? imgLocalPathInsurance;
   String? imgLocalPathBond;
+  
 
   @override
   void onInit() {

@@ -25,12 +25,6 @@ class ProAgreementController extends GetxController {
   ProAgreementListModel? proAgreementListModel;
   String? signaturToFile;
 
-  @override
-  void onInit() {
-    super.onInit();
-    agreementListCall();
-  }
-
   // Agreement listing call
   Future<void> agreementListCall() async {
     try {

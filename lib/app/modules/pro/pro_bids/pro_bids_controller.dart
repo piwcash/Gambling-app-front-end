@@ -18,12 +18,6 @@ class ProBidsController extends GetxController {
   MyJobListModel? myJobListModel;
   bool isLoadMyJob = false;
 
-  @override
-  void onInit() {
-    super.onInit();
-    myJobLisingCall();
-  }
-
   // Add bid validation
   bool addBidValidation() {
     if (bidAmount.text.isEmpty) {

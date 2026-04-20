@@ -1,19 +1,29 @@
 import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/common/util/camera_helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
 
 import '../../../../../common/storage/storage.dart';
 import '../../../../widgets/custom_loader.dart';
 
-class ProCommunityController extends GetxController {
+class ProCommunityController extends GetxController
+    implements CameraOnCompleteListener {
   // Main tabs
   final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide'];
   final selectedTab = 0.obs;
-  RxString postImage = "".obs;
+
   final ApiHelper _apiHelper = ApiHelper.to;
+  TextEditingController title = TextEditingController();
+  TextEditingController category = TextEditingController();
+  TextEditingController amount = TextEditingController();
+  TextEditingController completedAt = TextEditingController();
+  late CameraHelper cameraHelper;
+  final formKey = GlobalKey<FormState>();
+  String? uploadImag;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -412,12 +422,19 @@ class ProCommunityController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    cameraHelper = CameraHelper(this);
     // ignore: avoid_print
     print('CommunityController initialized');
     // ignore: avoid_print
     print('Total projects: ${_allProjects.length}');
     // ignore: avoid_print
     print('Total questions: ${_allQuestions.length}');
+  }
+
+  @override
+  void onSuccessFile(String file, String fileType, String thumbnail) {
+    uploadImag = file;
+    update(['uploadPostImage']);
   }
 
   void changeTab(int index) {
@@ -525,6 +542,10 @@ class ProCommunityController extends GetxController {
     }
   }
 
+  bool validateForm() {
+    return formKey.currentState?.validate() ?? false;
+  }
+
   // Upload community post
   Future<void> communityPostCall() async {
     try {
@@ -532,16 +553,16 @@ class ProCommunityController extends GetxController {
       String token = Storage.getValue(Constants.token);
       Dio dio = Dio();
       FormData formData = FormData.fromMap({
-        "photos[]": postImage.value.isNotEmpty
+        "photos[]": uploadImag!.isNotEmpty
             ? await MultipartFile.fromFile(
-                postImage.value,
-                filename: postImage.value.split('/').last,
+                uploadImag!,
+                filename: uploadImag!.split('/').last,
               )
-            : null,
-        "title": "1990-02-02",
-        "category": "1990-02-02",
-        "amount": "1990-02-02",
-        "complete_at": "1990-02-02",
+            : "",
+        "title": title.text,
+        "category": category.text,
+        "amount": amount.text,
+        "complete_at": completedAt.text,
       });
       await dio.post(
         "${Constants.baseUrl}${Constants.addCommunityPostUrl}",
@@ -549,6 +570,8 @@ class ProCommunityController extends GetxController {
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       CustomLoaders.closeDialog();
+      Get.back();
+      update();
     } on DioException catch (e) {
       CustomLoaders.closeDialog();
       Get.snackbar(

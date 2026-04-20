@@ -1,20 +1,26 @@
+import 'dart:io';
+
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/community/community_controller.dart';
+import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../widgets/app_text.dart';
+import '../../../../../widgets/custom_bottom_sheet.dart';
+import '../../../../../widgets/custom_button.dart';
 import '../pro_community_controller.dart';
 import '../pro_community_widget/pro_community_projects_widget.dart';
 
-class ProProjectsTabView extends GetView<CommunityController> {
+class ProProjectsTabView extends GetView<ProCommunityController> {
   const ProProjectsTabView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _askCommunitySection(),
+        _askCommunitySection(context),
         const Divider(),
         yHeight(8.h),
         _subTabsWidget(),
@@ -24,7 +30,7 @@ class ProProjectsTabView extends GetView<CommunityController> {
     );
   }
 
-  Widget _askCommunitySection() {
+  Widget _askCommunitySection(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
       child: Row(
@@ -48,24 +54,21 @@ class ProProjectsTabView extends GetView<CommunityController> {
                   color: AppColors.grey6A7282,
                 ),
                 border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                isDense: true,
               ),
             ),
           ),
           const Spacer(),
           GestureDetector(
-            onTap: () {},
+            onTap: () => BottomSheetCommon.showSheet(
+              uploadPost(context),
+              context: context,
+            ),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               decoration: BoxDecoration(
                 color: AppColors.yellowFDC700,
                 borderRadius: BorderRadius.circular(6),
               ),
-              alignment: Alignment.center,
               child: AppText(
                 text: AppStrings.post,
                 textSize: 14.spMin,
@@ -91,14 +94,12 @@ class ProProjectsTabView extends GetView<CommunityController> {
             return ListView.separated(
               itemCount: ctrl.projectSubTabs.length,
               scrollDirection: Axis.horizontal,
-              shrinkWrap: true,
-              separatorBuilder: (context, index) => xWidth(8.spMin),
+              separatorBuilder: (_, __) => xWidth(8.spMin),
               itemBuilder: (context, index) {
                 bool isActive = ctrl.selectedProjectTabIndex.value == index;
+
                 return GestureDetector(
-                  onTap: () {
-                    ctrl.setSelectedProjectTab(index);
-                  },
+                  onTap: () => ctrl.setSelectedProjectTab(index),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -115,11 +116,9 @@ class ProProjectsTabView extends GetView<CommunityController> {
                             : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
-                    alignment: Alignment.center,
                     child: AppText(
                       text: ctrl.projectSubTabs[index],
                       textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
                       fontWeight: FontWeight.w500,
                       color: AppColors.black,
                     ),
@@ -144,18 +143,16 @@ class ProProjectsTabView extends GetView<CommunityController> {
             child: AppText(
               text: AppStrings.noProjectFound,
               textSize: 16.spMin,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
             ),
           );
         }
 
         return ListView.builder(
-          padding: EdgeInsets.zero,
           itemCount: projects.length,
-          itemBuilder: (context, index) {
+          itemBuilder: (_, index) {
             final project = projects[index];
+
             return ProProjectCard(
               title: project['title'] ?? 'Untitled Project',
               imageAsset: project['imageAsset'] ?? '',
@@ -163,17 +160,124 @@ class ProProjectsTabView extends GetView<CommunityController> {
               completionTime: project['completionTime'] ?? 'Unknown',
               location: project['location'] ?? 'Unknown Location',
               likes: project['likes'] ?? 0,
-              onAskAboutThis: () {
-                print("Ask about project: ${project['title']}");
-              },
-              onLike: () {
-                ctrl.toggleProjectLike(project['id']);
-                print("Liked project: ${project['title']}");
-              },
+              onAskAboutThis: () {},
+              onLike: () => ctrl.toggleProjectLike(project['id']),
             );
           },
         );
       },
     );
   }
+}
+
+Widget uploadPost(BuildContext context) {
+  final controller = Get.find<ProCommunityController>(); // ✅ FIXED
+  return SafeArea(
+    child: Form(
+      key: controller.formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          yHeight(15.h),
+
+          /// Header
+          Row(
+            children: [
+              Expanded(
+                child: AppText(
+                  text: 'Create Post',
+                  textSize: 22.spMin,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              GestureDetector(onTap: Get.back, child: Icon(Icons.close)),
+            ],
+          ),
+
+          15.verticalSpace,
+
+          /// Image Section (✅ FIXED REACTIVE)
+          AppText(
+            text: AppStrings.photos,
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+          ),
+
+          GetBuilder<ProCommunityController>(
+            id: 'uploadPostImage',
+            builder: (ctrl) {
+              return ctrl.uploadImag != null && ctrl.uploadImag!.isNotEmpty
+                  ? GestureDetector(
+                      onTap: () => ctrl.cameraHelper.openImagePicker(
+                        fileType: 'uploadPost',
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.file(
+                          File(ctrl.uploadImag!),
+                          height: 110.h,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ).paddingSymmetric(vertical: 10)
+                  : GestureDetector(
+                      onTap: () => ctrl.cameraHelper.openImagePicker(
+                        fileType: 'uploadPost',
+                      ),
+                      child: AppAssets.iconsPostUpload.svg(width: Get.width),
+                    );
+            },
+          ),
+
+          /// Fields
+          CustomTitleTextfieldWidget(
+            controller: controller.title,
+            title: AppStrings.title,
+            hintText: AppStrings.enterTitle,
+          ),
+          CustomTitleTextfieldWidget(
+            controller: controller.category,
+            title: AppStrings.category,
+            hintText: AppStrings.enterCategory,
+          ),
+          CustomTitleTextfieldWidget(
+            controller: controller.amount,
+            title: AppStrings.amount,
+            hintText: AppStrings.enterAmount,
+          ),
+          CustomTitleTextfieldWidget(
+            controller: controller.completedAt,
+            title: AppStrings.completeAt,
+            readOnly: true,
+            hintText: "dd/mm/yyyy",
+            suffixIcon: AppAssets.iconsCalendar.svg(),
+            onTapSuffixIcon: () async {
+              final selectedDate = await showCustomDatePicker(
+                context,
+                false,
+                initialDate: DateTime.now(),
+              );
+              if (selectedDate != null) {
+                controller.completedAt.text = DateFormat(
+                  'MM-dd-yyyy',
+                ).format(selectedDate);
+              }
+            },
+          ),
+
+          /// Submit
+          CustomButton(
+            title: AppStrings.submit,
+            onTap: () {
+              if (controller.validateForm()) {
+                controller.communityPostCall();
+              }
+            },
+          ),
+        ],
+      ).paddingSymmetric(horizontal: 18),
+    ),
+  );
 }

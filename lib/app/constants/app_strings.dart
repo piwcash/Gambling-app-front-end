@@ -40,6 +40,8 @@ abstract class AppStrings {
 
   static const emailAddress = 'Email Address';
   static const address = 'Address';
+  static const title = 'Title';
+  static const enterTitle = 'Enter title';
 
   static const oldPassword = 'Old Password';
   static const newPassword = 'New Password';
@@ -161,11 +163,17 @@ abstract class AppStrings {
   static const enterRole = 'Select role';
   static const category = 'Category';
   static const subCategories = 'Sub Category';
+  static const enterCategories = 'Enter category';
 
   static const categories = 'Categories ';
+  static const amount = 'Amount';
+  static const enterAmount = 'Enter Amount';
+
+  static const completeAt = 'Complete At';
+
   static const offeredPrices = "Offered Prices";
 
-  static const enterCategory = 'Select category';
+  static const enterCategory = 'Enter category';
   static const location = 'Location';
   static const handyman = 'Handyman';
   static const min = 'Minimum';
@@ -212,13 +220,14 @@ abstract class AppStrings {
   static const bondAmount = 'Bond Amount';
   static const required = 'Required';
 
-  static const amount = 'Amount';
   static const uploadImage = 'Upload image';
   static const uploadedImage = 'Uploaded Images';
 
   static const requirement = 'Requirements';
 
   static const recommended = 'Recommended';
+  static const photos = 'Photos';
+
   static const licenseDocument = 'License Document ';
   static const optional = 'Optional';
   static const bondCertificate = 'Bond Certificate';
