@@ -116,11 +116,13 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
                             : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
-                    child: AppText(
-                      text: ctrl.projectSubTabs[index],
-                      textSize: 14.spMin,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
+                    child: Center(
+                      child: AppText(
+                        text: ctrl.projectSubTabs[index],
+                        textSize: 14.spMin,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.black,
+                      ),
                     ),
                   ),
                 );
@@ -149,19 +151,20 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
         }
 
         return ListView.builder(
-          itemCount: projects.length,
+          itemCount: controller.proPostListingModel?.data?.length ?? 0,
           itemBuilder: (_, index) {
-            final project = projects[index];
-
+            final project = controller.proPostListingModel?.data![index];
             return ProProjectCard(
-              title: project['title'] ?? 'Untitled Project',
-              imageAsset: project['imageAsset'] ?? '',
-              price: project['price'] ?? '\$0',
-              completionTime: project['completionTime'] ?? 'Unknown',
-              location: project['location'] ?? 'Unknown Location',
-              likes: project['likes'] ?? 0,
+              title: project?.title ?? 'Untitled Project',
+              imageAsset: '',
+              price: "\$${project?.amount}",
+              completionTime: 'Unknown',
+              location: 'Unknown Location',
+              likes: 0,
               onAskAboutThis: () {},
-              onLike: () => ctrl.toggleProjectLike(project['id']),
+              onLike: () {
+                //  ctrl.toggleProjectLike(project['id'])
+              },
             );
           },
         );

@@ -128,4 +128,6 @@ abstract class Constants {
 
   static const String deleteCommunityPost =
       "api/provider/delete/community/post";
+
+  static const String proPostListUrl = "api/provider/get/community/post";
 }

@@ -1,7 +1,6 @@
 // ignore_for_file: prefer_interpolation_to_compose_strings
 import 'dart:async';
 import 'package:capturepro/app/common/constants.dart';
-import 'package:capturepro/app/common/network_helper.dart';
 import 'package:capturepro/app/common/storage/storage.dart';
 import 'package:get/get.dart';
 import 'api_helper.dart';
@@ -25,14 +24,14 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
     });
   }
 
-  Future<bool> _validateNetwork() async {
-    final connected = await NetworkHelper.isConnected();
-    if (!connected) {
-      throw Exception("No internet connection. Please check your network.");
-    }
+  // Future<bool> _validateNetwork() async {
+  //   final connected = await NetworkHelper.isConnected();
+  //   if (!connected) {
+  //     throw Exception("No internet connection. Please check your network.");
+  //   }
 
-    return true;
-  }
+  //   return true;
+  // }
 
   void addRequestModifier() {
     httpClient.addRequestModifier<dynamic>((request) {
@@ -56,14 +55,14 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
 
   @override
   Future<Response<dynamic>> getApi(url) async {
-    await _validateNetwork(); // ✅ check before request
+    // await _validateNetwork(); // ✅ check before request
     return await get(url);
   }
 
   @override
   Future<Response<dynamic>> postApi(url, body) async {
     printInfo(info: "url us :-> $url");
-    await _validateNetwork(); // ✅ check before request
+    // await _validateNetwork(); // ✅ check before request
     return await post(url, body);
   }
 }

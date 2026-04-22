@@ -3,6 +3,7 @@ import 'package:capturepro/app/common/util/camera_helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/pro_post_list_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
@@ -24,6 +25,7 @@ class ProCommunityController extends GetxController
   late CameraHelper cameraHelper;
   final formKey = GlobalKey<FormState>();
   String? uploadImag;
+  ProPostListingModel? proPostListingModel;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -422,6 +424,7 @@ class ProCommunityController extends GetxController
   @override
   void onInit() {
     super.onInit();
+    postListingCall();
     cameraHelper = CameraHelper(this);
     // ignore: avoid_print
     print('CommunityController initialized');
@@ -587,12 +590,34 @@ class ProCommunityController extends GetxController
   // Delete community post
   Future<void> deleteCommunityPost() async {
     CustomLoaders.showLoading();
-    update();
     try {
       final response = await _apiHelper.postApi(Constants.deleteCommunityPost, {
         "community_post_id": "",
       });
       ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Post Listing Call
+
+  Future<void> postListingCall() async {
+    update();
+    try {
+      update();
+      final response = await _apiHelper.postApi(Constants.proPostListUrl, {
+        "category": "Kitchen",
+      });
+      ApiResponse.getResponse(response);
+      proPostListingModel = ProPostListingModel.fromJson(response.body);
       CustomLoaders.closeDialog();
       update();
     } on ApiError catch (e) {
