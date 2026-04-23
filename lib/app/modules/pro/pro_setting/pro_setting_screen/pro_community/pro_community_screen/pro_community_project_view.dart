@@ -177,9 +177,10 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
               imageAsset:
                   "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
               price: "\$${project?.amount}",
-              completionTime: 'Unknown',
+              completionTime: completeAt(project!.completeAt ?? ""),
               location: 'Unknown Location',
               likes: 0,
+              deletePost: () => controller.deleteCommunityPost(project.id),
               onAskAboutThis: () {},
               onLike: () {
                 //  ctrl.toggleProjectLike(project['id'])

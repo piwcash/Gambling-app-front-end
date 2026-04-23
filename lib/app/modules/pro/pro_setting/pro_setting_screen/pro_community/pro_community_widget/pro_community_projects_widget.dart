@@ -15,6 +15,7 @@ class ProProjectCard extends StatelessWidget {
   final Widget? icon;
   final VoidCallback? onAskAboutThis;
   final VoidCallback? onLike;
+  final VoidCallback? deletePost;
 
   const ProProjectCard({
     super.key,
@@ -27,6 +28,7 @@ class ProProjectCard extends StatelessWidget {
     this.onAskAboutThis,
     this.onLike,
     this.icon,
+    this.deletePost,
   });
 
   @override
@@ -61,7 +63,10 @@ class ProProjectCard extends StatelessWidget {
                 color: AppColors.blue101828,
                 overflow: TextOverflow.ellipsis,
               ),
-              AppAssets.iconsDelete.svg(),
+              GestureDetector(
+                onTap: deletePost,
+                child: AppAssets.iconsDelete.svg(),
+              ),
             ],
           ),
 

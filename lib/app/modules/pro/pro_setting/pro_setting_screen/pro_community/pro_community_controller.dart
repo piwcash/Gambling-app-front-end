@@ -590,14 +590,15 @@ class ProCommunityController extends GetxController
   }
 
   // Delete community post
-  Future<void> deleteCommunityPost() async {
+  Future<void> deleteCommunityPost(int? id) async {
     CustomLoaders.showLoading();
     try {
       final response = await _apiHelper.postApi(Constants.deleteCommunityPost, {
-        "community_post_id": "",
+        "community_post_id": id,
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
+      postListingCall(catetory: "home");
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

@@ -102,8 +102,15 @@ String intFormat(num value) {
 String dateMonthFormat(String dateString) {
   final inputFormat = DateFormat('MM-dd-yyyy');
   final date = inputFormat.parse(dateString);
-
   final outputFormat = DateFormat('EEEE, MMMM d, yyyy');
+  return outputFormat.format(date);
+}
+
+String completeAt(String dateString) {
+  final inputFormat = DateFormat('MM-dd-yyyy');
+  final date = inputFormat.parse(dateString);
+
+  final outputFormat = DateFormat('d MMMM, yyyy');
   return outputFormat.format(date);
 }
 
