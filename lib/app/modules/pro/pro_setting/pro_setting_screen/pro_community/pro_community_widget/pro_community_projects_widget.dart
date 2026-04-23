@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../constants/app_assets.dart';
 import '../../../../../widgets/app_text.dart';
+import '../../../../../widgets/custom_cache_network_image_widget.dart';
 
 class ProProjectCard extends StatelessWidget {
   final String title;
@@ -74,7 +75,7 @@ class ProProjectCard extends StatelessWidget {
               width: double.infinity,
               child: imageAsset.isEmpty
                   ? AppAssets.imagesSample.png(fit: BoxFit.cover)
-                  : Image.asset(imageAsset, fit: BoxFit.cover),
+                  : CustomCacheNetworkImage(img: imageAsset),
             ),
           ),
 

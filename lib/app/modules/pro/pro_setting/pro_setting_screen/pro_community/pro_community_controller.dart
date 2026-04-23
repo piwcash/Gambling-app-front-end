@@ -26,6 +26,7 @@ class ProCommunityController extends GetxController
   final formKey = GlobalKey<FormState>();
   String? uploadImag;
   ProPostListingModel? proPostListingModel;
+  bool isLoadPost = false;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -445,9 +446,10 @@ class ProCommunityController extends GetxController
     update(['mainTabs']);
   }
 
-  void setSelectedProjectTab(int index) {
+  void setSelectedProjectTab(int index, {String? category}) {
     selectedProjectTabIndex.value = index;
     update(['projectSubTabs', 'projectsList']);
+    postListingCall(catetory: category);
   }
 
   void setSelectedQnaTab(int index) {
@@ -609,23 +611,24 @@ class ProCommunityController extends GetxController
 
   // Post Listing Call
 
-  Future<void> postListingCall() async {
+  Future<void> postListingCall({String? catetory}) async {
+    isLoadPost = true;
     update();
     try {
       update();
       final response = await _apiHelper.postApi(Constants.proPostListUrl, {
-        "category": "Kitchen",
+        "category": catetory ?? "Home",
       });
       ApiResponse.getResponse(response);
       proPostListingModel = ProPostListingModel.fromJson(response.body);
-      CustomLoaders.closeDialog();
+      isLoadPost = false;
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {
       Get.snackbar("Error", e.toString());
     } finally {
-      CustomLoaders.closeDialog();
+      isLoadPost = false;
       update();
     }
   }

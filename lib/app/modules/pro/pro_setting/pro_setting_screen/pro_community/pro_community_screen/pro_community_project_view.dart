@@ -1,15 +1,16 @@
 import 'dart:io';
 
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-
 import '../../../../../widgets/app_text.dart';
 import '../../../../../widgets/custom_bottom_sheet.dart';
 import '../../../../../widgets/custom_button.dart';
+import '../../../../pro_create_business_details/pro_create_business_details_controller.dart';
 import '../pro_community_controller.dart';
 import '../pro_community_widget/pro_community_projects_widget.dart';
 
@@ -18,15 +19,17 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _askCommunitySection(context),
-        const Divider(),
-        yHeight(8.h),
-        _subTabsWidget(),
-        yHeight(8.h),
-        Expanded(child: _projectsList()),
-      ],
+    return GetBuilder<ProCommunityController>(
+      builder: (controller) => Column(
+        children: [
+          _askCommunitySection(context),
+          const Divider(),
+          yHeight(8.h),
+          _subTabsWidget(),
+          yHeight(8.h),
+          Expanded(child: _projectsList()),
+        ],
+      ),
     );
   }
 
@@ -84,6 +87,9 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
   }
 
   Widget _subTabsWidget() {
+    ProCreateBusinessDetailsController cateroyController = Get.put(
+      ProCreateBusinessDetailsController(),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
@@ -92,14 +98,20 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
           id: 'projectSubTabs',
           builder: (ctrl) {
             return ListView.separated(
-              itemCount: ctrl.projectSubTabs.length,
+              itemCount: cateroyController.categoryModel?.data?.length ?? 0,
               scrollDirection: Axis.horizontal,
               separatorBuilder: (_, __) => xWidth(8.spMin),
               itemBuilder: (context, index) {
                 bool isActive = ctrl.selectedProjectTabIndex.value == index;
 
                 return GestureDetector(
-                  onTap: () => ctrl.setSelectedProjectTab(index),
+                  onTap: () => ctrl.setSelectedProjectTab(
+                    index,
+                    category: cateroyController
+                        .categoryModel
+                        ?.data![index]
+                        .categoryName,
+                  ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -118,7 +130,12 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
                     ),
                     child: Center(
                       child: AppText(
-                        text: ctrl.projectSubTabs[index],
+                        text:
+                            cateroyController
+                                .categoryModel
+                                ?.data![index]
+                                .categoryName ??
+                            "",
                         textSize: 14.spMin,
                         fontWeight: FontWeight.w500,
                         color: AppColors.black,
@@ -138,9 +155,10 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
     return GetBuilder<ProCommunityController>(
       id: 'projectsList',
       builder: (ctrl) {
-        final projects = ctrl.getFilteredProjects();
-
-        if (projects.isEmpty) {
+        if (controller.isLoadPost) {
+          return Center(child: CircularProgressIndicator(color: Colors.amber));
+        }
+        if (controller.proPostListingModel?.data?.isEmpty ?? false) {
           return Center(
             child: AppText(
               text: AppStrings.noProjectFound,
@@ -156,7 +174,8 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
             final project = controller.proPostListingModel?.data![index];
             return ProProjectCard(
               title: project?.title ?? 'Untitled Project',
-              imageAsset: '',
+              imageAsset:
+                  "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
               price: "\$${project?.amount}",
               completionTime: 'Unknown',
               location: 'Unknown Location',
