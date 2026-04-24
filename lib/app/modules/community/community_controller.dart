@@ -1,4 +1,9 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/camera_helper.dart';
+import 'package:capturepro/app/data/api_helper.dart';
+import 'package:capturepro/app/data/api_response.dart';
+import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/pro_post_list_model.dart';
 import 'package:get/get.dart';
 
 class CommunityController extends GetxController
@@ -7,6 +12,9 @@ class CommunityController extends GetxController
   final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide '];
   final selectedTab = 0.obs;
   late CameraHelper cameraHelper;
+  ProPostListingModel? customerPostListModel;
+  bool isLoadPost = false;
+  final ApiHelper _apiHelper = ApiHelper.to;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -405,6 +413,7 @@ class CommunityController extends GetxController
   @override
   void onInit() {
     super.onInit();
+    customerPostList();
     cameraHelper = CameraHelper(this);
     // ignore: avoid_print
     print('CommunityController initialized');
@@ -424,9 +433,10 @@ class CommunityController extends GetxController
     update(['mainTabs']);
   }
 
-  void setSelectedProjectTab(int index) {
+  void setSelectedProjectTab(int index, {String? category}) {
     selectedProjectTabIndex.value = index;
     update(['projectSubTabs', 'projectsList']);
+    customerPostList(catetory: category);
   }
 
   void setSelectedQnaTab(int index) {
@@ -521,6 +531,30 @@ class CommunityController extends GetxController
       }
 
       update(['questionsList']);
+    }
+  }
+
+  // Community post listing
+
+  Future<void> customerPostList({String? catetory}) async {
+    isLoadPost = true;
+    update();
+    try {
+      update();
+      final response = await _apiHelper.postApi(Constants.customerPostListUrl, {
+        "category": catetory ?? "Home",
+      });
+      ApiResponse.getResponse(response);
+      customerPostListModel = ProPostListingModel.fromJson(response.body);
+      isLoadPost = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadPost = false;
+      update();
     }
   }
 }

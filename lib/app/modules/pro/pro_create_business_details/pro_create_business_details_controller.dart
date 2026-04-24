@@ -79,6 +79,7 @@ class ProCreateBusinessDetailsController extends GetxController {
       ApiResponse.getResponse(response);
       categoryModel = CategoryModel.fromJson(response.body);
       categories.value = categoryModel?.data ?? [];
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {

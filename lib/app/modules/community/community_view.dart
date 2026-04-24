@@ -26,14 +26,18 @@ class CommunityView extends GetView<CommunityController> {
             onTap: () {
               Get.toNamed(Routes.PRO_NOTIFICATION);
             },
-            child: AppAssets.iconsBell.svg(width: 24,height: 24),
+            child: AppAssets.iconsBell.svg(width: 24, height: 24),
           ),
           xWidth(10.w),
           InkWell(
             onTap: () {
               Get.toNamed(Routes.CUSTOMER_INBOX);
             },
-            child: AppAssets.iconsIconMessageActive.svg(width: 24,height: 24,  color: Colors.black),
+            child: AppAssets.iconsIconMessageActive.svg(
+              width: 24,
+              height: 24,
+              color: Colors.black,
+            ),
           ),
           xWidth(12.w),
         ],

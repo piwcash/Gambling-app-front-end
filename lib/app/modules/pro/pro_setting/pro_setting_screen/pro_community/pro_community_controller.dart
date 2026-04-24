@@ -19,7 +19,9 @@ class ProCommunityController extends GetxController
 
   final ApiHelper _apiHelper = ApiHelper.to;
   TextEditingController title = TextEditingController();
-  TextEditingController category = TextEditingController();
+  TextEditingController categorys = TextEditingController();
+  TextEditingController loaction = TextEditingController();
+
   TextEditingController amount = TextEditingController();
   TextEditingController completedAt = TextEditingController();
   late CameraHelper cameraHelper;
@@ -565,7 +567,7 @@ class ProCommunityController extends GetxController
               )
             : "",
         "title": title.text,
-        "category": category.text,
+        "category": categorys.text,
         "amount": amount.text,
         "complete_at": completedAt.text,
       });
@@ -575,6 +577,7 @@ class ProCommunityController extends GetxController
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
       CustomLoaders.closeDialog();
+      clearPostData();
       Get.back();
       update();
     } on DioException catch (e) {
@@ -611,7 +614,6 @@ class ProCommunityController extends GetxController
   }
 
   // Post Listing Call
-
   Future<void> postListingCall({String? catetory}) async {
     isLoadPost = true;
     update();
@@ -632,5 +634,14 @@ class ProCommunityController extends GetxController
       isLoadPost = false;
       update();
     }
+  }
+
+  void clearPostData() {
+    uploadImag = null;
+    title.clear();
+    categorys.clear();
+    amount.clear();
+    completedAt.clear();
+    loaction.clear();
   }
 }

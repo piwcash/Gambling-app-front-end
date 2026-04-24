@@ -48,21 +48,21 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
         children: [
           // Stepper Indicator
           Obx(
-                () => CustomStepperIndicator(
+            () => CustomStepperIndicator(
               currentStep: controller.currentStep.value,
               stepLabels: [
                 AppStrings.basicInfo,
                 AppStrings.jobDetail,
                 AppStrings.reviewSubmit,
               ],
-            )
+            ),
           ),
 
           // Main Content
           Expanded(
             child: SingleChildScrollView(
               child: Obx(
-                    () => AnimatedSwitcher(
+                () => AnimatedSwitcher(
                   duration: const Duration(milliseconds: 300),
                   child: _buildStepContent(context),
                 ),
@@ -120,7 +120,7 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
 
           // Category Dropdown
           Obx(
-                () => CustomDropdownTitleTextfield<CategoryData>(
+            () => CustomDropdownTitleTextfield<CategoryData>(
               controller: controller.categoryController,
               title: AppStrings.categoryTag,
               hintText: AppStrings.enterSubject,
@@ -191,8 +191,9 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
                 initialDate: DateTime.now(),
               );
               if (selectedDate != null) {
-                controller.startDateController.text =
-                    DateFormat('MM-dd-yyyy').format(selectedDate);
+                controller.startDateController.text = DateFormat(
+                  'MM-dd-yyyy',
+                ).format(selectedDate);
               }
             },
           ),
@@ -211,8 +212,9 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
                 initialDate: DateTime.now(),
               );
               if (selectedDate != null) {
-                controller.endDateController.text =
-                    DateFormat('MM-dd-yyyy').format(selectedDate);
+                controller.endDateController.text = DateFormat(
+                  'MM-dd-yyyy',
+                ).format(selectedDate);
               }
             },
           ),
@@ -315,14 +317,12 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
               controller.getPlaceDetailWithLatLng(prediction);
             },
             itemClick: (Prediction prediction) {
-              controller.locationController.text =
-                  prediction.description ?? "";
-              controller.locationController.selection =
-                  TextSelection.fromPosition(
-                    TextPosition(
-                      offset: controller.locationController.text.length,
-                    ),
-                  );
+              controller.locationController.text = prediction.description ?? "";
+              controller
+                  .locationController
+                  .selection = TextSelection.fromPosition(
+                TextPosition(offset: controller.locationController.text.length),
+              );
             },
             itemBuilder: (context, index, Prediction prediction) {
               return Container(
@@ -361,7 +361,7 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
         ),
         yHeight(10.h),
         Obx(
-              () => CustomRangeSlider(
+          () => CustomRangeSlider(
             min: controller.minLimit,
             max: controller.maxLimit,
             initialValues: controller.amountRange.value,
@@ -418,8 +418,9 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
               initialDate: DateTime.now(),
             );
             if (selectedDate != null) {
-              controller.deadline.text =
-                  DateFormat('MM-dd-yyyy').format(selectedDate);
+              controller.deadline.text = DateFormat(
+                'MM-dd-yyyy',
+              ).format(selectedDate);
             }
           },
         ),
@@ -433,20 +434,19 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
         ),
         Obx(() {
           return GestureDetector(
-            onTap: () => controller.cameraHelper.openImagePicker(
-              fileType: 'uploadFile',
-            ),
+            onTap: () =>
+                controller.cameraHelper.openImagePicker(fileType: 'uploadFile'),
             child: (controller.uplodaFile.isEmpty)
                 ? AppAssets.iconsDragDrop.svg()
                 : ClipRRect(
-              borderRadius: BorderRadiusGeometry.circular(12),
-              child: Image.file(
-                File(controller.uplodaFile.value),
-                fit: BoxFit.cover,
-                height: 110.h,
-                width: double.infinity,
-              ),
-            ).paddingSymmetric(vertical: 10),
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                    child: Image.file(
+                      File(controller.uplodaFile.value),
+                      fit: BoxFit.cover,
+                      height: 110.h,
+                      width: double.infinity,
+                    ),
+                  ).paddingSymmetric(vertical: 10),
           );
         }),
         yHeight(5.h),
@@ -668,7 +668,7 @@ class CustomerNewJobCombinedView extends GetView<CustomerNewJobController> {
                       yHeight(4.h),
                       AppText(
                         text:
-                        "${controller.minAmountController.text} - ${controller.maxAmountController.text}",
+                            "${controller.minAmountController.text} - ${controller.maxAmountController.text}",
                         textSize: 16.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,

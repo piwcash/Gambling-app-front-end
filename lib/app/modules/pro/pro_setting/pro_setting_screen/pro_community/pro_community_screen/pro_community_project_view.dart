@@ -1,8 +1,8 @@
 import 'dart:io';
-
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/catergory_model.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import '../../../../../widgets/app_text.dart';
 import '../../../../../widgets/custom_bottom_sheet.dart';
 import '../../../../../widgets/custom_button.dart';
+import '../../../../../widgets/custom_dropdown_title_textfield.dart';
 import '../../../../pro_create_business_details/pro_create_business_details_controller.dart';
 import '../pro_community_controller.dart';
 import '../pro_community_widget/pro_community_projects_widget.dart';
@@ -194,6 +195,9 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
 }
 
 Widget uploadPost(BuildContext context) {
+  ProCreateBusinessDetailsController cateroyController = Get.put(
+    ProCreateBusinessDetailsController(),
+  );
   final controller = Get.find<ProCommunityController>(); // ✅ FIXED
   return SafeArea(
     child: Form(
@@ -219,7 +223,6 @@ Widget uploadPost(BuildContext context) {
 
           15.verticalSpace,
 
-          /// Image Section (✅ FIXED REACTIVE)
           AppText(
             text: AppStrings.photos,
             fontSize: 16,
@@ -260,15 +263,38 @@ Widget uploadPost(BuildContext context) {
             title: AppStrings.title,
             hintText: AppStrings.enterTitle,
           ),
+
+          Obx(
+            () => CustomDropdownTitleTextfield<CategoryData>(
+              controller: controller.categorys,
+              title: AppStrings.category,
+              hintText: AppStrings.enterSubject,
+              suffixIcon: AppAssets.iconsArrowDown.svg(),
+              readOnly: true,
+              isDropdown: true,
+              dropdownValue: cateroyController.selectedCategory.value,
+              dropdownItems: cateroyController.categories.map((category) {
+                return CustomDropdownItem<CategoryData>(
+                  value: category,
+                  label: category.categoryName ?? '',
+                );
+              }).toList(),
+              onDropdownChanged: (CategoryData? newValue) {
+                cateroyController.selectedCategory.value = newValue;
+                controller.categorys.text = newValue?.categoryName ?? "";
+              },
+            ),
+          ),
           CustomTitleTextfieldWidget(
-            controller: controller.category,
-            title: AppStrings.category,
-            hintText: AppStrings.enterCategory,
+            controller: controller.loaction,
+            title: AppStrings.location,
+            hintText: AppStrings.enterLocation,
           ),
           CustomTitleTextfieldWidget(
             controller: controller.amount,
             title: AppStrings.amount,
             hintText: AppStrings.enterAmount,
+            inputType: TextInputType.number,
           ),
           CustomTitleTextfieldWidget(
             controller: controller.completedAt,
@@ -276,6 +302,19 @@ Widget uploadPost(BuildContext context) {
             readOnly: true,
             hintText: "dd/mm/yyyy",
             suffixIcon: AppAssets.iconsCalendar.svg(),
+            onTapOnTextfield: () async {
+              final selectedDate = await showCustomDatePicker(
+                context,
+                false,
+                initialDate: DateTime.now(),
+              );
+              if (selectedDate != null) {
+                controller.completedAt.text = DateFormat(
+                  'MM-dd-yyyy',
+                ).format(selectedDate);
+              }
+            },
+
             onTapSuffixIcon: () async {
               final selectedDate = await showCustomDatePicker(
                 context,

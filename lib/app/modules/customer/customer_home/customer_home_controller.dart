@@ -71,9 +71,10 @@ class CustomerHomeController extends GetxController {
 
   @override
   void onInit() {
+    fetchCategories();
     super.onInit();
     cusActiveJobSearch.addListener(_onActiveJobSearchChanged);
-    fetchCategories();
+
     if (Storage.getValue(Constants.role) != Roles.pro.name) {
       fetchActiveJobs();
       fetchRecentJobs();
@@ -293,6 +294,7 @@ class CustomerHomeController extends GetxController {
 
       categoryModel = CategoryModel.fromJson(response.body);
       categories.value = categoryModel?.data ?? [];
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
     } catch (e) {

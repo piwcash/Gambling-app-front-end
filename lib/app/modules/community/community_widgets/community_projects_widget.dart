@@ -1,4 +1,5 @@
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../constants/app_assets.dart';
@@ -72,7 +73,7 @@ class ProjectCard extends StatelessWidget {
               width: double.infinity,
               child: imageAsset.isEmpty
                   ? AppAssets.imagesSample.png(fit: BoxFit.cover)
-                  : Image.asset(imageAsset, fit: BoxFit.cover),
+                  : CustomCacheNetworkImage(img: imageAsset),
             ),
           ),
 
@@ -104,11 +105,7 @@ class ProjectCard extends StatelessWidget {
 
           SizedBox(height: 12.h),
 
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: AppColors.greyE5E7EB,
-          ),
+          Divider(height: 1, thickness: 1, color: AppColors.greyE5E7EB),
 
           SizedBox(height: 10.h),
 
@@ -142,10 +139,7 @@ class ProjectCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      AppAssets.iconsThumbsUp.svg(
-                        width: 18.w,
-                        height: 18.w,
-                      ),
+                      AppAssets.iconsThumbsUp.svg(width: 18.w, height: 18.w),
                       SizedBox(width: 1.w),
                       AppText(
                         text: '$likes Like${likes != 1 ? 's' : ''}',

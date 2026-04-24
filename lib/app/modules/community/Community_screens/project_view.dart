@@ -1,8 +1,9 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/community/community_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../pro/pro_create_business_details/pro_create_business_details_controller.dart';
 import '../../widgets/app_text.dart';
 import '../community_widgets/community_projects_widget.dart';
 
@@ -11,17 +12,17 @@ class ProjectsTabView extends GetView<CommunityController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _askCommunitySection(),
-        const Divider(),
-        yHeight(8.h),
-        _subTabsWidget(),
-        yHeight(8.h),
-        Expanded(
-          child: _projectsList(),
-        ),
-      ],
+    return GetBuilder<CommunityController>(
+      builder: (controller) => Column(
+        children: [
+          _askCommunitySection(),
+          const Divider(),
+          yHeight(8.h),
+          _subTabsWidget(),
+          yHeight(8.h),
+          Expanded(child: _projectsList()),
+        ],
+      ),
     );
   }
 
@@ -39,7 +40,6 @@ class ProjectsTabView extends GetView<CommunityController> {
           ),
           xWidth(8.w),
           Expanded(
-
             child: TextField(
               decoration: InputDecoration(
                 hintText: "Ask here",
@@ -85,23 +85,31 @@ class ProjectsTabView extends GetView<CommunityController> {
   }
 
   Widget _subTabsWidget() {
+    Get.put(ProCreateBusinessDetailsController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
         height: 28.h,
-        child: GetBuilder<CommunityController>(
-          id: 'projectSubTabs',
+        child: GetBuilder<ProCreateBusinessDetailsController>(
+          // Now this GetBuilder listens to the correct controller
           builder: (ctrl) {
+            final categories = ctrl.categoryModel?.data ?? [];
             return ListView.separated(
-              itemCount: ctrl.projectSubTabs.length,
+              itemCount: categories.length,
               scrollDirection: Axis.horizontal,
-              shrinkWrap: true,
-              separatorBuilder: (context, index) => xWidth(8.spMin),
+              separatorBuilder: (_, __) => xWidth(8.spMin),
               itemBuilder: (context, index) {
-                bool isActive = ctrl.selectedProjectTabIndex.value == index;
+                bool isActive =
+                    controller.selectedProjectTabIndex.value == index;
                 return GestureDetector(
                   onTap: () {
-                    ctrl.setSelectedProjectTab(index);
+                    // Update selected tab index in CommunityController
+                    controller.selectedProjectTabIndex.value = index;
+                    controller.update();
+                    controller.setSelectedProjectTab(
+                      index,
+                      category: categories[index].categoryName,
+                    );
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -109,7 +117,9 @@ class ProjectsTabView extends GetView<CommunityController> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: isActive ? AppColors.yellowFDC700 : AppColors.white,
+                      color: isActive
+                          ? AppColors.yellowFDC700
+                          : AppColors.white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: isActive
@@ -117,13 +127,13 @@ class ProjectsTabView extends GetView<CommunityController> {
                             : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
-                    alignment: Alignment.center,
-                    child: AppText(
-                      text: ctrl.projectSubTabs[index],
-                      textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
+                    child: Center(
+                      child: AppText(
+                        text: categories[index].categoryName ?? "",
+                        textSize: 14.spMin,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.black,
+                      ),
                     ),
                   ),
                 );
@@ -139,14 +149,14 @@ class ProjectsTabView extends GetView<CommunityController> {
     return GetBuilder<CommunityController>(
       id: 'projectsList',
       builder: (ctrl) {
-        final projects = ctrl.getFilteredProjects();
-
-        if (projects.isEmpty) {
+        if (controller.isLoadPost) {
+          return Center(child: CircularProgressIndicator(color: Colors.amber));
+        }
+        if (controller.customerPostListModel?.data?.isEmpty ?? false) {
           return Center(
-            child: AppText(text: AppStrings.noProjectFound,
+            child: AppText(
+              text: AppStrings.noProjectFound,
               textSize: 16.spMin,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
             ),
           );
@@ -154,22 +164,20 @@ class ProjectsTabView extends GetView<CommunityController> {
 
         return ListView.builder(
           padding: EdgeInsets.zero,
-          itemCount: projects.length,
+          itemCount: controller.customerPostListModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
-            final project = projects[index];
+            final project = controller.customerPostListModel?.data?[index];
             return ProjectCard(
-              title: project['title'] ?? 'Untitled Project',
-              imageAsset: project['imageAsset'] ?? '',
-              price: project['price'] ?? '\$0',
-              completionTime: project['completionTime'] ?? 'Unknown',
-              location: project['location'] ?? 'Unknown Location',
-              likes: project['likes'] ?? 0,
-              onAskAboutThis: () {
-                print("Ask about project: ${project['title']}");
-              },
+              title: project?.title ?? 'Untitled Project',
+              imageAsset:
+                  "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
+              price: "\$${project?.amount}",
+              completionTime: completeAt(project!.completeAt ?? ""),
+              location: 'Unknown Location',
+              likes: 0,
+              onAskAboutThis: () {},
               onLike: () {
-                ctrl.toggleProjectLike(project['id']);
-                print("Liked project: ${project['title']}");
+                //  ctrl.toggleProjectLike(project['id'])
               },
             );
           },
