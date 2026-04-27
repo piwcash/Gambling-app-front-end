@@ -3,18 +3,23 @@ import 'package:capturepro/app/common/util/camera_helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
 import 'package:get/get.dart';
+
+import '../../routes/app_pages.dart';
+import '../widgets/custom_loader.dart';
 
 class CommunityController extends GetxController
     implements CameraOnCompleteListener {
   // Main tabs
-  final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide '];
+  final List<String> tabs = ['Projects', 'Q&A', 'Pro Spotlight', 'Cost Guide'];
   final selectedTab = 0.obs;
   late CameraHelper cameraHelper;
   ProPostListingModel? customerPostListModel;
   bool isLoadPost = false;
   final ApiHelper _apiHelper = ApiHelper.to;
+  CommunityPostDetailModel? communityPostDetailModel;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -535,7 +540,6 @@ class CommunityController extends GetxController
   }
 
   // Community post listing
-
   Future<void> customerPostList({String? catetory}) async {
     isLoadPost = true;
     update();
@@ -554,6 +558,31 @@ class CommunityController extends GetxController
       Get.snackbar("Error", e.toString());
     } finally {
       isLoadPost = false;
+      update();
+    }
+  }
+
+  Future<void> communityPostDetail({int? id}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(
+        Constants.communityPostDetailUrl,
+        {"id": id},
+      );
+      ApiResponse.getResponse(response);
+      communityPostDetailModel = CommunityPostDetailModel.fromJson(
+        response.body,
+      );
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.COMMUNITY_POST_DETAIL_VIEW);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }

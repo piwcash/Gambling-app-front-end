@@ -22,8 +22,7 @@ abstract class Constants {
   static const String email = 'email';
 
   static const String dummyImageUrl =
-      'https://i.picsum.photos/id/1084/536/354.jpg'
-      '?grayscale&hmac=Ux7nzg19e1q35mlUVZjhCLxqkR30cC-CarVg-nlIf60';
+      'https://i.picsum.photos/id/1084/536/354.jpg';
 
   static const String customer = 'customer';
   static const String pro = 'pro';
@@ -132,4 +131,7 @@ abstract class Constants {
   static const String proPostListUrl = "api/provider/get/community/post";
 
   static const String customerPostListUrl = "api/user/get/community/post";
+
+  static const String communityPostDetailUrl =
+      "api/user/community/post/details";
 }

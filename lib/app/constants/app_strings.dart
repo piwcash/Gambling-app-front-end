@@ -253,7 +253,6 @@ abstract class AppStrings {
   static const hundredToFiveHun = '\$100 - \$500';
   static const fiveHunToOneThousand = '\$500 - \$1000';
   static const onethousand = '\$1000';
-
   static const anytime = 'Anytime';
   static const Today = 'Today';
   static const thisWeek = 'This Week';
@@ -395,6 +394,7 @@ abstract class AppStrings {
   static const badges = 'Badges';
   static const Subscription = 'Subscription';
   static const ChooseaPlan = 'Choose a Plan';
+  static const communityDetail = 'Community Detail';
 
   static const SubscriptionText =
       'Post jobs, connect with contractors, and \nmanage payments easily.';

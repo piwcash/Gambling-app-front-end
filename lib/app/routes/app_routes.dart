@@ -72,8 +72,8 @@ abstract class Routes {
   static const CUSTOMER_QUOTES_LIST = _Paths.CUSTOMER_QUOTES_LIST;
   static const PRO_AGREEMENT_LISTING = _Paths.PRO_AGREEMENT_LISTING;
 
-
-
+  static const PRO_POST_DETAIL_VIEW = _Paths.PRO_POST_DETAIL_VIEW;
+  static const COMMUNITY_POST_DETAIL_VIEW = _Paths.COMMUNITY_POST_DETAIL_VIEW;
 }
 
 abstract class _Paths {
@@ -143,4 +143,6 @@ abstract class _Paths {
   static const CUSTOMER_VIEW_BID = "/CUSTOMER_VIEW_BID";
   static const CUSTOMER_QUOTES_LIST = "/CUSTOMER_QUOTES_LIST";
   static const PRO_AGREEMENT_LISTING = "/pro_agreement_listing";
+  static const PRO_POST_DETAIL_VIEW = "/pro_post_detail_view";
+  static const COMMUNITY_POST_DETAIL_VIEW = "/community_post_detail_view";
 }

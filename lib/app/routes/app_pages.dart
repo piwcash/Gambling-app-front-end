@@ -8,6 +8,7 @@ import 'package:capturepro/app/modules/common_modules/reset_password/reset_passw
 import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_view.dart';
 import 'package:capturepro/app/modules/common_notification/pro_notification_binding.dart';
 import 'package:capturepro/app/modules/common_notification/pro_notification_view.dart';
+import 'package:capturepro/app/modules/community/Community_screens/community_post_detail_vie.dart';
 import 'package:capturepro/app/modules/community/community_binding.dart';
 import 'package:capturepro/app/modules/community/community_view.dart';
 import 'package:capturepro/app/modules/community/community_widgets/spotlight_profile_management.dart';
@@ -56,6 +57,7 @@ import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_
 import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_binding.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_change_passoword_view.dart';
+import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_community/pro_community_screen/pro_post_detail_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_contact_us_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_edit_profiles_view.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
@@ -231,7 +233,6 @@ abstract class AppPages {
     GetPage(
       name: Routes.CUSTOMER_CATEGORY_VIEW,
       page: () => const CustomerCategoryView(),
-
     ),
 
     GetPage(
@@ -265,9 +266,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.PRO_COMMUNITY,
       page: () => const ProCommunityView(),
-      bindings: [
-        ProCommunityBinding(),
-      ],
+      bindings: [ProCommunityBinding()],
     ),
 
     GetPage(
@@ -356,6 +355,16 @@ abstract class AppPages {
       name: Routes.SPLASH,
       page: () => const SplashView(),
       binding: SplashBinding(),
+    ),
+    GetPage(
+      name: Routes.PRO_POST_DETAIL_VIEW,
+      page: () => const ProPostDetailView(),
+      binding: ProCommunityBinding(),
+    ),
+    GetPage(
+      name: Routes.COMMUNITY_POST_DETAIL_VIEW,
+      page: () => const CommunityPostDetailVie(),
+      binding: CommunityBinding(),
     ),
   ];
 }

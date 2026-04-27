@@ -161,24 +161,24 @@ class ProjectsTabView extends GetView<CommunityController> {
             ),
           );
         }
-
         return ListView.builder(
           padding: EdgeInsets.zero,
           itemCount: controller.customerPostListModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
             final project = controller.customerPostListModel?.data?[index];
-            return ProjectCard(
-              title: project?.title ?? 'Untitled Project',
-              imageAsset:
-                  "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
-              price: "\$${project?.amount}",
-              completionTime: completeAt(project!.completeAt ?? ""),
-              location: 'Unknown Location',
-              likes: 0,
-              onAskAboutThis: () {},
-              onLike: () {
-                //  ctrl.toggleProjectLike(project['id'])
-              },
+            return GestureDetector(
+              onTap: () => controller.communityPostDetail(id: project.id ?? 0),
+              child: ProjectCard(
+                title: project?.title ?? 'Untitled Project',
+                imageAsset:
+                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
+                price: "\$${project?.amount}",
+                completionTime: completeAt(project!.completeAt ?? ""),
+                location: 'Unknown Location',
+                likes: 0,
+                onAskAboutThis: () {},
+                onLike: () {},
+              ),
             );
           },
         );

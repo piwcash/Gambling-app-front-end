@@ -4,6 +4,7 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/models/catergory_model.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -28,7 +29,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
           yHeight(8.h),
           _subTabsWidget(),
           yHeight(8.h),
-          Expanded(child: _projectsList()),
+          Expanded(child: _projectsList(context)),
         ],
       ),
     );
@@ -152,7 +153,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
     );
   }
 
-  Widget _projectsList() {
+  Widget _projectsList(BuildContext context) {
     return GetBuilder<ProCommunityController>(
       id: 'projectsList',
       builder: (ctrl) {
@@ -173,19 +174,22 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
           itemCount: controller.proPostListingModel?.data?.length ?? 0,
           itemBuilder: (_, index) {
             final project = controller.proPostListingModel?.data![index];
-            return ProProjectCard(
-              title: project?.title ?? 'Untitled Project',
-              imageAsset:
-                  "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
-              price: "\$${project?.amount}",
-              completionTime: completeAt(project!.completeAt ?? ""),
-              location: 'Unknown Location',
-              likes: 0,
-              deletePost: () => controller.deleteCommunityPost(project.id),
-              onAskAboutThis: () {},
-              onLike: () {
-                //  ctrl.toggleProjectLike(project['id'])
-              },
+            return GestureDetector(
+              onTap: () => Get.toNamed(Routes.PRO_POST_DETAIL_VIEW),
+              child: ProProjectCard(
+                title: project?.title ?? 'Untitled Project',
+                imageAsset:
+                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
+                price: "\$${project?.amount}",
+                completionTime: completeAt(project!.completeAt ?? ""),
+                location: 'Unknown Location',
+                likes: 0,
+                deletePost: () => controller.deleteCommunityPost(project.id),
+                onAskAboutThis: () {},
+                onLike: () {
+                  //  ctrl.toggleProjectLike(project['id'])
+                },
+              ),
             );
           },
         );
