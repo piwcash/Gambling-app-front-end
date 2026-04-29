@@ -1,9 +1,11 @@
 import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/widgets/ask_community_sheet.dart';
+import 'package:capturepro/app/modules/widgets/custom_bottom_sheet.dart';
+import 'package:capturepro/app/modules/widgets/custom_button.dart';
+import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../widgets/app_text.dart';
+import '../../../../pro_create_business_details/pro_create_business_details_controller.dart';
 import '../pro_community_controller.dart';
 import '../pro_community_widget/pro_community_Q&A_widget.dart';
 
@@ -14,12 +16,10 @@ class ProQnATabView extends GetView<ProCommunityController> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _askQuestionSection(context),
-        const Divider(),
-        yHeight(4.h),
-        _subTabsWidget(),
-
         yHeight(8.h),
+        _subTabsWidget(),
+        yHeight(8.h),
+        _askQuestionSection(context),
         Expanded(child: _questionsList()),
       ],
     );
@@ -28,86 +28,49 @@ class ProQnATabView extends GetView<ProCommunityController> {
   Widget _askQuestionSection(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
-      child: Row(
-        children: [
-          AppText(
-            text: "Have a question?",
-            textSize: 14.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w500,
-            color: AppColors.black,
-          ),
-          xWidth(8.w),
-          Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "Ask the community",
-                hintStyle: TextStyle(
-                  fontSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey6A7282,
-                ),
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                isDense: true,
-              ),
-            ),
-          ),
-
-          xWidth(8.w),
-          GestureDetector(
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                backgroundColor: Colors.transparent,
-                isScrollControlled: true,
-                builder: (_) => const AskCommunitySheet(),
-              );
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.yellowFDC700,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              alignment: Alignment.center,
-              child: AppText(
-                text: "Ask",
-                textSize: 14.spMin,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w500,
-                color: AppColors.black,
-              ),
-            ),
-          ),
-        ],
+      child: CustomButton(
+        height: 40,
+        title: "+ ${AppStrings.askTheCommunity}",
+        backGroundColor: AppColors.white,
+        borderRadius: 12,
+        borderWidth: 1,
+        textSize: 14.spMin,
+        textFontWeight: FontWeight.w500,
+        borderColor: AppColors.greyD1D5DC,
+        fontFamily: AppStrings.fontFamilyRocGrotesk,
+        onTap: () => BottomSheetCommon.showSheet(
+          askTheCommunity(context),
+          context: context,
+        ),
       ),
     );
   }
 
   Widget _subTabsWidget() {
+    ProCreateBusinessDetailsController cateroyController = Get.put(
+      ProCreateBusinessDetailsController(),
+    );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(9, 4, 9, 4),
+      padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
-        height: 28,
+        height: 28.h,
         child: GetBuilder<ProCommunityController>(
-          id: 'qnaSubTabs',
+          id: 'projectSubTabs',
           builder: (ctrl) {
             return ListView.separated(
-              itemCount: ctrl.qnaSubTabs.length,
+              itemCount: cateroyController.categoryModel?.data?.length ?? 0,
               scrollDirection: Axis.horizontal,
-              shrinkWrap: true,
-              separatorBuilder: (context, index) => xWidth(8.spMin),
+              separatorBuilder: (_, __) => xWidth(8.spMin),
               itemBuilder: (context, index) {
-                bool isActive = ctrl.selectedQnaTabIndex.value == index;
+                bool isActive = ctrl.selectedProjectTabIndex.value == index;
                 return GestureDetector(
-                  onTap: () {
-                    ctrl.setSelectedQnaTab(index);
-                  },
+                  onTap: () => ctrl.updateQuestionCategory(
+                    index,
+                    category: cateroyController
+                        .categoryModel
+                        ?.data![index]
+                        .categoryName,
+                  ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -124,13 +87,18 @@ class ProQnATabView extends GetView<ProCommunityController> {
                             : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
                     ),
-                    alignment: Alignment.center,
-                    child: AppText(
-                      text: ctrl.qnaSubTabs[index],
-                      textSize: 14.spMin,
-                      fontFamily: AppStrings.fontFamilyRocGrotesk,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.black,
+                    child: Center(
+                      child: AppText(
+                        text:
+                            cateroyController
+                                .categoryModel
+                                ?.data![index]
+                                .categoryName ??
+                            "",
+                        textSize: 14.spMin,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.black,
+                      ),
                     ),
                   ),
                 );
@@ -189,6 +157,47 @@ class ProQnATabView extends GetView<ProCommunityController> {
           },
         );
       },
+    );
+  }
+
+  Widget askTheCommunity(BuildContext context) {
+    return SafeArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          yHeight(15.h),
+          Row(
+            children: [
+              Expanded(
+                child: AppText(
+                  text: AppStrings.askTheCommunity,
+                  textSize: 22.spMin,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              GestureDetector(onTap: Get.back, child: Icon(Icons.close)),
+            ],
+          ),
+          15.verticalSpace,
+          CustomTitleTextfieldWidget(
+            controller: controller.askTheCommunity,
+            title: AppStrings.question,
+            hintText: AppStrings.enterQuestion,
+            minLines: 5,
+            maxLines: 5,
+          ),
+
+          /// Submit
+          CustomButton(
+            title: AppStrings.submit,
+            onTap: () {
+              if (controller.askTheCommunity.text.isNotEmpty) {
+                controller.askTheCommunityCall();
+              }
+            },
+          ),
+        ],
+      ).paddingSymmetric(horizontal: 18),
     );
   }
 }

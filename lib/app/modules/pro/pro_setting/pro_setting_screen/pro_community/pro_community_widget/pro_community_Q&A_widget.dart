@@ -44,7 +44,7 @@ class ProQAQuestionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -66,7 +66,7 @@ class ProQAQuestionCard extends StatelessWidget {
               ClipRRect(
                 child: AppAssets.iconsGuideuser.png(width: 50, height: 50),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -253,7 +253,7 @@ class ProQAQuestionCard extends StatelessWidget {
                   },
                   child: AppText(
                     text: AppStrings.viewAllAnswers,
-                    textSize: 14,
+                    textSize: 13,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -292,7 +292,7 @@ class ProQAQuestionCard extends StatelessWidget {
       vPad = 6.h;
       hPad = 7.w;
       radius = 8.r;
-      fontSize = 12.spMin;
+      fontSize = 10.spMin;
     }
     // Pro: blue filled, slightly taller + tick
     else if (isPro) {

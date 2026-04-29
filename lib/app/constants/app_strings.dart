@@ -175,6 +175,9 @@ abstract class AppStrings {
 
   static const enterCategory = 'Enter category';
   static const location = 'Location';
+  static const question = 'Question';
+  static const enterQuestion = 'Enter Question';
+
   static const handyman = 'Handyman';
   static const min = 'Minimum';
   static const max = 'Maximum *';
@@ -238,6 +241,7 @@ abstract class AppStrings {
   static const fanaca = 'Fanaca';
   static const selectFanaca = 'Select fanaca ';
   static const viewDetails = 'View Details';
+
   static const messageCustomer = 'Message Customer';
   static const chooseCategory = 'Choose Category';
   static const budgetRange = 'Budget Range';

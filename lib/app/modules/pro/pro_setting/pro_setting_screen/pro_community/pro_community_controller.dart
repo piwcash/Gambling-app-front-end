@@ -3,7 +3,9 @@ import 'package:capturepro/app/common/util/camera_helper.dart';
 import 'package:capturepro/app/data/api_helper.dart';
 import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
+import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
+import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
@@ -21,14 +23,17 @@ class ProCommunityController extends GetxController
   TextEditingController title = TextEditingController();
   TextEditingController categorys = TextEditingController();
   TextEditingController loaction = TextEditingController();
-
   TextEditingController amount = TextEditingController();
   TextEditingController completedAt = TextEditingController();
+  TextEditingController askTheCommunity = TextEditingController();
+
   late CameraHelper cameraHelper;
   final formKey = GlobalKey<FormState>();
   String? uploadImag;
   ProPostListingModel? proPostListingModel;
   bool isLoadPost = false;
+  CommunityPostDetailModel? communityPostDetailModel;
+  String? questionCategory;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -553,6 +558,12 @@ class ProCommunityController extends GetxController
     return formKey.currentState?.validate() ?? false;
   }
 
+  void updateQuestionCategory(int index, {String? category}) {
+    selectedProjectTabIndex.value = index;
+    questionCategory = category;
+    update(['projectSubTabs', 'projectsList']);
+  }
+
   // Upload community post
   Future<void> communityPostCall() async {
     try {
@@ -632,6 +643,104 @@ class ProCommunityController extends GetxController
       Get.snackbar("Error", e.toString());
     } finally {
       isLoadPost = false;
+      update();
+    }
+  }
+
+  // Post Details Community
+  Future<void> communityPostDetail({int? id}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(
+        Constants.proCommunityPostDetailUrl,
+        {"id": id},
+      );
+      ApiResponse.getResponse(response);
+      communityPostDetailModel = CommunityPostDetailModel.fromJson(
+        response.body,
+      );
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.PRO_POST_DETAIL_VIEW);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Community Add Q&A
+  Future<void> askTheCommunityCall() async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.addQuestionUrl, {
+        "question": askTheCommunity.text.trim(),
+        "category": questionCategory,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      askTheCommunity.clear();
+      Get.back();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Community Delete Q&A
+  Future<void> deleteQuestion() async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.deleteQuestionUrl, {
+        "question_id": "",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      askTheCommunity.clear();
+      Get.back();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Community Edit/Update Q&A
+  Future<void> editQuestion() async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.editQuestionUrl, {
+        "question_id": "",
+        "question": "",
+        "category": "",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      askTheCommunity.clear();
+      Get.back();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }
