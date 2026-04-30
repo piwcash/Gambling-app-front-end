@@ -42,26 +42,28 @@ class ProCommunityView extends GetView<ProCommunityController> {
           xWidth(12.w),
         ],
       ),
-      body: Column(
-        children: [
-          _customTabs(),
-          Expanded(
-            child: GetBuilder<ProCommunityController>(
-              id: 'mainTabs',
-              builder: (ctrl) {
-                return IndexedStack(
-                  index: ctrl.selectedTab.value,
-                  children: const [
-                    ProProjectsTabView(),
-                    ProQnATabView(),
-                    ProSpotlightTabView(),
-                    ProCostGuideView(),
-                  ],
-                );
-              },
+      body: GetBuilder<ProCommunityController>(
+        builder: (controller) => Column(
+          children: [
+            _customTabs(),
+            Expanded(
+              child: GetBuilder<ProCommunityController>(
+                id: 'mainTabs',
+                builder: (ctrl) {
+                  return IndexedStack(
+                    index: ctrl.selectedTab.value,
+                    children: [
+                      ProProjectsTabView(),
+                      ProQnATabView(),
+                      ProSpotlightTabView(),
+                      ProCostGuideView(),
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

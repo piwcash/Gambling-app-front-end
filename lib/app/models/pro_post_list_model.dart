@@ -34,6 +34,7 @@ class Data {
   String? category;
   String? amount;
   String? completeAt;
+  String? location;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -48,6 +49,7 @@ class Data {
     this.amount,
     this.completeAt,
     this.status,
+    this.location,
     this.createdAt,
     this.updatedAt,
     this.files,
@@ -63,6 +65,7 @@ class Data {
     completeAt = json['complete_at'];
     status = json['status'];
     createdAt = json['created_at'];
+    location = json["location"];
     updatedAt = json['updated_at'];
     if (json['files'] != null) {
       files = <Files>[];
@@ -83,6 +86,7 @@ class Data {
     data['complete_at'] = this.completeAt;
     data['status'] = this.status;
     data['created_at'] = this.createdAt;
+    data["location"] = this.location;
     data['updated_at'] = this.updatedAt;
     if (this.files != null) {
       data['files'] = this.files!.map((v) => v.toJson()).toList();

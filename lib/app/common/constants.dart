@@ -143,4 +143,6 @@ abstract class Constants {
   static const String deleteQuestionUrl = "api/delete/question";
 
   static const String editQuestionUrl = "api/edit/question";
+
+  static const String questionListingUrl = "api/get/question";
 }

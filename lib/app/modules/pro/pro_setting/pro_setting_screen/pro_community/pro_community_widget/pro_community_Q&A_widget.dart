@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../constants/app_assets.dart';
@@ -63,8 +64,11 @@ class ProQAQuestionCard extends StatelessWidget {
           /// USER HEADER
           Row(
             children: [
-              ClipRRect(
-                child: AppAssets.iconsGuideuser.png(width: 50, height: 50),
+              CustomCacheNetworkImage(
+                img: userImage,
+                width: 50,
+                height: 50,
+                borderRadius: 30,
               ),
               const SizedBox(width: 10),
               Column(
@@ -122,83 +126,85 @@ class ProQAQuestionCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           /// TOP ANSWER
-          Row(
-            children: [
-              AppAssets.iconsCircleCheck.svg(
-                color: AppColors.green00C951,
-                width: 16,
-                height: 16,
-              ),
-              // color: Colors.green, size: 16),
-              const SizedBox(width: 6),
-              AppText(
-                text: AppStrings.topAnswer,
-                textSize: 12.spMin,
-                color: AppColors.green00C951,
-                fontWeight: FontWeight.w500,
-              ),
-            ],
-          ),
+          if (answerText.isNotEmpty)
+            Row(
+              children: [
+                AppAssets.iconsCircleCheck.svg(
+                  color: AppColors.green00C951,
+                  width: 16,
+                  height: 16,
+                ),
+                // color: Colors.green, size: 16),
+                const SizedBox(width: 6),
+                AppText(
+                  text: AppStrings.topAnswer,
+                  textSize: 12.spMin,
+                  color: AppColors.green00C951,
+                  fontWeight: FontWeight.w500,
+                ),
+              ],
+            ),
 
           const SizedBox(height: 8),
 
           /// ANSWER CARD
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Avatar/Icon stays on the left
-                AppAssets.iconsGuideuser.png(width: 25, height: 25),
+          if (upvotes != 0)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Avatar/Icon stays on the left
+                  AppAssets.iconsGuideuser.png(width: 25, height: 25),
 
-                SizedBox(width: 10.w),
+                  SizedBox(width: 10.w),
 
-                // Everything on the right is aligned to the author text start
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Author name
-                      AppText(
-                        text: answerAuthor,
-                        textSize: 14.spMin,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  // Everything on the right is aligned to the author text start
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Author name
+                        AppText(
+                          text: answerAuthor,
+                          textSize: 14.spMin,
+                          fontWeight: FontWeight.w500,
+                        ),
 
-                      // Pro badge directly under author, aligned to same start
-                      if (isPro) ...[
-                        SizedBox(height: 6.h),
-                        _badge("Pro", Colors.blue),
+                        // Pro badge directly under author, aligned to same start
+                        if (isPro) ...[
+                          SizedBox(height: 6.h),
+                          _badge("Pro", Colors.blue),
+                        ],
+
+                        SizedBox(height: 8.h),
+
+                        // Answer text aligned with author start
+                        AppText(
+                          text: answerText,
+                          textSize: 14.spMin,
+                          color: AppColors.blue4A5565,
+                          height: 1.35,
+                        ),
+
+                        SizedBox(height: 10.h),
+
+                        // Upvotes aligned with author start
+                        AppText(
+                          text: "$upvotes upvotes",
+                          textSize: 12.spMin,
+                          color: AppColors.blue4A5565,
+                        ),
                       ],
-
-                      SizedBox(height: 8.h),
-
-                      // Answer text aligned with author start
-                      AppText(
-                        text: answerText,
-                        textSize: 14.spMin,
-                        color: AppColors.blue4A5565,
-                        height: 1.35,
-                      ),
-
-                      SizedBox(height: 10.h),
-
-                      // Upvotes aligned with author start
-                      AppText(
-                        text: "$upvotes upvotes",
-                        textSize: 12.spMin,
-                        color: AppColors.blue4A5565,
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
 
           const SizedBox(height: 12),
 

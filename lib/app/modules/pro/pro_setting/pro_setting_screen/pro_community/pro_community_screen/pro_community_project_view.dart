@@ -4,7 +4,6 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/models/catergory_model.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -175,14 +174,14 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
           itemBuilder: (_, index) {
             final project = controller.proPostListingModel?.data![index];
             return GestureDetector(
-              onTap: () => Get.toNamed(Routes.PRO_POST_DETAIL_VIEW),
+              onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProProjectCard(
                 title: project?.title ?? 'Untitled Project',
                 imageAsset:
                     "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
                 price: "\$${project?.amount}",
                 completionTime: completeAt(project!.completeAt ?? ""),
-                location: 'Unknown Location',
+                location: project.location ?? "Unknown",
                 likes: 0,
                 deletePost: () => controller.deleteCommunityPost(project.id),
                 onAskAboutThis: () {},
@@ -290,10 +289,12 @@ Widget uploadPost(BuildContext context) {
             ),
           ),
           CustomTitleTextfieldWidget(
-            controller: controller.loaction,
+            controller: controller.location,
             title: AppStrings.location,
             hintText: AppStrings.enterLocation,
+            inputType: TextInputType.number,
           ),
+
           CustomTitleTextfieldWidget(
             controller: controller.amount,
             title: AppStrings.amount,

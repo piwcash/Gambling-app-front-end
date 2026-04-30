@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/custom_bottom_sheet.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
@@ -14,14 +15,16 @@ class ProQnATabView extends GetView<ProCommunityController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        yHeight(8.h),
-        _subTabsWidget(),
-        yHeight(8.h),
-        _askQuestionSection(context),
-        Expanded(child: _questionsList()),
-      ],
+    return GetBuilder<ProCommunityController>(
+      builder: (controller) => Column(
+        children: [
+          yHeight(8.h),
+          _subTabsWidget(),
+          yHeight(8.h),
+          _askQuestionSection(context),
+          Expanded(child: _questionsList()),
+        ],
+      ),
     );
   }
 
@@ -114,15 +117,14 @@ class ProQnATabView extends GetView<ProCommunityController> {
     return GetBuilder<ProCommunityController>(
       id: 'questionsList',
       builder: (ctrl) {
-        final questions = ctrl.getFilteredQuestions();
-
-        if (questions.isEmpty) {
+        if (controller.isLoadQuestion) {
+          return Center(child: CircularProgressIndicator(color: Colors.amber));
+        }
+        if (controller.questiongListingModel?.data?.isEmpty ?? false) {
           return Center(
             child: AppText(
-              text: 'No questions found',
+              text: AppStrings.noProjectFound,
               textSize: 16.spMin,
-              fontFamily: AppStrings.fontFamilyRocGrotesk,
-              fontWeight: FontWeight.w400,
               color: AppColors.grey6A7282,
             ),
           );
@@ -130,29 +132,26 @@ class ProQnATabView extends GetView<ProCommunityController> {
 
         return ListView.builder(
           padding: EdgeInsets.zero,
-          itemCount: questions.length,
+          itemCount: controller.questiongListingModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
-            final question = questions[index];
+            // final question = questions[index];
+            final question = controller.questiongListingModel?.data?[index];
             return ProQAQuestionCard(
-              userName: question['userName'] ?? 'Unknown User',
-              userImage: question['userImage'] ?? 'assets/images/sample.png',
-              timeAgo: question['timeAgo'] ?? '',
-              question: question['question'] ?? '',
-              isFastResponse: question['isFastResponse'] ?? false,
-              isTrending: question['isTrending'] ?? false,
-              answerAuthor: question['answerAuthor'] ?? '',
-              isPro: question['isPro'] ?? false,
-              answerText: question['answerText'] ?? '',
-              upvotes: question['upvotes'] ?? 0,
-              likes: question['likes'] ?? 0,
-              answersCount: question['answersCount'] ?? 0,
-              onLike: () {
-                ctrl.toggleQuestionLike(question['id']);
-                print("Liked question: ${question['question']}");
-              },
-              onViewAll: () {
-                print("View all answers for: ${question['question']}");
-              },
+              userName: question?.user?.fullName ?? "",
+              userImage:
+                  "${Constants.profilePhotoPathUrl}/${question?.user?.photo ?? ""}",
+              timeAgo: timeAgoChat(question?.createdAt ?? ""),
+              question: question?.question ?? '',
+              isFastResponse: true,
+              isTrending: true,
+              answerAuthor: '',
+              isPro: false,
+              answerText: '',
+              upvotes: 0,
+              likes: 0,
+              answersCount: 0,
+              onLike: () => ctrl.toggleQuestionLike(0),
+              onViewAll: () {},
             );
           },
         );

@@ -5,6 +5,7 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
+import 'package:capturepro/app/models/question_listing_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class ProCommunityController extends GetxController
   final ApiHelper _apiHelper = ApiHelper.to;
   TextEditingController title = TextEditingController();
   TextEditingController categorys = TextEditingController();
-  TextEditingController loaction = TextEditingController();
+  TextEditingController location = TextEditingController();
   TextEditingController amount = TextEditingController();
   TextEditingController completedAt = TextEditingController();
   TextEditingController askTheCommunity = TextEditingController();
@@ -32,8 +33,11 @@ class ProCommunityController extends GetxController
   String? uploadImag;
   ProPostListingModel? proPostListingModel;
   bool isLoadPost = false;
+  bool isLoadQuestion = false;
+
   CommunityPostDetailModel? communityPostDetailModel;
   String? questionCategory;
+  QuestiongListingModel? questiongListingModel;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -433,13 +437,8 @@ class ProCommunityController extends GetxController
   void onInit() {
     super.onInit();
     postListingCall();
+    questionListing();
     cameraHelper = CameraHelper(this);
-    // ignore: avoid_print
-    print('CommunityController initialized');
-    // ignore: avoid_print
-    print('Total projects: ${_allProjects.length}');
-    // ignore: avoid_print
-    print('Total questions: ${_allQuestions.length}');
   }
 
   @override
@@ -561,6 +560,7 @@ class ProCommunityController extends GetxController
   void updateQuestionCategory(int index, {String? category}) {
     selectedProjectTabIndex.value = index;
     questionCategory = category;
+    questionListing(type: category);
     update(['projectSubTabs', 'projectsList']);
   }
 
@@ -581,6 +581,9 @@ class ProCommunityController extends GetxController
         "category": categorys.text,
         "amount": amount.text,
         "complete_at": completedAt.text,
+        "location": location.text,
+        "latitude": "78.343134",
+        "longitude": "74.343134",
       });
       await dio.post(
         "${Constants.baseUrl}${Constants.addCommunityPostUrl}",
@@ -589,6 +592,7 @@ class ProCommunityController extends GetxController
       );
       CustomLoaders.closeDialog();
       clearPostData();
+      postListingCall();
       Get.back();
       update();
     } on DioException catch (e) {
@@ -626,9 +630,8 @@ class ProCommunityController extends GetxController
 
   // Post Listing Call
   Future<void> postListingCall({String? catetory}) async {
-    isLoadPost = true;
-    update();
     try {
+      isLoadPost = true;
       update();
       final response = await _apiHelper.postApi(Constants.proPostListUrl, {
         "category": catetory ?? "Home",
@@ -680,11 +683,12 @@ class ProCommunityController extends GetxController
       update();
       final response = await _apiHelper.postApi(Constants.addQuestionUrl, {
         "question": askTheCommunity.text.trim(),
-        "category": questionCategory,
+        "category": questionCategory ?? "home",
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
       askTheCommunity.clear();
+      questionListing();
       Get.back();
       update();
     } on ApiError catch (e) {
@@ -693,6 +697,28 @@ class ProCommunityController extends GetxController
       Get.snackbar("Error", e.toString());
     } finally {
       CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Question Listing Call
+  Future<void> questionListing({String? type}) async {
+    try {
+      isLoadQuestion = true;
+      update();
+      final response = await _apiHelper.postApi(Constants.questionListingUrl, {
+        "type": type ?? "home",
+      });
+      ApiResponse.getResponse(response);
+      questiongListingModel = QuestiongListingModel.fromJson(response.body);
+      isLoadQuestion = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadQuestion = false;
       update();
     }
   }
@@ -751,6 +777,6 @@ class ProCommunityController extends GetxController
     categorys.clear();
     amount.clear();
     completedAt.clear();
-    loaction.clear();
+    location.clear();
   }
 }
