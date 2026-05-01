@@ -29,9 +29,9 @@ class Data {
   String? category;
   String? amount;
   String? completeAt;
-  Null location;
-  Null latitude;
-  Null longitude;
+  dynamic location;
+  dynamic latitude;
+  dynamic longitude;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -177,6 +177,7 @@ class User {
     data['lat'] = this.lat;
     data['long'] = this.long;
     data['status'] = this.status;
+    data['location'] = this.location;
     return data;
   }
 }

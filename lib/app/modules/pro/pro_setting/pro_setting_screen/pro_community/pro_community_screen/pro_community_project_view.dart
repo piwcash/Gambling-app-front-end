@@ -177,8 +177,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
               onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProProjectCard(
                 title: project?.title ?? 'Untitled Project',
-                imageAsset:
-                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
+                imageAsset: "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
                 price: "\$${project?.amount}",
                 completionTime: completeAt(project!.completeAt ?? ""),
                 location: project.location ?? "Unknown",
