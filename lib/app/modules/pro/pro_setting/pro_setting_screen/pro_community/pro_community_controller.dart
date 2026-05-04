@@ -31,13 +31,14 @@ class ProCommunityController extends GetxController
   late CameraHelper cameraHelper;
   final formKey = GlobalKey<FormState>();
   String? uploadImag;
+  String? updateImages;
+
   ProPostListingModel? proPostListingModel;
   bool isLoadPost = false;
   bool isLoadQuestion = false;
-
+  QuestiongListingModel? questiongListingModel;
   CommunityPostDetailModel? communityPostDetailModel;
   String? questionCategory;
-  QuestiongListingModel? questiongListingModel;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -768,6 +769,52 @@ class ProCommunityController extends GetxController
     } finally {
       CustomLoaders.closeDialog();
       update();
+    }
+  }
+
+  // Update and Edit Community Post
+  Future<void> updateCommunityPost({String? postID}) async {
+    try {
+      CustomLoaders.showLoading();
+      String token = Storage.getValue(Constants.token);
+      Dio dio = Dio();
+      FormData formData = FormData.fromMap({
+        "photos[]": uploadImag != null
+            ? await MultipartFile.fromFile(
+                uploadImag!,
+                filename: uploadImag!.split('/').last,
+              )
+            : "",
+        "community_post_id": postID ?? "",
+        "title": title.text,
+        "category": categorys.text,
+        "amount": amount.text,
+        "complete_at": completedAt.text,
+        "location": location.text,
+        "latitude": "78.343134",
+        "longitude": "74.343134",
+      });
+      await dio.post(
+        "${Constants.baseUrl}${Constants.proEditCommunityPostUrl}",
+        data: formData,
+        options: Options(headers: {"Authorization": "Bearer $token"}),
+      );
+      CustomLoaders.closeDialog();
+      Get.back();
+      clearPostData();
+      Get.back();
+      postListingCall();
+
+      update();
+    } on DioException catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar(
+        "Error",
+        e.response?.data.toString() ?? e.message ?? "Error",
+      );
+    } catch (e) {
+      CustomLoaders.closeDialog();
+      Get.snackbar("Error", e.toString());
     }
   }
 

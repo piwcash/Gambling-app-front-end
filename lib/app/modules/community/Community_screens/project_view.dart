@@ -15,70 +15,10 @@ class ProjectsTabView extends GetView<CommunityController> {
     return GetBuilder<CommunityController>(
       builder: (controller) => Column(
         children: [
-          _askCommunitySection(),
           const Divider(),
           yHeight(8.h),
           _subTabsWidget(),
-          yHeight(8.h),
           Expanded(child: _projectsList()),
-        ],
-      ),
-    );
-  }
-
-  Widget _askCommunitySection() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 16),
-      child: Row(
-        children: [
-          AppText(
-            text: AppStrings.askTheCommunity,
-            textSize: 14.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w500,
-            color: AppColors.black,
-          ),
-          xWidth(8.w),
-          Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "Ask here",
-                hintStyle: TextStyle(
-                  fontSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey6A7282,
-                ),
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                isDense: true,
-              ),
-            ),
-          ),
-          const Spacer(),
-          GestureDetector(
-            onTap: () {
-              // TODO: Navigate to create post screen
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.yellowFDC700,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              alignment: Alignment.center,
-              child: AppText(
-                text: AppStrings.post,
-                textSize: 14.spMin,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w500,
-                color: AppColors.black,
-              ),
-            ),
-          ),
         ],
       ),
     );

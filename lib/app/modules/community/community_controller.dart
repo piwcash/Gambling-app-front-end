@@ -5,6 +5,8 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
+import 'package:capturepro/app/models/question_listing_model.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../routes/app_pages.dart';
@@ -20,6 +22,10 @@ class CommunityController extends GetxController
   bool isLoadPost = false;
   final ApiHelper _apiHelper = ApiHelper.to;
   CommunityPostDetailModel? communityPostDetailModel;
+  bool isLoadQuestion = false;
+  QuestiongListingModel? questiongListingModel;
+  TextEditingController askTheCommunity = TextEditingController();
+  String? questionCategory;
 
   // Sub tabs for Projects
   final List<String> projectSubTabs = [
@@ -419,6 +425,7 @@ class CommunityController extends GetxController
   void onInit() {
     super.onInit();
     customerPostList();
+    questionListing();
     cameraHelper = CameraHelper(this);
     // ignore: avoid_print
     print('CommunityController initialized');
@@ -441,6 +448,8 @@ class CommunityController extends GetxController
   void setSelectedProjectTab(int index, {String? category}) {
     selectedProjectTabIndex.value = index;
     update(['projectSubTabs', 'projectsList']);
+    questionCategory = category;
+    questionListing(type: category);
     customerPostList(catetory: category);
   }
 
@@ -576,6 +585,52 @@ class CommunityController extends GetxController
       );
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.COMMUNITY_POST_DETAIL_VIEW);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  Future<void> questionListing({String? type}) async {
+    try {
+      isLoadQuestion = true;
+      update();
+      final response = await _apiHelper.postApi(Constants.questionListingUrl, {
+        "type": type ?? "home",
+      });
+      ApiResponse.getResponse(response);
+      questiongListingModel = QuestiongListingModel.fromJson(response.body);
+      isLoadQuestion = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadQuestion = false;
+      update();
+    }
+  }
+
+  // Community Add Q&A
+  Future<void> askTheCommunityCall() async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.addQuestionUrl, {
+        "question": askTheCommunity.text.trim(),
+        "category": "home",
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      askTheCommunity.clear();
+      questionListing();
+      Get.back();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
