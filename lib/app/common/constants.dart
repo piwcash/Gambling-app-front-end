@@ -148,4 +148,8 @@ abstract class Constants {
 
   static const String proEditCommunityPostUrl =
       "api/provider/edit/community/post";
+
+  static const String postLikeUrl = "api/like/post";
+
+  static const String postUnLikeUrl = "api/unlike/post";
 }

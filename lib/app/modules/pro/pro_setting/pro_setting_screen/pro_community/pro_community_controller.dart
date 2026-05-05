@@ -514,25 +514,6 @@ class ProCommunityController extends GetxController
     }).toList();
   }
 
-  void toggleProjectLike(dynamic projectId) {
-    final projectIndex = _allProjects.indexWhere((p) => p['id'] == projectId);
-
-    if (projectIndex != -1) {
-      final project = _allProjects[projectIndex];
-      final isCurrentlyLiked = project['isLiked'] ?? false;
-
-      _allProjects[projectIndex]['isLiked'] = !isCurrentlyLiked;
-
-      if (isCurrentlyLiked) {
-        _allProjects[projectIndex]['likes'] = (project['likes'] ?? 0) - 1;
-      } else {
-        _allProjects[projectIndex]['likes'] = (project['likes'] ?? 0) + 1;
-      }
-
-      update(['projectsList']);
-    }
-  }
-
   void toggleQuestionLike(dynamic questionId) {
     final questionIndex = _allQuestions.indexWhere(
       (q) => q['id'] == questionId,
@@ -815,6 +796,27 @@ class ProCommunityController extends GetxController
     } catch (e) {
       CustomLoaders.closeDialog();
       Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Community Post Like Call
+  Future<void> communityPostLike({String? communityID}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.postLikeUrl, {
+        "community_post_id": communityID,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
     }
   }
 
