@@ -115,9 +115,21 @@ class ProjectsTabView extends GetView<CommunityController> {
                 price: "\$${project?.amount}",
                 completionTime: completeAt(project!.completeAt ?? ""),
                 location: 'Unknown Location',
-                likes: 0,
+                likes: project.likesCount ?? 0,
                 onAskAboutThis: () {},
-                onLike: () {},
+                onLike: () {
+                  if (project.isLike == 0) {
+                    controller.postLike(
+                      communityID: project.id.toString(),
+                      projectId: project.id,
+                    );
+                  } else {
+                    controller.postUnLike(
+                      communityID: project.id.toString(),
+                      projectId: project.id,
+                    );
+                  }
+                },
               ),
             );
           },

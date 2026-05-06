@@ -56,30 +56,32 @@ class QnATabView extends GetView<CommunityController> {
   }
 
   Widget _subTabsWidget() {
-    ProCreateBusinessDetailsController cateroyController = Get.put(
-      ProCreateBusinessDetailsController(),
-    );
+    Get.put(ProCreateBusinessDetailsController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
         height: 28.h,
-        child: GetBuilder<CommunityController>(
-          id: 'projectSubTabs',
+        child: GetBuilder<ProCreateBusinessDetailsController>(
+          // Now this GetBuilder listens to the correct controller
           builder: (ctrl) {
+            final categories = ctrl.categoryModel?.data ?? [];
             return ListView.separated(
-              itemCount: cateroyController.categoryModel?.data?.length ?? 0,
+              itemCount: categories.length,
               scrollDirection: Axis.horizontal,
               separatorBuilder: (_, __) => xWidth(8.spMin),
               itemBuilder: (context, index) {
-                bool isActive = ctrl.selectedProjectTabIndex.value == index;
+                bool isActive =
+                    controller.selectedProjectTabIndex.value == index;
                 return GestureDetector(
-                  onTap: () => ctrl.setSelectedProjectTab(
-                    index,
-                    category: cateroyController
-                        .categoryModel
-                        ?.data![index]
-                        .categoryName,
-                  ),
+                  onTap: () {
+                    // Update selected tab index in CommunityController
+                    controller.selectedProjectTabIndex.value = index;
+                    controller.update();
+                    controller.setSelectedProjectTab(
+                      index,
+                      category: categories[index].categoryName,
+                    );
+                  },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -98,12 +100,7 @@ class QnATabView extends GetView<CommunityController> {
                     ),
                     child: Center(
                       child: AppText(
-                        text:
-                            cateroyController
-                                .categoryModel
-                                ?.data![index]
-                                .categoryName ??
-                            "",
+                        text: categories[index].categoryName ?? "",
                         textSize: 14.spMin,
                         fontWeight: FontWeight.w500,
                         color: AppColors.black,
@@ -154,10 +151,22 @@ class QnATabView extends GetView<CommunityController> {
               isPro: false,
               answerText: '',
               upvotes: 0,
-              likes: 0,
+              likes: question?.likesCount ?? 0,
               answersCount: 0,
-              onLike: () => ctrl.toggleQuestionLike(0),
               onViewAll: () {},
+              onLike: () {
+                if (question?.isLike == 0) {
+                  controller.likeQuestion(
+                    questionId: question?.id.toString(),
+                    projectId: question?.id,
+                  );
+                } else {
+                  controller.unLikeQuestion(
+                    questionId: question?.id.toString(),
+                    projectId: question?.id,
+                  );
+                }
+              },
             );
           },
         );

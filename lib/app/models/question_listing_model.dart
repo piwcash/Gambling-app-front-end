@@ -35,6 +35,8 @@ class Data {
   int? status;
   String? createdAt;
   String? updatedAt;
+  int? isLike;
+  int? likesCount;
   User? user;
 
   Data({
@@ -45,6 +47,8 @@ class Data {
     this.status,
     this.createdAt,
     this.updatedAt,
+    this.isLike,
+    this.likesCount,
     this.user,
   });
 
@@ -56,6 +60,8 @@ class Data {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    isLike = json['is_like'];
+    likesCount = json['likes_count'];
     user = json['user'] != null ? User.fromJson(json['user']) : null;
   }
 
@@ -68,6 +74,8 @@ class Data {
     data['status'] = this.status;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+    data['is_like'] = this.isLike;
+    data['likes_count'] = this.likesCount;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
     }

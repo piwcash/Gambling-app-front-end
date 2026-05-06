@@ -617,6 +617,109 @@ class CommunityController extends GetxController
     }
   }
 
+  // Community Post Like Call
+  Future<void> postLike({String? communityID, int? projectId}) async {
+    try {
+      final response = await _apiHelper.postApi(Constants.postLikeUrl, {
+        "community_post_id": communityID,
+      });
+      ApiResponse.getResponse(response);
+      _setProjectLikeValue(projectId, isLiked: 1, countDelta: 1);
+      update(['projectsList']);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // Community Post Like Call
+  Future<void> postUnLike({String? communityID, int? projectId}) async {
+    try {
+      final response = await _apiHelper.postApi(Constants.postUnLikeUrl, {
+        "community_post_id": communityID,
+      });
+      ApiResponse.getResponse(response);
+      _setProjectLikeValue(projectId, isLiked: 0, countDelta: -1);
+      update(['projectsList']);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  void _setProjectLikeValue(
+    int? projectId, {
+    required int isLiked,
+    required int countDelta,
+  }) {
+    if (projectId == null) return;
+    final projects = customerPostListModel?.data;
+    if (projects == null || projects.isEmpty) return;
+    final projectIndex = projects.indexWhere(
+      (project) => project.id == projectId,
+    );
+    if (projectIndex == -1) return;
+    final project = projects[projectIndex];
+    project.isLike = isLiked;
+    final currentLikesCount = project.likesCount ?? 0;
+    final updatedLikesCount = currentLikesCount + countDelta;
+    project.likesCount = updatedLikesCount < 0 ? 0 : updatedLikesCount;
+  }
+
+  // Like Question Call
+  Future<void> likeQuestion({String? questionId, int? projectId}) async {
+    try {
+      final response = await _apiHelper.postApi(Constants.likeQuestionPostUrl, {
+        "question_post_id": questionId,
+      });
+      ApiResponse.getResponse(response);
+      _setQuestionLikeValue(projectId, isLiked: 1, countDelta: 1);
+      update(['questionsList']);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  // UnLike Question Call
+  Future<void> unLikeQuestion({String? questionId, int? projectId}) async {
+    try {
+      final response = await _apiHelper.postApi(
+        Constants.unLikeQuestionPostUrl,
+        {"question_post_id": questionId},
+      );
+      ApiResponse.getResponse(response);
+      _setQuestionLikeValue(projectId, isLiked: 0, countDelta: -1);
+      update(['questionsList']);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
+  void _setQuestionLikeValue(
+    int? questionId, {
+    required int isLiked,
+    required int countDelta,
+  }) {
+    if (questionId == null) return;
+    final questions = questiongListingModel?.data;
+    if (questions == null || questions.isEmpty) return;
+
+    final questionIndex = questions.indexWhere((q) => q.id == questionId);
+    if (questionIndex == -1) return;
+
+    final question = questions[questionIndex];
+    question.isLike = isLiked;
+    final currentLikesCount = question.likesCount ?? 0;
+    final updatedLikesCount = currentLikesCount + countDelta;
+    question.likesCount = updatedLikesCount < 0 ? 0 : updatedLikesCount;
+  }
+
   // Community Add Q&A
   Future<void> askTheCommunityCall() async {
     try {

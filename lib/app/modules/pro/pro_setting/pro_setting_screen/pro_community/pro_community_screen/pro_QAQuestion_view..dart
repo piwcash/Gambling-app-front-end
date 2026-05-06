@@ -134,7 +134,6 @@ class ProQnATabView extends GetView<ProCommunityController> {
           padding: EdgeInsets.zero,
           itemCount: controller.questiongListingModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
-            // final question = questions[index];
             final question = controller.questiongListingModel?.data?[index];
             return ProQAQuestionCard(
               userName: question?.user?.fullName ?? "",
@@ -148,9 +147,21 @@ class ProQnATabView extends GetView<ProCommunityController> {
               isPro: false,
               answerText: '',
               upvotes: 0,
-              likes: 0,
+              likes: question?.likesCount ?? 0,
               answersCount: 0,
-              onLike: () => ctrl.toggleQuestionLike(0),
+              onLike: () {
+                if (question?.isLike == 0) {
+                  controller.likeQuestion(
+                    questionId: question?.id.toString(),
+                    projectId: question?.id,
+                  );
+                } else {
+                  controller.unLikeQuestion(
+                    questionId: question?.id.toString(),
+                    projectId: question?.id,
+                  );
+                }
+              },
               onViewAll: () {},
             );
           },

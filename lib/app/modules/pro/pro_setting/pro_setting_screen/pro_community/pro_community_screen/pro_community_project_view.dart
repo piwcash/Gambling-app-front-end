@@ -177,16 +177,27 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
               onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProProjectCard(
                 title: project?.title ?? 'Untitled Project',
-                imageAsset: "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
+                imageAsset:
+                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
                 price: "\$${project?.amount}",
                 completionTime: completeAt(project!.completeAt ?? ""),
                 location: project.location ?? "Unknown",
-                likes: 0,
+                likes: project.likesCount ?? 0,
                 deletePost: () => controller.deleteCommunityPost(project.id),
                 onAskAboutThis: () {},
-                onLike: () => controller.communityPostLike(
-                  communityID: project.id.toString(),
-                ),
+                onLike: () {
+                  if (project.isLike == 0) {
+                    controller.postLike(
+                      communityID: project.id.toString(),
+                      projectId: project.id,
+                    );
+                  } else {
+                    controller.postUnLike(
+                      communityID: project.id.toString(),
+                      projectId: project.id,
+                    );
+                  }
+                },
               ),
             );
           },

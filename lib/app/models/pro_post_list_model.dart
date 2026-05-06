@@ -38,6 +38,8 @@ class Data {
   int? status;
   String? createdAt;
   String? updatedAt;
+  int? isLike;
+  int? likesCount;
   List<Files>? files;
   User? user;
 
@@ -52,6 +54,8 @@ class Data {
     this.location,
     this.createdAt,
     this.updatedAt,
+    this.likesCount,
+    this.isLike,
     this.files,
     this.user,
   });
@@ -67,6 +71,8 @@ class Data {
     createdAt = json['created_at'];
     location = json["location"];
     updatedAt = json['updated_at'];
+    likesCount = json['likes_count'];
+    isLike = json["is_like"];
     if (json['files'] != null) {
       files = <Files>[];
       json['files'].forEach((v) {
@@ -88,6 +94,8 @@ class Data {
     data['created_at'] = this.createdAt;
     data["location"] = this.location;
     data['updated_at'] = this.updatedAt;
+    data["is_like"] = this.isLike;
+    data['likes_count'] = this.likesCount;
     if (this.files != null) {
       data['files'] = this.files!.map((v) => v.toJson()).toList();
     }
