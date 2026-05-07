@@ -510,10 +510,8 @@ class ProCommunityController extends GetxController
     if (questionId == null) return;
     final questions = questiongListingModel?.data;
     if (questions == null || questions.isEmpty) return;
-
     final questionIndex = questions.indexWhere((q) => q.id == questionId);
     if (questionIndex == -1) return;
-
     final question = questions[questionIndex];
     question.isLike = isLiked;
     final currentLikesCount = question.likesCount ?? 0;

@@ -114,7 +114,7 @@ class ProjectsTabView extends GetView<CommunityController> {
                     "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
                 price: "\$${project?.amount}",
                 completionTime: completeAt(project!.completeAt ?? ""),
-                location: 'Unknown Location',
+                location: project.location ?? 'Unknown',
                 likes: project.likesCount ?? 0,
                 onAskAboutThis: () {},
                 onLike: () {
