@@ -152,8 +152,7 @@ class QnATabView extends GetView<CommunityController> {
               answerText: '',
               upvotes: 0,
               likes: question?.likesCount ?? 0,
-              answersCount: 0,
-              onViewAll: () {},
+              answersCount: 2,
               onLike: () {
                 if (question?.isLike == 0) {
                   controller.likeQuestion(
@@ -167,6 +166,13 @@ class QnATabView extends GetView<CommunityController> {
                   );
                 }
               },
+
+              answerController: controller.getController(question?.id ?? index),
+              onSend: () {
+                if (controller.answer[question?.id]?.text.isNotEmpty ?? true) {
+                  controller.addAnswerCall(questionID: question?.id ?? 0);
+                }
+              },
             );
           },
         );
@@ -174,6 +180,7 @@ class QnATabView extends GetView<CommunityController> {
     );
   }
 
+  // ASK THE COMMUNITY
   Widget askTheCommunity(BuildContext context) {
     return SafeArea(
       child: Column(

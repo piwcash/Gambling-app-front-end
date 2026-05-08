@@ -16,6 +16,9 @@ abstract class AppStrings {
   static const String appName = 'Capture Pro';
   static const String fontFamilyRocGrotesk = 'RocGrotesk';
   static const String askTheCommunity = 'Ask the Community';
+  static const String addAnswer = 'Add Answer';
+  static const String answer = 'Answer';
+
   static const String fontFamilySFPro = 'SFPro';
   static const String askHere = 'Ask here...';
   static const String fontFamilyUrbanist = 'Urbanist';
@@ -118,6 +121,8 @@ abstract class AppStrings {
   static const alreadyHaveAccount = 'Already have an account? ';
   static const login = 'Login';
   static const submit = 'Submit';
+  static const send = 'Send';
+
   static const submitJobs = 'Submit Job';
 
   static const forgotPswd2 = 'Forgot password?';
@@ -177,6 +182,7 @@ abstract class AppStrings {
   static const location = 'Location';
   static const question = 'Question';
   static const enterQuestion = 'Enter Question';
+  static const enterAnswer = 'Enter Answer';
 
   static const handyman = 'Handyman';
   static const min = 'Minimum';

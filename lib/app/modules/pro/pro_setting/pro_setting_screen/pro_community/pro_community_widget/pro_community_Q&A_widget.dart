@@ -1,8 +1,8 @@
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
+import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../../../constants/app_assets.dart';
 import '../../../../../widgets/app_text.dart';
 
@@ -23,6 +23,8 @@ class ProQAQuestionCard extends StatelessWidget {
 
   final VoidCallback? onLike;
   final VoidCallback? onViewAll;
+  final VoidCallback? onSend;
+  final TextEditingController? answerController;
 
   const ProQAQuestionCard({
     super.key,
@@ -40,6 +42,8 @@ class ProQAQuestionCard extends StatelessWidget {
     this.isPro = false,
     this.onLike,
     this.onViewAll,
+    this.onSend,
+    this.answerController,
   });
 
   @override
@@ -262,6 +266,39 @@ class ProQAQuestionCard extends StatelessWidget {
                     textSize: 13,
                     fontWeight: FontWeight.w500,
                   ),
+                ),
+              ),
+            ],
+          ),
+          yHeight(5),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: answerController,
+                  decoration: InputDecoration(
+                    hintText: AppStrings.enterAnswer,
+                    hintStyle: TextStyle(
+                      fontSize: 14.spMin,
+                      fontFamily: AppStrings.fontFamilyRocGrotesk,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.grey6A7282,
+                    ),
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              xWidth(15.w),
+
+              /// Submit
+              SizedBox(
+                height: 34.w,
+                width: 60.h,
+                child: CustomButton(
+                  title: AppStrings.send,
+                  textSize: 12,
+                  onTap: onSend,
                 ),
               ),
             ],

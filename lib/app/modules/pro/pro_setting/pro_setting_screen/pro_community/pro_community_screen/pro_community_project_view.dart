@@ -61,7 +61,6 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
               ),
             ),
           ),
-          const Spacer(),
           GestureDetector(
             onTap: () => BottomSheetCommon.showSheet(
               uploadPost(context),
@@ -88,27 +87,27 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
   }
 
   Widget _subTabsWidget() {
-    ProCreateBusinessDetailsController cateroyController = Get.put(
-      ProCreateBusinessDetailsController(),
-    );
+    final categoryController =
+        Get.isRegistered<ProCreateBusinessDetailsController>()
+        ? Get.find<ProCreateBusinessDetailsController>()
+        : Get.put(ProCreateBusinessDetailsController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
         height: 28.h,
         child: GetBuilder<ProCommunityController>(
-          id: 'projectSubTabs',
           builder: (ctrl) {
             return ListView.separated(
-              itemCount: cateroyController.categoryModel?.data?.length ?? 0,
+              shrinkWrap: true,
+              itemCount: categoryController.categoryModel?.data?.length ?? 0,
               scrollDirection: Axis.horizontal,
-              separatorBuilder: (_, __) => xWidth(8.spMin),
+              separatorBuilder: (_, _) => xWidth(8.spMin),
               itemBuilder: (context, index) {
                 bool isActive = ctrl.selectedProjectTabIndex.value == index;
-
                 return GestureDetector(
                   onTap: () => ctrl.setSelectedProjectTab(
                     index,
-                    category: cateroyController
+                    category: categoryController
                         .categoryModel
                         ?.data![index]
                         .categoryName,
@@ -132,7 +131,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
                     child: Center(
                       child: AppText(
                         text:
-                            cateroyController
+                            categoryController
                                 .categoryModel
                                 ?.data![index]
                                 .categoryName ??
@@ -154,7 +153,6 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
 
   Widget _projectsList(BuildContext context) {
     return GetBuilder<ProCommunityController>(
-      id: 'projectsList',
       builder: (ctrl) {
         if (controller.isLoadPost) {
           return Center(child: CircularProgressIndicator(color: Colors.amber));
@@ -168,19 +166,24 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
             ),
           );
         }
-
         return ListView.builder(
+          shrinkWrap: true,
           itemCount: controller.proPostListingModel?.data?.length ?? 0,
           itemBuilder: (_, index) {
             final project = controller.proPostListingModel?.data![index];
+            if (project == null) return const SizedBox.shrink();
+            final String fileName = (project.files?.isNotEmpty ?? false)
+                ? (project.files!.first.file ?? "")
+                : "";
             return GestureDetector(
               onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProProjectCard(
-                title: project?.title ?? 'Untitled Project',
-                imageAsset:
-                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
-                price: "\$${project?.amount}",
-                completionTime: completeAt(project!.completeAt ?? ""),
+                title: project.title ?? 'Untitled Project',
+                imageAsset: fileName.isNotEmpty
+                    ? "${Constants.profileDocumentPathUrl}/$fileName"
+                    : "",
+                price: "\$${project.amount}",
+                completionTime: completeAt(project.completeAt ?? ""),
                 location: project.location ?? "Unknown",
                 likes: project.likesCount ?? 0,
                 deletePost: () => controller.deleteCommunityPost(project.id),

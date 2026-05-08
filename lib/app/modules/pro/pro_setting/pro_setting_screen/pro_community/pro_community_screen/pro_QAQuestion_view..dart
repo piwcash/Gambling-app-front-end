@@ -162,7 +162,12 @@ class ProQnATabView extends GetView<ProCommunityController> {
                   );
                 }
               },
-              onViewAll: () {},
+              answerController: controller.getController(question?.id ?? index),
+              onSend: () {
+                if (controller.answer[question?.id]?.text.isNotEmpty ?? true) {
+                  controller.addAnswerCall(questionID: question?.id ?? 0);
+                }
+              },
             );
           },
         );

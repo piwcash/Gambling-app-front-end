@@ -25,32 +25,29 @@ class ProjectsTabView extends GetView<CommunityController> {
   }
 
   Widget _subTabsWidget() {
-    Get.put(ProCreateBusinessDetailsController());
+    final categoryController =
+        Get.isRegistered<ProCreateBusinessDetailsController>()
+        ? Get.find<ProCreateBusinessDetailsController>()
+        : Get.put(ProCreateBusinessDetailsController());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
         height: 28.h,
         child: GetBuilder<ProCreateBusinessDetailsController>(
-          // Now this GetBuilder listens to the correct controller
           builder: (ctrl) {
-            final categories = ctrl.categoryModel?.data ?? [];
+            final categories = categoryController.categoryModel?.data ?? [];
             return ListView.separated(
               itemCount: categories.length,
               scrollDirection: Axis.horizontal,
-              separatorBuilder: (_, __) => xWidth(8.spMin),
+              separatorBuilder: (_, _) => xWidth(8.spMin),
               itemBuilder: (context, index) {
                 bool isActive =
                     controller.selectedProjectTabIndex.value == index;
                 return GestureDetector(
-                  onTap: () {
-                    // Update selected tab index in CommunityController
-                    controller.selectedProjectTabIndex.value = index;
-                    controller.update();
-                    controller.setSelectedProjectTab(
-                      index,
-                      category: categories[index].categoryName,
-                    );
-                  },
+                  onTap: () => controller.setSelectedProjectTab(
+                    index,
+                    category: categories[index].categoryName,
+                  ),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -106,14 +103,19 @@ class ProjectsTabView extends GetView<CommunityController> {
           itemCount: controller.customerPostListModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
             final project = controller.customerPostListModel?.data?[index];
+            if (project == null) return const SizedBox.shrink();
+            final String fileName = (project.files?.isNotEmpty ?? false)
+                ? (project.files!.first.file ?? "")
+                : "";
             return GestureDetector(
               onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProjectCard(
-                title: project?.title ?? 'Untitled Project',
-                imageAsset:
-                    "${Constants.profileDocumentPathUrl}/${project?.files?.first.file}",
-                price: "\$${project?.amount}",
-                completionTime: completeAt(project!.completeAt ?? ""),
+                title: project.title ?? 'Untitled Project',
+                imageAsset: fileName.isNotEmpty
+                    ? "${Constants.profileDocumentPathUrl}/$fileName"
+                    : "",
+                price: "\$${project.amount}",
+                completionTime: completeAt(project.completeAt ?? ""),
                 location: project.location ?? 'Unknown',
                 likes: project.likesCount ?? 0,
                 onAskAboutThis: () {},

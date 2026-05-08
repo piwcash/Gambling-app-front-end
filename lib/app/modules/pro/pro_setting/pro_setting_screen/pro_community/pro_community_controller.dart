@@ -27,6 +27,14 @@ class ProCommunityController extends GetxController
   TextEditingController amount = TextEditingController();
   TextEditingController completedAt = TextEditingController();
   TextEditingController askTheCommunity = TextEditingController();
+  final Map<int, TextEditingController> answer = {};
+  // Get controller for a question; create if it doesn't exist
+  TextEditingController getController(int questionId) {
+    if (!answer.containsKey(questionId)) {
+      answer[questionId] = TextEditingController();
+    }
+    return answer[questionId]!;
+  }
 
   late CameraHelper cameraHelper;
   final formKey = GlobalKey<FormState>();
@@ -127,6 +135,12 @@ class ProCommunityController extends GetxController
   }
 
   @override
+  void onClose() {
+    answer.forEach((key, controller) => controller.dispose());
+    super.onClose();
+  }
+
+  @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
     uploadImag = file;
     update(['uploadPostImage']);
@@ -139,7 +153,6 @@ class ProCommunityController extends GetxController
 
   void setSelectedProjectTab(int index, {String? category}) {
     selectedProjectTabIndex.value = index;
-    update(['projectSubTabs', 'projectsList']);
     postListingCall(catetory: category);
   }
 
@@ -517,6 +530,29 @@ class ProCommunityController extends GetxController
     final currentLikesCount = question.likesCount ?? 0;
     final updatedLikesCount = currentLikesCount + countDelta;
     question.likesCount = updatedLikesCount < 0 ? 0 : updatedLikesCount;
+  }
+
+  // Add Answer Call
+  Future<void> addAnswerCall({int? questionID}) async {
+    try {
+      CustomLoaders.showLoading();
+      update();
+      final response = await _apiHelper.postApi(Constants.addAnswerUrl, {
+        "question_post_id": questionID,
+        "answers": answer[questionID]?.text,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      answer[questionID]?.clear();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
   }
 
   void clearPostData() {
