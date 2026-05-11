@@ -135,6 +135,7 @@ class ProQnATabView extends GetView<ProCommunityController> {
           itemCount: controller.questiongListingModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
             final question = controller.questiongListingModel?.data?[index];
+            final answerList = question?.answers?.reversed ?? [];
             return ProQAQuestionCard(
               userName: question?.user?.fullName ?? "",
               userImage:
@@ -143,10 +144,17 @@ class ProQnATabView extends GetView<ProCommunityController> {
               question: question?.question ?? '',
               isFastResponse: true,
               isTrending: true,
-              answerAuthor: '',
+              answerAuthor: answerList.isNotEmpty
+                  ? question?.user?.fullName ?? ""
+                  : "",
               isPro: false,
-              answerText: '',
+              answerText: answerList.isNotEmpty
+                  ? answerList.first.answers ?? ""
+                  : "",
               upvotes: 0,
+              ownerImage: answerList.isNotEmpty
+                  ? question?.user?.photo ?? ""
+                  : "",
               likes: question?.likesCount ?? 0,
               answersCount: 0,
               onLike: () {

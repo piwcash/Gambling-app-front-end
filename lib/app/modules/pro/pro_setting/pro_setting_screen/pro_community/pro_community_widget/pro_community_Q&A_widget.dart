@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
@@ -20,7 +21,7 @@ class ProQAQuestionCard extends StatelessWidget {
   final int upvotes;
   final int likes;
   final int answersCount;
-
+  final String? ownerImage;
   final VoidCallback? onLike;
   final VoidCallback? onViewAll;
   final VoidCallback? onSend;
@@ -43,6 +44,7 @@ class ProQAQuestionCard extends StatelessWidget {
     this.onLike,
     this.onViewAll,
     this.onSend,
+    this.ownerImage,
     this.answerController,
   });
 
@@ -152,7 +154,7 @@ class ProQAQuestionCard extends StatelessWidget {
           const SizedBox(height: 8),
 
           /// ANSWER CARD
-          if (upvotes != 0)
+          if (answerText.isNotEmpty)
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -163,7 +165,12 @@ class ProQAQuestionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Avatar/Icon stays on the left
-                  AppAssets.iconsGuideuser.png(width: 25, height: 25),
+                  CustomCacheNetworkImage(
+                    img: "${Constants.profilePhotoPathUrl}/${ownerImage ?? ""}",
+                    width: 25,
+                    height: 25,
+                    borderRadius: 20,
+                  ),
 
                   SizedBox(width: 10.w),
 

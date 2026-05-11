@@ -25,7 +25,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
         children: [
           _askCommunitySection(context),
           const Divider(),
-          yHeight(8.h),
+          yHeight(6.h),
           _subTabsWidget(),
           yHeight(8.h),
           Expanded(child: _projectsList(context)),
@@ -49,6 +49,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
           xWidth(8.w),
           Expanded(
             child: TextField(
+              enabled: false,
               decoration: InputDecoration(
                 hintText: "Ask here",
                 hintStyle: TextStyle(
@@ -91,27 +92,37 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
         Get.isRegistered<ProCreateBusinessDetailsController>()
         ? Get.find<ProCreateBusinessDetailsController>()
         : Get.put(ProCreateBusinessDetailsController());
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
         height: 28.h,
         child: GetBuilder<ProCommunityController>(
           builder: (ctrl) {
+            final categories = categoryController.categoryModel?.data ?? [];
+            // Manual tabs
+            final manualTabs = ["All", "Near Me"];
             return ListView.separated(
               shrinkWrap: true,
-              itemCount: categoryController.categoryModel?.data?.length ?? 0,
               scrollDirection: Axis.horizontal,
+              // API + manual tabs
+              itemCount: categories.length + manualTabs.length,
               separatorBuilder: (_, _) => xWidth(8.spMin),
               itemBuilder: (context, index) {
+                String categoryName;
+                // Manual tabs
+                if (index < manualTabs.length) {
+                  categoryName = manualTabs[index];
+                } else {
+                  // API categories
+                  categoryName =
+                      categories[index - manualTabs.length].categoryName ?? "";
+                }
                 bool isActive = ctrl.selectedProjectTabIndex.value == index;
                 return GestureDetector(
-                  onTap: () => ctrl.setSelectedProjectTab(
-                    index,
-                    category: categoryController
-                        .categoryModel
-                        ?.data![index]
-                        .categoryName,
-                  ),
+                  onTap: () {
+                    ctrl.setSelectedProjectTab(index, category: categoryName);
+                  },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -130,12 +141,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
                     ),
                     child: Center(
                       child: AppText(
-                        text:
-                            categoryController
-                                .categoryModel
-                                ?.data![index]
-                                .categoryName ??
-                            "",
+                        text: categoryName,
                         textSize: 14.spMin,
                         fontWeight: FontWeight.w500,
                         color: AppColors.black,
@@ -178,7 +184,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
             return GestureDetector(
               onTap: () => controller.communityPostDetail(id: project.id ?? 0),
               child: ProProjectCard(
-                title: project.title ?? 'Untitled Project',
+                title: project.title?.capitalize ?? 'Untitled Project',
                 imageAsset: fileName.isNotEmpty
                     ? "${Constants.profileDocumentPathUrl}/$fileName"
                     : "",

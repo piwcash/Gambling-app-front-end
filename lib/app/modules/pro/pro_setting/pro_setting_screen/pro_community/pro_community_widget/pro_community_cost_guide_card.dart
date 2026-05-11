@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element_parameter
 
+import 'package:capturepro/app/common/constants.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../common/util/exports.dart';
@@ -25,11 +27,13 @@ class ProGuidelinesHeaderCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final Widget? icon;
+  final String? userImage;
 
   const ProGuidelinesHeaderCard({
     super.key,
     required this.title,
     required this.subtitle,
+    this.userImage,
     this.icon,
   });
 
@@ -45,9 +49,11 @@ class ProGuidelinesHeaderCard extends StatelessWidget {
       child: Column(
         children: [
           icon ??
-              ClipRRect(
-                borderRadius: BorderRadius.circular(28.r),
-                child: AppAssets.iconsGuideuser.png(height: 60, width: 60),
+              CustomCacheNetworkImage(
+                img: "${Constants.profilePhotoPathUrl}/${userImage ?? ""}",
+                height: 65,
+                width: 65,
+                borderRadius: 40,
               ),
           SizedBox(height: 12.h),
           AppText(text: title, fontWeight: FontWeight.w600, textSize: 16.spMin),

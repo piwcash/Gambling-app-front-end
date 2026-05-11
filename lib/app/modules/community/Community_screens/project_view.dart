@@ -29,6 +29,7 @@ class ProjectsTabView extends GetView<CommunityController> {
         Get.isRegistered<ProCreateBusinessDetailsController>()
         ? Get.find<ProCreateBusinessDetailsController>()
         : Get.put(ProCreateBusinessDetailsController());
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
       child: SizedBox(
@@ -36,18 +37,29 @@ class ProjectsTabView extends GetView<CommunityController> {
         child: GetBuilder<ProCreateBusinessDetailsController>(
           builder: (ctrl) {
             final categories = categoryController.categoryModel?.data ?? [];
+            final manualTabs = ["All", "Near Me"];
             return ListView.separated(
-              itemCount: categories.length,
+              shrinkWrap: true,
               scrollDirection: Axis.horizontal,
+              itemCount: categories.length + manualTabs.length,
               separatorBuilder: (_, _) => xWidth(8.spMin),
               itemBuilder: (context, index) {
+                String categoryName;
+                if (index < manualTabs.length) {
+                  categoryName = manualTabs[index];
+                } else {
+                  categoryName =
+                      categories[index - manualTabs.length].categoryName ?? "";
+                }
                 bool isActive =
                     controller.selectedProjectTabIndex.value == index;
                 return GestureDetector(
-                  onTap: () => controller.setSelectedProjectTab(
-                    index,
-                    category: categories[index].categoryName,
-                  ),
+                  onTap: () {
+                    controller.setSelectedProjectTab(
+                      index,
+                      category: categoryName,
+                    );
+                  },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -66,7 +78,7 @@ class ProjectsTabView extends GetView<CommunityController> {
                     ),
                     child: Center(
                       child: AppText(
-                        text: categories[index].categoryName ?? "",
+                        text: categoryName,
                         textSize: 14.spMin,
                         fontWeight: FontWeight.w500,
                         color: AppColors.black,

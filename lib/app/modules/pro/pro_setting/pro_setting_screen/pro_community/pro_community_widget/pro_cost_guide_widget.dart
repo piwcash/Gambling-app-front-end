@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_community/pro_community_widget/pro_community_cost_guide_card.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ class ProCostGuideContent extends GetView<ProCommunityController> {
           ProGuidelinesHeaderCard(
             title: data['title'],
             subtitle: data['subtitle'],
+            userImage: UserStorage.getUser()?.data?.photo ?? "",
           ),
           SizedBox(height: 14.h),
 

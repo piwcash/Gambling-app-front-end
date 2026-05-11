@@ -215,7 +215,7 @@ class CommunityController extends GetxController
     try {
       update();
       final response = await _apiHelper.postApi(Constants.customerPostListUrl, {
-        "category": catetory ?? "Home",
+        "category": catetory?.toLowerCase() ?? "all",
       });
       ApiResponse.getResponse(response);
       customerPostListModel = ProPostListingModel.fromJson(response.body);

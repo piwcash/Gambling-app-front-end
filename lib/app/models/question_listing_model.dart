@@ -35,9 +35,11 @@ class Data {
   int? status;
   String? createdAt;
   String? updatedAt;
-  int? isLike;
   int? likesCount;
+  int? answersCount;
+  int? isLike;
   User? user;
+  List<Answers>? answers;
 
   Data({
     this.id,
@@ -47,9 +49,11 @@ class Data {
     this.status,
     this.createdAt,
     this.updatedAt,
-    this.isLike,
     this.likesCount,
+    this.answersCount,
+    this.isLike,
     this.user,
+    this.answers,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -60,9 +64,16 @@ class Data {
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    isLike = json['is_like'];
     likesCount = json['likes_count'];
+    answersCount = json['answers_count'];
+    isLike = json['is_like'];
     user = json['user'] != null ? User.fromJson(json['user']) : null;
+    if (json['answers'] != null) {
+      answers = <Answers>[];
+      json['answers'].forEach((v) {
+        answers!.add(Answers.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -74,10 +85,14 @@ class Data {
     data['status'] = this.status;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
-    data['is_like'] = this.isLike;
     data['likes_count'] = this.likesCount;
+    data['answers_count'] = this.answersCount;
+    data['is_like'] = this.isLike;
     if (this.user != null) {
       data['user'] = this.user!.toJson();
+    }
+    if (this.answers != null) {
+      data['answers'] = this.answers!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -107,6 +122,54 @@ class User {
     data['full_name'] = this.fullName;
     data['photo'] = this.photo;
     data['status'] = this.status;
+    return data;
+  }
+}
+
+class Answers {
+  int? id;
+  int? questionPostId;
+  int? userId;
+  String? answers;
+  int? status;
+  String? createdAt;
+  String? updatedAt;
+  User? user;
+
+  Answers({
+    this.id,
+    this.questionPostId,
+    this.userId,
+    this.answers,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.user,
+  });
+
+  Answers.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    questionPostId = json['question_post_id'];
+    userId = json['user_id'];
+    answers = json['answers'];
+    status = json['status'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    user = json['user'] != null ? User.fromJson(json['user']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['question_post_id'] = this.questionPostId;
+    data['user_id'] = this.userId;
+    data['answers'] = this.answers;
+    data['status'] = this.status;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    if (this.user != null) {
+      data['user'] = this.user!.toJson();
+    }
     return data;
   }
 }

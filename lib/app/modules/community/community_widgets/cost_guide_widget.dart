@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/storage/get_storage.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,6 +23,7 @@ class CostGuideContent extends GetView<CommunityController> {
           GuidelinesHeaderCard(
             title: data['title'],
             subtitle: data['subtitle'],
+            userImage: UserStorage.getUser()?.data?.photo ?? "",
           ),
           SizedBox(height: 14.h),
 

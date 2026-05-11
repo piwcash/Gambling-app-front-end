@@ -248,7 +248,7 @@ class ProCommunityController extends GetxController
       isLoadPost = true;
       update();
       final response = await _apiHelper.postApi(Constants.proPostListUrl, {
-        "category": catetory ?? "Home",
+        "category": catetory?.toLowerCase() ?? "all",
       });
       ApiResponse.getResponse(response);
       proPostListingModel = ProPostListingModel.fromJson(response.body);
