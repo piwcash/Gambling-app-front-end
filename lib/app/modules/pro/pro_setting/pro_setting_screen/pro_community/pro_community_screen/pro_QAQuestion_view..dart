@@ -157,6 +157,7 @@ class ProQnATabView extends GetView<ProCommunityController> {
                   : "",
               likes: question?.likesCount ?? 0,
               answersCount: 0,
+              allAnser: question?.answers ?? [],
               onLike: () {
                 if (question?.isLike == 0) {
                   controller.likeQuestion(

@@ -1,5 +1,6 @@
 import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
+import 'package:capturepro/app/models/question_listing_model.dart';
 import 'package:capturepro/app/modules/widgets/all_community_answer.dart';
 import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
@@ -14,7 +15,6 @@ class ProQAQuestionCard extends StatelessWidget {
   final String question;
   final bool isFastResponse;
   final bool isTrending;
-
   final String answerAuthor;
   final bool isPro;
   final String answerText;
@@ -26,6 +26,7 @@ class ProQAQuestionCard extends StatelessWidget {
   final VoidCallback? onViewAll;
   final VoidCallback? onSend;
   final TextEditingController? answerController;
+  final List<Answers>? allAnser;
 
   const ProQAQuestionCard({
     super.key,
@@ -46,6 +47,7 @@ class ProQAQuestionCard extends StatelessWidget {
     this.onSend,
     this.ownerImage,
     this.answerController,
+    this.allAnser,
   });
 
   @override
@@ -249,6 +251,7 @@ class ProQAQuestionCard extends StatelessWidget {
                 ],
               ),
               const Spacer(),
+
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -261,12 +264,16 @@ class ProQAQuestionCard extends StatelessWidget {
                 ),
                 child: GestureDetector(
                   onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      builder: (_) => AllCommunityAnswer(),
-                    );
+                    if (allAnser?.isEmpty ?? true) {
+                    } else {
+                      showModalBottomSheet(
+                        context: context,
+                        backgroundColor: Colors.transparent,
+                        isScrollControlled: true,
+                        builder: (_) =>
+                            AllCommunityAnswer(allAnser: allAnser ?? []),
+                      );
+                    }
                   },
                   child: AppText(
                     text: AppStrings.viewAllAnswers,

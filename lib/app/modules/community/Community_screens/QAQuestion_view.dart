@@ -161,6 +161,7 @@ class QnATabView extends GetView<CommunityController> {
                   : "",
               likes: question?.likesCount ?? 0,
               answersCount: 2,
+              allAnser: question?.answers ?? [],
               onLike: () {
                 if (question?.isLike == 0) {
                   controller.likeQuestion(
