@@ -5,6 +5,7 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
+import 'package:capturepro/app/models/pro_spotlight_model.dart';
 import 'package:capturepro/app/models/question_listing_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -27,7 +28,6 @@ class CommunityController extends GetxController
   TextEditingController askTheCommunity = TextEditingController();
   String? questionCategory;
   final Map<int, TextEditingController> answer = {};
-  // Get controller for a question; create if it doesn't exist
   TextEditingController getController(int questionId) {
     if (!answer.containsKey(questionId)) {
       answer[questionId] = TextEditingController();
@@ -35,55 +35,13 @@ class CommunityController extends GetxController
     return answer[questionId]!;
   }
 
+  ProSpotLightModel? proSpotLightModel;
+  bool isLoadSpotLight = false;
+
   // Sub tabs for Projects
   final selectedProjectTabIndex = 0.obs;
   final selectedQnaTabIndex = 0.obs;
-
-  // Sub tabs for Pro Spotlight (NEW)
-  final List<String> spotlightSubTabs = [
-    'Near You',
-    'Kitchen',
-    'Roofing',
-    'Pavers',
-    'Solar',
-  ];
   final selectedSpotlightTabIndex = 0.obs;
-
-  // Pro Spotlight data (NEW)
-  final List<Map<String, dynamic>> _allPros = [
-    {
-      'id': 1,
-      'name': 'Daniel M, Builders',
-      'category': 'Kitchen & Bath Remodeling',
-      'rating': 4.5,
-      'reviews': 89,
-      'location': 'Los Angeles, CA',
-      'isFeatured': true,
-      'badges': ['Fast Response', 'Fair Pricing'],
-      'avatar': 'assets/images/sample.png',
-      'recentWork': [
-        'assets/images/sample.png',
-        'assets/images/sample.png',
-        'assets/images/sample.png',
-      ],
-    },
-    {
-      'id': 2,
-      'name': 'Apex Roofing Solutions',
-      'category': 'Roofing & Exterior',
-      'rating': 4.5,
-      'reviews': 89,
-      'location': 'Los Angeles, CA',
-      'isFeatured': false,
-      'badges': [],
-      'avatar': 'assets/images/sample.png',
-      'recentWork': [
-        'assets/images/sample.png',
-        'assets/images/sample.png',
-        'assets/images/sample.png',
-      ],
-    },
-  ];
 
   // Cost Guide / Community Guidelines data
   final Map<String, dynamic> communityGuidelines = {
@@ -154,6 +112,7 @@ class CommunityController extends GetxController
     super.onInit();
     customerPostList();
     questionListing();
+    spotlightListCall();
     cameraHelper = CameraHelper(this);
   }
 
@@ -181,31 +140,13 @@ class CommunityController extends GetxController
     customerPostList(catetory: category);
   }
 
-  void setSelectedQnaTab(int index) {
-    selectedQnaTabIndex.value = index;
-    update(['qnaSubTabs', 'questionsList']);
-  }
-
   // Spotlight tab selection (NEW)
-  void setSelectedSpotlightTab(int index) {
+  void setSelectedSpotlightTab(int index, {String? categories}) {
     selectedSpotlightTabIndex.value = index;
+    spotlightListCall(
+      catetory: categories == "near you" ? "nearyou" : categories,
+    );
     update(['spotlightSubTabs', 'prosList']);
-  }
-
-  // Filter pros for Spotlight (NEW)
-  List<Map<String, dynamic>> getFilteredPros() {
-    final selectedCategory = spotlightSubTabs[selectedSpotlightTabIndex.value];
-
-    // "Near You" = show all (since we don't have geo in mock data)
-    if (selectedCategory == 'Near You') {
-      return _allPros;
-    }
-
-    // Very basic match based on category string
-    return _allPros.where((pro) {
-      final proCategory = (pro['category'] ?? '').toString();
-      return proCategory.toLowerCase().contains(selectedCategory.toLowerCase());
-    }).toList();
   }
 
   // Community post listing
@@ -415,6 +356,7 @@ class CommunityController extends GetxController
         "answers": answer[questionID]?.text,
       });
       ApiResponse.getResponse(response);
+      questionListing(type: questionCategory ?? "home");
       CustomLoaders.closeDialog();
       answer[questionID]?.clear();
       update();
@@ -424,6 +366,28 @@ class CommunityController extends GetxController
       Get.snackbar("Error", e.toString());
     } finally {
       CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Pro SpotLight Call
+  Future<void> spotlightListCall({String? catetory}) async {
+    try {
+      isLoadSpotLight = true;
+      update();
+      final response = await _apiHelper.postApi(Constants.proSpotlightUrl, {
+        "category": catetory?.toLowerCase() ?? "all",
+      });
+      ApiResponse.getResponse(response);
+      proSpotLightModel = ProSpotLightModel.fromJson(response.body);
+      isLoadSpotLight = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadSpotLight = false;
       update();
     }
   }

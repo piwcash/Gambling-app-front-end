@@ -1,11 +1,14 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/models/pro_spotlight_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
 import '../../../../../../routes/app_pages.dart';
 import '../../../../../widgets/app_text.dart';
+import '../../../../../widgets/custom_cache_network_image_widget.dart';
 
 class ProSpotlightCard extends StatelessWidget {
   const ProSpotlightCard({
@@ -23,6 +26,7 @@ class ProSpotlightCard extends StatelessWidget {
     this.badges = const [],
     this.avatarUrl,
     this.isVerified = false,
+    this.images,
   });
 
   final String name;
@@ -30,7 +34,7 @@ class ProSpotlightCard extends StatelessWidget {
   final double rating;
   final int reviews;
   final String location;
-  final List<String> recentWorkImages;
+  final List<Portfolio>? recentWorkImages;
   final VoidCallback onContact;
   final VoidCallback onViewProfile;
   final bool isFeatured;
@@ -38,6 +42,7 @@ class ProSpotlightCard extends StatelessWidget {
   final List<BadgeData> badges;
   final String? avatarUrl;
   final bool isVerified;
+  final String? images;
 
   @override
   Widget build(BuildContext context) {
@@ -96,11 +101,12 @@ class ProSpotlightCard extends StatelessWidget {
                         color: AppColors.grey6A7282,
                       ),
                       yHeight(8.h),
-                      Wrap(
-                        spacing: 14,
-                        runSpacing: 8,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [_ratingRow(), _locationRow()],
+                      Row(
+                        children: [
+                          _ratingRow(),
+                          xWidth(14.w),
+                          Expanded(child: _locationRow()),
+                        ],
                       ),
                     ],
                   ),
@@ -121,7 +127,7 @@ class ProSpotlightCard extends StatelessWidget {
             ),
             yHeight(12.h),
           ],
-          if (recentWorkImages.isNotEmpty) ...[
+          if (recentWorkImages?.isNotEmpty ?? false) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: AppText(
@@ -139,16 +145,13 @@ class ProSpotlightCard extends StatelessWidget {
                 height: 119,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  itemCount: recentWorkImages.length,
+                  itemCount: recentWorkImages?.length ?? 0,
                   separatorBuilder: (_, __) => xWidth(10.w),
                   itemBuilder: (context, index) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        recentWorkImages[index],
-                        width: 122,
-                        fit: BoxFit.cover,
-                      ),
+                    return CustomCacheNetworkImage(
+                      img:
+                          "${Constants.profileDocumentPathUrl}/${recentWorkImages?[index].file ?? ""}",
+                      width: 122,
                     );
                   },
                 ),
@@ -157,7 +160,7 @@ class ProSpotlightCard extends StatelessWidget {
             yHeight(14.h),
           ],
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+            padding: const EdgeInsets.fromLTRB(14, 5, 14, 14),
             child: Row(
               children: [
                 Expanded(
@@ -231,6 +234,7 @@ class ProSpotlightCard extends StatelessWidget {
             end: Alignment.centerRight,
           ),
         ),
+        alignment: Alignment.center,
         child: AppText(
           text: AppStrings.featuredProfessional,
           textSize: 14.spMin,
@@ -238,7 +242,6 @@ class ProSpotlightCard extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: AppColors.white,
         ),
-        alignment: Alignment.center,
       ),
     );
   }
@@ -254,12 +257,12 @@ class ProSpotlightCard extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(22),
-              child: avatarUrl != null
+              borderRadius: BorderRadius.circular(30),
+              child: images != null
                   ? Image.network(
-                      avatarUrl!,
-                      width: 52,
-                      height: 52,
+                      "${Constants.profilePhotoPathUrl}/$images",
+                      width: 58,
+                      height: 58,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return _defaultAvatar();
@@ -317,16 +320,19 @@ class ProSpotlightCard extends StatelessWidget {
 
   Widget _locationRow() {
     return Row(
-      mainAxisSize: MainAxisSize.min,
       children: [
         AppAssets.iconsLocation.svg(width: 14, height: 14),
         xWidth(4.w),
-        AppText(
-          text: location,
-          textSize: 14.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.grey6A7282,
+        Expanded(
+          child: AppText(
+            text: location,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textSize: 14.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.grey6A7282,
+          ),
         ),
       ],
     );

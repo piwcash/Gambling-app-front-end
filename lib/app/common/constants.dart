@@ -158,4 +158,6 @@ abstract class Constants {
   static const String unLikeQuestionPostUrl = "api/unlike/question";
 
   static const String addAnswerUrl = "api/add/answer";
+
+  static const String proSpotlightUrl = "api/provider/spotlight";
 }

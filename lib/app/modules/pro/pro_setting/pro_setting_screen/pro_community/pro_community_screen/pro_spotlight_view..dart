@@ -2,13 +2,11 @@ import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../widgets/app_text.dart';
+import '../../../../pro_create_business_details/pro_create_business_details_controller.dart';
 import '../pro_community_controller.dart';
 import '../pro_community_widget/pro_community_spotlight_widget.dart';
 
-/// Pro Spotlight tab (matches the UI schema in your screenshot).
-/// Plug this into your `IndexedStack` (you already did: `ProSpotlightTabView()`).
 class ProSpotlightTabView extends GetView<ProCommunityController> {
   const ProSpotlightTabView({super.key});
 
@@ -16,10 +14,8 @@ class ProSpotlightTabView extends GetView<ProCommunityController> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _askRow(),
-        const Divider(height: 1),
         yHeight(10.h),
-        _subTabsWidget(), // Near You / Kitchen / Roofing / ...
+        _subTabsWidget(),
         yHeight(12.h),
         _featuredHeader(),
         yHeight(10.h),
@@ -28,109 +24,68 @@ class ProSpotlightTabView extends GetView<ProCommunityController> {
     );
   }
 
-  Widget _askRow() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        children: [
-          AppText(
-            text: "Ask the Community",
-            textSize: 14.spMin,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
-            fontWeight: FontWeight.w500,
-            color: AppColors.black,
-          ),
-          xWidth(12.w),
-          Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "Ask here...",
-                hintStyle: TextStyle(
-                  fontSize: 14.spMin,
-                  fontFamily: AppStrings.fontFamilyRocGrotesk,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey6A7282,
-                ),
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                isDense: true,
-              ),
-              style: TextStyle(
-                fontSize: 14.spMin,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w400,
-                color: AppColors.black,
-              ),
-            ),
-          ),
-          xWidth(12.w),
-          GestureDetector(
-            onTap: () {
-              // TODO: open post/ask flow
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.yellowFDC700,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: AppText(
-                text: "Post",
-                textSize: 14.spMin,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
-                fontWeight: FontWeight.w500,
-                color: AppColors.black,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _subTabsWidget() {
+    final categoryController =
+        Get.isRegistered<ProCreateBusinessDetailsController>()
+        ? Get.find<ProCreateBusinessDetailsController>()
+        : Get.put(ProCreateBusinessDetailsController());
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
+      padding: const EdgeInsets.only(left: 16),
       child: SizedBox(
         height: 28,
         child: GetBuilder<ProCommunityController>(
           id: 'spotlightSubTabs',
           builder: (ctrl) {
-            // Fallback list if controller doesn't have spotlight tabs yet.
-            final tabs = ctrl.spotlightSubTabs;
-
-            final selectedIndex = ctrl.selectedSpotlightTabIndex.value;
-
+            final categories = categoryController.categoryModel?.data ?? [];
+            final tabs = <String>[
+              'All',
+              'Near You',
+              ...categories.map((category) => category.categoryName ?? ''),
+            ];
             return ListView.separated(
-              itemCount: tabs.length,
-              scrollDirection: Axis.horizontal,
               shrinkWrap: true,
-              separatorBuilder: (context, index) => xWidth(8.spMin),
-              itemBuilder: (context, index) {
-                final isActive = selectedIndex == index;
-                return GestureDetector(
-                  onTap: () {
-                    ctrl.setSelectedSpotlightTab(index);
-                  },
-                  child: Container(
+              scrollDirection: Axis.horizontal,
+              itemCount: tabs.length,
+              separatorBuilder: (_, __) => xWidth(8.spMin),
+              itemBuilder: (_, index) {
+                final isSelected =
+                    ctrl.selectedSpotlightTabIndex.value == index;
+                return InkWell(
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: () => ctrl.setSelectedSpotlightTab(
+                    index,
+                    categories: tabs[index].toLowerCase(),
+                  ),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 6,
                     ),
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: isActive
+                      color: isSelected
                           ? AppColors.yellowFDC700
                           : AppColors.white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
-                        color: isActive
+                        color: isSelected
                             ? AppColors.yellowFDC700
                             : AppColors.grey6A7282.withValues(alpha: 0.3),
                       ),
+                      boxShadow: isSelected
+                          ? [
+                              BoxShadow(
+                                color: AppColors.yellowFDC700.withValues(
+                                  alpha: 0.25,
+                                ),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ]
+                          : [],
                     ),
-                    alignment: Alignment.center,
                     child: AppText(
                       text: tabs[index],
                       textSize: 14.spMin,
@@ -167,22 +122,36 @@ class ProSpotlightTabView extends GetView<ProCommunityController> {
   }
 
   Widget _prosList() {
+    if (controller.isLoadSpotLight) {
+      return Center(child: CircularProgressIndicator(color: Colors.amber));
+    }
+    if (controller.proSpotLightModel?.data?.isEmpty ?? false) {
+      return Center(
+        child: AppText(
+          text: AppStrings.noSpotLight,
+          textSize: 16.spMin,
+          color: AppColors.grey6A7282,
+        ),
+      );
+    }
     return ListView.separated(
+      shrinkWrap: true,
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      itemCount: 2,
+      itemCount: controller.proSpotLightModel?.data?.length ?? 0,
       separatorBuilder: (_, __) => yHeight(14.h),
       itemBuilder: (context, index) {
+        final spotLight = controller.proSpotLightModel?.data![index];
         return ProSpotlightCard(
-          isFeatured: index == 0,
-          name: index == 0 ? "Daniel M, Builders" : "Apex Roofing Solutions",
-          category: index == 0
-              ? "Kitchen & Bath Remodeling"
-              : "Roofing & Exterior",
+          name: spotLight?.fullName?.capitalize ?? "",
+          category: (spotLight?.specialization?.isEmpty ?? true)
+              ? "Unknown"
+              : spotLight?.specialization?.first.categoryName ?? "",
           rating: 4.5,
           reviews: 89,
-          location: "Los Angeles, CA",
+          location: spotLight?.location ?? "Unknown",
           showBadges: index == 0,
           isVerified: true,
+          images: spotLight?.photo ?? "",
           badges: index == 0
               ? [
                   BadgeData(
@@ -211,17 +180,9 @@ class ProSpotlightTabView extends GetView<ProCommunityController> {
                   ),
                 ]
               : [],
-          onContact: () {
-            // TODO: Handle contact action
-          },
-          onViewProfile: () {
-            // TODO: Handle view profile action
-          },
-          recentWorkImages: const [
-            AppAssets.imagesSample,
-            AppAssets.imagesSample,
-            AppAssets.imagesSample,
-          ],
+          onContact: () {},
+          onViewProfile: () {},
+          recentWorkImages: spotLight?.portfolio ?? [],
         );
       },
     );

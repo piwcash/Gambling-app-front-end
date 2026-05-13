@@ -5,12 +5,12 @@ import 'package:capturepro/app/data/api_response.dart';
 import 'package:capturepro/app/data/errors/api_error.dart';
 import 'package:capturepro/app/models/community_post_detail_model.dart';
 import 'package:capturepro/app/models/pro_post_list_model.dart';
+import 'package:capturepro/app/models/pro_spotlight_model.dart';
 import 'package:capturepro/app/models/question_listing_model.dart';
 import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
-
 import '../../../../../common/storage/storage.dart';
 import '../../../../widgets/custom_loader.dart';
 
@@ -28,7 +28,6 @@ class ProCommunityController extends GetxController
   TextEditingController completedAt = TextEditingController();
   TextEditingController askTheCommunity = TextEditingController();
   final Map<int, TextEditingController> answer = {};
-  // Get controller for a question; create if it doesn't exist
   TextEditingController getController(int questionId) {
     if (!answer.containsKey(questionId)) {
       answer[questionId] = TextEditingController();
@@ -40,26 +39,16 @@ class ProCommunityController extends GetxController
   final formKey = GlobalKey<FormState>();
   String? uploadImag;
   String? updateImages;
-
   ProPostListingModel? proPostListingModel;
   bool isLoadPost = false;
   bool isLoadQuestion = false;
   QuestiongListingModel? questiongListingModel;
   CommunityPostDetailModel? communityPostDetailModel;
+  ProSpotLightModel? proSpotLightModel;
   String? questionCategory;
-
+  bool isLoadSpotLight = false;
   final selectedProjectTabIndex = 0.obs;
-
   final selectedQnaTabIndex = 0.obs;
-
-  // Sub tabs for Pro Spotlight (NEW)
-  final List<String> spotlightSubTabs = [
-    'Near You',
-    'Kitchen',
-    'Roofing',
-    'Pavers',
-    'Solar',
-  ];
   final selectedSpotlightTabIndex = 0.obs;
 
   // Cost Guide / Community Guidelines data
@@ -111,19 +100,6 @@ class ProCommunityController extends GetxController
       '"Text me" / "Call me"',
       'External payment links',
     ],
-    //     'rulesMatter': [
-    //   {
-    //     'title': 'For Homeowner ',
-    //     'description': 'Payment protection, verified pros, dispute resolution, and quality guarantees',
-    //   },
-    //       {
-    //   'title': 'For Pros:',
-    //   'description':'Secure payments, milestone protection, reputation building, and lead quality',
-    // },
-    // {
-    // 'title': 'For Everyone:',
-    // 'description': 'Trust, transparency, and a professional environment for construction decisions',
-    // }]
   };
 
   @override
@@ -131,6 +107,7 @@ class ProCommunityController extends GetxController
     super.onInit();
     postListingCall();
     questionListing();
+    spotlightListCall();
     cameraHelper = CameraHelper(this);
   }
 
@@ -161,9 +138,11 @@ class ProCommunityController extends GetxController
     update(['qnaSubTabs', 'questionsList']);
   }
 
-  // Spotlight tab selection (NEW)
-  void setSelectedSpotlightTab(int index) {
+  void setSelectedSpotlightTab(int index, {String? categories}) {
     selectedSpotlightTabIndex.value = index;
+    spotlightListCall(
+      catetory: categories == "near you" ? "nearyou" : categories,
+    );
     update(['spotlightSubTabs', 'prosList']);
   }
 
@@ -543,6 +522,7 @@ class ProCommunityController extends GetxController
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
+      questionListing(type: questionCategory ?? "home");
       answer[questionID]?.clear();
       update();
     } on ApiError catch (e) {
@@ -551,6 +531,28 @@ class ProCommunityController extends GetxController
       Get.snackbar("Error", e.toString());
     } finally {
       CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Pro SpotLight Call
+  Future<void> spotlightListCall({String? catetory}) async {
+    try {
+      isLoadSpotLight = true;
+      update();
+      final response = await _apiHelper.postApi(Constants.proSpotlightUrl, {
+        "category": catetory?.toLowerCase() ?? "all",
+      });
+      ApiResponse.getResponse(response);
+      proSpotLightModel = ProSpotLightModel.fromJson(response.body);
+      isLoadSpotLight = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message);
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    } finally {
+      isLoadSpotLight = false;
       update();
     }
   }

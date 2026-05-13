@@ -1,9 +1,12 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
+import 'package:capturepro/app/modules/widgets/custom_cache_network_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
+import '../../../models/pro_spotlight_model.dart';
 import '../../../routes/app_pages.dart';
 import '../../widgets/app_text.dart';
 
@@ -23,6 +26,7 @@ class SpotlightCard extends StatelessWidget {
     this.badges = const [],
     this.avatarUrl,
     this.isVerified = false,
+    this.images,
   });
 
   final String name;
@@ -30,7 +34,7 @@ class SpotlightCard extends StatelessWidget {
   final double rating;
   final int reviews;
   final String location;
-  final List<String> recentWorkImages;
+  final List<Portfolio>? recentWorkImages;
   final VoidCallback onContact;
   final VoidCallback onViewProfile;
   final bool isFeatured;
@@ -38,6 +42,7 @@ class SpotlightCard extends StatelessWidget {
   final List<BadgeData> badges;
   final String? avatarUrl;
   final bool isVerified;
+  final String? images;
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +126,7 @@ class SpotlightCard extends StatelessWidget {
             ),
             yHeight(12.h),
           ],
-          if (recentWorkImages.isNotEmpty) ...[
+          if (recentWorkImages?.isNotEmpty ?? false) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: AppText(
@@ -139,16 +144,13 @@ class SpotlightCard extends StatelessWidget {
                 height: 119,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  itemCount: recentWorkImages.length,
+                  itemCount: recentWorkImages?.length ?? 0,
                   separatorBuilder: (_, __) => xWidth(10.w),
                   itemBuilder: (context, index) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        recentWorkImages[index],
-                        width: 122,
-                        fit: BoxFit.cover,
-                      ),
+                    return CustomCacheNetworkImage(
+                      img:
+                          "${Constants.profileDocumentPathUrl}/${recentWorkImages?[index].file ?? ""}",
+                      width: 122,
                     );
                   },
                 ),
@@ -231,6 +233,7 @@ class SpotlightCard extends StatelessWidget {
             end: Alignment.centerRight,
           ),
         ),
+        alignment: Alignment.center,
         child: AppText(
           text: AppStrings.featuredProfessional,
           textSize: 14.spMin,
@@ -238,7 +241,6 @@ class SpotlightCard extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: AppColors.white,
         ),
-        alignment: Alignment.center,
       ),
     );
   }
@@ -255,9 +257,9 @@ class SpotlightCard extends StatelessWidget {
             alignment: Alignment.center,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22),
-              child: avatarUrl != null
+              child: images != null
                   ? Image.network(
-                      avatarUrl!,
+                      "${Constants.profilePhotoPathUrl}/$images",
                       width: 52,
                       height: 52,
                       fit: BoxFit.cover,

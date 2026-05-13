@@ -387,6 +387,8 @@ abstract class AppStrings {
   static const community = 'Community';
   static const askAboutThis = 'Ask About This';
   static const noProjectFound = 'No projects found';
+  static const noSpotLight = 'No spotlight found';
+
   static const topAnswer = 'Top Answer';
   static const viewAllAnswers = 'View All Answers';
   static const recentWork = 'Recent Work';

@@ -74,7 +74,6 @@ class QnATabView extends GetView<CommunityController> {
                     controller.selectedProjectTabIndex.value == index;
                 return GestureDetector(
                   onTap: () {
-                    // Update selected tab index in CommunityController
                     controller.selectedProjectTabIndex.value = index;
                     controller.update();
                     controller.setSelectedProjectTab(
@@ -137,7 +136,6 @@ class QnATabView extends GetView<CommunityController> {
           padding: EdgeInsets.zero,
           itemCount: controller.questiongListingModel?.data?.length ?? 0,
           itemBuilder: (context, index) {
-            // final question = questions[index];
             final question = controller.questiongListingModel?.data?[index];
             final answerList = question?.answers?.reversed ?? [];
             return ProQAQuestionCard(
