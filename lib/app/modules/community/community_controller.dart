@@ -226,7 +226,6 @@ class CommunityController extends GetxController
         "community_post_id": communityID,
       });
       ApiResponse.getResponse(response);
-
       update(['projectsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -243,7 +242,6 @@ class CommunityController extends GetxController
         "community_post_id": communityID,
       });
       ApiResponse.getResponse(response);
-
       update(['projectsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
