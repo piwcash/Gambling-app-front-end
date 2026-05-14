@@ -117,7 +117,7 @@ class ProPostDetailView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             AppText(
-                              text: data?.title ?? "",
+                              text: data?.title?.capitalize ?? "",
                               textSize: 16.spMin,
                               fontFamily: AppStrings.fontFamilyRocGrotesk,
                               fontWeight: FontWeight.w500,
@@ -431,15 +431,19 @@ Widget _ratingRow() {
 Widget _locationRow({String? location}) {
   return Row(
     mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       AppAssets.iconsLocation.svg(width: 14, height: 14),
       xWidth(4.w),
-      AppText(
-        text: location!,
-        textSize: 14.spMin,
-        fontFamily: AppStrings.fontFamilyRocGrotesk,
-        fontWeight: FontWeight.w500,
-        color: AppColors.grey6A7282,
+      Expanded(
+        child: AppText(
+          text: location!,
+          textSize: 14.spMin,
+          fontFamily: AppStrings.fontFamilyRocGrotesk,
+          fontWeight: FontWeight.w500,
+          color: AppColors.grey6A7282,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     ],
   );

@@ -133,7 +133,7 @@ class CustomerProfileManagement extends GetView<CustomerMoreController> {
                           Padding(
                             padding: EdgeInsets.only(top: 5),
                             child: textTitle(
-                              title: controller.profileModel?.data?.location,
+                              title: (controller.profileModel?.data?.location),
                               fontWeight: FontWeight.w500,
                               color: AppColors.black0A0A0A,
                             ),

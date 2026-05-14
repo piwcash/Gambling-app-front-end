@@ -159,6 +159,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
 
   Widget _projectsList(BuildContext context) {
     return GetBuilder<ProCommunityController>(
+      id: 'projectsList',
       builder: (ctrl) {
         if (controller.isLoadPost) {
           return Center(child: CircularProgressIndicator(color: Colors.amber));
@@ -194,6 +195,7 @@ class ProProjectsTabView extends GetView<ProCommunityController> {
                 likes: project.likesCount ?? 0,
                 deletePost: () => controller.deleteCommunityPost(project.id),
                 onAskAboutThis: () {},
+                isLike: project.isLike ?? 0,
                 onLike: () {
                   if (project.isLike == 0) {
                     controller.postLike(

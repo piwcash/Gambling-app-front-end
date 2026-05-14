@@ -220,12 +220,13 @@ class CommunityController extends GetxController
 
   // Community Post Like Call
   Future<void> postLike({String? communityID, int? projectId}) async {
+    _setProjectLikeValue(projectId, isLiked: 1, countDelta: 1);
     try {
       final response = await _apiHelper.postApi(Constants.postLikeUrl, {
         "community_post_id": communityID,
       });
       ApiResponse.getResponse(response);
-      _setProjectLikeValue(projectId, isLiked: 1, countDelta: 1);
+
       update(['projectsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -236,12 +237,13 @@ class CommunityController extends GetxController
 
   // Community Post Like Call
   Future<void> postUnLike({String? communityID, int? projectId}) async {
+    _setProjectLikeValue(projectId, isLiked: 0, countDelta: -1);
     try {
       final response = await _apiHelper.postApi(Constants.postUnLikeUrl, {
         "community_post_id": communityID,
       });
       ApiResponse.getResponse(response);
-      _setProjectLikeValue(projectId, isLiked: 0, countDelta: -1);
+
       update(['projectsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -271,12 +273,12 @@ class CommunityController extends GetxController
 
   // Like Question Call
   Future<void> likeQuestion({String? questionId, int? projectId}) async {
+    _setQuestionLikeValue(projectId, isLiked: 1, countDelta: 1);
     try {
       final response = await _apiHelper.postApi(Constants.likeQuestionPostUrl, {
         "question_post_id": questionId,
       });
       ApiResponse.getResponse(response);
-      _setQuestionLikeValue(projectId, isLiked: 1, countDelta: 1);
       update(['questionsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);
@@ -287,13 +289,13 @@ class CommunityController extends GetxController
 
   // UnLike Question Call
   Future<void> unLikeQuestion({String? questionId, int? projectId}) async {
+    _setQuestionLikeValue(projectId, isLiked: 0, countDelta: -1);
     try {
       final response = await _apiHelper.postApi(
         Constants.unLikeQuestionPostUrl,
         {"question_post_id": questionId},
       );
       ApiResponse.getResponse(response);
-      _setQuestionLikeValue(projectId, isLiked: 0, countDelta: -1);
       update(['questionsList']);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message);

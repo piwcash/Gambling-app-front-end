@@ -15,6 +15,7 @@ class ProjectCard extends StatelessWidget {
   final Widget? icon;
   final VoidCallback? onAskAboutThis;
   final VoidCallback? onLike;
+  final int? isLike;
 
   const ProjectCard({
     super.key,
@@ -27,6 +28,7 @@ class ProjectCard extends StatelessWidget {
     this.onAskAboutThis,
     this.onLike,
     this.icon,
+    this.isLike,
   });
 
   @override
@@ -139,10 +141,18 @@ class ProjectCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      AppAssets.iconsThumbsUp.svg(width: 18.w, height: 18.w),
+                      (isLike == 0)
+                          ? AppAssets.iconsThumbsUp.svg(
+                              width: 16.w,
+                              height: 16.w,
+                            )
+                          : AppAssets.iconsLikeFill.svg(
+                              width: 16.w,
+                              height: 16.w,
+                            ),
                       SizedBox(width: 1.w),
                       AppText(
-                        text: '$likes Like${likes != 1 ? 's' : ''}',
+                        text: ' $likes Like${likes != 1 ? 's' : ''}',
                         textSize: 14.spMin,
                         fontFamily: AppStrings.fontFamilyRocGrotesk,
                         fontWeight: FontWeight.w500,

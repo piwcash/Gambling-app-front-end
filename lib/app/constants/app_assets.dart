@@ -184,6 +184,7 @@ abstract class AppAssets {
   static const String iconsBgBriefcase = 'assets/icons/bg_briefcase.svg';
   static const String iconsIcFacebook = 'assets/icons/ic-facebook.svg';
   static const String iconsChatText = 'assets/icons/chat_text.svg';
+  static const String iconsLikeFill = 'assets/icons/like_fill.svg';
   static const String iconsIdCard = 'assets/icons/id-card.svg';
   static const String iconsMapPin = 'assets/icons/map-pin.svg';
   static const String iconsTrash = 'assets/icons/trash.png';

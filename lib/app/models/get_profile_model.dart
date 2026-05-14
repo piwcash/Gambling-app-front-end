@@ -133,7 +133,7 @@ class Data {
     mobile = json['mobile'];
     businessName = json['business_name'] ?? "";
     hourlyRate = json['hourly_rate'] ?? "";
-    location = json['location'] ?? "";
+    location = json['location'] ?? "Unknown";
     lat = json['lat'];
     long = json['long'];
     addressLine1 = json['address_line_1'];

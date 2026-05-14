@@ -152,11 +152,12 @@ class ProQnATabView extends GetView<ProCommunityController> {
                   ? answerList.first.answers ?? ""
                   : "",
               upvotes: 0,
+              isLike: question?.isLike ?? 0,
               ownerImage: answerList.isNotEmpty
                   ? question?.user?.photo ?? ""
                   : "",
               likes: question?.likesCount ?? 0,
-              answersCount: 0,
+              answersCount: question?.answersCount ?? 0,
               allAnser: question?.answers ?? [],
               onLike: () {
                 if (question?.isLike == 0) {

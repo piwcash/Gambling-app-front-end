@@ -27,6 +27,7 @@ class ProQAQuestionCard extends StatelessWidget {
   final VoidCallback? onSend;
   final TextEditingController? answerController;
   final List<Answers>? allAnser;
+  final int? isLike;
 
   const ProQAQuestionCard({
     super.key,
@@ -48,6 +49,7 @@ class ProQAQuestionCard extends StatelessWidget {
     this.ownerImage,
     this.answerController,
     this.allAnser,
+    this.isLike,
   });
 
   @override
@@ -228,7 +230,9 @@ class ProQAQuestionCard extends StatelessWidget {
                 onTap: onLike,
                 child: Row(
                   children: [
-                    AppAssets.iconsThumbsUp.svg(width: 18, height: 18),
+                    (isLike == 0)
+                        ? AppAssets.iconsThumbsUp.svg(width: 18, height: 18)
+                        : AppAssets.iconsLikeFill.svg(width: 16, height: 16),
                     const SizedBox(width: 4),
                     AppText(
                       textSize: 14,

@@ -120,7 +120,6 @@ class Data {
     requestStatus = json['request_status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-
     if (json['milestones'] != null) {
       milestones = <MilestoneData>[];
       json['milestones'].forEach((v) {

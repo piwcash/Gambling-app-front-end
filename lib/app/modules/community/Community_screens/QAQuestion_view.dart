@@ -143,7 +143,7 @@ class QnATabView extends GetView<CommunityController> {
               userImage:
                   "${Constants.profilePhotoPathUrl}/${question?.user?.photo ?? ""}",
               timeAgo: timeAgoChat(question?.createdAt ?? ""),
-              question: question?.question ?? '',
+              question: question?.question?.capitalize ?? '',
               isFastResponse: true,
               isTrending: true,
               isPro: true,
@@ -158,7 +158,8 @@ class QnATabView extends GetView<CommunityController> {
                   ? question?.user?.photo ?? ""
                   : "",
               likes: question?.likesCount ?? 0,
-              answersCount: 2,
+              isLike: question?.isLike ?? 0,
+              answersCount: question?.answersCount ?? 0,
               allAnser: question?.answers ?? [],
               onLike: () {
                 if (question?.isLike == 0) {

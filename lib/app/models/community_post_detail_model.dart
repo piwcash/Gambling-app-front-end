@@ -141,8 +141,8 @@ class User {
   String? fullName;
   String? photo;
   String? location;
-  Null lat;
-  Null long;
+  dynamic lat;
+  dynamic long;
   int? status;
 
   User({

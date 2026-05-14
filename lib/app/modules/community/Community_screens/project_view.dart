@@ -131,6 +131,7 @@ class ProjectsTabView extends GetView<CommunityController> {
                 location: project.location ?? 'Unknown',
                 likes: project.likesCount ?? 0,
                 onAskAboutThis: () {},
+                isLike: project.isLike ?? 0,
                 onLike: () {
                   if (project.isLike == 0) {
                     controller.postLike(
