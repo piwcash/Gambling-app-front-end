@@ -101,11 +101,12 @@ class SpotlightCard extends StatelessWidget {
                         color: AppColors.grey6A7282,
                       ),
                       yHeight(8.h),
-                      Wrap(
-                        spacing: 14,
-                        runSpacing: 8,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [_ratingRow(), _locationRow()],
+                      Row(
+                        children: [
+                          _ratingRow(),
+                          xWidth(14.w),
+                          Expanded(child: _locationRow()),
+                        ],
                       ),
                     ],
                   ),
@@ -323,12 +324,16 @@ class SpotlightCard extends StatelessWidget {
       children: [
         AppAssets.iconsLocation.svg(width: 14, height: 14),
         xWidth(4.w),
-        AppText(
-          text: location,
-          textSize: 14.spMin,
-          fontFamily: AppStrings.fontFamilyRocGrotesk,
-          fontWeight: FontWeight.w500,
-          color: AppColors.grey6A7282,
+        Expanded(
+          child: AppText(
+            text: location,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textSize: 14.spMin,
+            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontWeight: FontWeight.w500,
+            color: AppColors.grey6A7282,
+          ),
         ),
       ],
     );

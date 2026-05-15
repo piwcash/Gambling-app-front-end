@@ -23,9 +23,7 @@ class CommunityView extends GetView<CommunityController> {
         title: AppStrings.community,
         actions: [
           InkWell(
-            onTap: () {
-              Get.toNamed(Routes.PRO_NOTIFICATION);
-            },
+            onTap: () => Get.toNamed(Routes.PRO_NOTIFICATION),
             child: AppAssets.iconsNoNotification.svg(width: 24, height: 24),
           ),
           xWidth(12.w),

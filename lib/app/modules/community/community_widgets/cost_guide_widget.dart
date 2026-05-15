@@ -19,7 +19,6 @@ class CostGuideContent extends GetView<CommunityController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// Community Guidelines Header
           GuidelinesHeaderCard(
             title: data['title'],
             subtitle: data['subtitle'],
@@ -27,7 +26,6 @@ class CostGuideContent extends GetView<CommunityController> {
           ),
           SizedBox(height: 14.h),
 
-          /// Strictly Prohibited (red tinted)
           RulesCard(
             title: 'Strictly Prohibited',
             toneColor: const Color(0xFFE24646),
@@ -39,7 +37,6 @@ class CostGuideContent extends GetView<CommunityController> {
           ),
           SizedBox(height: 12.h),
 
-          /// Encouraged Behavior (green tinted)
           RulesCard(
             title: 'Encouraged Behavior',
             toneColor: const Color(0xFF1E9E62),
@@ -50,7 +47,7 @@ class CostGuideContent extends GetView<CommunityController> {
           ),
           SizedBox(height: 12.h),
 
-          /// Auto-Moderation
+         
           AutoModerationCard(
             items: (data['autoModeration'] as List)
                 .map((e) => e.toString())
@@ -58,7 +55,7 @@ class CostGuideContent extends GetView<CommunityController> {
           ),
           SizedBox(height: 12.h),
 
-          /// Why These Rules Matter
+          
           const WhyRulesMatterCard(
             title: 'Why These Rules Matter',
             paragraphs: [
@@ -69,11 +66,11 @@ class CostGuideContent extends GetView<CommunityController> {
           ),
           SizedBox(height: 12.h),
 
-          /// Report Violations
+         
           const ReportViolationsCard(),
           SizedBox(height: 12.h),
 
-          /// Cost Transparency Policy
+          
           const CostTransparencyCard(),
           SizedBox(height: 18.h),
         ],
