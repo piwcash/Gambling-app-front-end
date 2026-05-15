@@ -6,7 +6,6 @@ import 'package:capturepro/app/modules/widgets/custom_button.dart';
 import 'package:capturepro/app/modules/widgets/title_textfield_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../pro/pro_create_business_details/pro_create_business_details_controller.dart';
 import '../../pro/pro_setting/pro_setting_screen/pro_community/pro_community_widget/pro_community_Q&A_widget.dart';
 import '../../widgets/app_text.dart';
