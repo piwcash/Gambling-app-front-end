@@ -31,7 +31,8 @@ class _ProChatViewState extends State<ProChatView> {
         actions: [AppAssets.iconsMenu.svg(width: 24.w).paddingOnly(right: 8)],
         profile: Get.parameters['profile'] ?? "",
         onBack: () {
-          controller.leaveRoomEvent();
+          controller.readMessageEvent();
+          controller.closeActiveChatLocally();
           Get.back();
         },
       ),
@@ -72,17 +73,33 @@ class _ProChatViewState extends State<ProChatView> {
                   return ListView.builder(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     reverse: true,
-                    itemCount: chatList.length,
+                    itemCount:
+                        chatList.length + (controller.isSendingImage ? 1 : 0),
                     itemBuilder: (context, index) {
-                      final data = chatList[index];
+                      if (controller.isSendingImage && index == 0) {
+                        return CommonChatBubble(
+                          isSender: true,
+                          localImagePath: controller.pendingImagePath,
+                          isSending: true,
+                          time: DateTime.now().toIso8601String(),
+                        );
+                      }
+                      final chatIndex = controller.isSendingImage
+                          ? index - 1
+                          : index;
+                      final data = chatList[chatIndex];
                       final currentUserId = UserStorage.getUser()?.data?.id;
                       final bool isSender = currentUserId == data.senderID;
+                      final imagePath =
+                          (data.files != null && data.files!.isNotEmpty)
+                          ? data.files![0].file
+                          : "";
                       return CommonChatBubble(
                         isSender: isSender,
-                        imagePath:
-                            (data.files != null && data.files!.isNotEmpty)
-                            ? data.files![0].file
-                            : "",
+                        imagePath: imagePath,
+                        localImagePath: isSender
+                            ? controller.localImagePathForFile(imagePath)
+                            : null,
                         message: data.message ?? "",
                         time: data.createdAt,
                       );
@@ -101,6 +118,8 @@ class _ProChatViewState extends State<ProChatView> {
                   child: CustomTitleTextfieldWidget(
                     hideTitle: true,
                     controller: controller.messageController,
+                    focusNode: controller.messageFocusNode,
+                    unfocusOnTapOutside: false,
                     title: "",
                     hintText: AppStrings.writeMessage,
                     prefixIcon: AppAssets.iconsAttachment.svg(),

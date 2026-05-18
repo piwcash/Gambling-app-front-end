@@ -13,8 +13,22 @@ import '../../widgets/custom_cache_network_image_widget.dart';
 import 'pro_chat_controller.dart';
 import 'pro_chat_widget/pro_recent_chat_list_item.dart';
 
-class ProRecentChatView extends GetView<ProChatController> {
+class ProRecentChatView extends StatefulWidget {
   const ProRecentChatView({super.key});
+
+  @override
+  State<ProRecentChatView> createState() => _ProRecentChatViewState();
+}
+
+class _ProRecentChatViewState extends State<ProRecentChatView> {
+  final ProChatController controller = Get.find<ProChatController>();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.rentChatEvent();
+    controller.unReadMessageEvent();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +37,6 @@ class ProRecentChatView extends GetView<ProChatController> {
       body: SafeArea(
         top: false,
         child: GetBuilder<ProChatController>(
-          init: ProChatController(),
           builder: (controller) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -67,10 +80,10 @@ class ProRecentChatView extends GetView<ProChatController> {
                         width: context.width * .90,
                         child: card(
                           controller: controller,
-                          userName: data?.fullName ?? "",
-                          profile: data?.photo ?? "",
-                          message: data?.message ?? "",
-                          roomID: data?.roomID ?? "",
+                          userName: data?.fullName?.toString() ?? "",
+                          profile: data?.photo?.toString() ?? "",
+                          message: data?.message?.toString() ?? "",
+                          roomID: data?.roomID?.toString() ?? "",
                         ),
                       );
                     },
@@ -105,12 +118,12 @@ class ProRecentChatView extends GetView<ProChatController> {
                       itemBuilder: (context, index) {
                         var data = controller.recentChatModel?.data?[index];
                         return ChatListItem(
-                          imageUrl: data?.photo ?? "",
-                          name: data?.fullName ?? "Not update",
-                          lastMessage: data?.message ?? "",
-                          time: timeAgoChat(data?.createdAt ?? ""),
-                          unreadCount: data?.unreadCount ?? 0,
-                          messageType: data?.messageType ?? "",
+                          imageUrl: data?.photo?.toString() ?? "",
+                          name: data?.fullName?.toString() ?? "Not update",
+                          lastMessage: data?.message?.toString() ?? "",
+                          time: timeAgoChat(data?.createdAt?.toString() ?? ""),
+                          unreadCount: (data?.unreadCount ?? 0).toString(),
+                          messageType: data?.messageType?.toString() ?? "",
                           isOnline: true,
                           onTap: () {
                             controller.roomID = data?.roomID ?? "";
@@ -119,9 +132,11 @@ class ProRecentChatView extends GetView<ProChatController> {
                             Get.toNamed(
                               Routes.PRO_CHAT,
                               parameters: {
-                                "userName": data?.fullName ?? "Not update",
-                                "profile": data?.photo ?? "",
-                                "receiverID": data?.receiverID.toString() ?? "",
+                                "userName":
+                                    data?.fullName?.toString() ?? "Not update",
+                                "profile": data?.photo?.toString() ?? "",
+                                "receiverID":
+                                    data?.receiverID?.toString() ?? "",
                               },
                             );
                           },

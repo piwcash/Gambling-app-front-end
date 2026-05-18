@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:capturepro/app/common/util/initializer.dart';

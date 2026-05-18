@@ -12,8 +12,6 @@ import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../common/storage/get_storage.dart';
-import '../../../common/storage/storage.dart';
-import '../../../common/util/enums.dart';
 
 class ProChatController extends GetxController
     implements CameraOnCompleteListener {
@@ -26,7 +24,9 @@ class ProChatController extends GetxController
 
   List<Chat> chatList = [];
   TextEditingController messageController = TextEditingController();
+  FocusNode messageFocusNode = FocusNode();
   TextEditingController chatSearchText = TextEditingController();
+  final Map<String, String> _localSentImagePaths = {};
 
   late CameraHelper cameraHelper;
   RoomChatModel? roomChatModel;
@@ -34,11 +34,197 @@ class ProChatController extends GetxController
   RecentChatRequestModel? recentChatRequestModel;
 
   RxString generateImg = "".obs;
+  String? pendingImagePath;
+  bool isSendingImage = false;
   bool isLoadChatList = true;
   bool isLoadRecentChat = true;
   bool isLoadChatRequestList = true;
   Timer? _searchDebounce;
   String searchQuery = "";
+  final Map<String, Chat> _latestMessagesByRoom = {};
+
+  Map<String, dynamic>? _mapFromSocket(dynamic value) {
+    if (value is Map) {
+      return Map<String, dynamic>.from(value);
+    }
+    return null;
+  }
+
+  Chat? _chatFromSocketPayload(dynamic payload) {
+    final payloadMap = _mapFromSocket(payload);
+    if (payloadMap == null) return null;
+    return Chat.fromJson(payloadMap);
+  }
+
+  String? _otherParticipantID(String? firstID, String? secondID) {
+    final currentUserID = UserStorage.getUser()?.data?.id?.toString();
+    if (firstID != null && firstID.isNotEmpty && firstID != currentUserID) {
+      return firstID;
+    }
+    if (secondID != null && secondID.isNotEmpty && secondID != currentUserID) {
+      return secondID;
+    }
+    return null;
+  }
+
+  void _updateRecentChatFromMessage(Chat message, {required bool isRead}) {
+    final messageRoomID = message.roomID?.toString();
+    final cachedMessage = _latestMessagesByRoom[messageRoomID];
+    if (messageRoomID != null &&
+        messageRoomID.isNotEmpty &&
+        _isChatMessageNewer(message, cachedMessage)) {
+      _latestMessagesByRoom[messageRoomID] = message;
+    }
+
+    final chats = recentChatModel?.data;
+    if (chats == null || chats.isEmpty) return;
+
+    final index = chats.indexWhere(
+      (chat) => chat.roomID?.toString() == message.roomID?.toString(),
+    );
+    if (index == -1) return;
+
+    final chat = chats.removeAt(index);
+    final isSameMessage = chat.messageID?.toString() == message.id?.toString();
+    chat.message = message.message;
+    chat.messageType = message.messageType;
+    chat.messageID = message.id;
+    chat.createdAt = message.createdAt;
+    chat.updatedAt = message.updatedAt;
+    chat.readStatus = isRead ? 1 : 0;
+    if (isRead) {
+      chat.unreadCount = 0;
+    } else if (isSameMessage) {
+      chat.unreadCount = chat.unreadCount ?? 1;
+    } else {
+      final currentUnread =
+          int.tryParse(chat.unreadCount?.toString() ?? "") ?? 0;
+      chat.unreadCount = currentUnread + 1;
+    }
+    chats.insert(0, chat);
+  }
+
+  int _intValue(dynamic value) {
+    return int.tryParse(value?.toString() ?? "") ?? 0;
+  }
+
+  DateTime? _dateValue(dynamic value) {
+    final stringValue = value?.toString().trim();
+    if (stringValue == null || stringValue.isEmpty || stringValue == "null") {
+      return null;
+    }
+    final hasTimezone = RegExp(r'(Z|[+-]\d{2}:?\d{2})$').hasMatch(stringValue);
+    final parseValue = hasTimezone
+        ? stringValue
+        : '${stringValue.replaceFirst(' ', 'T')}Z';
+    return DateTime.tryParse(parseValue);
+  }
+
+  bool _isChatMessageNewer(Chat socketMessage, Chat? currentMessage) {
+    if (currentMessage == null) return true;
+
+    final socketID = _intValue(socketMessage.id);
+    final recentID = _intValue(currentMessage.id);
+    if (socketID != 0 && recentID != 0) return socketID > recentID;
+
+    final socketDate = _dateValue(socketMessage.updatedAt);
+    if (socketDate == null) return false;
+    final recentDate = _dateValue(currentMessage.updatedAt);
+    if (recentDate == null) return true;
+    return socketDate.isAfter(recentDate);
+  }
+
+  bool _isSocketMessageNewerThanRecent(Chat socketMessage, dynamic recentChat) {
+    final socketID = _intValue(socketMessage.id);
+    final recentID = _intValue(recentChat.messageID);
+    if (socketID != 0 && recentID != 0) return socketID >= recentID;
+
+    final socketDate = _dateValue(socketMessage.updatedAt);
+    if (socketDate == null) return false;
+    final recentDate = _dateValue(recentChat.updatedAt);
+    if (recentDate == null) return true;
+    return socketDate.isAfter(recentDate);
+  }
+
+  void _mergeLatestSocketMessagesIntoRecentChat() {
+    final chats = recentChatModel?.data;
+    if (chats == null || chats.isEmpty || _latestMessagesByRoom.isEmpty) return;
+
+    for (final socketMessage in _latestMessagesByRoom.values) {
+      final index = chats.indexWhere(
+        (chat) => chat.roomID?.toString() == socketMessage.roomID?.toString(),
+      );
+      if (index == -1) continue;
+
+      final chat = chats[index];
+      if (!_isSocketMessageNewerThanRecent(socketMessage, chat)) continue;
+
+      chats.removeAt(index);
+      chat.message = socketMessage.message;
+      chat.messageType = socketMessage.messageType;
+      chat.messageID = socketMessage.id;
+      chat.createdAt = socketMessage.createdAt;
+      chat.updatedAt = socketMessage.updatedAt;
+      final isRead =
+          _isIncomingMessageInCurrentRoom(socketMessage) ||
+          _isSentByCurrentUser(socketMessage);
+      chat.readStatus = isRead ? 1 : 0;
+      if (isRead) {
+        chat.unreadCount = 0;
+      } else {
+        final unreadCount = _intValue(chat.unreadCount);
+        chat.unreadCount = unreadCount == 0 ? 1 : unreadCount;
+      }
+      chats.insert(0, chat);
+    }
+  }
+
+  bool _isCurrentRoomMessage(Chat message) {
+    return roomID != null && message.roomID?.toString() == roomID?.toString();
+  }
+
+  bool _isIncomingMessageInCurrentRoom(Chat message) {
+    final currentUserID = UserStorage.getUser()?.data?.id?.toString();
+    return _isCurrentRoomMessage(message) &&
+        message.senderID?.toString() != currentUserID;
+  }
+
+  bool _isSentByCurrentUser(Chat message) {
+    return message.senderID?.toString() ==
+        UserStorage.getUser()?.data?.id?.toString();
+  }
+
+  String? _socketUserID(dynamic data) {
+    final response = _mapFromSocket(data);
+    final nestedData = _mapFromSocket(response?['data']);
+    return (nestedData?['userID'] ??
+            nestedData?['userId'] ??
+            nestedData?['id'] ??
+            response?['userID'] ??
+            response?['userId'] ??
+            response?['id'])
+        ?.toString();
+  }
+
+  void _clearActiveRoom() {
+    roomID = null;
+    roomChatModel = null;
+    chatList.clear();
+    messageController.clear();
+  }
+
+  void _keepMessageInputFocused() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!messageFocusNode.hasFocus) {
+        messageFocusNode.requestFocus();
+      }
+    });
+  }
+
+  String? localImagePathForFile(String? fileName) {
+    if (fileName == null || fileName.isEmpty) return null;
+    return _localSentImagePaths[fileName];
+  }
 
   @override
   void onInit() {
@@ -60,8 +246,10 @@ class ProChatController extends GetxController
 
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
-    uploadFile(file);
+    pendingImagePath = file;
+    isSendingImage = true;
     update();
+    uploadFile(file);
   }
 
   void onSearchChanged(String? value) {
@@ -103,6 +291,7 @@ class ProChatController extends GetxController
       "message": messageController.text.trim(),
       "messageType": "text",
     });
+    _keepMessageInputFocused();
   }
 
   Future<void> sendMessageEventPro({
@@ -110,16 +299,19 @@ class ProChatController extends GetxController
     String? senderID,
   }) async {
     if (roomID == null) return;
-    print("receiverid __>$receiverID");
-    print("senderid -->${UserStorage.getUser()?.data?.id}");
-    print("sender -->$senderID");
+    final targetReceiverID = _otherParticipantID(receiverID, senderID);
+    if (targetReceiverID == null) return;
+    printLog("receiverid __>$receiverID");
+    printLog("senderid -->${UserStorage.getUser()?.data?.id}");
+    printLog("sender -->$senderID");
     socket.emit(SocketEmitterKeys.sendMessageEvent, {
       "roomID": roomID,
       "senderID": UserStorage.getUser()?.data?.id,
-      "receiverID": receiverID == senderID ? receiverID : senderID,
+      "receiverID": targetReceiverID,
       "message": messageController.text.trim(),
       "messageType": "text",
     });
+    _keepMessageInputFocused();
   }
 
   /// RECENT CHAT EVENT
@@ -133,6 +325,7 @@ class ProChatController extends GetxController
 
   /// RECENT REQUEST EVENT
   Future<void> recentChatRequestListEvent() async {
+   
     socket.emit(SocketEmitterKeys.recentChatRequestListEvent, {
       "userID": UserStorage.getUser()?.data?.id,
       "search": "",
@@ -157,10 +350,21 @@ class ProChatController extends GetxController
 
   /// LEAVE ROOM EVENT
   Future<void> leaveRoomEvent() async {
+    final activeRoomID = roomID;
+    if (activeRoomID == null) return;
     socket.emit(SocketEmitterKeys.leaveRoomEvent, {
       "userID": UserStorage.getUser()?.data?.id,
-      "roomID": roomID,
+      "roomID": activeRoomID,
     });
+    _clearActiveRoom();
+    refreshChatOverview(includeRequests: true);
+    update();
+  }
+
+  void closeActiveChatLocally() {
+    _clearActiveRoom();
+    refreshChatOverview(includeRequests: true);
+    update();
   }
 
   /// READ MESSAGE EVENT
@@ -180,10 +384,17 @@ class ProChatController extends GetxController
 
   /// UN-READ MESSAGE EVENT
   Future<void> sendingFileProEvent() async {
+    final targetReceiverID = _otherParticipantID(receiverID, senderIDs);
+    if (targetReceiverID == null) {
+      isSendingImage = false;
+      pendingImagePath = null;
+      update();
+      return;
+    }
     socket.emit(SocketEmitterKeys.sendingFileEvent, {
       "roomID": roomID,
       "senderID": UserStorage.getUser()?.data?.id,
-      "receiverID": receiverID == senderIDs ? receiverID : senderIDs,
+      "receiverID": targetReceiverID,
       "files": [generateImg.value],
       "messageType": "file",
     });
@@ -196,8 +407,11 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.createRoomListener);
     socket.on(SocketListenerKeys.createRoomListener, (data) {
       printLog("Create Room Listener: $data");
-      if (data != null) {
-        roomID = data['data']['roomID'];
+      final response = _mapFromSocket(data);
+      final room = _mapFromSocket(response?['data']);
+      final createdRoomID = room?['roomID']?.toString();
+      if (createdRoomID != null && createdRoomID.isNotEmpty) {
+        roomID = createdRoomID;
         jointRoomEvent();
         getRoomChat(roomID: roomID);
         update();
@@ -223,13 +437,33 @@ class ProChatController extends GetxController
       printLog("Message Listener: $data");
       if (data == null) return;
       try {
-        Chat newMessage = Chat.fromJson(data["data"]);
+        final response = _mapFromSocket(data);
+        final newMessage = _chatFromSocketPayload(response?["data"]);
+        if (newMessage == null) {
+          printLog("Message Listener ignored invalid payload: $data");
+          return;
+        }
+        final isCurrentRoomMessage = _isCurrentRoomMessage(newMessage);
         bool exists = chatList.any((element) => element.id == newMessage.id);
-        if (!exists) {
+        if (isCurrentRoomMessage && !exists) {
           chatList.insert(0, newMessage);
         }
-        messageController.clear();
-        refreshChatOverview();
+        final shouldMarkRead = _isIncomingMessageInCurrentRoom(newMessage);
+        final isSentByMe = _isSentByCurrentUser(newMessage);
+        _updateRecentChatFromMessage(
+          newMessage,
+          isRead: shouldMarkRead || isSentByMe,
+        );
+        if (shouldMarkRead) {
+          readMessageEvent();
+        }
+        if (isCurrentRoomMessage && isSentByMe) {
+          messageController.clear();
+          _keepMessageInputFocused();
+        }
+        if (!shouldMarkRead) {
+          refreshChatOverview();
+        }
         update();
       } catch (e) {
         Get.snackbar("Error", e.toString());
@@ -255,7 +489,13 @@ class ProChatController extends GetxController
     socket.on(SocketListenerKeys.recentChatListener, (data) {
       printLog("Recent Chat Listener: $data");
       try {
-        recentChatModel = RecentChatModel.fromJson(data);
+        final response = _mapFromSocket(data);
+        if (response == null) {
+          printLog("RecentChat parse error: invalid payload");
+          return;
+        }
+        recentChatModel = RecentChatModel.fromJson(response);
+        _mergeLatestSocketMessagesIntoRecentChat();
         isLoadRecentChat = false;
         acceptRoomListener();
       } catch (e) {
@@ -272,7 +512,12 @@ class ProChatController extends GetxController
     socket.on(SocketListenerKeys.recentChatRequestListener, (data) {
       printLog("Recent Chat Request Listener: $data");
       try {
-        recentChatRequestModel = RecentChatRequestModel.fromJson(data);
+        final response = _mapFromSocket(data);
+        if (response == null) {
+          printLog("Request parse error: invalid payload");
+          return;
+        }
+        recentChatRequestModel = RecentChatRequestModel.fromJson(response);
         isLoadChatRequestList = false;
         update();
       } catch (e) {
@@ -287,6 +532,7 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.readMessageListener);
     socket.on(SocketListenerKeys.readMessageListener, (data) {
       printLog("Read Message Listener: $data");
+      refreshChatOverview();
       update();
     });
   }
@@ -317,12 +563,13 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.leaveRoomListner);
     socket.on(SocketListenerKeys.leaveRoomListner, (data) {
       printLog("Leave Room Listner: $data");
-      roomID = null;
-      roomChatModel = null;
-      chatList.clear();
-      messageController.clear();
-      refreshChatOverview(includeRequests: true);
-      update();
+      final eventUserID = _socketUserID(data);
+      final currentUserID = UserStorage.getUser()?.data?.id?.toString();
+      if (eventUserID == currentUserID) {
+        _clearActiveRoom();
+        refreshChatOverview(includeRequests: true);
+        update();
+      }
     });
   }
 
@@ -342,12 +589,32 @@ class ProChatController extends GetxController
     socket.on(SocketListenerKeys.sendingFileListener, (data) {
       if (data == null) return;
       try {
-        Chat newMessage = Chat.fromJson(data["data"]);
+        final response = _mapFromSocket(data);
+        final newMessage = _chatFromSocketPayload(response?["data"]);
+        if (newMessage == null) {
+          printLog("File Listener ignored invalid payload: $data");
+          return;
+        }
+        final isCurrentRoomMessage = _isCurrentRoomMessage(newMessage);
         bool exists = chatList.any((element) => element.id == newMessage.id);
-        if (!exists) {
+        if (isCurrentRoomMessage && !exists) {
           chatList.insert(0, newMessage);
         }
-        refreshChatOverview();
+        final shouldMarkRead = _isIncomingMessageInCurrentRoom(newMessage);
+        final isSentByMe = _isSentByCurrentUser(newMessage);
+        if (isSentByMe) {
+          isSendingImage = false;
+          pendingImagePath = null;
+        }
+        _updateRecentChatFromMessage(
+          newMessage,
+          isRead: shouldMarkRead || isSentByMe,
+        );
+        if (shouldMarkRead) {
+          readMessageEvent();
+        } else {
+          refreshChatOverview();
+        }
         update();
       } catch (e) {
         Get.snackbar("Error", e.toString());
@@ -369,13 +636,19 @@ class ProChatController extends GetxController
           .replaceAll('[', '')
           .replaceAll(']', '');
       if (generateImg.value.isNotEmpty) {
-        if (Storage.getValue(Constants.role) == Roles.pro.name) {
-          sendingFileProEvent();
-        } else {}
+        _localSentImagePaths[generateImg.value] = imagePath;
+        sendingFileProEvent();
+      } else {
+        isSendingImage = false;
+        pendingImagePath = null;
       }
     } on ApiError catch (e) {
+      isSendingImage = false;
+      pendingImagePath = null;
       Get.snackbar("Error", e.message);
     } catch (e) {
+      isSendingImage = false;
+      pendingImagePath = null;
       Get.snackbar("Error", e.toString());
     } finally {
       update();
@@ -392,6 +665,7 @@ class ProChatController extends GetxController
     socket.off(SocketListenerKeys.acceptRoomListener);
     socket.off(SocketListenerKeys.leaveRoomListner);
     socket.off(SocketListenerKeys.unreadMessageCountListener);
+    messageFocusNode.dispose();
     super.onClose();
   }
 }

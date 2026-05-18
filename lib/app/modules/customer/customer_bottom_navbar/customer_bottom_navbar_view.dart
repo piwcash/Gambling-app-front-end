@@ -91,7 +91,7 @@ class _CustomBottomNavBar extends StatelessWidget {
             index: 2,
             isActive: currentIndex == 2,
             onTap: onTap,
-          ).paddingOnly(right: 25, left: 05),
+          ).paddingOnly(right: 15, left: 05),
 
           _buildTabItem(
             icon: AppAssets.iconsInbox,
@@ -99,7 +99,7 @@ class _CustomBottomNavBar extends StatelessWidget {
             index: 3,
             isActive: currentIndex == 3,
             onTap: onTap,
-          ),
+          ).paddingOnly(right: 5),
 
           _buildTabItem(
             icon: AppAssets.iconsUnselectedMore,

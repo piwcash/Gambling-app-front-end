@@ -123,7 +123,14 @@ String formatToAPIDate(String dateString) {
 
 String timeAgoChat(String time) {
   if (time.isNotEmpty && time != "null") {
-    DateTime date = DateTime.parse(time);
+    final normalizedTime = time.trim();
+    final hasTimezone = RegExp(
+      r'(Z|[+-]\d{2}:?\d{2})$',
+    ).hasMatch(normalizedTime);
+    final parseValue = hasTimezone
+        ? normalizedTime
+        : '${normalizedTime.replaceFirst(' ', 'T')}Z';
+    DateTime date = DateTime.parse(parseValue).toLocal();
     var now = DateTime.now();
     var difference = now.difference(date);
     if (difference.isNegative) {
@@ -162,7 +169,7 @@ String formatDeadline(String? date) {
 }
 
 String formatStringNumber(String value) {
-  print(value);
+  debugPrint(value);
   final number = int.tryParse(value) ?? 0;
   return NumberFormat('#,###').format(number);
 }

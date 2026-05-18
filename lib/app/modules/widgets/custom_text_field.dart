@@ -10,6 +10,7 @@ class CustomTextFieldWidget extends StatelessWidget {
   final Widget? prefixIcon, suffixIcon;
   final TextInputType keyboardType;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final ValueChanged<String?>? onChanged, onSaved;
   final int? maxLength, maxLines;
   final int? minLines;
@@ -37,6 +38,7 @@ class CustomTextFieldWidget extends StatelessWidget {
   final TextStyle? hintStyle;
   final TextAlign? textAlign;
   final bool isDisable;
+  final bool unfocusOnTapOutside;
 
   const CustomTextFieldWidget({
     super.key,
@@ -49,6 +51,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.hintText,
     this.validator,
     this.controller,
+    this.focusNode,
     this.prefixIcon,
     this.suffixIcon,
     this.isDisable = false,
@@ -77,6 +80,7 @@ class CustomTextFieldWidget extends StatelessWidget {
     this.onTapOnSuffixIcon,
     this.isObscure,
     this.textAlign,
+    this.unfocusOnTapOutside = true,
 
     this.borderRadius = const BorderRadius.all(Radius.circular(10.0)),
   });
@@ -96,9 +100,11 @@ class CustomTextFieldWidget extends StatelessWidget {
           validator: validator,
           textAlign: textAlign ?? TextAlign.start,
           obscureText: isObscure ?? false,
-          onTapOutside: (event) {
-            FocusScope.of(context).unfocus();
-          },
+          onTapOutside: unfocusOnTapOutside
+              ? (event) {
+                  FocusScope.of(context).unfocus();
+                }
+              : null,
           onTap: onTap,
           readOnly: readOnly ?? false,
           autofocus: false,
@@ -106,6 +112,7 @@ class CustomTextFieldWidget extends StatelessWidget {
           keyboardType: keyboardType,
           autovalidateMode: autovalidateMode,
           controller: controller,
+          focusNode: focusNode,
           onChanged: onChanged,
 
           minLines: isObscure ?? false ? 1 : minLines,

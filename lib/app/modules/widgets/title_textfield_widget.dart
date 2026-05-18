@@ -17,6 +17,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final String? Function(String?)? validator;
 
   final TextEditingController controller;
+  final FocusNode? focusNode;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final bool? readOnly;
@@ -28,10 +29,12 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
   final void Function()? onTapOnTextfield;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
+  final bool unfocusOnTapOutside;
 
   const CustomTitleTextfieldWidget({
     super.key,
     required this.controller,
+    this.focusNode,
     required this.title,
     this.suffixIcon,
     this.hideTitle,
@@ -50,6 +53,7 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
     this.onTapOnTextfield,
     this.keyboardType,
     this.onChanged,
+    this.unfocusOnTapOutside = true,
   });
 
   @override
@@ -81,6 +85,8 @@ class CustomTitleTextfieldWidget extends StatelessWidget {
                 ? null
                 : (String? value) => onChangedFn(value ?? ''),
             controller: controller,
+            focusNode: focusNode,
+            unfocusOnTapOutside: unfocusOnTapOutside,
             maxLines: maxLines,
             isObscure: isVisible,
             suffixIcon: suffixIcon,

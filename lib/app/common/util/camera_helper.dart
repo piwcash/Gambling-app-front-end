@@ -39,6 +39,7 @@ class CameraHelper {
             ),
             onPressed: (ctx) async {
               if (await isStorageEnabled()) {
+                if (!ctx.mounted) return;
                 Navigator.of(ctx).pop(); // Close sheet
 
                 await Future.delayed(const Duration(milliseconds: 300));
@@ -78,7 +79,8 @@ class CameraHelper {
                 }
               } else {
                 if (await isCameraEnabled()) {
-                  Navigator.of(context!).pop(); // Close sheet
+                  if (!ctx.mounted) return;
+                  Navigator.of(ctx).pop(); // Close sheet
                   await Future.delayed(const Duration(milliseconds: 300));
                   getImageWithCropping(ImageSource.camera, fileType);
                 }
@@ -113,7 +115,9 @@ class CameraHelper {
     }
 
     CroppedFile? croppedFile = await ImageCropper().cropImage(
-      compressQuality: 40,
+      compressQuality: 85,
+      maxWidth: 1920,
+      maxHeight: 1920,
       sourcePath: imageFile.path,
       uiSettings: [
         AndroidUiSettings(

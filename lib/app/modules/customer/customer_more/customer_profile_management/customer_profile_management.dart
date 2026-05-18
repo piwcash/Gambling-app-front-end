@@ -1,3 +1,4 @@
+import 'package:capturepro/app/common/constants.dart';
 import 'package:capturepro/app/common/util/exports.dart';
 import 'package:capturepro/app/constants/app_assets.dart';
 import 'package:capturepro/app/modules/customer/customer_more/customer_more_controller.dart';
@@ -33,7 +34,8 @@ class CustomerProfileManagement extends GetView<CustomerMoreController> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           CustomCacheNetworkImage(
-                            img: AppStrings.userNetworkImg,
+                            img:
+                                "${Constants.profilePhotoPathUrl}/${controller.profileModel?.data?.photo ?? ""}",
                             shape: ImageShape.circle,
                             size: 75.w,
                           ),
