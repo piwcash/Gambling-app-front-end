@@ -1,10 +1,10 @@
 import 'dart:io';
-import 'package:capturepro/socket/socket_helper.dart';
 import 'package:flutter/material.dart';
-import 'package:capturepro/app/common/util/initializer.dart';
-import 'package:capturepro/app/routes/app_pages.dart';
 import 'package:get/get.dart';
-import 'app/common/util/exports.dart' show ScreenUtilInit, AppStrings;
+import 'package:sportbetting/app/common/util/initializer.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
+import 'app/common/util/exports.dart' show ScreenUtilInit;
 import 'app/common/styles/theme.dart';
 
 void main() {
@@ -29,5 +29,14 @@ class MyApp extends StatelessWidget {
         initialBinding: InitialBindings(),
       ),
     );
+  }
+}
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
   }
 }

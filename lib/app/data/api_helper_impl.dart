@@ -1,8 +1,9 @@
 // ignore_for_file: prefer_interpolation_to_compose_strings
 import 'dart:async';
-import 'package:capturepro/app/common/constants.dart';
-import 'package:capturepro/app/common/storage/storage.dart';
+
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'api_helper.dart';
 
 class ApiHelperImpl extends GetConnect implements ApiHelper {

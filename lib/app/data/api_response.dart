@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:capturepro/app/constants/app_strings.dart';
+
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/status/http_status.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 import 'errors/api_error.dart';
 
 // Update configs accordingly

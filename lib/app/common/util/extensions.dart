@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:capturepro/app/common/util/exports.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:sportbetting/app/common/util/exports.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 import '../../data/api_response.dart';
 import '../../data/errors/api_error.dart';
 import '../../data/interface_controller/api_interface_controller.dart';

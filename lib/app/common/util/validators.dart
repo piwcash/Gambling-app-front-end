@@ -1,5 +1,5 @@
-import 'package:capturepro/app/common/util/exports.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 
 abstract class Validators {
   static String? validateEmpty(String? v) {
@@ -29,9 +29,10 @@ abstract class Validators {
   }
 
   static String? validatePhone(String? v) {
-    if (v!.isEmpty) {
+    final value = v?.trim() ?? '';
+    if (value.isEmpty) {
       return AppStrings.fieldCantBeEmpty;
-    } else if (v.length != 10) {
+    } else if (value.length != 10 || !GetUtils.isNumericOnly(value)) {
       return AppStrings.enterValidNumber;
     } else {
       return null;

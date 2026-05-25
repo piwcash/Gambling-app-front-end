@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:sportbetting/app/common/util/extensions.dart';
+import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common/util/validators.dart';
+import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/common_widget/common_button.dart';
+import 'package:sportbetting/app/common_widget/common_checkbox.dart';
+import 'package:sportbetting/app/common_widget/custom_text_field.dart';
+import 'package:sportbetting/app/common_widget/inline_auth_text.dart';
+import 'package:sportbetting/app/constants/app_assets.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
+import 'auth_signup_controller.dart';
+
+class AuthSignupView extends GetView<AuthSignupController> {
+  const AuthSignupView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 18.w),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Form(
+                  key: controller.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      yHeight(15.h),
+                      AppAssets.imagesAppLogo.png(width: 80.w),
+                      yHeight(25.h),
+                      AppText(
+                        text: AppStrings.createAccount,
+                        fontFamily: AppStrings.fontFamilyManrope,
+                        textSize: 27.spMin,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      yHeight(5.h),
+                      AppText(
+                        text: AppStrings.joinGlobalVotingCommunity,
+                        fontFamily: AppStrings.fontFamilyManrope,
+                        color: AppColors.grey929292,
+                        textSize: 15.spMin,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      yHeight(20.h),
+                      CustomTextField(
+                        controller: controller.phoneController,
+                        label: AppStrings.phoneNumber,
+                        hintText: AppStrings.enterPhoneNumber,
+                        keyboardType: TextInputType.phone,
+                        textInputAction: TextInputAction.next,
+                        prefixIcon: AppAssets.iconsPhone.svg(),
+                        validator: Validators.validatePhone,
+                      ),
+                      yHeight(16.h),
+                      Obx(
+                        () => CustomTextField(
+                          controller: controller.passwordController,
+                          label: AppStrings.password,
+                          hintText: AppStrings.enterPassword,
+                          obscureText: controller.obscurePassword.value,
+                          textInputAction: TextInputAction.next,
+                          prefixIcon: AppAssets.iconsKey.svg(),
+                          validator: Validators.validatePassword,
+                          suffixIcon: IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            splashRadius: 18.r,
+                            onPressed: controller.togglePasswordVisibility,
+                            icon: Icon(
+                              controller.obscurePassword.value
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              color: AppColors.grey929292,
+                              size: 18.spMin,
+                            ),
+                          ),
+                        ),
+                      ),
+                      yHeight(16.h),
+                      Obx(
+                        () => CustomTextField(
+                          controller: controller.confirmPasswordController,
+                          label: AppStrings.confirmPassword,
+                          hintText: AppStrings.confirmPasswordHint,
+                          obscureText: controller.obscureConfirmPassword.value,
+                          textInputAction: TextInputAction.done,
+                          prefixIcon: AppAssets.iconsKey.svg(),
+                          validator: (value) =>
+                              Validators.validateConfirmPassword(
+                                value,
+                                controller.passwordController.text,
+                              ),
+                          suffixIcon: IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            splashRadius: 18.r,
+                            onPressed:
+                                controller.toggleConfirmPasswordVisibility,
+                            icon: Icon(
+                              controller.obscureConfirmPassword.value
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              color: AppColors.grey929292,
+                              size: 18.spMin,
+                            ),
+                          ),
+                        ),
+                      ),
+                      yHeight(18.h),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(
+                            () => CommonCheckbox(
+                              value: controller.acceptTerms.value,
+                              onChanged: controller.toggleAcceptTerms,
+                            ),
+                          ),
+                          xWidth(8.w),
+                          Expanded(child: termsAndPrivacyText()),
+                        ],
+                      ),
+                      yHeight(18.h),
+                      CommonButton(
+                        title: AppStrings.signUpButton,
+                        onPressed: controller.submitSignup,
+                      ),
+                      yHeight(23.h),
+                      Center(child: alreadyAccount()),
+                      yHeight(24.h),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+Widget termsAndPrivacyText() {
+  return Text.rich(
+    TextSpan(
+      text: '${AppStrings.byProceedingAgree}\n',
+      style: TextStyle(
+        color: AppColors.grey929292,
+        fontFamily: AppStrings.fontFamilyManrope,
+        fontSize: 16.spMin,
+        fontWeight: FontWeight.w400,
+        height: 1.12,
+      ),
+      children: [
+        TextSpan(
+          text: AppStrings.termsConditions,
+          style: TextStyle(
+            color: AppColors.amaranth,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const TextSpan(text: ' and '),
+        TextSpan(
+          text: AppStrings.privacyPolicy,
+          style: TextStyle(
+            color: AppColors.amaranth,
+            fontWeight: FontWeight.w600,
+            height: 1.35,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget alreadyAccount() {
+  return Center(
+    child: CommonRichText(
+      normalText: AppStrings.alreadyHaveAnAccount,
+      actionText: AppStrings.signIn,
+      onTap: () => Get.toNamed(Routes.AUTH_LOGIN),
+    ),
+  );
+}

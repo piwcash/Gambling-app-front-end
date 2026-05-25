@@ -1,0 +1,12 @@
+<svg width="133" height="126" viewBox="0 0 133 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-34" y="-34" width="201" height="194"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(17px);clip-path:url(#bgblur_0_38_1049_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="34">
+<rect x="0.5" y="0.5" width="123" height="125" rx="61.5" fill="#0D1114"/>
+<rect x="0.5" y="0.5" width="123" height="125" rx="61.5" stroke="#1C2024"/>
+<path d="M49.3333 49.6771C49.3333 42.6931 55.016 37.0104 62 37.0104C68.984 37.0104 74.6666 42.6931 74.6666 49.6771C74.6666 56.6611 68.984 62.3437 62 62.3437C55.016 62.3437 49.3333 56.6611 49.3333 49.6771ZM70 66.3437H54C45.5466 66.3437 38.6666 73.2237 38.6666 81.6771C38.6666 85.7224 41.9546 89.0104 46 89.0104H78C82.0453 89.0104 85.3333 85.7224 85.3333 81.6771C85.3333 73.2237 78.4533 66.3437 70 66.3437Z" fill="#1C2024"/>
+<rect x="89" y="80.0104" width="44" height="44" rx="22" fill="#D01012"/>
+<path d="M111 104.51V94.5104M115.167 100.344L111 104.51L106.833 100.344M118.5 104.51V107.844C118.5 108.286 118.324 108.71 118.012 109.022C117.699 109.335 117.275 109.51 116.833 109.51H105.167C104.725 109.51 104.301 109.335 103.988 109.022C103.676 108.71 103.5 108.286 103.5 107.844V104.51" stroke="#FCFDFD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_38_1049_clip_path" transform="translate(34 34)"><rect x="0.5" y="0.5" width="123" height="125" rx="61.5"/>
+</clipPath></defs>
+</svg>

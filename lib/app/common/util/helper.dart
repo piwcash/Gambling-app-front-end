@@ -1,8 +1,8 @@
 import 'dart:developer';
-import 'package:capturepro/app/constants/app_colors.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
 
 // Logger
 void printLog(dynamic msg, {String fun = ""}) {

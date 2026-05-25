@@ -1,10 +1,9 @@
 import 'dart:io';
-
-import 'package:capturepro/app/common/constants.dart';
-import 'package:capturepro/app/common/storage/storage.dart';
-import 'package:capturepro/app/common/util/helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
+import 'package:sportbetting/app/common/util/helper.dart';
 
 class PushNotificationService {
   PushNotificationService._();

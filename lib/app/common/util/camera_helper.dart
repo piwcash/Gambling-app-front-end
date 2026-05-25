@@ -1,11 +1,12 @@
 import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
-import 'package:capturepro/app/common/util/exports.dart';
-import 'package:capturepro/app/modules/widgets/app_text.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/common_widget/app_text.dart';
 
 abstract class CameraOnCompleteListener {
   void onSuccessFile(String file, String fileType, String thumbnail);
@@ -32,7 +33,7 @@ class CameraHelper {
               child: AppText(
                 text: "Choose From Library",
                 textAlign: TextAlign.center,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontFamily: AppStrings.fontFamilyManrope,
                 color: AppColors.grey36454C,
                 fontSize: 14,
               ),
@@ -55,7 +56,7 @@ class CameraHelper {
               child: AppText(
                 text: (fileType == "messages") ? "Upload PDF" : "Take Photo",
                 textAlign: TextAlign.center,
-                fontFamily: AppStrings.fontFamilyRocGrotesk,
+                fontFamily: AppStrings.fontFamilyManrope,
                 color: AppColors.grey36454C,
                 fontSize: 14,
               ),
@@ -93,7 +94,7 @@ class CameraHelper {
             text: "Cancel",
             textAlign: TextAlign.center,
             color: AppColors.amaranth,
-            fontFamily: AppStrings.fontFamilyRocGrotesk,
+            fontFamily: AppStrings.fontFamilyManrope,
           ),
           onPressed: (BuildContext ctx) {
             Navigator.of(ctx).pop();

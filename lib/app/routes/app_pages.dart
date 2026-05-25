@@ -1,370 +1,218 @@
-import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_binding.dart';
-import 'package:capturepro/app/modules/common_modules/forgot_password/forgot_password_view.dart';
-import 'package:capturepro/app/modules/common_modules/login/login_binding.dart';
-import 'package:capturepro/app/modules/common_modules/login/login_view.dart';
-import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_binding.dart';
-import 'package:capturepro/app/modules/common_modules/onboarding/onboarding_view.dart';
-import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_binding.dart';
-import 'package:capturepro/app/modules/common_modules/reset_password/reset_password_view.dart';
-import 'package:capturepro/app/modules/common_notification/pro_notification_binding.dart';
-import 'package:capturepro/app/modules/common_notification/pro_notification_view.dart';
-import 'package:capturepro/app/modules/community/Community_screens/community_post_detail_vie.dart';
-import 'package:capturepro/app/modules/community/community_binding.dart';
-import 'package:capturepro/app/modules/community/community_view.dart';
-import 'package:capturepro/app/modules/community/community_widgets/spotlight_profile_management.dart';
-import 'package:capturepro/app/modules/customer/customer_bids/customer_bid_screen/customer_view_bid.dart';
-import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_bids/customer_bids_view.dart';
-import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_bottom_navbar/customer_bottom_navbar_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/Customer_Active_job_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_pros_detail_view.dart';
-import 'package:capturepro/app/modules/customer/customer_home/customer_home_screen/customer_quotes_list_view.dart';
-import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_inbox/customer_inbox_widgets/customer_inbox_view.dart';
-import 'package:capturepro/app/modules/customer/customer_more/customer_more_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_more/customer_more_view.dart';
-import 'package:capturepro/app/modules/customer/customer_more/customer_payment/customer_payment_transaction_view.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_job_screen/customer_post_success_view.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_binding.dart';
-import 'package:capturepro/app/modules/customer/customer_new_job/customer_new_job_combined_view.dart';
-import 'package:capturepro/app/modules/customer/widgets/filter_screen.dart';
-import 'package:capturepro/app/modules/otp_verification/otp_verification_binding.dart';
-import 'package:capturepro/app/modules/otp_verification/otp_verification_view.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_listing_view.dart';
-import 'package:capturepro/app/modules/pro/pro_agreement/pro_agreement_screen/pro_agreement_detail_view.dart';
-import 'package:capturepro/app/modules/pro/pro_bids/pro_bid_screen/pro_accept_bid_list_view.dart';
-import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_bids/pro_bids_view.dart';
-import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_bottom_navbar/pro_bottom_navbar_view.dart';
-import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_chat/pro_chat_widget/pro_chat_view.dart';
-import 'package:capturepro/app/modules/pro/pro_complete_profile/pro_complete_profile_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_complete_profile/pro_complete_profile_view.dart';
-import 'package:capturepro/app/modules/pro/pro_create_business_details/pro_create_business_details_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_create_business_details/pro_create_business_details_view.dart';
-import 'package:capturepro/app/modules/pro/pro_create_payment/pro_create_payment_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_create_payment/pro_create_payment_view.dart';
-import 'package:capturepro/app/modules/pro/pro_home/pro_home_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_home/pro_home_screen/job_details_view.dart';
-import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_license_and_insurance/pro_license_and_insurance_view.dart';
-import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_review_and_submit/pro_review_and_submit_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_change_passoword_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_community/pro_community_screen/pro_post_detail_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_contact_us_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_edit_profiles_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_faq_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_payment_transaction_view.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_screen/pro_profile_management.dart';
-import 'package:capturepro/app/modules/pro/pro_setting/pro_setting_view.dart';
-import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_binding.dart';
-import 'package:capturepro/app/modules/pro/pro_signup/pro_signup_view.dart';
-import 'package:capturepro/app/modules/signup/signup_binding.dart';
-import 'package:capturepro/app/modules/signup/signup_view.dart';
-import 'package:capturepro/app/modules/splash/splash_binding.dart';
-import 'package:capturepro/app/modules/splash/splash_view.dart';
-import 'package:capturepro/app/modules/view_bids/view_bids_binding.dart';
-import 'package:capturepro/app/modules/view_bids/view_bids_view.dart';
-import 'package:get/get.dart';
-
-import '../modules/customer/customer_home/customer_home_screen/customer_active_job/customer_active_job_detail_view.dart';
-import '../modules/customer/customer_home/customer_home_screen/customer_category_view.dart';
-import '../modules/customer/customer_home/customer_home_screen/customer_sub_category_view.dart';
-import '../modules/customer/customer_more/customer_agreement/customer_agreement_binding.dart';
-import '../modules/customer/customer_more/customer_agreement/customer_agreement_detail_view.dart';
-import '../modules/customer/customer_more/customer_agreement/customer_agreement_view.dart';
-import '../modules/customer/customer_more/customer_badge/customer_badge_view.dart';
-import '../modules/customer/customer_more/customer_profile_management/customer_profile_management.dart';
-import '../modules/customer/customer_more/subscription_plan/subscription_plan_view.dart';
-import '../modules/pro/pro_setting/pro_setting_screen/pro_community/pro_commuity_view.dart';
-import '../modules/pro/pro_setting/pro_setting_screen/pro_community/pro_community_binding.dart';
-
+import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_binding.dart';
+import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_view.dart';
+import 'package:sportbetting/app/modules/auth/forgot_password/forgot_binding.dart';
+import 'package:sportbetting/app/modules/auth/forgot_password/forgot_password_view.dart';
+import 'package:sportbetting/app/modules/auth/forgot_password/passwrod_change_success_view.dart';
+import 'package:sportbetting/app/modules/auth/forgot_password/update_password_view.dart';
+import 'package:sportbetting/app/modules/auth/onboarding/onboarding_binding.dart';
+import 'package:sportbetting/app/modules/auth/onboarding/onboarding_view.dart';
+import 'package:sportbetting/app/modules/auth/forgot_password/verification_code_view.dart';
+import 'package:sportbetting/app/modules/dashboard/dashboard_binding.dart';
+import 'package:sportbetting/app/modules/dashboard/dashboard_view.dart';
+import 'package:sportbetting/app/modules/favourites/favourites_binding.dart';
+import 'package:sportbetting/app/modules/favourites/favourites_view.dart';
+import 'package:sportbetting/app/modules/home/home_binding.dart';
+import 'package:sportbetting/app/modules/home/home_view.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_binding.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_view.dart';
+import 'package:sportbetting/app/modules/more/payment_method/add_new_card_view.dart';
+import 'package:sportbetting/app/modules/more/payment_method/payment_method_binding.dart';
+import 'package:sportbetting/app/modules/more/payment_method/payment_success_view.dart';
+import 'package:sportbetting/app/modules/more/payment_method/vote_balance_view.dart';
+import 'package:sportbetting/app/modules/more/screen/more_binding.dart';
+import 'package:sportbetting/app/modules/more/screen/more_view.dart';
+import 'package:sportbetting/app/modules/more/widget/about_us.dart';
+import 'package:sportbetting/app/modules/more/widget/change_email.dart';
+import 'package:sportbetting/app/modules/more/widget/change_password.dart';
+import 'package:sportbetting/app/modules/more/widget/change_phone_number.dart';
+import 'package:sportbetting/app/modules/more/widget/contact_us.dart';
+import 'package:sportbetting/app/modules/more/widget/edit_profile.dart';
+import 'package:sportbetting/app/modules/more/widget/notification.dart';
+import 'package:sportbetting/app/modules/search/search_binding.dart';
+import 'package:sportbetting/app/modules/search/search_view.dart';
+import 'package:sportbetting/app/modules/vote_best_player/vote_widget/see_vote_player_widget.dart';
+import 'package:sportbetting/app/modules/vote_best_player/vote_widget/vote_confirm_widget.dart';
+import 'package:sportbetting/app/modules/vote_best_player/vote_widget/vote_successfully_widget.dart';
+import '../modules/auth/auth_login/auth_login_binding.dart';
+import '../modules/auth/auth_login/auth_login_view.dart';
+import '../modules/auth/create_profile/create_profile_binding.dart';
+import '../modules/auth/create_profile/create_profile_view.dart';
+import '../modules/auth/otp_verify/otp_verify_binding.dart';
+import '../modules/auth/otp_verify/otp_verify_view.dart';
+import '../modules/auth/your_favourite/your_favourite_binding.dart';
+import '../modules/auth/your_favourite/your_favourite_view.dart';
+import '../modules/auth/your_favourite/your_favourites_list_view.dart';
+import '../modules/more/payment_method/payment_method_view.dart';
+import '../modules/vote_best_player/vote_screen/vote_best_player_binding.dart';
+import '../modules/vote_best_player/vote_screen/vote_best_player_view.dart';
 part 'app_routes.dart';
 
 abstract class AppPages {
   const AppPages._();
 
-  static const INITIAL = Routes.SPLASH;
+  static const INITIAL = Routes.ONBOARDING;
 
   static final routes = [
     GetPage(
-      name: Routes.CUSTOMER_PAYMENT_TRANSACTION,
-      page: () => const CustomerPaymentTransactionView(),
-      binding: CustomerMoreBinding(),
+      name: Routes.CONTACT_US,
+      page: () => const ContactUs(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.SUBSCRIPTION_PLAN,
-      page: () => const SubscriptionPlanView(),
-      binding: CustomerMoreBinding(),
+      name: Routes.ABOUT_US,
+      page: () => const AboutUs(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_BADGE,
-      page: () => const CustomerBadgeView(),
-      binding: CustomerMoreBinding(),
+      name: Routes.EDIT_PROFILE,
+      page: () => const EditProfile(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.PRO_EDIT_PROFILE,
-      page: () => const ProEditProfilesView(),
-      binding: ProSettingBinding(),
+      name: Routes.PAYMENT_SUCCESS,
+      page: () => PaymentSuccessView(),
+      binding: PaymentMethodBinding(),
     ),
     GetPage(
-      name: Routes.PRO_PROFILE_MANAGEMENT,
-      page: () => const ProProfileManagement(),
-      binding: ProSettingBinding(),
+      name: Routes.VOTE_BALANCE,
+      page: () => const VoteBalanceView(),
+      binding: PaymentMethodBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_PROFILE_MANAGEMENT,
-      page: () => const CustomerProfileManagement(),
-      binding: CustomerMoreBinding(),
+      name: Routes.ADD_NEW_CARD,
+      page: () => const AddNewCardView(),
+      binding: PaymentMethodBinding(),
     ),
     GetPage(
-      name: Routes.SPOTLIGHT_PROFILE_MANAGEMENT,
-      page: () => const SpotlightProfileManagement(),
-      binding: CommunityBinding(),
+      name: Routes.PAYMENT_METHOD,
+      page: () => const PaymentMethodView(),
+      binding: PaymentMethodBinding(),
     ),
     GetPage(
-      name: Routes.PRO_NOTIFICATION,
-      page: () => const ProNotificationView(),
-      binding: ProNotificationBinding(),
+      name: Routes.NOTIFICATIONS,
+      page: () => const NotificationView(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.PRO_CHAT,
-      page: () => const ProChatView(),
-      binding: ProChatBinding(),
+      name: Routes.CHANGE_EMAIL,
+      page: () => const ChangeEmail(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_INBOX,
-      page: () => const CustomerInboxView(),
-      binding: CustomerInboxBinding(),
-    ),
-    GetPage(name: Routes.FILTER, page: () => const FilterScreen()),
-    GetPage(
-      name: Routes.PRO_JOB_DETAILS,
-      page: () => const JobDetailsView(),
-      binding: ProHomeBinding(),
+      name: Routes.CHANGE_PHONE_NUMBER,
+      page: () => const ChangePhoneNumber(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_ACTIVE_JOB_DETAILS_VIEW,
-      page: () => const CustomerActiveJobDetailView(),
-      binding: CustomerActiveJobBinding(),
+      name: Routes.CHANGE_PASSWORD,
+      page: () => const ChangePassword(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.PRO_CONTACTUS,
-      page: () => const ProContactUsView(),
-      binding: ProSettingBinding(),
+      name: Routes.VOTE_SUCCESS,
+      page: () => const VoteSuccessfullyWidget(),
+      binding: VoteBestPlayerBinding(),
     ),
     GetPage(
-      name: Routes.PRO_CHANGE_PASSWORD,
-      page: () => const ProChangePassowordView(),
-      binding: ProSettingBinding(),
+      name: Routes.VOTE_CONFIRM,
+      page: () => const VoteConfirmWidget(),
+      binding: VoteBestPlayerBinding(),
     ),
     GetPage(
-      name: Routes.PRO_FAQ,
-      page: () => const ProFaqView(),
-      binding: ProSettingBinding(),
+      name: Routes.SEE_VOTE_PLAYER,
+      page: () => const SeeVotePlayerWidget(),
+      binding: VoteBestPlayerBinding(),
     ),
     GetPage(
-      name: Routes.PAYMENT_TRANSACTION,
-      page: () => const ProPaymentTransactionView(),
-      binding: ProSettingBinding(),
+      name: Routes.VOTE_BEST_PLAYER,
+      page: () => const VoteBestPlayerView(),
+      binding: VoteBestPlayerBinding(),
     ),
     GetPage(
-      name: Routes.PRO_AGREEMENT,
-      page: () => const ProAgreementDetailView(),
-      binding: ProAgreementBinding(),
+      name: Routes.MATCH_DETAIL,
+      page: () => const MatchDetailView(),
+      binding: MatchDetailBinding(),
     ),
     GetPage(
-      name: Routes.PRO_AGREEMENT_LISTING,
-      page: () => const ProAgreementListingView(),
-      binding: ProAgreementBinding(),
+      name: Routes.HOME,
+      page: () => const HomeView(),
+      binding: HomeBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_AGREEMENT_DETAIL_VIEW,
-      page: () => const CustomerAgreementDetailView(),
-      binding: CustomerAgreementBinding(),
+      name: Routes.MORE,
+      page: () => const MoreView(),
+      binding: MoreBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_AGREEMENT,
-      page: () => const CustomerAgreementView(),
-      binding: CustomerAgreementBinding(),
+      name: Routes.FAVOURITES,
+      page: () => const FavouritesView(),
+      binding: FavouritesBinding(),
     ),
     GetPage(
-      name: Routes.PRO_BIDS,
-      page: () => const ProBidsView(),
-      binding: ProBidsBinding(),
+      name: Routes.SEARCH,
+      page: () => const SearchView(),
+      binding: SearchBinding(),
     ),
     GetPage(
-      name: Routes.PRO_ACCETP_BIT_LIST,
-      page: () => const ProAcceptBidListView(),
-      binding: ProBidsBinding(),
+      name: Routes.DASHBOARD,
+      page: () => const DashboardView(),
+      binding: DashboardBinding(),
     ),
     GetPage(
-      name: Routes.PRO_SETTING,
-      page: () => const ProSettingView(),
-      binding: ProSettingBinding(),
+      name: Routes.YOUR_FAVOURITE,
+      page: () => YourFavouriteView(),
+      binding: YourFavouriteBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_NEW_JOB_COMBINED_VIEW,
-      page: () => const CustomerNewJobCombinedView(),
-      binding: CustomerNewJobBinding(),
+      name: Routes.YOUR_FAVOURITES_LIST,
+      page: () => YourFavouritesListView(),
+      binding: YourFavouriteBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_POST_SUCCESS,
-      page: () => const CustomerPostSuccessView(),
-      binding: CustomerNewJobBinding(),
+      name: Routes.UPDATE_PASSWORD,
+      page: () => UpdatePasswordView(),
+      binding: ForgotBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_MORE,
-      page: () => const CustomerMoreView(),
-      binding: CustomerMoreBinding(),
+      name: Routes.PASSWORD_CHANGE_SUCCESS,
+      page: () => PasswrodChangeSuccessView(),
+      binding: ForgotBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_ACTIVE_JOB_VIEW,
-      page: () => const CustomerActiveJobView(),
-      binding: CustomerActiveJobBinding(),
+      name: Routes.VERIFICATIONCODE,
+      page: () => VerificationCodeView(),
+      binding: ForgotBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_CATEGORY_VIEW,
-      page: () => const CustomerCategoryView(),
-    ),
-
-    GetPage(
-      name: Routes.CUSTOMER_BIDS,
-      page: () => const CustomerBidsView(),
-      binding: CustomerBidsBinding(),
+      name: Routes.FORGOT,
+      page: () => ForgotPasswordView(),
+      binding: ForgotBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_VIEW_BID,
-      page: () => const CustomerViewBid(),
-      binding: CustomerBidsBinding(),
-    ),
-
-    GetPage(
-      name: Routes.CUSTOMER_QUOTES_LIST,
-      page: () => const CustomerQuotesListView(),
-      binding: CustomerHomeBinding(),
-    ),
-
-    GetPage(
-      name: Routes.CUSTOMER_SUB_CATEGORYVIEW,
-      page: () => const CustomerSubCategoryView(),
-      binding: CustomerHomeBinding(),
-    ),
-
-    GetPage(
-      name: Routes.COMMUNITY,
-      page: () => CommunityView(),
-      binding: CommunityBinding(),
+      name: Routes.OTP_VERIFY,
+      page: () => OtpVerifyView(),
+      binding: OtpVerifyBinding(),
     ),
     GetPage(
-      name: Routes.PRO_COMMUNITY,
-      page: () => const ProCommunityView(),
-      bindings: [ProCommunityBinding()],
-    ),
-
-    GetPage(
-      name: Routes.PRO_BOTTOM_NAVBAR,
-      page: () => const ProBottomNavbarView(),
-      binding: ProBottomNavbarBinding(),
+      name: Routes.CREATE_PROFILE,
+      page: () => CreateProfileView(),
+      binding: CreateProfileBinding(),
     ),
     GetPage(
-      name: Routes.CUSTOMER_BOTTOM_NAVBAR,
-      page: () => const CustomerBottomNavbarView(),
-      binding: CustomerBottomNavbarBinding(),
+      name: Routes.AUTH_SIGNUP,
+      page: () => AuthSignupView(),
+      binding: AuthSignupBinding(),
     ),
     GetPage(
-      name: Routes.PRO_REVIEW_AND_SUBMIT,
-      page: () => const ProReviewAndSubmitView(),
-      binding: ProReviewAndSubmitBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_CREATE_PAYMENT,
-      page: () => const ProCreatePaymentView(),
-      binding: ProCreatePaymentBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_LICENSE_AND_INSURANCE,
-      page: () => const ProLicenseAndInsuranceView(),
-      binding: ProLicenseAndInsuranceBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_CREATE_BUSINESS_DETAILS,
-      page: () => const ProCreateBusinessDetailsView(),
-      binding: ProCreateBusinessDetailsBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_COMPLETE_PROFILE,
-      page: () => const ProCompleteProfileView(),
-      binding: ProCompleteProfileBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_SIGNUP,
-      page: () => const ProSignupView(),
-      binding: ProSignupBinding(),
-    ),
-    GetPage(
-      name: Routes.VIEW_BIDS,
-      page: () => const ViewBidsView(),
-      binding: ViewBidsBinding(),
-    ),
-
-    GetPage(
-      name: Routes.OTP_VERIFICATION,
-      page: () => const OtpVerificationView(),
-      binding: OtpVerificationBinding(),
-    ),
-    GetPage(
-      name: Routes.RESET_PASSWORD,
-      page: () => const ResetPasswordView(),
-      binding: ResetPasswordBinding(),
-    ),
-    GetPage(
-      name: Routes.FORGOT_PASSWORD,
-      page: () => const ForgotPasswordView(),
-      binding: ForgotPasswordBinding(),
-    ),
-    GetPage(
-      name: Routes.CUSTOMER_PROS_DETAIL,
-      page: () => const CustomerProsDetailView(),
-      binding: CustomerHomeBinding(),
-    ),
-
-    GetPage(
-      name: Routes.SIGNUP,
-      page: () => const SignupView(),
-      binding: SignupBinding(),
-    ),
-    GetPage(
-      name: Routes.LOGIN,
-      page: () => const LoginView(),
-      binding: LoginBinding(),
+      name: Routes.AUTH_LOGIN,
+      page: () => AuthLoginView(),
+      binding: AuthLoginBinding(),
     ),
     GetPage(
       name: Routes.ONBOARDING,
-      page: () => const OnboardingView(),
+      page: () => OnboardingView(),
       binding: OnboardingBinding(),
-    ),
-    GetPage(
-      name: Routes.SPLASH,
-      page: () => const SplashView(),
-      binding: SplashBinding(),
-    ),
-    GetPage(
-      name: Routes.PRO_POST_DETAIL_VIEW,
-      page: () => const ProPostDetailView(),
-      binding: ProCommunityBinding(),
-    ),
-    GetPage(
-      name: Routes.COMMUNITY_POST_DETAIL_VIEW,
-      page: () => const CommunityPostDetailVie(),
-      binding: CommunityBinding(),
     ),
   ];
 }

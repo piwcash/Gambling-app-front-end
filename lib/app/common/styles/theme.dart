@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/services.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/app_strings.dart';
 
 class AppTheme {
-  static const String _fontFamily = AppStrings.fontFamilySFPro;
+  static const String _fontFamily = AppStrings.fontFamilyManrope;
 
   static const TextStyle _baseTextStyle = TextStyle(
     color: Colors.white,
     fontWeight: FontWeight.w300,
-    fontFamily: AppStrings.fontFamilySFPro,
+    fontFamily: AppStrings.fontFamilyManrope,
   );
 
   static final ThemeData _primaryTheme = ThemeData(
@@ -19,7 +20,22 @@ class AppTheme {
     fontFamily: _fontFamily,
 
     scaffoldBackgroundColor: AppColors.black,
-    appBarTheme: const AppBarTheme(backgroundColor: AppColors.black),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.black,
+      foregroundColor: AppColors.white,
+      iconTheme: IconThemeData(color: AppColors.white),
+      titleTextStyle: TextStyle(
+        color: AppColors.white,
+        fontFamily: AppStrings.fontFamilyManrope,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+      ),
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: AppColors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+    ),
 
     textTheme: TextTheme(
       bodySmall: _baseTextStyle.copyWith(fontSize: 10.spMin),
@@ -58,9 +74,7 @@ class AppTheme {
       selectionHandleColor: Colors.blue,
     ),
 
-    colorScheme: const ColorScheme.light(
-      primary: AppColors.white,
-    ),
+    colorScheme: const ColorScheme.light(primary: AppColors.white),
   );
 
   const AppTheme._();

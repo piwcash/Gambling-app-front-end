@@ -1,0 +1,350 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:sportbetting/app/common/util/extensions.dart';
+import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/common_widget/common_button.dart';
+import 'package:sportbetting/app/common_widget/player_back_icon.dart';
+import 'package:sportbetting/app/constants/app_assets.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/vote_best_player/vote_screen/vote_best_player_controller.dart';
+
+class SeeVotePlayerWidget extends StatelessWidget {
+  final VotePlayerDetail player;
+  final VoidCallback? onConfirmVote;
+
+  const SeeVotePlayerWidget({
+    super.key,
+    this.player = defaultVotePlayerDetail,
+    this.onConfirmVote,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<VoteBestPlayerController>();
+
+    return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
+      body: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              yHeight(24.h),
+              BackIconButton(),
+              _PlayerHero(player: player),
+              yHeight(15.h),
+              _PlayerMeta(player: player),
+              yHeight(10.h),
+              AppText(
+                text: player.name,
+                color: AppColors.whiteFCFDFD,
+                textSize: 32.spMin,
+                fontWeight: FontWeight.w700,
+                fontFamily: AppStrings.fontFamilyManrope,
+                maxlines: 1,
+              ),
+              yHeight(15.h),
+              _VoteSummaryCard(player: player),
+              const Spacer(),
+              CommonButton(
+                title: AppStrings.confrimVote,
+                onPressed: onConfirmVote ?? controller.onSeeVoteConfirmTap,
+              ),
+              yHeight(36.h),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlayerHero extends StatelessWidget {
+  final VotePlayerDetail player;
+
+  const _PlayerHero({required this.player});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SizedBox(
+        height: 220.h,
+        width: double.infinity,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.bottomCenter,
+          children: [
+            _StackedPlayerImage(image: player.image),
+            Positioned.fill(child: bottomImageFade()),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StackedPlayerImage extends StatelessWidget {
+  final String image;
+
+  const _StackedPlayerImage({required this.image});
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      top: -40.h,
+      child: image.png(
+        width: context.width,
+        height: 260.h,
+        fit: BoxFit.contain,
+      ),
+    );
+  }
+}
+
+Widget bottomImageFade() {
+  return Align(
+    alignment: Alignment.bottomCenter,
+    child: SizedBox(
+      height: 100.h,
+      width: double.infinity,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.backgroundColor.withValues(alpha: 0),
+              AppColors.backgroundColor.withValues(alpha: 0.82),
+              AppColors.backgroundColor,
+            ],
+            stops: const [0, 0.55, 1],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _PlayerMeta extends StatelessWidget {
+  final VotePlayerDetail player;
+  const _PlayerMeta({required this.player});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        player.clubIcon.png(width: 55.w, height: 55.w, fit: BoxFit.contain),
+        xWidth(9.w),
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 2.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: player.club,
+                  color: AppColors.grey929292,
+                  textSize: 18.spMin,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
+                ),
+                yHeight(2.h),
+                AppText(
+                  text: '${player.position} · #${player.number}',
+                  color: AppColors.grey929292,
+                  textSize: 18.spMin,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
+                ),
+              ],
+            ),
+          ),
+        ),
+        _RankBadge(rank: player.rank),
+      ],
+    );
+  }
+}
+
+class _RankBadge extends StatelessWidget {
+  final int rank;
+
+  const _RankBadge({required this.rank});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 45.w,
+      height: 39.h,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(7.r),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AppText(
+            text: 'Rank',
+            color: AppColors.grey929292,
+            textSize: 12.spMin,
+            fontWeight: FontWeight.w400,
+            fontFamily: AppStrings.fontFamilyManrope,
+          ),
+          AppText(
+            text: '#$rank',
+            textSize: 20.spMin,
+            fontWeight: FontWeight.w700,
+            fontFamily: AppStrings.fontFamilyManrope,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VoteSummaryCard extends StatelessWidget {
+  final VotePlayerDetail player;
+
+  const _VoteSummaryCard({required this.player});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(19.w, 15.h, 19.w, 15.h),
+      decoration: BoxDecoration(
+        color: AppColors.black0D1114,
+        borderRadius: BorderRadius.circular(7.r),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _SummaryItem(
+                  label: 'Your Vote',
+                  value: player.voteTitle,
+                  valueColor: AppColors.redFF2C32,
+                ),
+              ),
+              Container(
+                width: 1,
+                height: 43.h,
+                color: AppColors.white.withValues(alpha: 0.08),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(left: 22.w),
+                  child: _SummaryItem(
+                    label: 'Your Balance',
+                    value: '${player.balanceVotes} Votes',
+                  ),
+                ),
+              ),
+            ],
+          ),
+          yHeight(12.h),
+          AppAssets.iconsHLine.svg(),
+          yHeight(10.h),
+          Row(
+            children: [
+              AppAssets.iconsVoteInfo.svg(width: 18.w),
+              xWidth(7.w),
+              Expanded(
+                child: AppText(
+                  text: '1 vote will be deducted from your balance.',
+                  color: AppColors.grey929292,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SummaryItem extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color valueColor;
+
+  const _SummaryItem({
+    required this.label,
+    required this.value,
+    this.valueColor = AppColors.whiteFCFDFD,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(
+          text: label,
+          color: AppColors.grey929292,
+          fontWeight: FontWeight.w500,
+          fontFamily: AppStrings.fontFamilyManrope,
+        ),
+        yHeight(5.h),
+        AppText(
+          text: value,
+          color: valueColor,
+          textSize: 24.spMin,
+          fontWeight: FontWeight.w600,
+          fontFamily: AppStrings.fontFamilyManrope,
+          maxlines: 1,
+        ),
+      ],
+    );
+  }
+}
+
+const VotePlayerDetail defaultVotePlayerDetail = VotePlayerDetail(
+  name: 'Rasmus Hojlund',
+  club: 'Manchester United',
+  position: 'Midfielder',
+  number: 8,
+  rank: 1,
+  voteTitle: 'Best Player',
+  balanceVotes: 120,
+  image: AppAssets.imagesFullPlayerImage,
+  clubIcon: AppAssets.imagesManchester,
+);
+
+class VotePlayerDetail {
+  final String name;
+  final String club;
+  final String position;
+  final int number;
+  final int rank;
+  final String voteTitle;
+  final int balanceVotes;
+  final String image;
+  final String clubIcon;
+
+  const VotePlayerDetail({
+    required this.name,
+    required this.club,
+    required this.position,
+    required this.number,
+    required this.rank,
+    required this.voteTitle,
+    required this.balanceVotes,
+    required this.image,
+    required this.clubIcon,
+  });
+}
