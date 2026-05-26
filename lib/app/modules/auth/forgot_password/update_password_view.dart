@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/custom_text_field.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 import 'forgot_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
@@ -60,52 +60,68 @@ class UpdatePasswordView extends GetView<ForgotController> {
                         color: AppColors.grey929292,
                       ),
                       yHeight(18.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.passwordController,
-                          label: AppStrings.password,
-                          hintText: AppStrings.enterPassword,
-                          obscureText: controller.obscurePassword.value,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed: controller.togglePasswordVisibility,
-                            icon: Icon(
-                              controller.obscurePassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
-                              size: 18.spMin,
+                      Form(
+                        key: controller.updatePasswordFormKey,
+                        child: Column(
+                          children: [
+                            Obx(
+                              () => CustomTextField(
+                                controller: controller.passwordController,
+                                label: AppStrings.password,
+                                hintText: AppStrings.enterPassword,
+                                obscureText: controller.obscurePassword.value,
+                                textInputAction: TextInputAction.next,
+                                prefixIcon: AppAssets.iconsKey.svg(),
+                                validator: Validators.validatePassword,
+                                suffixIcon: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18.r,
+                                  onPressed:
+                                      controller.togglePasswordVisibility,
+                                  icon: Icon(
+                                    controller.obscurePassword.value
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.grey929292,
+                                    size: 18.spMin,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
-                      yHeight(16.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.confirmPasswordController,
-                          label: AppStrings.confirmPassword,
-                          hintText: AppStrings.confirmPasswordHint,
-                          obscureText: controller.obscureConfirmPassword.value,
-                          textInputAction: TextInputAction.done,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed:
-                                controller.toggleConfirmPasswordVisibility,
-                            icon: Icon(
-                              controller.obscureConfirmPassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
-                              size: 18.spMin,
+                            yHeight(16.h),
+                            Obx(
+                              () => CustomTextField(
+                                controller:
+                                    controller.confirmPasswordController,
+                                label: AppStrings.confirmPassword,
+                                hintText: AppStrings.confirmPasswordHint,
+                                obscureText:
+                                    controller.obscureConfirmPassword.value,
+                                textInputAction: TextInputAction.done,
+                                prefixIcon: AppAssets.iconsKey.svg(),
+                                validator: (value) =>
+                                    Validators.validateConfirmPassword(
+                                      value,
+                                      controller.passwordController.text,
+                                    ),
+                                suffixIcon: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18.r,
+                                  onPressed: controller
+                                      .toggleConfirmPasswordVisibility,
+                                  icon: Icon(
+                                    controller.obscureConfirmPassword.value
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.grey929292,
+                                    size: 18.spMin,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
                       ),
                       yHeight(24.h),
@@ -115,7 +131,7 @@ class UpdatePasswordView extends GetView<ForgotController> {
               ),
               CommonButton(
                 title: AppStrings.continues,
-                onPressed: () => Get.toNamed(Routes.PASSWORD_CHANGE_SUCCESS),
+                onPressed: controller.submitUpdatePassword,
               ),
               yHeight(24.h),
             ],

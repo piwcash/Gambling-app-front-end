@@ -9,6 +9,7 @@ abstract class Constants {
   static const String token = 'authToken';
   static const String fcmToken = 'fcmToken';
   static const String email = 'email';
+  static const String phoneNumber = 'email';
 
   /* ------ SUB URL ----- */
 
@@ -17,4 +18,12 @@ abstract class Constants {
   static const String verifyOtpUrl = "user/verify/otp";
 
   static const String createProfileUrl = "user/complete/profile";
+
+  static const String socialLoginUrl = "user/social/login";
+
+  static const String changePasswordUrl = "user/change/password";
+
+  static const String forgotPasswordUrl = "user/forgot/password";
+
+  static const String resetPasswordUrl = "user/reset/password";
 }

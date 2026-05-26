@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common_widget/custome_loader.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/data/api_helper.dart';
+import 'package:sportbetting/app/data/api_response.dart';
+import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class MoreController extends GetxController {
+  final changePasswordFormKey = GlobalKey<FormState>();
   final oldPassword = TextEditingController();
   final newPassword = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -17,6 +23,7 @@ class MoreController extends GetxController {
   final obscureOldPassword = true.obs;
   final obscureNewPassword = true.obs;
   final obscureConfirmPassword = true.obs;
+  final ApiHelper _apiHelper = ApiHelper.to;
 
   void toggleOldPasswordVisibility() {
     obscureOldPassword.toggle();
@@ -82,6 +89,32 @@ class MoreController extends GetxController {
     newPassword.dispose();
     confirmPasswordController.dispose();
     super.onClose();
+  }
+
+  // Change Password
+  Future<void> changePassword() async {
+    if (!(changePasswordFormKey.currentState?.validate() ?? false)) {
+      return;
+    }
+
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.changePasswordUrl, {
+        "current_password": oldPassword.text.trim(),
+        "new_password": newPassword.text.trim(),
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      Get.back();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
   }
 }
 

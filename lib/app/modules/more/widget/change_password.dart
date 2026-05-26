@@ -4,6 +4,7 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
@@ -59,88 +60,108 @@ class ChangePassword extends GetView<MoreController> {
                         color: AppColors.grey929292,
                       ),
                       yHeight(18.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.oldPassword,
-                          label: AppStrings.oldPassword,
-                          hintText: "Enter old password",
-                          obscureText: controller.obscureOldPassword.value,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed: controller.toggleOldPasswordVisibility,
-                            icon: Icon(
-                              controller.obscureOldPassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
-                              size: 18.spMin,
+                      Form(
+                        key: controller.changePasswordFormKey,
+                        child: Column(
+                          children: [
+                            Obx(
+                              () => CustomTextField(
+                                controller: controller.oldPassword,
+                                label: AppStrings.oldPassword,
+                                hintText: "Enter old password",
+                                obscureText:
+                                    controller.obscureOldPassword.value,
+                                textInputAction: TextInputAction.next,
+                                prefixIcon: AppAssets.iconsKey.svg(),
+                                validator: Validators.validatePassword,
+                                suffixIcon: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18.r,
+                                  onPressed:
+                                      controller.toggleOldPasswordVisibility,
+                                  icon: Icon(
+                                    controller.obscureOldPassword.value
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.grey929292,
+                                    size: 18.spMin,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                            yHeight(16.h),
+                            Obx(
+                              () => CustomTextField(
+                                controller: controller.newPassword,
+                                label: AppStrings.newPassword,
+                                hintText: "Enter new password",
+                                obscureText:
+                                    controller.obscureNewPassword.value,
+                                textInputAction: TextInputAction.next,
+                                prefixIcon: AppAssets.iconsKey.svg(),
+                                validator: Validators.validatePassword,
+                                suffixIcon: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18.r,
+                                  onPressed:
+                                      controller.toggleNewPasswordVisibility,
+                                  icon: Icon(
+                                    controller.obscureNewPassword.value
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.grey929292,
+                                    size: 18.spMin,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            yHeight(16.h),
+                            Obx(
+                              () => CustomTextField(
+                                controller:
+                                    controller.confirmPasswordController,
+                                label: AppStrings.confirmPassword,
+                                hintText: "Confirm password",
+                                obscureText:
+                                    controller.obscureConfirmPassword.value,
+                                textInputAction: TextInputAction.done,
+                                prefixIcon: AppAssets.iconsKey.svg(),
+                                validator: (value) =>
+                                    Validators.validateConfirmPassword(
+                                      value,
+                                      controller.newPassword.text,
+                                    ),
+                                suffixIcon: IconButton(
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  splashRadius: 18.r,
+                                  onPressed: controller
+                                      .toggleConfirmPasswordVisibility,
+                                  icon: Icon(
+                                    controller.obscureConfirmPassword.value
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    color: AppColors.grey929292,
+                                    size: 18.spMin,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      yHeight(16.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.newPassword,
-                          label: AppStrings.newPassword,
-                          hintText: "Enter new password",
-                          obscureText: controller.obscureNewPassword.value,
-                          textInputAction: TextInputAction.done,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed: controller.toggleNewPasswordVisibility,
-                            icon: Icon(
-                              controller.obscureNewPassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
-                              size: 18.spMin,
-                            ),
-                          ),
-                        ),
-                      ),
-                      yHeight(16.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.confirmPasswordController,
-                          label: AppStrings.confirmPassword,
-                          hintText: "Confirm password",
-                          obscureText: controller.obscureConfirmPassword.value,
-                          textInputAction: TextInputAction.next,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed:
-                                controller.toggleConfirmPasswordVisibility,
-                            icon: Icon(
-                              controller.obscureConfirmPassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
-                              size: 18.spMin,
-                            ),
-                          ),
-                        ),
-                      ),
-                      yHeight(24.h),
+                      yHeight(28.h),
                     ],
                   ),
                 ),
               ),
               CommonButton(
                 title: AppStrings.updatePassword,
-                onPressed: () => Get.back(),
+                onPressed: controller.changePassword,
               ),
-              yHeight(24.h),
+              yHeight(15.h),
             ],
           ),
         ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -10,7 +12,6 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/auth/forgot_password/forgot_controller.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 import '../../../common_widget/inline_auth_text.dart';
 
 class VerificationCodeView extends GetView<ForgotController> {
@@ -58,7 +59,7 @@ class VerificationCodeView extends GetView<ForgotController> {
                   ),
                   children: [
                     TextSpan(
-                      text: AppStrings.verificationPhoneNumber,
+                      text: " ${Storage.getValue(Constants.phoneNumber)}",
                       style: TextStyle(
                         color: AppColors.white,
                         fontSize: 16.spMin,
@@ -69,11 +70,13 @@ class VerificationCodeView extends GetView<ForgotController> {
                 ),
               ),
               yHeight(28.h),
-              AppText(
-                text: AppStrings.codeWillExpire,
-                fontFamily: AppStrings.fontFamilyManrope,
-                textSize: 18.spMin,
-                fontWeight: FontWeight.w500,
+              Obx(
+                () => AppText(
+                  text: controller.codeExpiryText,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  textSize: 18.spMin,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               yHeight(18.h),
               CommonOtpField(controller: controller.otpController, length: 4),
@@ -85,7 +88,7 @@ class VerificationCodeView extends GetView<ForgotController> {
               yHeight(18.h),
               CommonButton(
                 title: AppStrings.verifyAndContinue,
-                onPressed: () => Get.toNamed(Routes.UPDATE_PASSWORD),
+                onPressed: controller.submitOtp,
               ),
               yHeight(24.h),
             ],
