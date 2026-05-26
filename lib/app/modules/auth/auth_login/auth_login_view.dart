@@ -125,17 +125,9 @@ class AuthLoginView extends GetView<AuthLoginController> {
                         title: AppStrings.signIn,
                         onPressed: () => Get.toNamed(Routes.AUTH_SIGNUP),
                       ),
-                      yHeight(15.h),
+                      yHeight(18.h),
                       socialLoginIcon(controller: controller),
-                      yHeight(15.h),
-                      Center(
-                        child: CommonRichText(
-                          normalText: AppStrings.loginAsA,
-                          actionText: AppStrings.guestUser,
-                          onTap: () => Get.toNamed(Routes.DASHBOARD),
-                        ),
-                      ),
-                      yHeight(8.h),
+                      yHeight(30.h),
                       Center(
                         child: CommonRichText(
                           normalText: AppStrings.dontHaveAnAccount,
@@ -157,7 +149,24 @@ class AuthLoginView extends GetView<AuthLoginController> {
 }
 
 Widget logo() {
-  return AppAssets.imagesAppLogo.png(width: 80.w, fit: BoxFit.contain);
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      AppAssets.imagesAppLogo.png(width: 80.w, fit: BoxFit.contain),
+      GestureDetector(
+        onTap: () => Get.toNamed(Routes.DASHBOARD),
+        child: AppText(
+          text: "Skip",
+          fontWeight: FontWeight.w700,
+          fontFamily: AppStrings.fontFamilyManrope,
+          color: AppColors.amaranth,
+          underline: true,
+          underlineColor: AppColors.amaranth,
+        ),
+      ),
+    ],
+  );
 }
 
 Widget socialLoginIcon({required AuthLoginController controller}) {

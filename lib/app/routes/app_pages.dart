@@ -8,6 +8,9 @@ import 'package:sportbetting/app/modules/auth/forgot_password/update_password_vi
 import 'package:sportbetting/app/modules/auth/onboarding/onboarding_binding.dart';
 import 'package:sportbetting/app/modules/auth/onboarding/onboarding_view.dart';
 import 'package:sportbetting/app/modules/auth/forgot_password/verification_code_view.dart';
+import 'package:sportbetting/app/modules/auth/top_up/top_up_binding.dart';
+import 'package:sportbetting/app/modules/auth/top_up/top_up_payment_method_view.dart';
+import 'package:sportbetting/app/modules/auth/top_up/top_up_view.dart';
 import 'package:sportbetting/app/modules/dashboard/dashboard_binding.dart';
 import 'package:sportbetting/app/modules/dashboard/dashboard_view.dart';
 import 'package:sportbetting/app/modules/favourites/favourites_binding.dart';
@@ -54,6 +57,16 @@ abstract class AppPages {
   static const INITIAL = Routes.ONBOARDING;
 
   static final routes = [
+    GetPage(
+      name: Routes.TOP_UP_PAYMENT,
+      page: () => const TopUpPaymentMethodView(),
+      binding: TopUpBinding(),
+    ),
+    GetPage(
+      name: Routes.TOP_UP,
+      page: () => const TopUpView(),
+      binding: TopUpBinding(),
+    ),
     GetPage(
       name: Routes.CONTACT_US,
       page: () => const ContactUs(),

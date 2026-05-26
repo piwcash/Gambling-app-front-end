@@ -26,6 +26,8 @@ abstract class AppAssets {
   static const String imagesManchester = 'assets/images/manchester.png';
   static const String imagesSpecialGift = 'assets/images/special_gift.png';
   static const String imagesVerifyEmail = 'assets/images/verify_email.png';
+  static const String logoAppIcon = 'assets/logo/app_icon.png';
+  static const String logoAppIcons = 'assets/logo/app_icons.png';
   static const String iconsVoteCount = 'assets/icons/vote_count.svg';
   static const String iconsChangeSuccess = 'assets/icons/change_success.svg';
   static const String iconsSearch = 'assets/icons/search.svg';
@@ -78,6 +80,7 @@ abstract class AppAssets {
   static const String iconsVoteInfo = 'assets/icons/vote_info.svg';
   static const String iconsRealMedrid = 'assets/icons/real_medrid.svg';
   static const String iconsGoogleLogo = 'assets/icons/google_logo.svg';
+  static const String iconsSecureEnp = 'assets/icons/secure_enp.svg';
   static const String iconsLogoIcon = 'assets/icons/logo_icon.svg';
   static const String iconsCalendar = 'assets/icons/calendar.svg';
   static const String iconsHLine = 'assets/icons/h_line.svg';

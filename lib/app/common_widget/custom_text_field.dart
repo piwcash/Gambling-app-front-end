@@ -12,6 +12,7 @@ class CustomTextField extends StatelessWidget {
   final String label;
   final String hintText;
   final Widget? prefixIcon;
+  final Widget? labelTrailing;
   final Widget? suffixIcon;
   final bool obscureText;
   final TextInputType? keyboardType;
@@ -26,6 +27,7 @@ class CustomTextField extends StatelessWidget {
     required this.label,
     required this.hintText,
     this.prefixIcon,
+    this.labelTrailing,
     this.suffixIcon,
     this.obscureText = false,
     this.keyboardType,
@@ -56,6 +58,7 @@ class CustomTextField extends StatelessWidget {
                 fontFamily: AppStrings.fontFamilyManrope,
                 fontWeight: FontWeight.w600,
               ),
+              if (labelTrailing != null) ...[const Spacer(), labelTrailing!],
             ],
           ),
           yHeight(10.h),
@@ -74,7 +77,6 @@ class CustomTextField extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyManrope,
               fontWeight: FontWeight.w500,
             ),
-
             decoration: InputDecoration(
               isDense: true,
               border: InputBorder.none,

@@ -62,8 +62,8 @@ class ChangePassword extends GetView<MoreController> {
                       Obx(
                         () => CustomTextField(
                           controller: controller.oldPassword,
-                          label: AppStrings.password,
-                          hintText: AppStrings.enterPassword,
+                          label: AppStrings.oldPassword,
+                          hintText: "Enter old password",
                           obscureText: controller.obscureOldPassword.value,
                           textInputAction: TextInputAction.next,
                           prefixIcon: AppAssets.iconsKey.svg(),
@@ -86,8 +86,8 @@ class ChangePassword extends GetView<MoreController> {
                       Obx(
                         () => CustomTextField(
                           controller: controller.newPassword,
-                          label: AppStrings.confirmPassword,
-                          hintText: AppStrings.confirmPasswordHint,
+                          label: AppStrings.newPassword,
+                          hintText: "Enter new password",
                           obscureText: controller.obscureNewPassword.value,
                           textInputAction: TextInputAction.done,
                           prefixIcon: AppAssets.iconsKey.svg(),
@@ -110,8 +110,8 @@ class ChangePassword extends GetView<MoreController> {
                       Obx(
                         () => CustomTextField(
                           controller: controller.confirmPasswordController,
-                          label: AppStrings.password,
-                          hintText: AppStrings.enterPassword,
+                          label: AppStrings.confirmPassword,
+                          hintText: "Confirm password",
                           obscureText: controller.obscureConfirmPassword.value,
                           textInputAction: TextInputAction.next,
                           prefixIcon: AppAssets.iconsKey.svg(),

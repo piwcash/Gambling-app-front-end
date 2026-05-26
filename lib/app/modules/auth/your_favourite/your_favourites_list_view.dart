@@ -80,7 +80,7 @@ class YourFavouritesListView extends GetView<YourFavouriteController> {
                       yHeight(20.h),
                       CommonButton(
                         title: AppStrings.continues,
-                        onPressed: () => Get.toNamed(Routes.DASHBOARD),
+                        onPressed: () => Get.toNamed(Routes.TOP_UP),
                       ),
                       yHeight(24.h),
                     ],

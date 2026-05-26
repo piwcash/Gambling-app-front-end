@@ -1,6 +1,8 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const TOP_UP_PAYMENT = _Paths.TOP_UP_PAYMENT;
+  static const TOP_UP = _Paths.TOP_UP;
   static const CONTACT_US = _Paths.CONTACT_US;
   static const ABOUT_US = _Paths.ABOUT_US;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
@@ -36,6 +38,8 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const TOP_UP_PAYMENT = '/top_up_payment';
+  static const TOP_UP = '/top_up';
   static const CONTACT_US = '/contact_us';
   static const ABOUT_US = '/about_us';
   static const EDIT_PROFILE = '/edit_profile';
