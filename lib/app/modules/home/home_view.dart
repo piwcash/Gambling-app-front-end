@@ -15,6 +15,8 @@ import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
+import '../../common/storage/user_storage.dart';
+
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
 
@@ -28,7 +30,7 @@ class HomeView extends GetView<HomeController> {
           padding: EdgeInsets.fromLTRB(15.w, 5.h, 15.w, 108.h),
           children: [
             HomeHeader(
-              userName: 'Andre',
+              userName: UserStorage.getUser()?.data?.fullName ?? "",
               subtitle: AppStrings.greatSeeyouback,
               totalVotes: 120,
             ),

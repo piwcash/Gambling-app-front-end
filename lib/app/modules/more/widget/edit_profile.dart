@@ -108,7 +108,16 @@ class EditProfile extends GetView<MoreController> {
             fileType: 'create_profile',
           ),
           child: selectedImage == null
-              ? _profileImage(profilePhoto)
+              ? Stack(
+                  children: [
+                    _profileImage(profilePhoto),
+                    Positioned(
+                      bottom: 3,
+                      right: 3,
+                      child: AppAssets.iconsUploadFile.svg(width: 30.w),
+                    ),
+                  ],
+                )
               : ClipOval(
                   child: Image.file(
                     File(selectedImage),
@@ -136,8 +145,8 @@ class EditProfile extends GetView<MoreController> {
 
     return CustomCacheNetworkImage(
       img: "${Constants.profilePhotoPathUrl}$profilePhoto",
-      width: 104.w,
-      height: 104.w,
+      width: 100.w,
+      height: 100.w,
       shape: ImageShape.circle,
       fit: BoxFit.cover,
       errorWidget: AppAssets.iconsProfileUpload.svg(width: 105.w),

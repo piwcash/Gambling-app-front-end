@@ -56,6 +56,7 @@ abstract class AppAssets {
   static const String iconsVoteSuccess = 'assets/icons/vote_success.svg';
   static const String iconsMgs = 'assets/icons/mgs.svg';
   static const String iconsHouse = 'assets/icons/House.png';
+  static const String iconsUploadFile = 'assets/icons/upload_file.svg';
   static const String iconsAboutUs = 'assets/icons/about_us.png';
   static const String iconsEmail = 'assets/icons/email.svg';
   static const String iconsSpecialOffer = 'assets/icons/special_offer.svg';

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/state_manager.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/user_storage.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -9,6 +11,8 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
+
+import 'custom_cache_networking_image.dart';
 
 class HomeHeader extends StatelessWidget {
   final String userName;
@@ -28,12 +32,21 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(
-          AppAssets.imagesUserPhoto,
-          width: 50,
-          height: 50,
-          fit: BoxFit.contain,
-        ),
+        (UserStorage.getUser()?.data?.profilePhoto != null)
+            ? CustomCacheNetworkImage(
+                img:
+                    "${Constants.profilePhotoPathUrl}${UserStorage.getUser()?.data?.profilePhoto ?? ""}",
+                width: 50,
+                height: 50,
+                borderRadius: 25,
+                fit: BoxFit.contain,
+              )
+            : Image.asset(
+                AppAssets.imagesUserPhoto,
+                width: 50,
+                height: 50,
+                fit: BoxFit.contain,
+              ),
         xWidth(8.w),
         Expanded(
           child: Column(
