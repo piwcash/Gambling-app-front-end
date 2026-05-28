@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class OnboardingController extends GetxController {
-  static const Duration _navigationDelay = Duration(seconds: 4);
+  static const Duration _navigationDelay = Duration(seconds: 3);
 
   Timer? _navigationTimer;
 
@@ -19,7 +21,8 @@ class OnboardingController extends GetxController {
   }
 
   void navigateToNextScreen() {
-    Get.offAllNamed(Routes.AUTH_LOGIN);
+    final token = Storage.getValue<String>(Constants.token)?.trim() ?? '';
+    Get.offAllNamed(token.isNotEmpty ? Routes.DASHBOARD : Routes.AUTH_LOGIN);
   }
 
   @override

@@ -1,16 +1,22 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
+import 'package:sportbetting/app/common/util/camera_helper.dart';
 import 'package:sportbetting/app/common_widget/custome_loader.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/profile_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
-class MoreController extends GetxController {
+class MoreController extends GetxController
+    implements CameraOnCompleteListener {
   final changePasswordFormKey = GlobalKey<FormState>();
+  final contactUsFormKey = GlobalKey<FormState>();
   final oldPassword = TextEditingController();
   final newPassword = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -19,11 +25,75 @@ class MoreController extends GetxController {
   final changeEmail = TextEditingController();
   final editProfileName = TextEditingController();
   final editProfileCountry = TextEditingController();
+  final contactUsFullname = TextEditingController();
+  final contactUsEmail = TextEditingController();
+  final contactUsSubject = TextEditingController();
+  final contactUsMessage = TextEditingController();
 
   final obscureOldPassword = true.obs;
   final obscureNewPassword = true.obs;
   final obscureConfirmPassword = true.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
+  String? uploadImag;
+  late CameraHelper cameraHelper;
+  bool isLoadProfile = false;
+
+  ProfileModel? profileModel;
+
+  @override
+  void onInit() {
+    super.onInit();
+    cameraHelper = CameraHelper(this);
+  }
+
+  void onMoreViewOpened() {
+    if (isLoadProfile) return;
+    fetchProfile();
+  }
+
+  Future<void> onContactUsOpened() async {
+    if (profileModel == null && !isLoadProfile) {
+      await fetchProfile();
+    }
+    _setContactUsProfileFields();
+  }
+
+  Future<void> onEditProfileOpened() async {
+    if (profileModel == null && !isLoadProfile) {
+      await fetchProfile();
+    }
+    _setEditProfileFields();
+  }
+
+  void _setContactUsProfileFields() {
+    final fullName = profileModel?.data?.fullName?.trim() ?? '';
+    final email = profileModel?.data?.email?.trim() ?? '';
+
+    if (fullName.isNotEmpty) {
+      contactUsFullname.text = fullName;
+    }
+    if (email.isNotEmpty) {
+      contactUsEmail.text = email;
+    }
+  }
+
+  void _setEditProfileFields() {
+    final fullName = profileModel?.data?.fullName?.trim() ?? '';
+    final country = profileModel?.data?.country?.trim() ?? '';
+
+    if (fullName.isNotEmpty) {
+      editProfileName.text = fullName;
+    }
+    if (country.isNotEmpty) {
+      editProfileCountry.text = country;
+    }
+  }
+
+  @override
+  void onSuccessFile(String file, String fileType, String thumbnail) {
+    uploadImag = file;
+    update();
+  }
 
   void toggleOldPasswordVisibility() {
     obscureOldPassword.toggle();
@@ -41,12 +111,6 @@ class MoreController extends GetxController {
     switch (item.title) {
       case 'Change Password':
         Get.toNamed(Routes.CHANGE_PASSWORD);
-        return;
-      case 'Change Phone Number':
-        Get.toNamed(Routes.CHANGE_PHONE_NUMBER);
-        return;
-      case 'Change Email Address':
-        Get.toNamed(Routes.CHANGE_EMAIL);
         return;
       case 'Payment Method':
         Get.toNamed(Routes.PAYMENT_METHOD);
@@ -71,10 +135,6 @@ class MoreController extends GetxController {
     }
   }
 
-  void onLogOutTap() {
-    Get.offAllNamed(Routes.AUTH_LOGIN);
-  }
-
   void _showComingSoon(String title) {
     Get.snackbar(
       title,
@@ -91,12 +151,90 @@ class MoreController extends GetxController {
     super.onClose();
   }
 
+  // Fetch Profile  Call
+  Future<void> fetchProfile() async {
+    isLoadProfile = true;
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.fetchProfileUrl);
+      ApiResponse.getResponse(response);
+      profileModel = ProfileModel.fromJson(response.body);
+      isLoadProfile = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      isLoadProfile = false;
+      update();
+    }
+  }
+
+  // Logout Call
+  Future<void> onLogOutTap() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.logoutUrl, {});
+      ApiResponse.getResponse(response);
+      await Storage.clearStorage();
+      CustomLoaders.closeDialog();
+      Get.offAllNamed(Routes.AUTH_LOGIN);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Update And Edit Profile
+  Future<void> updateProfileCall() async {
+    final imagePath = uploadImag ?? '';
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final Map<String, dynamic> data = {
+        'full_name': editProfileName.text.trim(),
+        'country': editProfileCountry.text.trim(),
+      };
+      if (imagePath.isNotEmpty) {
+        final imageFile = File(imagePath);
+        data['profile_photo'] = MultipartFile(
+          imageFile,
+          filename: imageFile.path.split(Platform.pathSeparator).last,
+          contentType: _imageContentType(imageFile.path),
+        );
+      } else {
+        data['profile_photo'] = "";
+      }
+      final formData = FormData(data);
+      final response = await _apiHelper.postApi(
+        Constants.updateProfileUrl,
+        formData,
+      );
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      fetchProfile();
+      Get.back();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
   // Change Password
   Future<void> changePassword() async {
     if (!(changePasswordFormKey.currentState?.validate() ?? false)) {
       return;
     }
-
     CustomLoaders.showLoading();
     update();
     try {
@@ -116,6 +254,47 @@ class MoreController extends GetxController {
       update();
     }
   }
+
+  // Contact US
+  Future<void> contactUsCall() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.contactUsUrl, {
+        "subject": contactUsSubject.text.trim(),
+        "message": contactUsMessage.text.trim(),
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      contactUsSubject.clear();
+      contactUsMessage.clear();
+      Get.back();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+}
+
+String _imageContentType(String filePath) {
+  final extension = filePath.split('.').last.toLowerCase();
+  switch (extension) {
+    case 'png':
+      return 'image/png';
+    case 'webp':
+      return 'image/webp';
+    case 'heic':
+    case 'heif':
+      return 'image/heic';
+    case 'jpg':
+    case 'jpeg':
+    default:
+      return 'image/jpeg';
+  }
 }
 
 // List of all the setting model title
@@ -129,14 +308,6 @@ final List<MoreSettingItemModel> settingsItems = const [
   MoreSettingItemModel(
     title: 'Change Password',
     prefixIcon: AppAssets.iconsSettingKey,
-  ),
-  MoreSettingItemModel(
-    title: 'Change Phone Number',
-    prefixIcon: AppAssets.iconsSetPhone,
-  ),
-  MoreSettingItemModel(
-    title: 'Change Email Address',
-    prefixIcon: AppAssets.iconsEmail,
   ),
 ];
 

@@ -26,4 +26,14 @@ abstract class Constants {
   static const String forgotPasswordUrl = "user/forgot/password";
 
   static const String resetPasswordUrl = "user/reset/password";
+
+  static const String loginUrl = "user/login";
+
+  static const String logoutUrl = "user/logout";
+
+  static const String updateProfileUrl = "user/update/profile";
+
+  static const String contactUsUrl = "user/contact/us";
+
+  static const String fetchProfileUrl = "user/self/profile";
 }

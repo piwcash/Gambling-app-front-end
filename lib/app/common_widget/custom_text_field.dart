@@ -18,8 +18,10 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
   final ValueChanged<String>? onChanged;
   final FormFieldValidator<String>? validator;
+  final bool? readOnly;
 
   const CustomTextField({
     super.key,
@@ -27,12 +29,14 @@ class CustomTextField extends StatelessWidget {
     required this.label,
     required this.hintText,
     this.prefixIcon,
+    this.readOnly,
     this.labelTrailing,
     this.suffixIcon,
     this.obscureText = false,
     this.keyboardType,
     this.textInputAction,
     this.inputFormatters,
+    this.autofillHints,
     this.onChanged,
     this.validator,
   });
@@ -63,11 +67,13 @@ class CustomTextField extends StatelessWidget {
           ),
           yHeight(10.h),
           TextFormField(
+            readOnly: readOnly ?? false,
             controller: controller,
             obscureText: obscureText,
             keyboardType: keyboardType,
             textInputAction: textInputAction,
             inputFormatters: inputFormatters,
+            autofillHints: autofillHints,
             onChanged: onChanged,
             validator: validator,
             cursorColor: AppColors.white,

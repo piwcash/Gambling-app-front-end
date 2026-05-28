@@ -16,7 +16,7 @@ class UpdatePasswordView extends GetView<ForgotController> {
   const UpdatePasswordView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: SafeArea(

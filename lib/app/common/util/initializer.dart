@@ -38,6 +38,7 @@ abstract class Initializer {
         FlutterError.dumpErrorToConsole(details);
         Get.printInfo(info: details.stack.toString());
       };
+      await _initStorage();
       // await _initServices();
       runApp();
     }, (error, stack) {});

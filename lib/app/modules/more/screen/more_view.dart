@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
+import 'package:sportbetting/app/common_widget/profile_card_shimmer.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
@@ -31,7 +34,14 @@ class MoreView extends GetView<MoreController> {
               fontFamily: AppStrings.fontFamilyManrope,
             ),
             yHeight(18.h),
-            profileCard(),
+            GetBuilder<MoreController>(
+              builder: (controller) {
+                if (controller.isLoadProfile) {
+                  return const ProfileCardShimmer();
+                }
+                return profileCard(controller: controller);
+              },
+            ),
             yHeight(18.h),
             votesCard(),
             yHeight(14.h),
@@ -68,7 +78,8 @@ class MoreView extends GetView<MoreController> {
   }
 }
 
-Widget profileCard() {
+Widget profileCard({MoreController? controller}) {
+  var data = controller?.profileModel?.data;
   return GestureDetector(
     onTap: () => Get.toNamed(Routes.EDIT_PROFILE),
     child: Container(
@@ -94,30 +105,37 @@ Widget profileCard() {
         ),
         child: Row(
           children: [
-            AppAssets.imagesUserPhoto.png(
-              width: 48.w,
-              height: 48.w,
-              fit: BoxFit.cover,
-            ),
-            xWidth(12.w),
+            (data?.profilePhoto?.isNotEmpty ?? false)
+                ? CustomCacheNetworkImage(
+                    img:
+                        "${Constants.profilePhotoPathUrl}${data!.profilePhoto ?? ""}",
+                    width: 50,
+                    height: 50,
+                    borderRadius: 25,
+                    fit: BoxFit.contain,
+                  )
+                : AppAssets.imagesUserPhoto.png(
+                    width: 48.w,
+                    height: 48.w,
+                    fit: BoxFit.cover,
+                  ),
+            xWidth(10.w),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: 'Alex Johnson',
+                    text: data?.fullName ?? "",
                     textSize: 20.spMin,
                     color: AppColors.whiteFCFDFD,
                     fontWeight: FontWeight.w700,
                     fontFamily: AppStrings.fontFamilyManrope,
                     maxlines: 1,
                   ),
-
                   yHeight(2.h),
-
                   AppText(
-                    text: 'alex.johnson@gmail.com',
+                    text: data?.email ?? "",
                     textSize: 14.spMin,
                     color: AppColors.grey929292,
                     fontWeight: FontWeight.w500,

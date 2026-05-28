@@ -74,6 +74,10 @@ class DashboardController extends GetxController {
 
     if (selectedIndex.value == index) return;
     selectedIndex.value = index;
+
+    if (index == 3 && Get.isRegistered<MoreController>()) {
+      Get.find<MoreController>().onMoreViewOpened();
+    }
   }
 
   bool isSelected(int index) => selectedIndex.value == index;

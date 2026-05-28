@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get/get.dart';
@@ -17,16 +18,30 @@ import 'package:sportbetting/firebase_options.dart';
 enum SocialLoginProvider { facebook, google, apple, x }
 
 class AuthLoginController extends GetxController {
+  static const String _rememberLoginKey = 'remember_login';
+  static const String _rememberedPhoneKey = 'remembered_phone_number';
+  static const String _rememberedPasswordKey = 'remembered_password';
+
+  final formKey = GlobalKey<FormState>();
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
 
-  final rememberMe = true.obs;
+  final rememberMe = false.obs;
   final obscurePassword = true.obs;
   final socialLoginInProgress = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
 
+  @override
+  void onInit() {
+    super.onInit();
+    _loadRememberedLogin();
+  }
+
   void toggleRememberMe(bool? value) {
     rememberMe.value = value ?? false;
+    if (!rememberMe.value) {
+      _clearRememberedLogin();
+    }
   }
 
   void togglePasswordVisibility() {
@@ -133,22 +148,31 @@ class AuthLoginController extends GetxController {
     super.onClose();
   }
 
+  Future<void> submitLogin() async {
+    if (!(formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    await loginCall();
+  }
+
   // Login Call
-  Future<void> signupUser() async {
+  Future<void> loginCall() async {
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.postApi(Constants.signupUrl, {
+      final response = await _apiHelper.postApi(Constants.loginUrl, {
         "phone_number": phoneController.text.trim(),
         "password": passwordController.text.trim(),
-        "is_term_condition_accepted": "",
       });
       final data = ApiResponse.getResponse(response);
+      // Save user model
       final signupModel = SignupModel.fromJson(data);
-      Storage.saveValue(Constants.token, signupModel.token ?? '');
+      await Storage.saveValue(Constants.token, signupModel.token ?? '');
       await Storage.saveValue('signup_data', signupModel.toJson());
+      await _saveRememberedLogin();
+      TextInput.finishAutofillContext(shouldSave: rememberMe.value);
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.DASHBOARD);
+      Get.offAllNamed(Routes.DASHBOARD);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
@@ -157,5 +181,37 @@ class AuthLoginController extends GetxController {
       CustomLoaders.closeDialog();
       update();
     }
+  }
+
+  void _loadRememberedLogin() {
+    rememberMe.value =
+        Storage.getValue<bool>(_rememberLoginKey) ?? rememberMe.value;
+
+    if (!rememberMe.value) {
+      return;
+    }
+
+    phoneController.text =
+        Storage.getValue<String>(_rememberedPhoneKey)?.trim() ?? '';
+    passwordController.text =
+        Storage.getValue<String>(_rememberedPasswordKey) ?? '';
+  }
+
+  Future<void> _saveRememberedLogin() async {
+    await Storage.saveValue(_rememberLoginKey, rememberMe.value);
+
+    if (!rememberMe.value) {
+      await _clearRememberedLogin();
+      return;
+    }
+
+    await Storage.saveValue(_rememberedPhoneKey, phoneController.text.trim());
+    await Storage.saveValue(_rememberedPasswordKey, passwordController.text);
+  }
+
+  Future<void> _clearRememberedLogin() async {
+    await Storage.removeValue(_rememberedPhoneKey);
+    await Storage.removeValue(_rememberedPasswordKey);
+    await Storage.saveValue(_rememberLoginKey, false);
   }
 }

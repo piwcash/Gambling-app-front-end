@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_checkbox.dart';
@@ -28,115 +29,122 @@ class AuthLoginView extends GetView<AuthLoginController> {
               padding: EdgeInsets.symmetric(horizontal: 18.w),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      yHeight(15.h),
-                      logo(),
-                      yHeight(10.h),
-                      AppText(
-                        text: AppStrings.welcomeBack,
-                        fontFamily: AppStrings.fontFamilyManrope,
-                        textSize: 27.spMin,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      yHeight(5.h),
-                      AppText(
-                        text: AppStrings.signInContinueVoting,
-                        fontFamily: AppStrings.fontFamilyManrope,
-                        color: AppColors.grey929292,
-                        textSize: 15.spMin,
-                        fontWeight: FontWeight.w400,
-                        lineHeight: 1.5,
-                      ),
-                      // Phone number field
-                      yHeight(18.h),
-                      CustomTextField(
-                        controller: controller.phoneController,
-                        label: AppStrings.phoneNumber,
-                        hintText: AppStrings.enterPhoneNumber,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        prefixIcon: AppAssets.iconsPhone.svg(),
-                      ),
-                      // Password  field
-                      yHeight(16.h),
-                      Obx(
-                        () => CustomTextField(
-                          controller: controller.passwordController,
-                          label: AppStrings.password,
-                          hintText: AppStrings.enterPassword,
-                          obscureText: controller.obscurePassword.value,
-                          prefixIcon: AppAssets.iconsKey.svg(),
-                          suffixIcon: IconButton(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            splashRadius: 18.r,
-                            onPressed: controller.togglePasswordVisibility,
-                            icon: Icon(
-                              controller.obscurePassword.value
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.grey929292,
+                child: AutofillGroup(
+                  child: Form(
+                    key: controller.formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        yHeight(15.h),
+                        logo(),
+                        yHeight(10.h),
+                        AppText(
+                          text: AppStrings.welcomeBack,
+                          fontFamily: AppStrings.fontFamilyManrope,
+                          textSize: 27.spMin,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        yHeight(5.h),
+                        AppText(
+                          text: AppStrings.signInContinueVoting,
+                          fontFamily: AppStrings.fontFamilyManrope,
+                          color: AppColors.grey929292,
+                          textSize: 15.spMin,
+                          fontWeight: FontWeight.w400,
+                          lineHeight: 1.5,
+                        ),
+                        // Phone number field
+                        yHeight(18.h),
+                        CustomTextField(
+                          controller: controller.phoneController,
+                          label: AppStrings.phoneNumber,
+                          hintText: AppStrings.enterPhoneNumber,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.telephoneNumber],
+                          prefixIcon: AppAssets.iconsPhone.svg(),
+                          validator: Validators.validatePhone,
+                        ),
+                        // Password  field
+                        yHeight(16.h),
+                        Obx(
+                          () => CustomTextField(
+                            controller: controller.passwordController,
+                            label: AppStrings.password,
+                            hintText: AppStrings.enterPassword,
+                            obscureText: controller.obscurePassword.value,
+                            textInputAction: TextInputAction.done,
+                            autofillHints: const [AutofillHints.password],
+                            prefixIcon: AppAssets.iconsKey.svg(),
+                            validator: Validators.validatePassword,
+                            suffixIcon: IconButton(
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(),
+                              splashRadius: 18.r,
+                              onPressed: controller.togglePasswordVisibility,
+                              icon: Icon(
+                                controller.obscurePassword.value
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                                color: AppColors.grey929292,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      //  Remember Me
-                      yHeight(12.h),
-                      Row(
-                        children: [
-                          Obx(
-                            () => CommonCheckbox(
-                              value: controller.rememberMe.value,
-                              onChanged: controller.toggleRememberMe,
+                        //  Remember Me
+                        yHeight(12.h),
+                        Row(
+                          children: [
+                            Obx(
+                              () => CommonCheckbox(
+                                value: controller.rememberMe.value,
+                                onChanged: controller.toggleRememberMe,
+                              ),
                             ),
-                          ),
-                          xWidth(5.w),
-                          AppText(
-                            text: AppStrings.rememberMe,
-                            fontFamily: AppStrings.fontFamilyManrope,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          const Spacer(),
-                          TextButton(
-                            onPressed: () => Get.toNamed(Routes.FORGOT),
-                            style: TextButton.styleFrom(
-                              minimumSize: Size.zero,
-                              padding: EdgeInsets.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            child: AppText(
-                              text: AppStrings.forgotPassword,
+                            xWidth(5.w),
+                            AppText(
+                              text: AppStrings.rememberMe,
                               fontFamily: AppStrings.fontFamilyManrope,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.redFF2C32,
-                              underline: true,
-                              underlineColor: AppColors.redFF2C32,
                             ),
-                          ),
-                        ],
-                      ),
-                      yHeight(18.h),
-                      CommonButton(
-                        title: AppStrings.signIn,
-                        onPressed: () => Get.toNamed(Routes.AUTH_SIGNUP),
-                      ),
-                      yHeight(18.h),
-                      socialLoginIcon(controller: controller),
-                      yHeight(30.h),
-                      Center(
-                        child: CommonRichText(
-                          normalText: AppStrings.dontHaveAnAccount,
-                          actionText: AppStrings.signUp,
-                          onTap: () => Get.toNamed(Routes.AUTH_SIGNUP),
+                            const Spacer(),
+                            TextButton(
+                              onPressed: () => Get.toNamed(Routes.FORGOT),
+                              style: TextButton.styleFrom(
+                                minimumSize: Size.zero,
+                                padding: EdgeInsets.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              child: AppText(
+                                text: AppStrings.forgotPassword,
+                                fontFamily: AppStrings.fontFamilyManrope,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.redFF2C32,
+                                underline: true,
+                                underlineColor: AppColors.redFF2C32,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      yHeight(22.h),
-                    ],
+                        yHeight(18.h),
+                        CommonButton(
+                          title: AppStrings.signIn,
+                          onPressed: controller.submitLogin,
+                        ),
+                        yHeight(18.h),
+                        socialLoginIcon(controller: controller),
+                        yHeight(30.h),
+                        Center(
+                          child: CommonRichText(
+                            normalText: AppStrings.dontHaveAnAccount,
+                            actionText: AppStrings.signUp,
+                            onTap: () => Get.toNamed(Routes.AUTH_SIGNUP),
+                          ),
+                        ),
+                        yHeight(22.h),
+                      ],
+                    ),
                   ),
                 ),
               ),
