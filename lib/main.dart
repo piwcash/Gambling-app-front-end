@@ -32,6 +32,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// HTTP
 class MyHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext? context) {

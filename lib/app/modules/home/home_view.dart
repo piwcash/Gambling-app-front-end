@@ -14,7 +14,6 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
-
 import '../../common/storage/user_storage.dart';
 
 class HomeView extends GetView<HomeController> {
