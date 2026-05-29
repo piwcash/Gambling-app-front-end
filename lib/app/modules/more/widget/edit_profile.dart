@@ -62,7 +62,7 @@ class EditProfile extends GetView<MoreController> {
                             prefixIcon: AppAssets.iconsCountry.svg(),
                             inputFormatters: [
                               FilteringTextInputFormatter.deny(
-                                RegExp(r'[0-9]'),
+                                RegExp(r'[0-9@#$%^&*()_]'),
                               ),
                             ],
                           ),

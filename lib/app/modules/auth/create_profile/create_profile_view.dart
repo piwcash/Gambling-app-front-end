@@ -60,7 +60,9 @@ class CreateProfileView extends GetView<CreateProfileController> {
                         textInputAction: TextInputAction.done,
                         prefixIcon: AppAssets.iconsCountry.svg(),
                         inputFormatters: [
-                          FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+                          FilteringTextInputFormatter.deny(
+                            RegExp(r'[0-9@#$%^&*()_]'),
+                          ),
                         ],
                       ),
                       yHeight(16.h),
