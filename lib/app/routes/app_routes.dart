@@ -1,10 +1,12 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const TERM_CONDITION = _Paths.TERM_CONDITION;
   static const TOP_UP_PAYMENT = _Paths.TOP_UP_PAYMENT;
   static const TOP_UP = _Paths.TOP_UP;
   static const CONTACT_US = _Paths.CONTACT_US;
   static const ABOUT_US = _Paths.ABOUT_US;
+  static const PRIVACY_POLICY = _Paths.PRIVACY_POLICY;
   static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
   static const PAYMENT_SUCCESS = _Paths.PAYMENT_SUCCESS;
   static const VOTE_BALANCE = _Paths.VOTE_BALANCE;
@@ -38,10 +40,12 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const TERM_CONDITION = '/terms_condition';
   static const TOP_UP_PAYMENT = '/top_up_payment';
   static const TOP_UP = '/top_up';
   static const CONTACT_US = '/contact_us';
   static const ABOUT_US = '/about_us';
+  static const PRIVACY_POLICY = '/privacy_policy';
   static const EDIT_PROFILE = '/edit_profile';
   static const PAYMENT_SUCCESS = '/payment_success';
   static const VOTE_BALANCE = '/vote_balance';

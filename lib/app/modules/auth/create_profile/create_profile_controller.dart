@@ -36,37 +36,64 @@ class CreateProfileController extends GetxController
     update();
   }
 
-  String? validateFullName(String? value) {
-    if ((value ?? '').trim().isEmpty) {
-      return AppStrings.fieldCantBeEmpty;
-    }
-    return null;
-  }
-
-  String? validateCountry(String? value) {
-    if ((value ?? '').trim().isEmpty) {
-      return AppStrings.fieldCantBeEmpty;
-    }
-    return null;
-  }
-
-  String? validateEmail(String? value) {
-    return Validators.validateEmail(value?.trim() ?? '');
-  }
-
   void submitProfile() {
-    if (!(formKey.currentState?.validate() ?? false)) {
+    if (!_validateProfileFields()) {
       return;
     }
     if ((uploadImag ?? '').isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please select a profile image.',
-        colorText: AppColors.white,
-      );
+      _showProfileError('Please select a profile image.');
       return;
     }
     createProfileCall();
+  }
+
+  bool _validateProfileFields() {
+    final fullName = fullNameController.text.trim();
+    final country = countryController.text.trim();
+    final email = emailController.text.trim();
+
+    final fullNameError = _validateTextOnlyField(
+      value: fullName,
+      fieldName: AppStrings.fullName,
+    );
+    if (fullNameError != null) {
+      _showProfileError(fullNameError);
+      return false;
+    }
+
+    final countryError = _validateTextOnlyField(
+      value: country,
+      fieldName: AppStrings.country,
+    );
+    if (countryError != null) {
+      _showProfileError(countryError);
+      return false;
+    }
+
+    final emailError = Validators.validateEmail(email);
+    if (emailError != null) {
+      _showProfileError(emailError);
+      return false;
+    }
+
+    return true;
+  }
+
+  String? _validateTextOnlyField({
+    required String value,
+    required String fieldName,
+  }) {
+    if (value.isEmpty) {
+      return '$fieldName ${AppStrings.cantBeEmpty}';
+    } else if (RegExp(r'[0-9]').hasMatch(value)) {
+      return '$fieldName cannot contain numbers.';
+    }
+
+    return null;
+  }
+
+  void _showProfileError(String message) {
+    Get.snackbar('Error', message, colorText: AppColors.white);
   }
 
   @override
@@ -81,11 +108,7 @@ class CreateProfileController extends GetxController
   Future<void> createProfileCall() async {
     final imagePath = uploadImag ?? '';
     if (imagePath.isEmpty || !File(imagePath).existsSync()) {
-      Get.snackbar(
-        'Error',
-        'Selected profile image is no longer available.',
-        colorText: AppColors.white,
-      );
+      _showProfileError('Selected profile image is no longer available.');
       return;
     }
     final imageFile = File(imagePath);

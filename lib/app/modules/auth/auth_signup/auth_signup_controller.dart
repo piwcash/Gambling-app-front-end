@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/storage/storage.dart';
+import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/common_widget/custome_loader.dart';
@@ -42,7 +43,7 @@ class AuthSignupController extends GetxController {
   }
 
   Future<void> submitSignup() async {
-    if (!(formKey.currentState?.validate() ?? false)) {
+    if (!_validateSignupFields()) {
       return;
     }
     if (!acceptTerms.value) {
@@ -55,6 +56,48 @@ class AuthSignupController extends GetxController {
     }
 
     await signupUser();
+  }
+
+  bool _validateSignupFields() {
+    final phoneNumber = phoneController.text.trim();
+    final password = passwordController.text.trim();
+    final confirmPassword = confirmPasswordController.text.trim();
+
+    final phoneError = _validatePhoneNumber(phoneNumber);
+    if (phoneError != null) {
+      showSignupError(phoneError);
+      return false;
+    }
+
+    final passwordError = validateSignupPassword(password);
+    if (passwordError != null) {
+      showSignupError(passwordError);
+      return false;
+    }
+
+    if (confirmPassword.isEmpty) {
+      showSignupError(
+        '${AppStrings.confirmPassword} ${AppStrings.cantBeEmpty}',
+      );
+      return false;
+    }
+
+    if (confirmPassword != password) {
+      showSignupError(AppStrings.confirmPasswordValidation);
+      return false;
+    }
+
+    return true;
+  }
+
+  String? _validatePhoneNumber(String value) {
+    if (value.isEmpty) {
+      return 'Phone number ${AppStrings.cantBeEmpty}';
+    } else if (value.length != 10 || !GetUtils.isNumericOnly(value)) {
+      return AppStrings.enterValidNumber;
+    }
+
+    return null;
   }
 
   @override

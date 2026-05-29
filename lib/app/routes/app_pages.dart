@@ -32,6 +32,8 @@ import 'package:sportbetting/app/modules/more/widget/change_phone_number.dart';
 import 'package:sportbetting/app/modules/more/widget/contact_us.dart';
 import 'package:sportbetting/app/modules/more/widget/edit_profile.dart';
 import 'package:sportbetting/app/modules/more/widget/notification.dart';
+import 'package:sportbetting/app/modules/more/widget/privacy_policy.dart';
+import 'package:sportbetting/app/modules/more/widget/term_and_condition.dart';
 import 'package:sportbetting/app/modules/search/search_binding.dart';
 import 'package:sportbetting/app/modules/search/search_view.dart';
 import 'package:sportbetting/app/modules/vote_best_player/vote_widget/see_vote_player_widget.dart';
@@ -73,8 +75,18 @@ abstract class AppPages {
       binding: MoreBinding(),
     ),
     GetPage(
+      name: Routes.TERM_CONDITION,
+      page: () => const TermAndCondition(),
+      binding: MoreBinding(),
+    ),
+    GetPage(
       name: Routes.ABOUT_US,
       page: () => const AboutUs(),
+      binding: MoreBinding(),
+    ),
+    GetPage(
+      name: Routes.PRIVACY_POLICY,
+      page: () => const PrivacyPolicy(),
       binding: MoreBinding(),
     ),
     GetPage(

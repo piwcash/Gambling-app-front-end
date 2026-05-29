@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
-import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
@@ -25,93 +24,81 @@ class ContactUs extends GetView<MoreController> {
         builder: (_) {
           return SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(15.w, 55.h, 15.w, 25.h),
-            child: Form(
-              key: controller.contactUsFormKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const CommonHeader(title: 'Contact Us'),
-                  yHeight(30.h),
-                  const _ContactInfoTile(
-                    icon: Icons.mail_outline,
-                    iconBackgroundColor: Color(0xFF148800),
-                    label: 'Email',
-                    value: 'support@fanvote.com',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const CommonHeader(title: 'Contact Us'),
+                yHeight(25.h),
+                const _ContactInfoTile(
+                  icon: Icons.mail_outline,
+                  iconBackgroundColor: Color(0xFF148800),
+                  label: 'Email',
+                  value: 'support@fanvote.com',
+                ),
+                yHeight(15.h),
+                const _ContactInfoTile(
+                  icon: Icons.phone_outlined,
+                  iconBackgroundColor: Color(0xFF2E56AE),
+                  label: 'Phone',
+                  value: '+1 (555) 123-4567',
+                ),
+                yHeight(15.h),
+                const _ContactInfoTile(
+                  icon: Icons.location_on_outlined,
+                  iconBackgroundColor: Color(0xFFE53658),
+                  label: 'Address',
+                  value: '123 Football Street',
+                  caption: 'Sports City, SC 12345',
+                ),
+                yHeight(20.h),
+                AppText(
+                  text: 'Send Us a Message',
+                  color: AppColors.whiteFCFDFD,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+                yHeight(10.h),
+                CustomTextField(
+                  controller: controller.contactUsFullname,
+                  label: 'Name',
+                  hintText: 'Your name',
+                  textInputAction: TextInputAction.done,
+                  prefixIcon: AppAssets.iconsFullName.svg(),
+                  readOnly: true,
+                ),
+                yHeight(12.h),
+                CustomTextField(
+                  controller: controller.contactUsEmail,
+                  label: 'Email',
+                  hintText: 'your.email@example.com',
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.done,
+                  prefixIcon: AppAssets.iconsEmail.svg(),
+                  readOnly: true,
+                ),
+                yHeight(12.h),
+                CustomTextField(
+                  controller: controller.contactUsSubject,
+                  label: 'Subject',
+                  hintText: 'Select a subject',
+                  textInputAction: TextInputAction.next,
+                  prefixIcon: AppAssets.iconsFileText.svg(
+                    color: AppColors.white,
                   ),
-                  yHeight(15.h),
-                  const _ContactInfoTile(
-                    icon: Icons.phone_outlined,
-                    iconBackgroundColor: Color(0xFF2E56AE),
-                    label: 'Phone',
-                    value: '+1 (555) 123-4567',
+                  suffixIcon: Icon(
+                    Icons.keyboard_arrow_down,
+                    color: AppColors.grey929292,
+                    size: 20.spMin,
                   ),
-                  yHeight(15.h),
-                  const _ContactInfoTile(
-                    icon: Icons.location_on_outlined,
-                    iconBackgroundColor: Color(0xFFE53658),
-                    label: 'Address',
-                    value: '123 Football Street',
-                    caption: 'Sports City, SC 12345',
-                  ),
-                  yHeight(20.h),
-                  AppText(
-                    text: 'Send Us a Message',
-                    color: AppColors.whiteFCFDFD,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                  ),
-                  yHeight(10.h),
-                  CustomTextField(
-                    controller: controller.contactUsFullname,
-                    label: 'Name',
-                    hintText: 'Your name',
-                    textInputAction: TextInputAction.done,
-                    prefixIcon: AppAssets.iconsFullName.svg(),
-                    validator: Validators.validateEmpty,
-                    readOnly: true,
-                  ),
-                  yHeight(12.h),
-                  CustomTextField(
-                    controller: controller.contactUsEmail,
-                    label: 'Email',
-                    hintText: 'your.email@example.com',
-                    keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.done,
-                    prefixIcon: AppAssets.iconsEmail.svg(),
-                    validator: Validators.validateEmail,
-                    readOnly: true,
-                  ),
-                  yHeight(12.h),
-                  CustomTextField(
-                    controller: controller.contactUsSubject,
-                    label: 'Subject',
-                    hintText: 'Select a subject',
-                    textInputAction: TextInputAction.next,
-                    prefixIcon: AppAssets.iconsFileText.svg(
-                      color: AppColors.white,
-                    ),
-                    validator: Validators.validateEmpty,
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: AppColors.grey929292,
-                      size: 20.spMin,
-                    ),
-                  ),
-                  yHeight(12.h),
-                  _MessageField(controller: controller.contactUsMessage),
-                  yHeight(15.h),
-                  CommonButton(
-                    title: 'Send Message',
-                    onPressed: () {
-                      if (controller.contactUsFormKey.currentState
-                              ?.validate() ??
-                          false) {
-                        controller.contactUsCall();
-                      }
-                    },
-                  ),
-                ],
-              ),
+                ),
+                yHeight(12.h),
+                _MessageField(controller: controller.contactUsMessage),
+                yHeight(15.h),
+                CommonButton(
+                  title: 'Send Message',
+                  onPressed: controller.contactUsCall,
+                ),
+              ],
             ),
           );
         },
@@ -231,7 +218,6 @@ class _MessageField extends StatelessWidget {
               expands: true,
               keyboardType: TextInputType.multiline,
               textAlignVertical: TextAlignVertical.top,
-              validator: Validators.validateEmpty,
               cursorColor: AppColors.white,
               style: TextStyle(
                 color: AppColors.white,

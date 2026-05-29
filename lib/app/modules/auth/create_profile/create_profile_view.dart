@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
@@ -45,18 +46,22 @@ class CreateProfileView extends GetView<CreateProfileController> {
                         controller: controller.fullNameController,
                         label: AppStrings.fullName,
                         hintText: AppStrings.enterFullName,
-                        textInputAction: TextInputAction.next,
+                        textInputAction: TextInputAction.done,
                         prefixIcon: AppAssets.iconsFullName.svg(),
-                        validator: controller.validateFullName,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+                        ],
                       ),
                       yHeight(16.h),
                       CustomTextField(
                         controller: controller.countryController,
                         label: AppStrings.country,
                         hintText: AppStrings.selectCountry,
-                        textInputAction: TextInputAction.next,
+                        textInputAction: TextInputAction.done,
                         prefixIcon: AppAssets.iconsCountry.svg(),
-                        validator: controller.validateCountry,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.deny(RegExp(r'[0-9]')),
+                        ],
                       ),
                       yHeight(16.h),
                       CustomTextField(
@@ -66,7 +71,6 @@ class CreateProfileView extends GetView<CreateProfileController> {
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.done,
                         prefixIcon: AppAssets.iconsEmail.svg(),
-                        validator: controller.validateEmail,
                       ),
                       yHeight(80.h),
                       CommonButton(

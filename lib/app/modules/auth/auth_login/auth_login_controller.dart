@@ -8,6 +8,7 @@ import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/common_widget/custome_loader.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
@@ -149,10 +150,53 @@ class AuthLoginController extends GetxController {
   }
 
   Future<void> submitLogin() async {
-    if (!(formKey.currentState?.validate() ?? false)) {
+    if (!_validateLoginFields()) {
       return;
     }
     await loginCall();
+  }
+
+  bool _validateLoginFields() {
+    final phoneNumber = phoneController.text.trim();
+    final password = passwordController.text.trim();
+
+    final phoneError = _validatePhoneNumber(phoneNumber);
+    if (phoneError != null) {
+      _showLoginError(phoneError);
+      return false;
+    }
+
+    final passwordError = _validatePassword(password);
+    if (passwordError != null) {
+      _showLoginError(passwordError);
+      return false;
+    }
+
+    return true;
+  }
+
+  String? _validatePhoneNumber(String value) {
+    if (value.isEmpty) {
+      return 'Phone number ${AppStrings.cantBeEmpty}';
+    } else if (value.length != 10 || !GetUtils.isNumericOnly(value)) {
+      return AppStrings.enterValidNumber;
+    }
+
+    return null;
+  }
+
+  String? _validatePassword(String value) {
+    if (value.isEmpty) {
+      return AppStrings.passwordCantBeEmpty;
+    } else if (value.length < 8) {
+      return AppStrings.passwordValidation;
+    }
+
+    return null;
+  }
+
+  void _showLoginError(String message) {
+    Get.snackbar('Error', message, colorText: AppColors.white);
   }
 
   // Login Call

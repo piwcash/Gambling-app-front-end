@@ -34,6 +34,7 @@ dependencies:
   socket_io_client: ^3.1.4
   google_places_flutter: ^2.1.1
   path_provider: ^2.1.5
+  webview_flutter: ^4.13.1
 
 
 
@@ -76,4 +77,3 @@ flutter:
           weight: 700
         
     
-

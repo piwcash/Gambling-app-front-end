@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
-import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_checkbox.dart';
@@ -64,7 +63,6 @@ class AuthLoginView extends GetView<AuthLoginController> {
                           textInputAction: TextInputAction.done,
                           autofillHints: const [AutofillHints.telephoneNumber],
                           prefixIcon: AppAssets.iconsPhone.svg(),
-                          validator: Validators.validatePhone,
                         ),
                         // Password  field
                         yHeight(16.h),
@@ -77,7 +75,6 @@ class AuthLoginView extends GetView<AuthLoginController> {
                             textInputAction: TextInputAction.done,
                             autofillHints: const [AutofillHints.password],
                             prefixIcon: AppAssets.iconsKey.svg(),
-                            validator: Validators.validatePassword,
                             suffixIcon: IconButton(
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),

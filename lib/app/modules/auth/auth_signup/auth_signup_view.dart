@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
-import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_checkbox.dart';
@@ -59,7 +58,6 @@ class AuthSignupView extends GetView<AuthSignupController> {
                         keyboardType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
                         prefixIcon: AppAssets.iconsPhone.svg(),
-                        validator: Validators.validatePhone,
                       ),
                       yHeight(16.h),
                       Obx(
@@ -70,7 +68,6 @@ class AuthSignupView extends GetView<AuthSignupController> {
                           obscureText: controller.obscurePassword.value,
                           textInputAction: TextInputAction.next,
                           prefixIcon: AppAssets.iconsKey.svg(),
-                          validator: Validators.validatePassword,
                           suffixIcon: IconButton(
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
@@ -95,11 +92,6 @@ class AuthSignupView extends GetView<AuthSignupController> {
                           obscureText: controller.obscureConfirmPassword.value,
                           textInputAction: TextInputAction.done,
                           prefixIcon: AppAssets.iconsKey.svg(),
-                          validator: (value) =>
-                              Validators.validateConfirmPassword(
-                                value,
-                                controller.passwordController.text,
-                              ),
                           suffixIcon: IconButton(
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),

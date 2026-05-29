@@ -5,6 +5,15 @@ abstract class Constants {
   static const String profilePhotoPathUrl =
       'https://lokesh-dev.parastechnologies.in/sports-betting/storage/app/public/uploads/profile_pictures/';
 
+  static const String aboutUsUrl =
+      "https://lokesh-dev.parastechnologies.in/sports-betting/about-us";
+
+  static const String privacyPolictyUrl =
+      "https://lokesh-dev.parastechnologies.in/sports-betting/privacy-policy";
+
+  static const String termsAndConditionUrl =
+      "https://lokesh-dev.parastechnologies.in/sports-betting/terms-condtions";
+
   static const timeout = Duration(seconds: 5);
   static const String token = 'authToken';
   static const String fcmToken = 'fcmToken';

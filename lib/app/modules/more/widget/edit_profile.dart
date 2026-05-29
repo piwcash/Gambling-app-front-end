@@ -1,6 +1,6 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
@@ -19,8 +19,6 @@ import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
 class EditProfile extends GetView<MoreController> {
   const EditProfile({super.key});
 
-  static final _formKey = GlobalKey<FormState>();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,65 +28,55 @@ class EditProfile extends GetView<MoreController> {
         builder: (_) {
           return SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.w),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            yHeight(15.h),
-                            CommonHeader(title: "Edit profile"),
-                            yHeight(30.h),
-                            Center(child: profileImagePicker()),
-                            yHeight(35.h),
-                            CustomTextField(
-                              controller: controller.editProfileName,
-                              label: AppStrings.fullName,
-                              hintText: AppStrings.enterFullName,
-                              textInputAction: TextInputAction.done,
-                              prefixIcon: AppAssets.iconsFullName.svg(),
-                              validator: (value) {
-                                if ((value ?? '').trim().isEmpty) {
-                                  return AppStrings.fieldCantBeEmpty;
-                                }
-                                return null;
-                              },
-                            ),
-                            yHeight(16.h),
-                            CustomTextField(
-                              controller: controller.editProfileCountry,
-                              label: AppStrings.country,
-                              hintText: AppStrings.selectCountry,
-                              textInputAction: TextInputAction.done,
-                              prefixIcon: AppAssets.iconsCountry.svg(),
-                              validator: (value) {
-                                if ((value ?? '').trim().isEmpty) {
-                                  return AppStrings.fieldCantBeEmpty;
-                                }
-                                return null;
-                              },
-                            ),
-                            yHeight(24.h),
-                          ],
-                        ),
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          yHeight(15.h),
+                          CommonHeader(title: "Edit profile"),
+                          yHeight(30.h),
+                          Center(child: profileImagePicker()),
+                          yHeight(35.h),
+                          CustomTextField(
+                            controller: controller.editProfileName,
+                            label: AppStrings.fullName,
+                            hintText: AppStrings.enterFullName,
+                            textInputAction: TextInputAction.done,
+                            prefixIcon: AppAssets.iconsFullName.svg(),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.deny(
+                                RegExp(r'[0-9]'),
+                              ),
+                            ],
+                          ),
+                          yHeight(16.h),
+                          CustomTextField(
+                            controller: controller.editProfileCountry,
+                            label: AppStrings.country,
+                            hintText: AppStrings.selectCountry,
+                            textInputAction: TextInputAction.done,
+                            prefixIcon: AppAssets.iconsCountry.svg(),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.deny(
+                                RegExp(r'[0-9]'),
+                              ),
+                            ],
+                          ),
+                          yHeight(24.h),
+                        ],
                       ),
                     ),
-                    CommonButton(
-                      title: "Save Changes",
-                      onPressed: () {
-                        if (!(_formKey.currentState?.validate() ?? false)) {
-                          return;
-                        }
-                        controller.updateProfileCall();
-                      },
-                    ),
-                    yHeight(24.h),
-                  ],
-                ),
+                  ),
+                  CommonButton(
+                    title: "Save Changes",
+                    onPressed: controller.updateProfileCall,
+                  ),
+                  yHeight(24.h),
+                ],
               ),
             ),
           );

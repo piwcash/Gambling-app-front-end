@@ -119,10 +119,10 @@ class MoreController extends GetxController
         Get.toNamed(Routes.ABOUT_US);
         return;
       case 'Privacy Policy':
-        _showComingSoon(item.title);
+        Get.toNamed(Routes.PRIVACY_POLICY);
         return;
       case 'Terms & Conditions':
-        _showComingSoon(item.title);
+        Get.toNamed(Routes.TERM_CONDITION);
         return;
       case 'Contact Us':
         Get.toNamed(Routes.CONTACT_US);
@@ -193,7 +193,16 @@ class MoreController extends GetxController
 
   // Update And Edit Profile
   Future<void> updateProfileCall() async {
+    if (!_validateEditProfileFields()) {
+      return;
+    }
+
     final imagePath = uploadImag ?? '';
+    if (imagePath.isNotEmpty && !File(imagePath).existsSync()) {
+      _showEditProfileError('Selected profile image is no longer available.');
+      return;
+    }
+
     CustomLoaders.showLoading();
     update();
     try {
@@ -230,6 +239,45 @@ class MoreController extends GetxController
     }
   }
 
+  bool _validateEditProfileFields() {
+    final nameError = _validateTextOnlyField(
+      value: editProfileName.text.trim(),
+      fieldName: 'Full Name',
+    );
+    if (nameError != null) {
+      _showEditProfileError(nameError);
+      return false;
+    }
+
+    final countryError = _validateTextOnlyField(
+      value: editProfileCountry.text.trim(),
+      fieldName: 'Country',
+    );
+    if (countryError != null) {
+      _showEditProfileError(countryError);
+      return false;
+    }
+
+    return true;
+  }
+
+  String? _validateTextOnlyField({
+    required String value,
+    required String fieldName,
+  }) {
+    if (value.isEmpty) {
+      return "$fieldName can't be empty.";
+    } else if (RegExp(r'[0-9]').hasMatch(value)) {
+      return '$fieldName cannot contain numbers.';
+    }
+
+    return null;
+  }
+
+  void _showEditProfileError(String message) {
+    Get.snackbar('Error', message, colorText: AppColors.white);
+  }
+
   // Change Password
   Future<void> changePassword() async {
     if (!(changePasswordFormKey.currentState?.validate() ?? false)) {
@@ -257,6 +305,10 @@ class MoreController extends GetxController
 
   // Contact US
   Future<void> contactUsCall() async {
+    if (!_validateContactUsFields()) {
+      return;
+    }
+
     CustomLoaders.showLoading();
     update();
     try {
@@ -277,6 +329,33 @@ class MoreController extends GetxController
       CustomLoaders.closeDialog();
       update();
     }
+  }
+
+  bool _validateContactUsFields() {
+    final subject = contactUsSubject.text.trim();
+    final message = contactUsMessage.text.trim();
+
+    if (subject.isEmpty) {
+      _showContactUsError("Subject can't be empty.");
+      return false;
+    } else if (subject.length < 3) {
+      _showContactUsError('Subject must be at least 3 characters long.');
+      return false;
+    }
+
+    if (message.isEmpty) {
+      _showContactUsError("Message can't be empty.");
+      return false;
+    } else if (message.length < 10) {
+      _showContactUsError('Message must be at least 10 characters long.');
+      return false;
+    }
+
+    return true;
+  }
+
+  void _showContactUsError(String message) {
+    Get.snackbar('Error', message, colorText: AppColors.white);
   }
 }
 

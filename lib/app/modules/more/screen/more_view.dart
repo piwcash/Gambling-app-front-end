@@ -126,7 +126,7 @@ Widget profileCard({MoreController? controller}) {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: data?.fullName ?? "",
+                    text: data?.fullName ?? "Not update",
                     textSize: 20.spMin,
                     color: AppColors.whiteFCFDFD,
                     fontWeight: FontWeight.w700,
@@ -135,7 +135,7 @@ Widget profileCard({MoreController? controller}) {
                   ),
                   yHeight(2.h),
                   AppText(
-                    text: data?.email ?? "",
+                    text: data?.email ?? "None",
                     textSize: 14.spMin,
                     color: AppColors.grey929292,
                     fontWeight: FontWeight.w500,

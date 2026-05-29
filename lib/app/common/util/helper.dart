@@ -1,8 +1,10 @@
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 
 // Logger
 void printLog(dynamic msg, {String fun = ""}) {
@@ -31,6 +33,24 @@ SizedBox xWidth(double width) {
 final passwordRegex = RegExp(
   r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#()_\-+=<>/|{}\[\]~`]).{8,}$',
 );
+
+String? validateSignupPassword(String value) {
+  final passwordPattern = RegExp(
+    r'^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{8,}$',
+  );
+
+  if (value.isEmpty) {
+    return AppStrings.passwordCantBeEmpty;
+  } else if (!passwordPattern.hasMatch(value)) {
+    return 'Password must be at least 8 characters and include one uppercase letter, one lowercase letter, and one special character.';
+  }
+
+  return null;
+}
+
+void showSignupError(String message) {
+  Get.snackbar('Error', message, colorText: AppColors.white);
+}
 
 Future<DateTime?> showCustomDatePicker(
   BuildContext context,
