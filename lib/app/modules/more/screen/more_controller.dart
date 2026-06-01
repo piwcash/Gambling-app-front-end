@@ -29,7 +29,6 @@ class MoreController extends GetxController
   final contactUsEmail = TextEditingController();
   final contactUsSubject = TextEditingController();
   final contactUsMessage = TextEditingController();
-
   final obscureOldPassword = true.obs;
   final obscureNewPassword = true.obs;
   final obscureConfirmPassword = true.obs;
@@ -37,7 +36,6 @@ class MoreController extends GetxController
   String? uploadImag;
   late CameraHelper cameraHelper;
   bool isLoadProfile = false;
-
   ProfileModel? profileModel;
 
   @override

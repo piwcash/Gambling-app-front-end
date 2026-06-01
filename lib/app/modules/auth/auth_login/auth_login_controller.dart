@@ -142,13 +142,6 @@ class AuthLoginController extends GetxController {
     );
   }
 
-  @override
-  void onClose() {
-    phoneController.dispose();
-    passwordController.dispose();
-    super.onClose();
-  }
-
   Future<void> submitLogin() async {
     if (!_validateLoginFields()) {
       return;
@@ -201,6 +194,7 @@ class AuthLoginController extends GetxController {
 
   // Login Call
   Future<void> loginCall() async {
+    var didNavigate = false;
     CustomLoaders.showLoading();
     update();
     try {
@@ -216,14 +210,19 @@ class AuthLoginController extends GetxController {
       await _saveRememberedLogin();
       TextInput.finishAutofillContext(shouldSave: rememberMe.value);
       CustomLoaders.closeDialog();
+      didNavigate = true;
       Get.offAllNamed(Routes.DASHBOARD);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
       Get.snackbar("Error", e.toString(), colorText: AppColors.white);
     } finally {
-      CustomLoaders.closeDialog();
-      update();
+      if (!didNavigate) {
+        CustomLoaders.closeDialog();
+      }
+      if (!isClosed) {
+        update();
+      }
     }
   }
 

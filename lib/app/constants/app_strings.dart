@@ -22,9 +22,7 @@ abstract class AppStrings {
   static const matchDetails = 'Match Details';
   static const voteBestPlayer = 'Vote for Best Player';
   static const confrimVote = 'Confirm Vote';
-
   static const greatSeeyouback = 'Great to see you back!';
-
   static const selectCountry = 'Select country';
   static const emailHint = 'example@gmail.com';
   static const oldPassword = 'Old Password';

@@ -84,6 +84,7 @@ class VerificationCodeView extends GetView<ForgotController> {
               CommonRichText(
                 normalText: AppStrings.didNotReceiveCode,
                 actionText: AppStrings.resend,
+                onTap: controller.resendForgotPasswordOtp,
               ),
               yHeight(18.h),
               CommonButton(

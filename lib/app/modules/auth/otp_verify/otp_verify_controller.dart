@@ -66,6 +66,36 @@ class OtpVerifyController extends GetxController {
     super.onClose();
   }
 
+  Future<void> resendSignupOtp() async {
+    final phoneNumber = UserStorage.getUser()?.data?.phoneNumber ?? "";
+    if (phoneNumber.isEmpty) {
+      Get.snackbar(
+        "Error",
+        "Phone number not found",
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.signupUrl, {
+        "phone_number": phoneNumber,
+      });
+      ApiResponse.getResponse(response);
+      otpController.clear();
+      startCountdown();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
   // OTP verify Call
   Future<void> otpVerifyCall() async {
     CustomLoaders.showLoading();

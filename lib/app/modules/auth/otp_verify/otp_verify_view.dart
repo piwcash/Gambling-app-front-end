@@ -83,7 +83,7 @@ class OtpVerifyView extends GetView<OtpVerifyController> {
               CommonRichText(
                 normalText: AppStrings.didNotReceiveCode,
                 actionText: AppStrings.resend,
-                onTap: () => controller.startCountdown(),
+                onTap: controller.resendSignupOtp,
               ),
               yHeight(18.h),
               CommonButton(

@@ -98,6 +98,38 @@ class ForgotController extends GetxController {
     }
   }
 
+  Future<void> resendForgotPasswordOtp() async {
+    final phoneNumber =
+        Storage.getValue(Constants.phoneNumber)?.toString() ?? "";
+
+    if (phoneNumber.isEmpty) {
+      Get.snackbar(
+        "Error",
+        "Phone number not found",
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.forgotPasswordUrl, {
+        "phone_number": phoneNumber,
+      });
+      ApiResponse.getResponse(response);
+      otpController.clear();
+      startCountdown();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
   Future<void> submitOtp() async {
     if (otpController.text.trim().length != 4) {
       Get.snackbar(
