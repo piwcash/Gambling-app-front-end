@@ -357,6 +357,7 @@ class MoreController extends GetxController
   }
 }
 
+// Image formate
 String _imageContentType(String filePath) {
   final extension = filePath.split('.').last.toLowerCase();
   switch (extension) {

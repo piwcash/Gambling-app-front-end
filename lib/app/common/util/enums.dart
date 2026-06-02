@@ -1,1 +1,0 @@
-enum Roles { customer, pro }
