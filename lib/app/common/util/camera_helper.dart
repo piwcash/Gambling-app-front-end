@@ -27,7 +27,6 @@ class CameraHelper {
         isDismissible: true,
         bottomSheetColor: AppColors.black364153,
         actions: [
-          /// 📂 Choose From Library
           BottomSheetAction(
             title: Center(
               child: AppText(
@@ -41,10 +40,8 @@ class CameraHelper {
             onPressed: (ctx) async {
               if (await isStorageEnabled()) {
                 if (!ctx.mounted) return;
-                Navigator.of(ctx).pop(); // Close sheet
-
+                Navigator.of(ctx).pop();
                 await Future.delayed(const Duration(milliseconds: 300));
-
                 getImageWithCropping(ImageSource.gallery, fileType);
               }
             },

@@ -76,7 +76,6 @@ extension FutureExt<T> on Future<Response<T>?> {
   }) {
     final interface = Get.find<ApiInterfaceController>();
     interface.error = null;
-
     this
         .timeout(
           Constants.timeout,

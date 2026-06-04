@@ -55,7 +55,7 @@ class VoteSuccessfullyWidget extends GetView<VoteBestPlayerController> {
                 ),
                 yHeight(26.h),
                 CommonButton(
-                  title: 'View Static',
+                  title: 'View Leaderboard',
                   onPressed: () => Get.offAllNamed(Routes.MATCH_DETAIL),
                 ),
                 yHeight(12.h),

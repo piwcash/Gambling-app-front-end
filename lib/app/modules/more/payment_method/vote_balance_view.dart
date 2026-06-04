@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
@@ -6,6 +7,7 @@ import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
+import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
@@ -26,16 +28,13 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Column(
             children: [
-              yHeight(10.h),
               CommonHeader(title: "Vote Balance"),
-              yHeight(18.h),
               Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.only(bottom: 24.h),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const _BalanceCard(),
                       yHeight(15.h),
                       sectionTitle(title: 'CHOOSE PACKAGE'),
                       yHeight(10.h),
@@ -61,7 +60,32 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
                           ),
                         ),
                       ),
-                      yHeight(4.h),
+                      CustomTextField(
+                        controller: TextEditingController(),
+                        label: 'Add Manual',
+                        hintText: '\$0.00',
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d{0,2}'),
+                          ),
+                        ],
+                        prefixIcon: Icon(
+                          Icons.add_card_outlined,
+                          size: 14.w,
+                          color: AppColors.whiteFCFDFD,
+                        ),
+                        labelTrailing: AppText(
+                          text: '\$0.20 per vote',
+                          textSize: 12.spMin,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.white,
+                          fontFamily: AppStrings.fontFamilyManrope,
+                        ),
+                      ),
+                      yHeight(10.h),
                       Row(
                         children: [
                           sectionTitle(title: 'PAYMENT METHOD'),
@@ -138,70 +162,6 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BalanceCard extends StatelessWidget {
-  const _BalanceCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(1),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF521F25), Color(0xFFCF4046), Color(0xFF1D1F22)],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Container(
-        height: 60.h,
-        padding: EdgeInsets.symmetric(horizontal: 14.w),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF1B0306), Color(0xFF06080A)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
-          borderRadius: BorderRadius.circular(11.r),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            AppAssets.imagesBalance.png(
-              width: 50.w,
-              height: 40.h,
-              fit: BoxFit.contain,
-            ),
-            xWidth(8.w),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: '120',
-                    textSize: 24.spMin,
-                    color: AppColors.whiteFCFDFD,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                  ),
-                  AppText(
-                    text: 'Vote Balance',
-                    color: AppColors.grey929292,
-                    textSize: 12.spMin,
-                    fontWeight: FontWeight.w400,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                  ),
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );

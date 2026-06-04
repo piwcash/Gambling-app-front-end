@@ -234,7 +234,15 @@ class _VoteSummaryCard extends StatelessWidget {
                 child: _SummaryItem(
                   label: 'Your Vote',
                   value: player.voteTitle,
-                  valueColor: AppColors.redFF2C32,
+                  valueGradient: const LinearGradient(
+                    colors: [
+                      Color(0xFF1EF366),
+                      Color(0xFFD0FD0C),
+                      Color(0xFFFF383A),
+                    ],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
                 ),
               ),
               Container(
@@ -280,12 +288,12 @@ class _VoteSummaryCard extends StatelessWidget {
 class _SummaryItem extends StatelessWidget {
   final String label;
   final String value;
-  final Color valueColor;
+  final Gradient? valueGradient;
 
   const _SummaryItem({
     required this.label,
     required this.value,
-    this.valueColor = AppColors.whiteFCFDFD,
+    this.valueGradient,
   });
 
   @override
@@ -300,14 +308,29 @@ class _SummaryItem extends StatelessWidget {
           fontFamily: AppStrings.fontFamilyManrope,
         ),
         yHeight(5.h),
-        AppText(
-          text: value,
-          color: valueColor,
-          textSize: 24.spMin,
-          fontWeight: FontWeight.w600,
-          fontFamily: AppStrings.fontFamilyManrope,
-          maxlines: 1,
-        ),
+        valueGradient == null
+            ? AppText(
+                text: value,
+                color: AppColors.whiteFCFDFD,
+                textSize: 24.spMin,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppStrings.fontFamilyManrope,
+                maxlines: 1,
+              )
+            : ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) => valueGradient!.createShader(
+                  Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                ),
+                child: AppText(
+                  text: value,
+                  color: AppColors.whiteFCFDFD,
+                  textSize: 24.spMin,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
+                ),
+              ),
       ],
     );
   }

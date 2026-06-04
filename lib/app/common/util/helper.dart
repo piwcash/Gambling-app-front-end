@@ -63,8 +63,6 @@ Future<DateTime?> showCustomDatePicker(
   final DateTime lastDate = isDob
       ? eighteenYearsAgo
       : now.add(const Duration(days: 365));
-
-  // Ensure initialDate is within the valid range
   DateTime safeInitialDate = initialDate;
   if (safeInitialDate.isBefore(firstDate)) safeInitialDate = firstDate;
   if (safeInitialDate.isAfter(lastDate)) safeInitialDate = lastDate;

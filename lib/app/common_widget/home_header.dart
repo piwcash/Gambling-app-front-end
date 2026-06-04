@@ -70,7 +70,8 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => Get.toNamed(Routes.VOTE_BALANCE),
+          // onTap: () => Get.toNamed(Routes.VOTE_BALANCE),
+          onTap: () => Get.toNamed(Routes.WALLET),
           child: AppAssets.iconsVoteCount.svg(height: 45.h),
         ),
       ],

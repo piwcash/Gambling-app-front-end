@@ -22,7 +22,6 @@ class OtpVerifyController extends GetxController {
     final minutes = secondsRemaining.value ~/ 60;
     final seconds = secondsRemaining.value % 60;
     final time = '$minutes:${seconds.toString().padLeft(2, '0')}';
-
     return 'Your code will expire in $time.';
   }
 
@@ -41,7 +40,6 @@ class OtpVerifyController extends GetxController {
         timer.cancel();
         return;
       }
-
       secondsRemaining.value--;
     });
   }

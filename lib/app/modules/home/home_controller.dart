@@ -1,4 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/constants/app_assets.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
 
 class HomeController extends GetxController {
   final RxInt selectedMatchTab = 0.obs;
@@ -80,5 +83,50 @@ class HomeMatchModel {
     this.homeVotePercent = 0,
     this.awayVotePercent = 0,
     this.hasVoted = false,
+  });
+}
+
+List<TransactionItemData> transactions = [
+  TransactionItemData(
+    icon: AppAssets.iconsBitWon,
+    iconColor: AppColors.green00C951,
+    title: 'Bet Won',
+    date: 'May 15, 2026 - 10:30 AM',
+    amount: '+1,253 TK',
+    amountColor: AppColors.green00C951,
+  ),
+  TransactionItemData(
+    icon: AppAssets.iconsBitLoss,
+    iconColor: AppColors.redFF2C32,
+    title: 'Bet Won',
+    date: 'May 15, 2026 - 10:30 AM',
+    amount: '+1,000 TK',
+    amountColor: AppColors.redFF2C32,
+  ),
+  TransactionItemData(
+    icon: AppAssets.iconsBitAdd,
+    iconColor: AppColors.green00C951,
+    title: 'Tokens Purchased',
+    date: 'May 15, 2026 - 10:30 AM',
+    amount: '+2,000 TK',
+    amountColor: AppColors.green00C951,
+  ),
+];
+
+class TransactionItemData {
+  final String icon;
+  final Color iconColor;
+  final String title;
+  final String date;
+  final String amount;
+  final Color amountColor;
+
+  TransactionItemData({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.date,
+    required this.amount,
+    required this.amountColor,
   });
 }

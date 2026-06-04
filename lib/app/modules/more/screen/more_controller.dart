@@ -340,7 +340,6 @@ class MoreController extends GetxController
       _showContactUsError('Subject must be at least 3 characters long.');
       return false;
     }
-
     if (message.isEmpty) {
       _showContactUsError("Message can't be empty.");
       return false;

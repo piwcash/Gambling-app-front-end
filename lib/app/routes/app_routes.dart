@@ -1,6 +1,9 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const RECENT_TRANSACTION = _Paths.RECENT_TRANSACTION;
+  static const Withdrawal = _Paths.Withdrawal;
+  static const WALLET = _Paths.WALLET;
   static const TERM_CONDITION = _Paths.TERM_CONDITION;
   static const TOP_UP_PAYMENT = _Paths.TOP_UP_PAYMENT;
   static const TOP_UP = _Paths.TOP_UP;
@@ -40,6 +43,9 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const RECENT_TRANSACTION = '/recen_transaction';
+  static const Withdrawal = '/withdrawal';
+  static const WALLET = '/wallet';
   static const TERM_CONDITION = '/terms_condition';
   static const TOP_UP_PAYMENT = '/top_up_payment';
   static const TOP_UP = '/top_up';
