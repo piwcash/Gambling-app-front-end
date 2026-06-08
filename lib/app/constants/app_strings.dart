@@ -73,7 +73,6 @@ abstract class AppStrings {
   static const changePassword = 'Change password';
   static const yourNewPassword =
       'Your new password must be unique from \nthose previously used';
-
   static const passwordChangeSuccess =
       "Your password has been changed successfully. \nUse your new password to log in.";
   static const passwordChangedSuccessfully = 'Password Changed\nSuccessfully';

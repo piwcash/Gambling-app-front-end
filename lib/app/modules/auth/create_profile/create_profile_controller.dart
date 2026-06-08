@@ -88,7 +88,6 @@ class CreateProfileController extends GetxController
     } else if (RegExp(r'[0-9]').hasMatch(value)) {
       return '$fieldName cannot contain numbers.';
     }
-
     return null;
   }
 

@@ -52,7 +52,6 @@ class RecentTransactionView extends StatelessWidget {
 class _TransactionFilterChip extends StatelessWidget {
   final String title;
   final bool isSelected;
-
   const _TransactionFilterChip({required this.title, required this.isSelected});
 
   @override

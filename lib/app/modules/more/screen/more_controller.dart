@@ -66,7 +66,6 @@ class MoreController extends GetxController
   void _setContactUsProfileFields() {
     final fullName = profileModel?.data?.fullName?.trim() ?? '';
     final email = profileModel?.data?.email?.trim() ?? '';
-
     if (fullName.isNotEmpty) {
       contactUsFullname.text = fullName;
     }

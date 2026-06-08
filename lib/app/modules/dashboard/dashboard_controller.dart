@@ -64,7 +64,6 @@ class DashboardController extends GetxController {
 
   Future<void> onTabSelected(int index) async {
     if (index < 0 || index >= screens.length) return;
-
     if (index == 1) {
       selectedIndex.value = 0;
       await Get.toNamed(Routes.SEARCH);
