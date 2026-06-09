@@ -11,9 +11,7 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
   void onInit() {
     httpClient.baseUrl = Constants.baseUrl;
     httpClient.timeout = Constants.timeout;
-
     addRequestModifier();
-
     httpClient.addResponseModifier((request, response) {
       printInfo(
         info:
@@ -24,6 +22,7 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
       return response;
     });
   }
+  //
 
   // Future<bool> _validateNetwork() async {
   //   final connected = await NetworkHelper.isConnected();

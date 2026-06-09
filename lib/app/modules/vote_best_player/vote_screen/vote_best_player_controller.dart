@@ -77,6 +77,7 @@ class VoteBestPlayerController extends GetxController {
   void onCancelVoteTap() {
     Get.back();
   }
+
   @override
   void onClose() {
     searchController.dispose();

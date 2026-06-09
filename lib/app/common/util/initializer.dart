@@ -16,7 +16,7 @@ import 'package:sportbetting/app/common_widget/custom_error_widget.dart';
 import 'package:sportbetting/firebase_options.dart';
 
 @pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {  
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   try {
     // await Firebase.initializeApp(
     //   options: DefaultFirebaseOptions.currentPlatform,
