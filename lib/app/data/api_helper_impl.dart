@@ -18,7 +18,6 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
             'Status Code: ${response.statusCode}\n'
             'Data: ${response.bodyString?.toString() ?? ''}',
       );
-
       return response;
     });
   }
@@ -39,7 +38,6 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
         request.headers['Authorization'] =
             "Bearer " + Storage.getValue(Constants.token);
       }
-
       printInfo(
         info:
             'REQUEST ║ ${request.method.toUpperCase()}\n'
@@ -55,14 +53,12 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
 
   @override
   Future<Response<dynamic>> getApi(url) async {
-    // await _validateNetwork(); // ✅ check before request
     return await get(url);
   }
 
   @override
   Future<Response<dynamic>> postApi(url, body) async {
     printInfo(info: "url us :-> $url");
-    // await _validateNetwork(); // ✅ check before request
     return await post(url, body);
   }
 }

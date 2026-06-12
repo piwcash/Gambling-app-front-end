@@ -23,7 +23,6 @@ abstract class ApiResponse {
     try {
       String result = response.bodyString!;
       final res = jsonDecode(result);
-
       // ✅ Successful response
       if (response.isOk) {
         if (res is Map && res['errorcode'] != null) {
@@ -51,7 +50,7 @@ abstract class ApiResponse {
         throw ApiError(type: ErrorType.response, error: message);
       }
 
-      // Other errors 
+      // Other errors
       if (status.isServerError) {
         throw const ApiError();
       } else if (status.code == HttpStatus.requestTimeout) {

@@ -12,18 +12,22 @@ class CommonDateSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (final date in dates) ...[
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onDateTap?.call(date),
-              child: CommonDateTile(date: date),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final date in dates) ...[
+            SizedBox(
+              width: 52.w,
+              child: GestureDetector(
+                onTap: () => onDateTap?.call(date),
+                child: CommonDateTile(date: date),
+              ),
             ),
-          ),
-          if (date != dates.last) SizedBox(width: 8.w),
+            if (date != dates.last) SizedBox(width: 8.w),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
@@ -31,18 +35,26 @@ class CommonDateSelector extends StatelessWidget {
 class CommonDateItem {
   final String day;
   final String number;
+  final DateTime date;
   final bool selected;
 
   const CommonDateItem({
     required this.day,
     required this.number,
+    required this.date,
     this.selected = false,
   });
 
-  CommonDateItem copyWith({String? day, String? number, bool? selected}) {
+  CommonDateItem copyWith({
+    String? day,
+    String? number,
+    DateTime? date,
+    bool? selected,
+  }) {
     return CommonDateItem(
       day: day ?? this.day,
       number: number ?? this.number,
+      date: date ?? this.date,
       selected: selected ?? this.selected,
     );
   }

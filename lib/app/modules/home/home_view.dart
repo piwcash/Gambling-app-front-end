@@ -1,7 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
@@ -9,12 +7,13 @@ import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/comon_date_selector.dart';
 import 'package:sportbetting/app/common_widget/home_header.dart';
+import 'package:sportbetting/app/common_widget/live_match_shimmer.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 import '../../common/storage/user_storage.dart';
+import '../../common_widget/custom_cache_networking_image.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -34,11 +33,18 @@ class HomeView extends GetView<HomeController> {
               totalVotes: 120,
             ),
             yHeight(15.h),
-            monthHeader(),
+            Obx(() => monthHeader(controller.selectedDate.value)),
             yHeight(12.h),
-            dateRange(),
+            Obx(() => dateRange(controller)),
             yHeight(20.h),
-            Obx(() => matchTabs(controller, controller.selectedMatchTab.value)),
+            GetBuilder<HomeController>(
+              builder: (controller) {
+                return Obx(
+                  () =>
+                      matchTabs(controller, controller.selectedMatchTab.value),
+                );
+              },
+            ),
             yHeight(15.h),
             AppText(
               text: AppStrings.liveMatch,
@@ -47,7 +53,17 @@ class HomeView extends GetView<HomeController> {
               fontWeight: FontWeight.w500,
             ),
             yHeight(10.h),
-            Obx(() => _MatchList(matches: controller.selectedMatches)),
+            GetBuilder<HomeController>(
+              builder: (controller) {
+                return Obx(
+                  () => MatchList(
+                    matches: controller.selectedMatches,
+                    isLoading: controller.isLoadSportFixture,
+                    controller: controller,
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -55,12 +71,12 @@ class HomeView extends GetView<HomeController> {
   }
 }
 
-Widget monthHeader() {
+Widget monthHeader(DateTime selectedDate) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       AppText(
-        text: 'May 2026',
+        text: '${_monthName(selectedDate.month)} ${selectedDate.year}',
         textSize: 20.spMin,
         color: AppColors.whiteFCFDFD,
         fontWeight: FontWeight.w700,
@@ -72,20 +88,61 @@ Widget monthHeader() {
   );
 }
 
-CommonDateSelector dateRange() {
+CommonDateSelector dateRange(HomeController controller) {
+  final dates = _buildDateRange(controller.selectedDate.value);
+
   return CommonDateSelector(
-    dates: const [
-      CommonDateItem(day: 'Tue', number: '05'),
-      CommonDateItem(day: 'Wed', number: '06'),
-      CommonDateItem(day: 'Thu', number: '07'),
-      CommonDateItem(day: 'Fri', number: '08', selected: true),
-      CommonDateItem(day: 'Sat', number: '09'),
-      CommonDateItem(day: 'Sun', number: '10'),
-    ],
-    onDateTap: (date) {
-      debugPrint(date.number);
-    },
+    dates: dates,
+    onDateTap: (date) => controller.selectDate(date.date),
   );
+}
+
+List<CommonDateItem> _buildDateRange(DateTime selectedDate) {
+  final today = DateTime.now();
+  final startDate = DateTime(today.year, today.month, today.day - 3);
+
+  return List.generate(14, (index) {
+    final date = DateTime(
+      startDate.year,
+      startDate.month,
+      startDate.day + index,
+    );
+    return CommonDateItem(
+      day: _weekdayName(date.weekday),
+      number: date.day.toString().padLeft(2, '0'),
+      date: date,
+      selected: _isSameDate(date, selectedDate),
+    );
+  });
+}
+
+String _weekdayName(int weekday) {
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  return weekdays[weekday - 1];
+}
+
+String _monthName(int month) {
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  return months[month - 1];
+}
+
+bool _isSameDate(DateTime first, DateTime second) {
+  return first.year == second.year &&
+      first.month == second.month &&
+      first.day == second.day;
 }
 
 Widget matchTabs(HomeController controller, int selectedIndex) {
@@ -156,12 +213,24 @@ class _MatchTab extends StatelessWidget {
   }
 }
 
-class _MatchList extends StatelessWidget {
+class MatchList extends StatelessWidget {
   final List<HomeMatchModel> matches;
-  const _MatchList({required this.matches});
+  final bool isLoading;
+  final HomeController? controller;
+
+  const MatchList({
+    super.key,
+    required this.matches,
+    required this.isLoading,
+    this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading) {
+      return MatchListShimmer();
+    }
+
     if (matches.isEmpty) {
       return Container(
         height: 130.h,
@@ -183,7 +252,7 @@ class _MatchList extends StatelessWidget {
     return Column(
       children: [
         for (final match in matches) ...[
-          _MatchCard(match: match),
+          MatchCard(match: match, controller: controller ?? HomeController()),
           if (match != matches.last) yHeight(14.h),
         ],
       ],
@@ -191,10 +260,11 @@ class _MatchList extends StatelessWidget {
   }
 }
 
-class _MatchCard extends StatelessWidget {
+class MatchCard extends StatelessWidget {
   final HomeMatchModel match;
+  final HomeController controller;
 
-  const _MatchCard({required this.match});
+  const MatchCard({super.key, required this.match, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -206,7 +276,7 @@ class _MatchCard extends StatelessWidget {
         border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
       ),
       child: InkWell(
-        onTap: () => Get.toNamed(Routes.MATCH_DETAIL),
+        onTap: () => controller.matchDetails(id: match.id ?? ""),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -258,7 +328,7 @@ class _MatchCard extends StatelessWidget {
 
 class _TeamColumn extends StatelessWidget {
   final String name;
-  final TeamLogoType logo;
+  final String logo;
   final CrossAxisAlignment alignment;
 
   const _TeamColumn({
@@ -272,10 +342,17 @@ class _TeamColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: alignment,
       children: [
-        _TeamLogo(type: logo),
+        CustomCacheNetworkImage(
+          img: logo,
+          width: 47.w,
+          height: 47.w,
+          shape: ImageShape.circle,
+          fit: BoxFit.cover,
+          backgroundColor: AppColors.black1C2024,
+        ),
         yHeight(8.h),
         AppText(
-          text: name,
+          text: name.split(' ').first,
           fontWeight: FontWeight.w700,
           fontFamily: AppStrings.fontFamilyManrope,
           maxlines: 1,
@@ -312,63 +389,6 @@ class _ScoreColumn extends StatelessWidget {
   }
 }
 
-class _TeamLogo extends StatelessWidget {
-  final TeamLogoType type;
-
-  const _TeamLogo({required this.type});
-
-  @override
-  Widget build(BuildContext context) {
-    final asset = switch (type) {
-      TeamLogoType.manchester => AppAssets.iconsManchester,
-      TeamLogoType.arsenal => AppAssets.iconsManchester,
-      TeamLogoType.realMadrid => AppAssets.iconsRealMedrid,
-      TeamLogoType.bayern => AppAssets.iconsFcBayern,
-    };
-
-    return _AssetTeamLogo(asset: asset);
-  }
-}
-
-class _AssetTeamLogo extends StatelessWidget {
-  final String asset;
-
-  const _AssetTeamLogo({required this.asset});
-
-  @override
-  Widget build(BuildContext context) {
-    final size = 50.w;
-    if (!asset.toLowerCase().endsWith('.svg')) {
-      return asset.png(width: size, height: size, fit: BoxFit.contain);
-    }
-    return FutureBuilder<ImageProvider?>(
-      future: _loadEmbeddedSvgImage(asset),
-      builder: (context, snapshot) {
-        if (snapshot.hasData && snapshot.data != null) {
-          return Image(
-            image: snapshot.data!,
-            width: size,
-            height: size,
-            fit: BoxFit.contain,
-          );
-        }
-        if (snapshot.connectionState == ConnectionState.done) {
-          return asset.svg(width: size, height: size);
-        }
-
-        return SizedBox(width: size, height: size);
-      },
-    );
-  }
-
-  Future<ImageProvider?> _loadEmbeddedSvgImage(String assetPath) async {
-    final svg = await rootBundle.loadString(assetPath);
-    final match = RegExp(r'base64,([^"]+)').firstMatch(svg);
-    if (match == null) return null;
-    return MemoryImage(base64Decode(match.group(1)!));
-  }
-}
-
 class _VoteResult extends StatelessWidget {
   final HomeMatchModel match;
   const _VoteResult({required this.match});
@@ -391,7 +411,7 @@ class _VoteResult extends StatelessWidget {
             fontWeight: FontWeight.w500,
             fontFamily: AppStrings.fontFamilyManrope,
           ),
-          yHeight(8.h),
+          yHeight(5.h),
           Row(
             children: [
               AppText(

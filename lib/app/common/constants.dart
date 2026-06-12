@@ -45,4 +45,10 @@ abstract class Constants {
   static const String contactUsUrl = "user/contact/us";
 
   static const String fetchProfileUrl = "user/self/profile";
+
+  static const String sportLeagueUrl = "sport/league";
+
+  static const String sportFixturesUrl = "sport/fixtures";
+
+  static const String fixtureDetailUrl = "sport/fixture/details";
 }

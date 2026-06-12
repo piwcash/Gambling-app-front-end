@@ -28,8 +28,7 @@ class FavouritesController extends GetxController {
     if (query.isEmpty) return favourites;
 
     return favourites.where((team) {
-      return team.name.toLowerCase().contains(query) ||
-          team.league.toLowerCase().contains(query);
+      return team.name.toLowerCase().contains(query) ||  team.league.toLowerCase().contains(query);
     }).toList();
   }
 
