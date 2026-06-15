@@ -19,6 +19,9 @@ abstract class AppStrings {
   static const favourite = 'Favourites';
   static const more = 'More';
   static const liveMatch = 'LIVE MATCHES';
+  static const upcoming = "UPCOMING MATCH";
+  static const completed = "COMPLETED MATCH";
+
   static const matchDetails = 'Match Details';
   static const voteBestPlayer = 'Vote for Best Player';
   static const confrimVote = 'Confirm Vote';

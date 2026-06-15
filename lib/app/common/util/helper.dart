@@ -213,3 +213,8 @@ int extractNumber(String text) {
   final match = RegExp(r'\d+').firstMatch(text);
   return match != null ? int.parse(match.group(0)!) : 0;
 }
+
+String formatDateTime(String dateString) {
+  final dateTime = DateTime.parse(dateString);
+  return DateFormat('dd MMM yyyy, hh:mm a').format(dateTime);
+}

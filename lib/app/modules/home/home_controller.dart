@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
-import 'package:sportbetting/app/common_widget/custome_loader.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sport_fixture_model.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 
 class HomeController extends GetxController {
   final RxInt selectedMatchTab = 0.obs;
@@ -38,6 +36,7 @@ class HomeController extends GetxController {
     } else if (index == 2) {
       fetchCompletedFixtures();
     }
+    update();
   }
 
   void selectDate(DateTime date) {
@@ -218,30 +217,6 @@ class HomeController extends GetxController {
     final hour = localDateTime.hour.toString().padLeft(2, '0');
     final minute = localDateTime.minute.toString().padLeft(2, '0');
     return '$hour:$minute';
-  }
-
-  // Match Details
-  Future<void> matchDetails({String? id}) async {
-    if (id == null || id.trim().isEmpty) return;
-
-    CustomLoaders.showLoading();
-    update();
-    try {
-      final response = await _apiHelper.getApi(
-        '${Constants.fixtureDetailUrl}/$id',
-      );
-      ApiResponse.getResponse(response);
-      CustomLoaders.closeDialog();
-      Get.toNamed(Routes.MATCH_DETAIL);
-      update();
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message, colorText: AppColors.white);
-    } catch (e) {
-      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
-    } finally {
-      CustomLoaders.closeDialog();
-      update();
-    }
   }
 }
 

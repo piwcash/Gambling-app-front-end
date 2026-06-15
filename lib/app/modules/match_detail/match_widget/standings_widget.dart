@@ -5,9 +5,12 @@ import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_action_button.dart';
+import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
+import 'package:sportbetting/app/common_widget/standing_shimmer.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class StandingsWidget extends StatelessWidget {
@@ -26,12 +29,21 @@ class StandingsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 15.w),
-      child: Column(
-        children: [
-          _StandingsTable(teams: teams),
-          yHeight(15.h),
-          _ActionButtons(),
-        ],
+      child: GetBuilder<MatchDetailController>(
+        builder: (controller) {
+          final standingTeams = _standingTeamsFromController(controller, teams);
+          return Column(
+            children: [
+              if (controller.isStanding) ...{
+                StandingShimmer(),
+              } else ...{
+                _StandingsTable(teams: standingTeams),
+                yHeight(15.h),
+                _ActionButtons(),
+              },
+            ],
+          );
+        },
       ),
     );
   }
@@ -44,6 +56,7 @@ class StandingTeam {
   final int goalDifference;
   final int points;
   final bool isHighlighted;
+  final String imagePath;
 
   const StandingTeam({
     required this.rank,
@@ -52,7 +65,35 @@ class StandingTeam {
     required this.goalDifference,
     required this.points,
     this.isHighlighted = false,
+    this.imagePath = '',
   });
+}
+
+List<StandingTeam> _standingTeamsFromController(
+  MatchDetailController controller,
+  List<StandingTeam> fallbackTeams,
+) {
+  final standings = controller.standingModel?.data ?? [];
+  if (standings.isEmpty) return fallbackTeams;
+
+  final homeTeamId = controller.matchDetailModel?.data?.homeTeamId;
+  final awayTeamId = controller.matchDetailModel?.data?.awayTeamId;
+  final sortedStandings = [...standings]
+    ..sort((a, b) => (a.position ?? 0).compareTo(b.position ?? 0));
+
+  return sortedStandings.asMap().entries.map((entry) {
+    final item = entry.value;
+    final teamId = item.teamId;
+    return StandingTeam(
+      rank: entry.key + 1,
+      name: item.team?.name ?? 'Team',
+      played: item.played ?? 0,
+      goalDifference: (item.goalsFor ?? 0) - (item.goalsAgainst ?? 0),
+      points: item.points ?? 0,
+      imagePath: item.team?.imagePath ?? '',
+      isHighlighted: teamId == homeTeamId || teamId == awayTeamId,
+    );
+  }).toList();
 }
 
 class _StandingsTable extends StatelessWidget {
@@ -155,7 +196,16 @@ class _StandingRow extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                AppAssets.imagesManchester.png(width: 17.w, height: 17.w),
+                if (team.imagePath.isEmpty)
+                  AppAssets.imagesManchester.png(width: 17.w, height: 17.w)
+                else
+                  CustomCacheNetworkImage(
+                    img: team.imagePath,
+                    width: 17.w,
+                    height: 17.w,
+                    shape: ImageShape.circle,
+                    fit: BoxFit.cover,
+                  ),
                 xWidth(6.w),
                 Expanded(
                   child: AppText(

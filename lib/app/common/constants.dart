@@ -51,4 +51,8 @@ abstract class Constants {
   static const String sportFixturesUrl = "sport/fixtures";
 
   static const String fixtureDetailUrl = "sport/fixture/details";
+
+  static const String lineUpUrl = "sport/fixture/lineups";
+
+  static const String standingUrl = "sport/fixture/standings";
 }

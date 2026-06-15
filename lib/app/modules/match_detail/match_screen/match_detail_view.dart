@@ -12,6 +12,7 @@ import 'package:sportbetting/app/modules/match_detail/match_widget/lineup_widget
 import 'package:sportbetting/app/modules/match_detail/match_widget/overview_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/standings_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/statics_widget.dart';
+import '../../../common_widget/custom_cache_networking_image.dart';
 import 'match_detail_controller.dart';
 
 class MatchDetailView extends GetView<MatchDetailController> {
@@ -50,91 +51,113 @@ class MatchDetailView extends GetView<MatchDetailController> {
       ),
     );
   }
-}
 
-Widget leagueBar() {
-  return Container(
-    height: 42.h,
-    padding: EdgeInsets.symmetric(horizontal: 12.w),
-    decoration: BoxDecoration(color: AppColors.black0D1114),
-    child: Row(
-      children: [
-        Icon(
-          Icons.sports_soccer_rounded,
-          color: AppColors.white,
-          size: 16.spMin,
-        ),
-        xWidth(6.w),
-        AppText(
-          text: 'Premier League',
-          textSize: 18.spMin,
-          fontWeight: FontWeight.w600,
-          fontFamily: AppStrings.fontFamilyManrope,
-          maxlines: 1,
-        ),
-        const Spacer(),
-        AppAssets.iconsLive.svg(),
-      ],
-    ),
-  );
-}
-
-Widget scoreHeader() {
-  return Container(
-    padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-    child: Column(
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            teamScoreSide(name: 'Man United'),
-            scoreBlock(),
-            teamScoreSide(name: 'Arsenal'),
-          ],
-        ),
-        yHeight(10.h),
-        AppText(
-          text: '07 May 2026, 08:30 PM',
-          color: AppColors.grey929292,
-          fontWeight: FontWeight.w500,
-          fontFamily: AppStrings.fontFamilyManrope,
-        ),
-        yHeight(3.h),
-        AppText(
-          text: 'Old Trafford, Manchester',
-          color: AppColors.grey929292,
-          fontWeight: FontWeight.w500,
-          fontFamily: AppStrings.fontFamilyManrope,
-        ),
-      ],
-    ),
-  );
-}
-
-Widget teamScoreSide({String? name}) {
-  return Column(
-    children: [
-      AppAssets.imagesManchester.png(width: 56.w, height: 56.w),
-      yHeight(7.h),
-      AppText(
-        text: name!,
-        fontWeight: FontWeight.w700,
-        fontFamily: AppStrings.fontFamilyManrope,
-        maxlines: 1,
-        textAlign: TextAlign.center,
+  Widget leagueBar() {
+    return Container(
+      height: 42.h,
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      decoration: BoxDecoration(color: AppColors.black0D1114),
+      child: Row(
+        children: [
+          Icon(
+            Icons.sports_soccer_rounded,
+            color: AppColors.white,
+            size: 16.spMin,
+          ),
+          xWidth(6.w),
+          AppText(
+            text:
+                controller.matchDetailModel?.data?.league?.name ?? "Not Update",
+            textSize: 18.spMin,
+            fontWeight: FontWeight.w600,
+            fontFamily: AppStrings.fontFamilyManrope,
+            maxlines: 1,
+          ),
+          const Spacer(),
+          AppAssets.iconsLive.svg(),
+        ],
       ),
-    ],
-  );
+    );
+  }
+
+  Widget scoreHeader() {
+    var data = controller.matchDetailModel?.data;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              teamScoreSide(
+                name: data?.homeTeam?.name ?? "Not update",
+                imageClub: data?.homeTeam?.imagePath ?? "",
+              ),
+              scoreBlock(
+                homeScore: data?.homeScore ?? 0,
+                awayScore: data?.awayScore ?? 0,
+                staticCount: data?.statisticsCount ?? 0,
+              ),
+              teamScoreSide(
+                name: data?.awayTeam?.name ?? "Not update",
+                imageClub: data?.awayTeam?.imagePath ?? "",
+              ),
+            ],
+          ),
+          yHeight(10.h),
+          AppText(
+            text: formatDateTime(data?.startingAt ?? ""),
+            color: AppColors.grey929292,
+            fontWeight: FontWeight.w500,
+            fontFamily: AppStrings.fontFamilyManrope,
+          ),
+          yHeight(3.h),
+          AppText(
+            text: 'Old Trafford, Manchester',
+            color: AppColors.grey929292,
+            fontWeight: FontWeight.w500,
+            fontFamily: AppStrings.fontFamilyManrope,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget teamScoreSide({String? name, String? imageClub}) {
+    return Column(
+      children: [
+        CustomCacheNetworkImage(
+          img: imageClub ?? "",
+          width: 56.w,
+          height: 56.w,
+          shape: ImageShape.circle,
+          fit: BoxFit.cover,
+        ),
+        yHeight(7.h),
+        SizedBox(
+          width: 100,
+          child: AppText(
+            text: name!,
+            fontWeight: FontWeight.w700,
+            fontFamily: AppStrings.fontFamilyManrope,
+            maxlines: 2,
+            textAlign: TextAlign.center,
+            lineHeight: 1.4,
+          ),
+        ),
+      ],
+    );
+  }
 }
 
-Widget scoreBlock() {
+Widget scoreBlock({int? homeScore, int? awayScore, int? staticCount}) {
   return SizedBox(
     width: 96.w,
     child: Column(
       children: [
         AppText(
-          text: '1  -  0',
+          text: '$homeScore  -  $awayScore',
           textSize: 32.spMin,
           color: AppColors.whiteFCFDFD,
           fontWeight: FontWeight.w700,
@@ -142,7 +165,7 @@ Widget scoreBlock() {
         ),
         yHeight(8.h),
         AppText(
-          text: '68.24',
+          text: "${staticCount ?? 0}",
           color: AppColors.grey929292,
           textSize: 14.spMin,
           fontWeight: FontWeight.w500,
@@ -150,7 +173,7 @@ Widget scoreBlock() {
         ),
       ],
     ),
-  );
+  ).paddingOnly(top: 5.h);
 }
 
 class _MatchTabs extends StatelessWidget {
@@ -175,7 +198,18 @@ class _MatchTabs extends StatelessWidget {
           for (var index = 0; index < controller.tabs.length; index++)
             Expanded(
               child: InkWell(
-                onTap: () => controller.onTabTap(index),
+                onTap: () {
+                  controller.onTabTap(index);
+                  if (index == 1) {
+                    controller.lineUpCall(
+                      id: controller.matchDetailModel?.data?.id?.toString(),
+                    );
+                  } else if (index == 3) {
+                    controller.standingCall(
+                      id: controller.matchDetailModel?.data?.id?.toString(),
+                    );
+                  }
+                },
                 splashColor: AppColors.transparent,
                 highlightColor: AppColors.transparent,
                 child: SizedBox(
@@ -209,14 +243,14 @@ class _MatchTabs extends StatelessWidget {
   }
 }
 
-class _SelectedTabBody extends StatelessWidget {
+class _SelectedTabBody extends GetView<MatchDetailController> {
   final int index;
   const _SelectedTabBody({required this.index});
   @override
   Widget build(BuildContext context) {
     switch (index) {
       case 1:
-        return const LineupWidget();
+        return LineupWidget(controller: controller);
       case 2:
         return const StaticsWidget();
       case 3:

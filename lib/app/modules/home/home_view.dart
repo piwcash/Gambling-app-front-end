@@ -14,6 +14,7 @@ import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import '../../common/storage/user_storage.dart';
 import '../../common_widget/custom_cache_networking_image.dart';
+import '../match_detail/match_screen/match_detail_controller.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -46,11 +47,17 @@ class HomeView extends GetView<HomeController> {
               },
             ),
             yHeight(15.h),
-            AppText(
-              text: AppStrings.liveMatch,
-              color: AppColors.grey929292,
-              fontFamily: AppStrings.fontFamilyManrope,
-              fontWeight: FontWeight.w500,
+            Obx(
+              () => AppText(
+                text: (controller.selectedMatchTab.value == 0)
+                    ? AppStrings.liveMatch
+                    : (controller.selectedMatchTab.value == 1)
+                    ? AppStrings.upcoming
+                    : AppStrings.completed,
+                color: AppColors.grey929292,
+                fontFamily: AppStrings.fontFamilyManrope,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             yHeight(10.h),
             GetBuilder<HomeController>(
@@ -276,7 +283,8 @@ class MatchCard extends StatelessWidget {
         border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
       ),
       child: InkWell(
-        onTap: () => controller.matchDetails(id: match.id ?? ""),
+        onTap: () =>
+            Get.put(MatchDetailController()).matchDetails(id: match.id ?? ""),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
