@@ -14,6 +14,7 @@ import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import '../../common/storage/user_storage.dart';
 import '../../common_widget/custom_cache_networking_image.dart';
+import '../../common_widget/live_status_card.dart';
 import '../match_detail/match_screen/match_detail_controller.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -297,7 +298,11 @@ class MatchCard extends StatelessWidget {
                   fontFamily: AppStrings.fontFamilyManrope,
                 ),
                 const Spacer(),
-                AppAssets.iconsLive.svg(),
+                (controller.selectedMatchTab.value == 0)
+                    ? AppAssets.iconsLive.svg()
+                    : (controller.selectedMatchTab.value == 1)
+                    ? StatusBadge(text: "UPCOMING")
+                    : StatusBadge(text: "COMPLETED"),
               ],
             ),
             yHeight(14.h),

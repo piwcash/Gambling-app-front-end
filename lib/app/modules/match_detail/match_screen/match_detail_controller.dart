@@ -36,6 +36,7 @@ class MatchDetailController extends GetxController {
   // Match Details
   Future<void> matchDetails({String? id}) async {
     if (id == null || id.trim().isEmpty) return;
+    selectedTabIndex.value = 0;
     CustomLoaders.showLoading();
     update();
     try {

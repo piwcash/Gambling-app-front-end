@@ -9,6 +9,8 @@ import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sport_fixture_model.dart';
 
 class HomeController extends GetxController {
+  static const Duration _liveMatchDuration = Duration(hours: 3);
+
   final RxInt selectedMatchTab = 0.obs;
   final Rx<DateTime> selectedDate = DateTime.now().obs;
   int get liveCount => liveMatches.length;
@@ -91,7 +93,6 @@ class HomeController extends GetxController {
         _fetchSportFixtures(status: 'upcoming'),
         _fetchSportFixtures(status: 'completed'),
       ]);
-
       sportFixturesModel = fixtures[0];
       upcomingSportFixturesModel = fixtures[1];
       completedSportFixturesModel = fixtures[2];
@@ -161,18 +162,22 @@ class HomeController extends GetxController {
   Future<SportFixturesModel> _fetchSportFixtures({String? status}) async {
     final response = await _apiHelper.getApi(_sportFixturesUrl(status: status));
     ApiResponse.getResponse(response);
-    return SportFixturesModel.fromJson(response.body);
+    final model = SportFixturesModel.fromJson(response.body);
+
+    if (status == null) {
+      final fixtures = model.data?.data ?? <Datas>[];
+      model.data?.data = fixtures.where(_isLiveFixture).toList();
+    }
+
+    return model;
   }
 
   String _sportFixturesUrl({String? status}) {
     if (status == null) return Constants.sportFixturesUrl;
-
     final params = <String, String>{
-      'league_id': '12',
       'date': _selectedDateValue,
       'status': status,
     };
-
     return Uri(
       path: Constants.sportFixturesUrl,
       queryParameters: params,
@@ -190,6 +195,18 @@ class HomeController extends GetxController {
     return first.year == second.year &&
         first.month == second.month &&
         first.day == second.day;
+  }
+
+  // Football Is Live streaming or not checking
+
+  bool _isLiveFixture(Datas fixture) {
+    final startingAt = fixture.startingAt;
+    if (startingAt == null || startingAt.trim().isEmpty) return false;
+    final startTime = DateTime.tryParse(startingAt)?.toLocal();
+    if (startTime == null) return false;
+    final now = DateTime.now();
+    final endTime = startTime.add(_liveMatchDuration);
+    return !now.isBefore(startTime) && now.isBefore(endTime);
   }
 
   HomeMatchModel _fixtureToMatch(Datas fixture) {
