@@ -59,10 +59,11 @@ class MatchDetailView extends GetView<MatchDetailController> {
       decoration: BoxDecoration(color: AppColors.black0D1114),
       child: Row(
         children: [
-          Icon(
-            Icons.sports_soccer_rounded,
-            color: AppColors.white,
-            size: 16.spMin,
+          CustomCacheNetworkImage(
+            img: controller.matchDetailModel?.data?.league?.imagePath ?? "",
+            width: 10.w,
+            height: 10.w,
+            borderRadius: 0,
           ),
           xWidth(6.w),
           AppText(
@@ -114,7 +115,7 @@ class MatchDetailView extends GetView<MatchDetailController> {
           ),
           yHeight(3.h),
           AppText(
-            text: 'Old Trafford, Manchester',
+            text: '${data?.venueName ?? ""}, ${data?.venueCityName ?? ""}',
             color: AppColors.grey929292,
             fontWeight: FontWeight.w500,
             fontFamily: AppStrings.fontFamilyManrope,
@@ -202,6 +203,10 @@ class _MatchTabs extends StatelessWidget {
                   controller.onTabTap(index);
                   if (index == 1) {
                     controller.lineUpCall(
+                      id: controller.matchDetailModel?.data?.id?.toString(),
+                    );
+                  } else if (index == 2) {
+                    controller.statisticCall(
                       id: controller.matchDetailModel?.data?.id?.toString(),
                     );
                   } else if (index == 3) {

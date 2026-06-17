@@ -17,7 +17,7 @@ class StandingShimmer extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(7.r),
             child: AspectRatio(
-              aspectRatio: 1,
+              aspectRatio: 0.83,
               child: Container(
                 color: AppColors.white,
                 child: LayoutBuilder(

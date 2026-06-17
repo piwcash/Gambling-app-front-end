@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_action_button.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
+
+import '../../../common_widget/standing_shimmer.dart';
 
 class StaticsWidget extends StatelessWidget {
   final List<MatchStaticItem> items;
@@ -22,34 +26,29 @@ class StaticsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 15.w),
-      child: Column(
-        children: [
-          for (final item in items) ...[_StaticRow(item: item), yHeight(15.h)],
-          yHeight(10.h),
-          _ActionButtons(
-            onBestPlayerTap: onBestPlayerTap,
-            onWorstPlayerTap: onWorstPlayerTap,
-          ),
-        ],
+      child: GetBuilder<MatchDetailController>(
+        builder: (controller) {
+          return Column(
+            children: [
+              if (controller.isStatistic) ...{
+                StandingShimmer(),
+              } else ...{
+                for (final item in items) ...[
+                  _StaticRow(item: item),
+                  yHeight(15.h),
+                ],
+                yHeight(10.h),
+                _ActionButtons(
+                  onBestPlayerTap: onBestPlayerTap,
+                  onWorstPlayerTap: onWorstPlayerTap,
+                ),
+              },
+            ],
+          );
+        },
       ),
     );
   }
-}
-
-class MatchStaticItem {
-  final String title;
-  final String homeValue;
-  final String awayValue;
-  final double indicatorStart;
-  final double indicatorWidth;
-
-  const MatchStaticItem({
-    required this.title,
-    required this.homeValue,
-    required this.awayValue,
-    required this.indicatorStart,
-    required this.indicatorWidth,
-  });
 }
 
 class _StaticRow extends StatelessWidget {
@@ -192,6 +191,22 @@ class _ActionButtons extends StatelessWidget {
       ],
     );
   }
+}
+
+class MatchStaticItem {
+  final String title;
+  final String homeValue;
+  final String awayValue;
+  final double indicatorStart;
+  final double indicatorWidth;
+
+  const MatchStaticItem({
+    required this.title,
+    required this.homeValue,
+    required this.awayValue,
+    required this.indicatorStart,
+    required this.indicatorWidth,
+  });
 }
 
 const List<MatchStaticItem> defaultMatchStatics = [

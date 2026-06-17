@@ -8,6 +8,7 @@ import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
 import 'package:sportbetting/app/models/player_lineup_model.dart';
 import 'package:sportbetting/app/models/standing_model.dart';
+import 'package:sportbetting/app/models/statistic_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class MatchDetailController extends GetxController {
@@ -16,10 +17,12 @@ class MatchDetailController extends GetxController {
   MatchDetailModel? matchDetailModel;
   PlayerLineUpModel? playerLineUpModel;
   StandingModel? standingModel;
+  StatisticModel? statisticModel;
 
   bool isTabSelected(int index) => selectedTabIndex.value == index;
   bool isLineUp = false;
   bool isStanding = false;
+  bool isStatistic = false;
 
   final List<String> tabs = const [
     'Overview',
@@ -94,6 +97,26 @@ class MatchDetailController extends GetxController {
       Get.snackbar("Error", e.toString(), colorText: AppColors.white);
     } finally {
       isStanding = false;
+      update();
+    }
+  }
+
+  // Statistic Call
+  Future<void> statisticCall({String? id}) async {
+    isStatistic = true;
+    update();
+    try {
+      final response = await _apiHelper.getApi('${Constants.statisticUrl}/$id');
+      ApiResponse.getResponse(response);
+      statisticModel = StatisticModel.fromJson(response.body);
+      isStatistic = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      isStatistic = false;
       update();
     }
   }

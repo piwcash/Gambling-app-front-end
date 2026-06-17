@@ -30,6 +30,8 @@ class Data {
   int? awayTeamId;
   int? seasonId;
   int? stateId;
+  String? venueName;
+  String? venueCityName;
   String? startingAt;
   int? homeScore;
   int? awayScore;
@@ -55,6 +57,8 @@ class Data {
     this.awayTeamId,
     this.seasonId,
     this.stateId,
+    this.venueName,
+    this.venueCityName,
     this.startingAt,
     this.homeScore,
     this.awayScore,
@@ -79,6 +83,8 @@ class Data {
     leagueId = json['league_id'];
     homeTeamId = json['home_team_id'];
     awayTeamId = json['away_team_id'];
+    venueName = json['venue_name'];
+    venueCityName = json['venue_city_name'];
     seasonId = json['season_id'];
     stateId = json['state_id'];
     startingAt = json['starting_at'];
@@ -115,6 +121,8 @@ class Data {
     data['sportmonks_id'] = this.sportmonksId;
     data['league_id'] = this.leagueId;
     data['home_team_id'] = this.homeTeamId;
+    data['venue_name'] = this.venueName;
+    data['venue_city_name'] = this.venueCityName;
     data['away_team_id'] = this.awayTeamId;
     data['season_id'] = this.seasonId;
     data['state_id'] = this.stateId;
