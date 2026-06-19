@@ -48,6 +48,7 @@ class Data {
   League? awayTeam;
   List<dynamic>? lineups;
   List<dynamic>? events;
+  int? isFavorite;
 
   Data({
     this.id,
@@ -68,6 +69,7 @@ class Data {
     this.createdAt,
     this.updatedAt,
     this.eventsCount,
+    this.isFavorite,
     this.lineupsCount,
     this.statisticsCount,
     this.league,
@@ -79,6 +81,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
+    isFavorite = json['is_favorite'];
     sportmonksId = json['sportmonks_id'];
     leagueId = json['league_id'];
     homeTeamId = json['home_team_id'];
@@ -118,6 +121,7 @@ class Data {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
+    data['is_favorite'] = this.isFavorite;
     data['sportmonks_id'] = this.sportmonksId;
     data['league_id'] = this.leagueId;
     data['home_team_id'] = this.homeTeamId;

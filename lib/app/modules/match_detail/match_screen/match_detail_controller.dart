@@ -6,23 +6,48 @@ import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
+import 'package:sportbetting/app/models/over_view_model.dart';
 import 'package:sportbetting/app/models/player_lineup_model.dart';
 import 'package:sportbetting/app/models/standing_model.dart';
 import 'package:sportbetting/app/models/statistic_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
+enum MatchTimeStatus { upcoming, live, completed, unknown }
+
 class MatchDetailController extends GetxController {
+  static const Duration _liveMatchDuration = Duration(hours: 3);
+
   final RxInt selectedTabIndex = 0.obs;
+  final RxBool isFavorite = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
   MatchDetailModel? matchDetailModel;
   PlayerLineUpModel? playerLineUpModel;
   StandingModel? standingModel;
   StatisticModel? statisticModel;
+  OverviewModel? overviewModel;
 
   bool isTabSelected(int index) => selectedTabIndex.value == index;
   bool isLineUp = false;
   bool isStanding = false;
   bool isStatistic = false;
+  bool isOverview = false;
+
+  MatchTimeStatus get matchTimeStatus {
+    final startingAt = matchDetailModel?.data?.startingAt;
+    if (startingAt == null || startingAt.trim().isEmpty) {
+      return MatchTimeStatus.unknown;
+    }
+
+    final startTime = DateTime.tryParse(startingAt)?.toLocal();
+    if (startTime == null) return MatchTimeStatus.unknown;
+
+    final now = DateTime.now();
+    if (now.isBefore(startTime)) return MatchTimeStatus.upcoming;
+    if (now.isBefore(startTime.add(_liveMatchDuration))) {
+      return MatchTimeStatus.live;
+    }
+    return MatchTimeStatus.completed;
+  }
 
   final List<String> tabs = const [
     'Overview',
@@ -40,6 +65,7 @@ class MatchDetailController extends GetxController {
   Future<void> matchDetails({String? id}) async {
     if (id == null || id.trim().isEmpty) return;
     selectedTabIndex.value = 0;
+    isFavorite.value = false;
     CustomLoaders.showLoading();
     update();
     try {
@@ -48,6 +74,7 @@ class MatchDetailController extends GetxController {
       );
       ApiResponse.getResponse(response);
       matchDetailModel = MatchDetailModel.fromJson(response.body);
+      isFavorite.value = matchDetailModel?.data?.isFavorite == 1;
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.MATCH_DETAIL);
       update();
@@ -57,6 +84,26 @@ class MatchDetailController extends GetxController {
       Get.snackbar("Error", e.toString(), colorText: AppColors.white);
     } finally {
       CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // over view Call
+  Future<void> overViewCall({String? id}) async {
+    isOverview = true;
+    update();
+    try {
+      final response = await _apiHelper.getApi('${Constants.overViewUrl}/$id');
+      ApiResponse.getResponse(response);
+      overviewModel = OverviewModel.fromJson(response.body);
+      isOverview = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      isOverview = false;
       update();
     }
   }
@@ -117,6 +164,30 @@ class MatchDetailController extends GetxController {
       Get.snackbar("Error", e.toString(), colorText: AppColors.white);
     } finally {
       isStatistic = false;
+      update();
+    }
+  }
+
+  // Favorites Add Call
+  Future<void> favoriteAdd({String? teamId}) async {
+    if (teamId == null || teamId.trim().isEmpty) return;
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.favoriteAddUrl, {
+        "team_id": teamId,
+      });
+      ApiResponse.getResponse(response);
+      isFavorite.toggle();
+      matchDetailModel?.data?.isFavorite = isFavorite.value ? 1 : 0;
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
       update();
     }
   }

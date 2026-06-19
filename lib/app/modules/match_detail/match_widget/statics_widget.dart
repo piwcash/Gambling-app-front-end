@@ -28,12 +28,36 @@ class StaticsWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 15.w),
       child: GetBuilder<MatchDetailController>(
         builder: (controller) {
+          final statisticItems =
+              controller.statisticModel?.data?.statistics
+                  ?.map(
+                    (statistic) => MatchStaticItem(
+                      title: statistic.label ?? statistic.key ?? '',
+                      homeValue:
+                          statistic.homeValue ??
+                          statistic.homeRawValue?.toString() ??
+                          '0',
+                      awayValue:
+                          statistic.awayValue ??
+                          statistic.awayRawValue?.toString() ??
+                          '0',
+                      indicatorStart: 0,
+                      indicatorWidth: _statisticProgress(
+                        statistic.homePercentage,
+                        statistic.homeRawValue,
+                        statistic.awayRawValue,
+                      ),
+                    ),
+                  )
+                  .toList() ??
+              <MatchStaticItem>[];
+
           return Column(
             children: [
               if (controller.isStatistic) ...{
                 StandingShimmer(),
               } else ...{
-                for (final item in items) ...[
+                for (final item in statisticItems) ...[
                   _StaticRow(item: item),
                   yHeight(15.h),
                 ],
@@ -49,6 +73,24 @@ class StaticsWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+double _statisticProgress(
+  String? percentage,
+  int? homeRawValue,
+  int? awayRawValue,
+) {
+  final parsedPercentage = double.tryParse(
+    percentage?.replaceAll('%', '').trim() ?? '',
+  );
+  if (parsedPercentage != null) {
+    return (parsedPercentage / 100).clamp(0.0, 1.0);
+  }
+  final total = (homeRawValue ?? 0) + (awayRawValue ?? 0);
+
+  if (total == 0) return 0;
+
+  return ((homeRawValue ?? 0) / total).clamp(0.0, 1.0);
 }
 
 class _StaticRow extends StatelessWidget {
@@ -96,7 +138,7 @@ class _StaticRow extends StatelessWidget {
             ],
           ),
         ),
-        yHeight(8.h),
+        yHeight(10.h),
         _StaticProgressBar(
           start: item.indicatorStart,
           width: item.indicatorWidth,
@@ -212,58 +254,9 @@ class MatchStaticItem {
 const List<MatchStaticItem> defaultMatchStatics = [
   MatchStaticItem(
     title: 'Possession',
-    homeValue: '56%',
-    awayValue: '44%',
-    indicatorStart: 0.27,
-    indicatorWidth: 0.46,
-  ),
-  MatchStaticItem(
-    title: 'Shots',
-    homeValue: '14',
-    awayValue: '9',
-    indicatorStart: 0.11,
-    indicatorWidth: 0.70,
-  ),
-  MatchStaticItem(
-    title: 'Shots on target',
-    homeValue: '6',
-    awayValue: '4',
-    indicatorStart: 0.05,
-    indicatorWidth: 0.49,
-  ),
-  MatchStaticItem(
-    title: 'Corners',
-    homeValue: '6',
-    awayValue: '3',
-    indicatorStart: 0.05,
-    indicatorWidth: 0.49,
-  ),
-  MatchStaticItem(
-    title: 'Fouls',
-    homeValue: '12',
-    awayValue: '10',
-    indicatorStart: 0.05,
-    indicatorWidth: 0.30,
-  ),
-  MatchStaticItem(
-    title: 'Red Cards',
-    homeValue: '0',
-    awayValue: '0',
-    indicatorStart: 0.48,
-    indicatorWidth: 0.05,
-  ),
-  MatchStaticItem(
-    title: 'Passes',
-    homeValue: '512',
-    awayValue: '412',
-    indicatorStart: 0.07,
-    indicatorWidth: 0.40,
-  ),
-  MatchStaticItem(
-    title: 'Pass Accuracy',
-    homeValue: '86%',
-    awayValue: '81%',
-    indicatorStart: 0.07,
-    indicatorWidth: 0.40,
+    homeValue: '0%',
+    awayValue: '0%',
+    indicatorStart: 0,
+    indicatorWidth: 0,
   ),
 ];

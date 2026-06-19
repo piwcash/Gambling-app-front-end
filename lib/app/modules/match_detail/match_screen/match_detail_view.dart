@@ -5,6 +5,7 @@ import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
+import 'package:sportbetting/app/common_widget/live_status_card.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
@@ -28,9 +29,24 @@ class MatchDetailView extends GetView<MatchDetailController> {
           children: [
             CommonHeader(
               title: AppStrings.matchDetails,
-              actionWidget: AppAssets.iconsFavourites.svg(
-                color: AppColors.amaranth,
-                width: 23.w,
+              actionWidget: Obx(
+                () => GestureDetector(
+                  onTap: () => controller.favoriteAdd(
+                    teamId: controller.matchDetailModel?.data?.homeTeamId
+                        ?.toString(),
+                  ),
+                  child: controller.isFavorite.value
+                      ? AppAssets.iconsFullFavourites.svg(
+                          color: AppColors.amaranth,
+                          width: 23.w,
+                          height: 23.w,
+                        )
+                      : AppAssets.iconsFavourites.svg(
+                          color: AppColors.amaranth,
+                          width: 23.w,
+                          height: 23.w,
+                        ),
+                ),
               ),
             ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
             leagueBar(),
@@ -75,10 +91,23 @@ class MatchDetailView extends GetView<MatchDetailController> {
             maxlines: 1,
           ),
           const Spacer(),
-          AppAssets.iconsLive.svg(),
+          matchStatusWidget(),
         ],
       ),
     );
+  }
+
+  Widget matchStatusWidget() {
+    switch (controller.matchTimeStatus) {
+      case MatchTimeStatus.upcoming:
+        return const StatusBadge(text: 'UPCOMING');
+      case MatchTimeStatus.live:
+        return AppAssets.iconsLive.svg();
+      case MatchTimeStatus.completed:
+        return const StatusBadge(text: 'COMPLETED');
+      case MatchTimeStatus.unknown:
+        return const SizedBox.shrink();
+    }
   }
 
   Widget scoreHeader() {
@@ -211,6 +240,10 @@ class _MatchTabs extends StatelessWidget {
                     );
                   } else if (index == 3) {
                     controller.standingCall(
+                      id: controller.matchDetailModel?.data?.id?.toString(),
+                    );
+                  } else {
+                    controller.overViewCall(
                       id: controller.matchDetailModel?.data?.id?.toString(),
                     );
                   }
