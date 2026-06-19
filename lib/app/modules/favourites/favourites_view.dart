@@ -5,10 +5,11 @@ import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_search_field.dart';
+import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
+import 'package:sportbetting/app/models/favourite_list_model.dart' as favourite;
 import 'favourites_controller.dart';
 
 class FavouritesView extends GetView<FavouritesController> {
@@ -40,10 +41,30 @@ class FavouritesView extends GetView<FavouritesController> {
               ),
               yHeight(14.h),
               Expanded(
-                child: Obx(
-                  () => _FavouritesList(
-                    favourites: controller.filteredFavourites,
-                  ),
+                child: GetBuilder<FavouritesController>(
+                  builder: (controller) {
+                    if (controller.isFavouriteLoad) {
+                      return const Center(
+                        child: CircularProgressIndicator.adaptive(
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            AppColors.amaranth,
+                          ),
+                        ),
+                      );
+                    }
+
+                    return Obx(
+                      () => _FavouritesList(
+                        favourites: controller.filteredFavourites,
+                        isSearching: controller.searchQuery.value
+                            .trim()
+                            .isNotEmpty,
+                        onRefresh: controller.favouriteListCall,
+                        onRemove: (teamId) =>
+                            controller.removeFavourite(teamID: teamId),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -55,43 +76,74 @@ class FavouritesView extends GetView<FavouritesController> {
 }
 
 class _FavouritesList extends StatelessWidget {
-  final List<FavouriteTeamModel> favourites;
+  final List<favourite.Data> favourites;
+  final bool isSearching;
+  final Future<void> Function() onRefresh;
+  final ValueChanged<String> onRemove;
 
-  const _FavouritesList({required this.favourites});
+  const _FavouritesList({
+    required this.favourites,
+    required this.isSearching,
+    required this.onRefresh,
+    required this.onRemove,
+  });
 
   @override
   Widget build(BuildContext context) {
-    if (favourites.isEmpty) {
-      return Center(
-        child: AppText(
-          text: 'No favourites found',
-          color: AppColors.grey929292,
-          textSize: 14.spMin,
-          fontWeight: FontWeight.w500,
-          fontFamily: AppStrings.fontFamilyManrope,
-        ),
-      );
-    }
-    return ListView.separated(
-      padding: EdgeInsets.only(bottom: 24.h),
-      itemBuilder: (context, index) {
-        return _FavouriteTeamCard(team: favourites[index]);
-      },
-      separatorBuilder: (context, index) => yHeight(12.h),
-      itemCount: favourites.length,
+    return RefreshIndicator(
+      color: AppColors.amaranth,
+      backgroundColor: AppColors.black0D1114,
+      onRefresh: onRefresh,
+      child: favourites.isEmpty
+          ? ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                SizedBox(
+                  height: 400.h,
+                  child: Center(
+                    child: AppText(
+                      text: isSearching
+                          ? 'No favourites found'
+                          : 'No favourite teams available',
+                      color: AppColors.grey929292,
+                      textSize: 15.spMin,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.only(bottom: 24.h),
+              itemBuilder: (context, index) {
+                return _FavouriteTeamCard(
+                  favouriteItem: favourites[index],
+                  onRemove: onRemove,
+                );
+              },
+              separatorBuilder: (context, index) => yHeight(12.h),
+              itemCount: favourites.length,
+            ),
     );
   }
 }
 
 class _FavouriteTeamCard extends StatelessWidget {
-  final FavouriteTeamModel team;
+  final favourite.Data favouriteItem;
+  final ValueChanged<String> onRemove;
 
-  const _FavouriteTeamCard({required this.team});
+  const _FavouriteTeamCard({
+    required this.favouriteItem,
+    required this.onRemove,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final team = favouriteItem.team;
+
     return GestureDetector(
-      onTap: () => Get.toNamed(Routes.MATCH_DETAIL),
       child: Container(
         height: 64.h,
         padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -102,10 +154,12 @@ class _FavouriteTeamCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AppAssets.imagesManchester.png(
+            CustomCacheNetworkImage(
+              img: team?.imagePath ?? '',
               width: 48.w,
               height: 48.w,
               fit: BoxFit.contain,
+              shape: ImageShape.circle,
             ),
             xWidth(10.w),
             Expanded(
@@ -114,7 +168,7 @@ class _FavouriteTeamCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: team.name,
+                    text: team?.name ?? 'Unknown team',
                     color: AppColors.whiteFCFDFD,
                     fontWeight: FontWeight.w700,
                     fontFamily: AppStrings.fontFamilyManrope,
@@ -122,7 +176,7 @@ class _FavouriteTeamCard extends StatelessWidget {
                   ),
                   yHeight(4.h),
                   AppText(
-                    text: team.league,
+                    text: team?.shortCode ?? '',
                     textSize: 12.spMin,
                     color: AppColors.grey929292,
                     fontWeight: FontWeight.w500,
@@ -132,10 +186,16 @@ class _FavouriteTeamCard extends StatelessWidget {
                 ],
               ),
             ),
-            AppAssets.iconsFullFavourites.svg(
-              width: 20.w,
-              height: 20.w,
-              color: AppColors.redFF2C32,
+            GestureDetector(
+              onTap: () {
+                final teamId = favouriteItem.teamId ?? team?.id;
+                if (teamId != null) onRemove(teamId.toString());
+              },
+              child: AppAssets.iconsFullFavourites.svg(
+                width: 20.w,
+                height: 20.w,
+                color: AppColors.redFF2C32,
+              ),
             ),
           ],
         ),

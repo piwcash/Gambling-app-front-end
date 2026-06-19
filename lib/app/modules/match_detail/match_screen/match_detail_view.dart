@@ -31,10 +31,12 @@ class MatchDetailView extends GetView<MatchDetailController> {
               title: AppStrings.matchDetails,
               actionWidget: Obx(
                 () => GestureDetector(
-                  onTap: () => controller.favoriteAdd(
-                    teamId: controller.matchDetailModel?.data?.homeTeamId
-                        ?.toString(),
-                  ),
+                  onTap: controller.isFavorite.value
+                      ? null
+                      : () => controller.favoriteAdd(
+                          teamId: controller.matchDetailModel?.data?.homeTeamId
+                              ?.toString(),
+                        ),
                   child: controller.isFavorite.value
                       ? AppAssets.iconsFullFavourites.svg(
                           color: AppColors.amaranth,

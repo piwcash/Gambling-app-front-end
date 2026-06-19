@@ -170,7 +170,7 @@ class MatchDetailController extends GetxController {
 
   // Favorites Add Call
   Future<void> favoriteAdd({String? teamId}) async {
-    if (teamId == null || teamId.trim().isEmpty) return;
+    if (teamId == null || teamId.trim().isEmpty || isFavorite.value) return;
     CustomLoaders.showLoading();
     update();
     try {
@@ -178,8 +178,8 @@ class MatchDetailController extends GetxController {
         "team_id": teamId,
       });
       ApiResponse.getResponse(response);
-      isFavorite.toggle();
-      matchDetailModel?.data?.isFavorite = isFavorite.value ? 1 : 0;
+      isFavorite.value = true;
+      matchDetailModel?.data?.isFavorite = 1;
       CustomLoaders.closeDialog();
       update();
     } on ApiError catch (e) {

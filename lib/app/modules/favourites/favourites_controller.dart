@@ -1,34 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common_widget/custome_loader.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/data/api_helper.dart';
+import 'package:sportbetting/app/data/api_response.dart';
+import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/favourite_list_model.dart' as favourite;
 
 class FavouritesController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final RxString searchQuery = ''.obs;
+  final ApiHelper _apiHelper = ApiHelper.to;
+  bool isFavouriteLoad = false;
+  favourite.FavouriteListingModel? favouriteListingModel;
 
-  final List<FavouriteTeamModel> favourites = const [
-    FavouriteTeamModel(
-      name: 'Manchester City',
-      league: 'Premier League',
-      logoType: FavouriteTeamLogoType.manchesterCity,
-    ),
-    FavouriteTeamModel(
-      name: 'Arsenal',
-      league: 'La Liga',
-      logoType: FavouriteTeamLogoType.arsenal,
-    ),
-    FavouriteTeamModel(
-      name: 'Manchester United',
-      league: 'La Liga',
-      logoType: FavouriteTeamLogoType.manchesterUnited,
-    ),
-  ];
+  @override
+  void onInit() {
+    super.onInit();
+    favouriteListCall();
+  }
 
-  List<FavouriteTeamModel> get filteredFavourites {
+  List<favourite.Data> get filteredFavourites {
+    final favourites = favouriteListingModel?.data ?? <favourite.Data>[];
     final query = searchQuery.value.trim().toLowerCase();
     if (query.isEmpty) return favourites;
 
-    return favourites.where((team) {
-      return team.name.toLowerCase().contains(query) ||  team.league.toLowerCase().contains(query);
+    return favourites.where((item) {
+      final team = item.team;
+      return (team?.name ?? '').toLowerCase().contains(query) ||
+          (team?.shortCode ?? '').toLowerCase().contains(query);
     }).toList();
   }
 
@@ -41,18 +42,49 @@ class FavouritesController extends GetxController {
     searchController.dispose();
     super.onClose();
   }
-}
 
-enum FavouriteTeamLogoType { manchesterCity, arsenal, manchesterUnited }
+  // Favourites Listing Call
+  Future<void> favouriteListCall() async {
+    isFavouriteLoad = true;
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.favouriteListUrl);
+      ApiResponse.getResponse(response);
+      favouriteListingModel = favourite.FavouriteListingModel.fromJson(
+        response.body,
+      );
+      isFavouriteLoad = false;
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      isFavouriteLoad = false;
+      update();
+    }
+  }
 
-class FavouriteTeamModel {
-  final String name;
-  final String league;
-  final FavouriteTeamLogoType logoType;
-
-  const FavouriteTeamModel({
-    required this.name,
-    required this.league,
-    required this.logoType,
-  });
+  // Remove Favourites Listing Call
+  Future<void> removeFavourite({String? teamID}) async {
+    if (teamID == null || teamID.trim().isEmpty) return;
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.removeFavouriteUrl, {
+        "team_id": teamID,
+      });
+      ApiResponse.getResponse(response);
+      await favouriteListCall();
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
 }
