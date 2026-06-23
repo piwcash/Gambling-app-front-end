@@ -16,6 +16,7 @@ import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_
 import '../../../common_widget/common_lineup_btn.dart';
 import '../../../common_widget/custom_player_paint.dart';
 import '../../../common_widget/line_up_shimmer.dart';
+import '../../vote_best_player/vote_screen/vote_best_player_controller.dart';
 
 class LineupWidget extends StatefulWidget {
   final MatchDetailController? controller;
@@ -87,11 +88,9 @@ class _LineupWidgetState extends State<LineupWidget> {
               yHeight(12.h),
               _LineupField(players: selectedTeam.players),
               yHeight(15.h),
-              _ActionButtons(
-                bestPlayer: selectedTeam.bestPlayer,
-                worstPlayer: selectedTeam.worstPlayer,
-                onBestPlayerTap: widget.onBestPlayerTap,
-                onWorstPlayerTap: widget.onWorstPlayerTap,
+              actionButtons(
+                fixtureID:
+                    controller.playerLineUpModel?.data?.first.fixtureId ?? 0,
               ),
             ],
           ),
@@ -436,55 +435,52 @@ class _PlayerMarker extends StatelessWidget {
   }
 }
 
-class _ActionButtons extends StatelessWidget {
-  final LineupPlayer? bestPlayer;
-  final LineupPlayer? worstPlayer;
-  final ValueChanged<LineupPlayer>? onBestPlayerTap;
-  final ValueChanged<LineupPlayer>? onWorstPlayerTap;
-
-  const _ActionButtons({
-    required this.bestPlayer,
-    required this.worstPlayer,
-    required this.onBestPlayerTap,
-    required this.onWorstPlayerTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: InkWell(
-            onTap: bestPlayer == null
-                ? null
-                : () => onBestPlayerTap?.call(bestPlayer!),
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Best Player',
-              backgroundColor: AppColors.amaranth,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.white,
-            ),
+Row actionButtons({int? fixtureID, int? teamID}) {
+  return Row(
+    children: [
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Best Player',
+            backgroundColor: AppColors.amaranth,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.white,
           ),
         ),
-        xWidth(12.w),
-        Expanded(
-          child: InkWell(
-            onTap: worstPlayer == null
-                ? null
-                : () => onWorstPlayerTap?.call(worstPlayer!),
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Worst Player',
-              backgroundColor: AppColors.transparent,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.redFF2C32,
-            ),
+      ),
+      xWidth(12.w),
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Worst Player',
+            backgroundColor: AppColors.transparent,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.redFF2C32,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }
 
 const List<LineupTeam> defaultLineupTeams = [

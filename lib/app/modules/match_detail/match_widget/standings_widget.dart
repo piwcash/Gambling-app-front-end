@@ -11,10 +11,12 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
+
+import '../../vote_best_player/vote_screen/vote_best_player_controller.dart';
 
 class StandingsWidget extends StatelessWidget {
   final List<StandingTeam> teams;
+  final int? fixtureID;
   final VoidCallback? onBestPlayerTap;
   final VoidCallback? onWorstPlayerTap;
 
@@ -23,6 +25,7 @@ class StandingsWidget extends StatelessWidget {
     this.teams = defaultStandingTeams,
     this.onBestPlayerTap,
     this.onWorstPlayerTap,
+    this.fixtureID,
   });
 
   @override
@@ -39,7 +42,7 @@ class StandingsWidget extends StatelessWidget {
               } else ...{
                 _StandingsTable(teams: standingTeams),
                 yHeight(15.h),
-                _ActionButtons(),
+                actionButtons(fixtureID: fixtureID ?? 0),
               },
             ],
           );
@@ -277,40 +280,52 @@ class TableText extends StatelessWidget {
   }
 }
 
-class _ActionButtons extends StatelessWidget {
-  const _ActionButtons();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: InkWell(
-            onTap: () => Get.toNamed(Routes.VOTE_BEST_PLAYER),
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Best Player',
-              backgroundColor: AppColors.amaranth,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.white,
-            ),
+Widget actionButtons({int? fixtureID}) {
+  return Row(
+    children: [
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Best Player',
+            backgroundColor: AppColors.amaranth,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.white,
           ),
         ),
-        xWidth(12.w),
-        Expanded(
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Worst Player',
-              backgroundColor: AppColors.transparent,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.redFF2C32,
-            ),
+      ),
+      xWidth(12.w),
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Worst Player',
+            backgroundColor: AppColors.transparent,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.redFF2C32,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }
 
 const List<StandingTeam> defaultStandingTeams = [

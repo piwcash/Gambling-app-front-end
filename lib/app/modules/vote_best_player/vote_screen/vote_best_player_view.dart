@@ -6,6 +6,7 @@ import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/common_widget/common_search_field.dart';
+import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
@@ -36,9 +37,11 @@ class VoteBestPlayerView extends GetView<VoteBestPlayerController> {
               Obx(
                 () => _FilterTabs(
                   selectedFilter: controller.selectedTeam.value,
+                  homeTeamName: controller.homeTeamName,
+                  awayTeamName: controller.awayTeamName,
                   onAllPlayersTap: controller.onAllPlayersTap,
-                  onManUnitedTap: controller.onManUnitedTap,
-                  onArsenalTap: controller.onArsenalTap,
+                  onHomeTeamTap: controller.onHomeTeamTap,
+                  onAwayTeamTap: controller.onAwayTeamTap,
                 ),
               ),
               yHeight(15.h),
@@ -60,15 +63,19 @@ class VoteBestPlayerView extends GetView<VoteBestPlayerController> {
 
 class _FilterTabs extends StatelessWidget {
   final String selectedFilter;
+  final String homeTeamName;
+  final String awayTeamName;
   final VoidCallback onAllPlayersTap;
-  final VoidCallback onManUnitedTap;
-  final VoidCallback onArsenalTap;
+  final VoidCallback onHomeTeamTap;
+  final VoidCallback onAwayTeamTap;
 
   const _FilterTabs({
     required this.selectedFilter,
+    required this.homeTeamName,
+    required this.awayTeamName,
     required this.onAllPlayersTap,
-    required this.onManUnitedTap,
-    required this.onArsenalTap,
+    required this.onHomeTeamTap,
+    required this.onAwayTeamTap,
   });
 
   @override
@@ -82,15 +89,15 @@ class _FilterTabs extends StatelessWidget {
         ),
         xWidth(10.w),
         _FilterChip(
-          title: VotePlayerFilter.manUnited,
-          isSelected: selectedFilter == VotePlayerFilter.manUnited,
-          onTap: onManUnitedTap,
+          title: homeTeamName,
+          isSelected: selectedFilter == homeTeamName,
+          onTap: onHomeTeamTap,
         ),
         xWidth(10.w),
         _FilterChip(
-          title: VotePlayerFilter.arsenal,
-          isSelected: selectedFilter == VotePlayerFilter.arsenal,
-          onTap: onArsenalTap,
+          title: awayTeamName,
+          isSelected: selectedFilter == awayTeamName,
+          onTap: onAwayTeamTap,
         ),
       ],
     );
@@ -195,10 +202,12 @@ class _PlayerCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AppAssets.imagesPlayerPhoto.png(
+            CustomCacheNetworkImage(
+              img: player.imagePath,
               width: 38.w,
               height: 38.w,
               fit: BoxFit.cover,
+              shape: ImageShape.circle,
             ),
             xWidth(10.w),
             Expanded(

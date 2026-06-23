@@ -8,7 +8,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/models/over_view_model.dart' as overview;
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
-
+import 'package:sportbetting/app/modules/vote_best_player/vote_screen/vote_best_player_controller.dart';
 import '../../../common_widget/common_action_button.dart';
 import '../../../common_widget/standing_shimmer.dart';
 
@@ -82,7 +82,7 @@ class _OverviewWidgerState extends State<OverviewWidger> {
             ],
             if (hasMatchInfo) _MatchInfoSection(matchInfo: matchInfo),
             yHeight(18.h),
-            const _ActionButtons(),
+            actionButtons(fixtureID: data?.fixture?.id),
           ],
         );
       },
@@ -355,16 +355,22 @@ String _displayValue(dynamic value) {
   return value.toString().trim();
 }
 
-class _ActionButtons extends StatelessWidget {
-  const _ActionButtons();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15.w),
-      child: Row(
-        children: [
-          Expanded(
+Padding actionButtons({int? fixtureID}) {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 15.w),
+    child: Row(
+      children: [
+        Expanded(
+          child: GestureDetector(
+            onTap: () async {
+              final controller = Get.isRegistered<VoteBestPlayerController>()
+                  ? Get.find<VoteBestPlayerController>()
+                  : Get.put(VoteBestPlayerController());
+              await controller.playerListing(
+                fixtureID: fixtureID?.toString(),
+                teamID: "",
+              );
+            },
             child: ActionButton(
               title: 'Vote Best Player',
               backgroundColor: AppColors.amaranth,
@@ -372,8 +378,19 @@ class _ActionButtons extends StatelessWidget {
               textColor: AppColors.white,
             ),
           ),
-          xWidth(12.w),
-          Expanded(
+        ),
+        xWidth(12.w),
+        Expanded(
+          child: GestureDetector(
+            onTap: () async {
+              final controller = Get.isRegistered<VoteBestPlayerController>()
+                  ? Get.find<VoteBestPlayerController>()
+                  : Get.put(VoteBestPlayerController());
+              await controller.playerListing(
+                fixtureID: fixtureID?.toString(),
+                teamID: "",
+              );
+            },
             child: ActionButton(
               title: 'Vote Worst Player',
               backgroundColor: AppColors.transparent,
@@ -381,8 +398,8 @@ class _ActionButtons extends StatelessWidget {
               textColor: AppColors.redFF2C32,
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }

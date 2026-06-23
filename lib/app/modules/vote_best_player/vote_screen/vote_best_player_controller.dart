@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/data/api_helper.dart';
+import 'package:sportbetting/app/data/api_response.dart';
+import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/player_listing_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
+
+import '../../../common_widget/custome_loader.dart';
 
 class VoteBestPlayerController extends GetxController {
   final TextEditingController searchController = TextEditingController();
@@ -9,28 +17,36 @@ class VoteBestPlayerController extends GetxController {
   final Rxn<VotePlayerModel> selectedPlayer = Rxn<VotePlayerModel>();
   final RxBool showNamePublicly = true.obs;
   final RxBool isVoteConfirmed = false.obs;
+  final ApiHelper _apiHelper = ApiHelper.to;
+  PlayerListModel? playerListModel;
 
-  final List<VotePlayerModel> players = const [
-    VotePlayerModel(name: 'R. Holjund', team: 'Man United', votePercent: 38),
-    VotePlayerModel(
-      name: 'Bruno Fernandes',
-      team: 'Man United',
-      votePercent: 28,
-    ),
-    VotePlayerModel(name: 'A. Garnacho', team: 'Man United', votePercent: 12),
-    VotePlayerModel(name: 'Casemiro', team: 'Arsenal', votePercent: 6),
-    VotePlayerModel(name: 'M. Rashford', team: 'Arsenal', votePercent: 5),
-    VotePlayerModel(name: 'B. Saka', team: 'Arsenal', votePercent: 2),
-  ];
+  String get homeTeamName =>
+      playerListModel?.data?.homeTeam?.name ?? 'Home Team';
+
+  String get awayTeamName =>
+      playerListModel?.data?.awayTeam?.name ?? 'Away Team';
+
+  List<VotePlayerModel> get players {
+    return (playerListModel?.data?.players ?? <Players>[]).map((item) {
+      final rating = num.tryParse(item.rating?.toString() ?? '');
+      return VotePlayerModel(
+        id: item.playerId,
+        name: item.player?.displayName ?? item.player?.name ?? 'Unknown player',
+        teamId: item.teamId,
+        team: item.team?.name ?? 'Unknown team',
+        imagePath: item.player?.imagePath ?? '',
+        jerseyNumber: item.jerseyNumber,
+        votePercent: rating?.round() ?? 0,
+      );
+    }).toList();
+  }
 
   List<VotePlayerModel> get filteredPlayers {
     final team = selectedTeam.value;
     final query = searchQuery.value.trim().toLowerCase();
 
     return players.where((player) {
-      final matchesTeam =
-          team == VotePlayerFilter.all ||
-          player.team == VotePlayerFilter.teamValue(team);
+      final matchesTeam = team == VotePlayerFilter.all || player.team == team;
       final matchesSearch =
           query.isEmpty ||
           player.name.toLowerCase().contains(query) ||
@@ -48,8 +64,8 @@ class VoteBestPlayerController extends GetxController {
   }
 
   void onAllPlayersTap() => onFilterTap(VotePlayerFilter.all);
-  void onManUnitedTap() => onFilterTap(VotePlayerFilter.manUnited);
-  void onArsenalTap() => onFilterTap(VotePlayerFilter.arsenal);
+  void onHomeTeamTap() => onFilterTap(homeTeamName);
+  void onAwayTeamTap() => onFilterTap(awayTeamName);
   void onSearchChanged(String value) {
     searchQuery.value = value;
   }
@@ -83,46 +99,59 @@ class VoteBestPlayerController extends GetxController {
     searchController.dispose();
     super.onClose();
   }
+
+  // Player listing call Call
+  Future<void> playerListing({String? fixtureID, String? teamID}) async {
+    if (fixtureID == null || fixtureID.trim().isEmpty) {
+      return;
+    }
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final url = Uri.parse(Constants.playerListUrl)
+          .replace(
+            queryParameters: {'fixture_id': fixtureID, 'team_id': teamID},
+          )
+          .toString();
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      playerListModel = PlayerListModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.VOTE_BEST_PLAYER);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
 }
 
 abstract class VotePlayerFilter {
   static const String all = 'All Players';
-  static const String manUnited = 'Men United';
-  static const String arsenal = 'Arsenal';
-
-  static String teamValue(String filter) {
-    switch (filter) {
-      case manUnited:
-        return 'Man United';
-      case arsenal:
-        return 'Arsenal';
-      default:
-        return '';
-    }
-  }
 }
 
 class VotePlayerModel {
+  final int? id;
   final String name;
+  final int? teamId;
   final String team;
+  final String imagePath;
+  final int? jerseyNumber;
   final int votePercent;
 
   const VotePlayerModel({
+    this.id,
     required this.name,
+    this.teamId,
     required this.team,
+    this.imagePath = '',
+    this.jerseyNumber,
     required this.votePercent,
   });
 
-  String get displayName {
-    switch (name) {
-      case 'R. Holjund':
-        return 'Rasmus Hojlund';
-      case 'B. Saka':
-        return 'Bukayo Saka';
-      case 'M. Rashford':
-        return 'Marcus Rashford';
-      default:
-        return name;
-    }
-  }
+  String get displayName => name;
 }

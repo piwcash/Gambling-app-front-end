@@ -126,7 +126,7 @@ class Player {
   int? id;
   String? name;
   String? displayName;
-  Null imagePath;
+  dynamic imagePath;
   int? positionId;
 
   Player({

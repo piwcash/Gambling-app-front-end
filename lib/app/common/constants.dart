@@ -67,4 +67,6 @@ abstract class Constants {
   static const String removeFavouriteUrl = "user/teams/favorite/remove";
 
   static const String searchTeamUrl = "sport/search/league";
+
+  static const String playerListUrl = "sport/fixture/playing-players";
 }

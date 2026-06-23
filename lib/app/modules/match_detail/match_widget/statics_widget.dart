@@ -9,6 +9,7 @@ import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
 
 import '../../../common_widget/standing_shimmer.dart';
+import '../../vote_best_player/vote_screen/vote_best_player_controller.dart';
 
 class StaticsWidget extends StatelessWidget {
   final List<MatchStaticItem> items;
@@ -62,9 +63,8 @@ class StaticsWidget extends StatelessWidget {
                   yHeight(15.h),
                 ],
                 yHeight(10.h),
-                _ActionButtons(
-                  onBestPlayerTap: onBestPlayerTap,
-                  onWorstPlayerTap: onWorstPlayerTap,
+                actionButtons(
+                  fixtureID: controller.statisticModel?.data?.fixtureId,
                 ),
               },
             ],
@@ -195,44 +195,52 @@ class _StaticProgressBar extends StatelessWidget {
   }
 }
 
-class _ActionButtons extends StatelessWidget {
-  final VoidCallback? onBestPlayerTap;
-  final VoidCallback? onWorstPlayerTap;
-
-  const _ActionButtons({this.onBestPlayerTap, this.onWorstPlayerTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: InkWell(
-            onTap: onBestPlayerTap,
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Best Player',
-              backgroundColor: AppColors.amaranth,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.white,
-            ),
+Widget actionButtons({int? fixtureID}) {
+  return Row(
+    children: [
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Best Player',
+            backgroundColor: AppColors.amaranth,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.white,
           ),
         ),
-        xWidth(12.w),
-        Expanded(
-          child: InkWell(
-            onTap: onWorstPlayerTap,
-            borderRadius: BorderRadius.circular(12.r),
-            child: ActionButton(
-              title: 'Vote Worst Player',
-              backgroundColor: AppColors.transparent,
-              borderColor: AppColors.amaranth,
-              textColor: AppColors.redFF2C32,
-            ),
+      ),
+      xWidth(12.w),
+      Expanded(
+        child: InkWell(
+          onTap: () async {
+            final controller = Get.isRegistered<VoteBestPlayerController>()
+                ? Get.find<VoteBestPlayerController>()
+                : Get.put(VoteBestPlayerController());
+            await controller.playerListing(
+              fixtureID: fixtureID?.toString(),
+              teamID: "",
+            );
+          },
+          borderRadius: BorderRadius.circular(12.r),
+          child: ActionButton(
+            title: 'Vote Worst Player',
+            backgroundColor: AppColors.transparent,
+            borderColor: AppColors.amaranth,
+            textColor: AppColors.redFF2C32,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }
 
 class MatchStaticItem {

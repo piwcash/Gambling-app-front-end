@@ -294,7 +294,9 @@ class _SelectedTabBody extends GetView<MatchDetailController> {
       case 2:
         return const StaticsWidget();
       case 3:
-        return const StandingsWidget();
+        return StandingsWidget(
+          fixtureID: controller.matchDetailModel?.data?.id,
+        );
       default:
         return const OverviewWidger();
     }

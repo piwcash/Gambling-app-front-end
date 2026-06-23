@@ -228,7 +228,7 @@ class Player {
   int? id;
   String? name;
   String? displayName;
-  Null imagePath;
+  dynamic imagePath;
 
   Player({this.id, this.name, this.displayName, this.imagePath});
 
@@ -255,7 +255,7 @@ class Cards {
   String? displayMinute;
   int? typeId;
   String? typeName;
-  Null score;
+  dynamic score;
   League? team;
   Player? player;
   String? playerName;
