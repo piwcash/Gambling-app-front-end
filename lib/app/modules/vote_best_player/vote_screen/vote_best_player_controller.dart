@@ -5,6 +5,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/player_detail_model.dart';
 import 'package:sportbetting/app/models/player_listing_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
@@ -19,6 +20,7 @@ class VoteBestPlayerController extends GetxController {
   final RxBool isVoteConfirmed = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
   PlayerListModel? playerListModel;
+  PlayerDetailModel? playerDetailModel;
 
   String get homeTeamName =>
       playerListModel?.data?.homeTeam?.name ?? 'Home Team';
@@ -70,11 +72,15 @@ class VoteBestPlayerController extends GetxController {
     searchQuery.value = value;
   }
 
-  void onPlayerTap(VotePlayerModel player) {
+  Future<void> onPlayerTap(VotePlayerModel player) async {
     selectedPlayer.value = player;
     isVoteConfirmed.value = false;
     showNamePublicly.value = true;
-    Get.toNamed(Routes.SEE_VOTE_PLAYER);
+    await playerDetail(
+      fixtureID: playerListModel?.data?.fixtureId?.toString(),
+      playerID: player.id?.toString(),
+      type: 'best',
+    );
   }
 
   void onSeeVoteConfirmTap() {
@@ -85,9 +91,19 @@ class VoteBestPlayerController extends GetxController {
     showNamePublicly.value = value;
   }
 
-  void onConfirmVoteTap() {
-    isVoteConfirmed.value = true;
-    Get.offNamed(Routes.VOTE_SUCCESS);
+  Future<void> onConfirmVoteTap() async {
+    await playerVoteCall(
+      fixtureID:
+          playerDetailModel?.data?.fixtureId ??
+          playerListModel?.data?.fixtureId?.toString(),
+      teamID:
+          playerDetailModel?.data?.team?.id?.toString() ??
+          selectedPlayer.value?.teamId?.toString(),
+      playerID:
+          playerDetailModel?.data?.player?.id?.toString() ??
+          selectedPlayer.value?.id?.toString(),
+      type: playerDetailModel?.data?.voteType ?? 'best',
+    );
   }
 
   void onCancelVoteTap() {
@@ -118,6 +134,89 @@ class VoteBestPlayerController extends GetxController {
       playerListModel = PlayerListModel.fromJson(response.body);
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.VOTE_BEST_PLAYER);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Player Details Call
+  Future<void> playerDetail({
+    String? fixtureID,
+    String? playerID,
+    String? type,
+  }) async {
+    if (fixtureID == null ||
+        fixtureID.trim().isEmpty ||
+        playerID == null ||
+        playerID.trim().isEmpty ||
+        type == null ||
+        type.trim().isEmpty) {
+      return;
+    }
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final url = Uri.parse(Constants.playerDetailUrl)
+          .replace(
+            queryParameters: {
+              'fixture_id': fixtureID,
+              'player_id': playerID,
+              'vote_type': type,
+            },
+          )
+          .toString();
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      playerDetailModel = PlayerDetailModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.SEE_VOTE_PLAYER);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Player Vote Call
+  Future<void> playerVoteCall({
+    String? fixtureID,
+    String? teamID,
+    String? playerID,
+    String? type,
+  }) async {
+    if (fixtureID == null ||
+        fixtureID.trim().isEmpty ||
+        teamID == null ||
+        teamID.trim().isEmpty ||
+        playerID == null ||
+        playerID.trim().isEmpty ||
+        type == null ||
+        type.trim().isEmpty) {
+      return;
+    }
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.votePlayerUrl, {
+        "fixture_id": fixtureID,
+        "team_id": teamID,
+        "player_id": playerID,
+        "vote_type": type,
+      });
+      ApiResponse.getResponse(response);
+      isVoteConfirmed.value = true;
+      CustomLoaders.closeDialog();
+      Get.offNamed(Routes.VOTE_SUCCESS);
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);

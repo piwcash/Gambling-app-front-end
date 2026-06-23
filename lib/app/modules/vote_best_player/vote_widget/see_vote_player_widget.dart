@@ -5,13 +5,14 @@ import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
+import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
 import 'package:sportbetting/app/common_widget/player_back_icon.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/vote_best_player/vote_screen/vote_best_player_controller.dart';
 
-class SeeVotePlayerWidget extends StatelessWidget {
+class SeeVotePlayerWidget extends GetView<VoteBestPlayerController> {
   final VotePlayerDetail player;
   final VoidCallback? onConfirmVote;
 
@@ -23,7 +24,27 @@ class SeeVotePlayerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<VoteBestPlayerController>();
+    final detail = controller.playerDetailModel?.data;
+    final selectedPlayer = controller.selectedPlayer.value;
+    final playerDetail = VotePlayerDetail(
+      name:
+          detail?.player?.displayName ??
+          detail?.player?.name ??
+          selectedPlayer?.name ??
+          player.name,
+      club: detail?.team?.name ?? selectedPlayer?.team ?? player.club,
+      position: detail?.player?.positionId == null
+          ? player.position
+          : 'Position ${detail!.player!.positionId}',
+      number: selectedPlayer?.jerseyNumber ?? player.number,
+      rank: detail?.rank ?? player.rank,
+      voteTitle: detail?.voteLabel ?? player.voteTitle,
+      balanceVotes:
+          int.tryParse(detail?.userBalance ?? '') ?? player.balanceVotes,
+      voteCost: detail?.voteCost ?? player.voteCost,
+      image: detail?.player?.imagePath ?? selectedPlayer?.imagePath ?? '',
+      clubIcon: detail?.team?.imagePath ?? '',
+    );
 
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
@@ -36,12 +57,12 @@ class SeeVotePlayerWidget extends StatelessWidget {
             children: [
               yHeight(24.h),
               BackIconButton(),
-              _PlayerHero(player: player),
+              _PlayerHero(player: playerDetail),
               yHeight(15.h),
-              _PlayerMeta(player: player),
+              _PlayerMeta(player: playerDetail),
               yHeight(10.h),
               AppText(
-                text: player.name,
+                text: playerDetail.name,
                 color: AppColors.whiteFCFDFD,
                 textSize: 32.spMin,
                 fontWeight: FontWeight.w700,
@@ -49,7 +70,7 @@ class SeeVotePlayerWidget extends StatelessWidget {
                 maxlines: 1,
               ),
               yHeight(15.h),
-              _VoteSummaryCard(player: player),
+              _VoteSummaryCard(player: playerDetail),
               const Spacer(),
               CommonButton(
                 title: AppStrings.confrimVote,
@@ -97,10 +118,12 @@ class _StackedPlayerImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       top: -40.h,
-      child: image.png(
+      child: CustomCacheNetworkImage(
+        img: image,
         width: context.width,
         height: 260.h,
         fit: BoxFit.contain,
+        shape: ImageShape.rectangle,
       ),
     );
   }
@@ -139,7 +162,13 @@ class _PlayerMeta extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        player.clubIcon.png(width: 55.w, height: 55.w, fit: BoxFit.contain),
+        CustomCacheNetworkImage(
+          img: player.clubIcon,
+          width: 55.w,
+          height: 55.w,
+          fit: BoxFit.contain,
+          shape: ImageShape.circle,
+        ),
         xWidth(9.w),
         Expanded(
           child: Padding(
@@ -270,7 +299,8 @@ class _VoteSummaryCard extends StatelessWidget {
               xWidth(7.w),
               Expanded(
                 child: AppText(
-                  text: '1 vote will be deducted from your balance.',
+                  text:
+                      '${player.voteCost} vote will be deducted from your balance.',
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyManrope,
@@ -344,6 +374,7 @@ const VotePlayerDetail defaultVotePlayerDetail = VotePlayerDetail(
   rank: 1,
   voteTitle: 'Best Player',
   balanceVotes: 120,
+  voteCost: 1,
   image: AppAssets.imagesFullPlayerImage,
   clubIcon: AppAssets.imagesManchester,
 );
@@ -356,6 +387,7 @@ class VotePlayerDetail {
   final int rank;
   final String voteTitle;
   final int balanceVotes;
+  final int voteCost;
   final String image;
   final String clubIcon;
 
@@ -367,6 +399,7 @@ class VotePlayerDetail {
     required this.rank,
     required this.voteTitle,
     required this.balanceVotes,
+    required this.voteCost,
     required this.image,
     required this.clubIcon,
   });
