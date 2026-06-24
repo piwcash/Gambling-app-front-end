@@ -201,9 +201,9 @@ class MatchDetailController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.postApi(Constants.favoriteAddUrl, {
-        "team_id": matchId,
-      });
+      final response = await _apiHelper.getApi(
+        '${Constants.leaderboardUrl}/$matchId',
+      );
       ApiResponse.getResponse(response);
       leaderBoardModel = LeaderBoardModel.fromJson(response.body);
       CustomLoaders.closeDialog();
