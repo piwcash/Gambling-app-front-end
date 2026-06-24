@@ -38,7 +38,7 @@ class SeeVotePlayerWidget extends GetView<VoteBestPlayerController> {
           : 'Position ${detail!.player!.positionId}',
       number: selectedPlayer?.jerseyNumber ?? player.number,
       rank: detail?.rank ?? player.rank,
-      voteTitle: detail?.voteLabel ?? player.voteTitle,
+      voteTitle: detail?.voteLabel ?? controller.selectedVoteLabel,
       balanceVotes:
           int.tryParse(detail?.userBalance ?? '') ?? player.balanceVotes,
       voteCost: detail?.voteCost ?? player.voteCost,

@@ -59,7 +59,7 @@ class VoteConfirmWidget extends GetView<VoteBestPlayerController> {
               ),
               yHeight(9.h),
               AppText(
-                text: 'as Best Player',
+                text: 'as ${controller.selectedVoteLabel}',
                 color: AppColors.grey929292,
                 fontWeight: FontWeight.w500,
                 textAlign: TextAlign.center,

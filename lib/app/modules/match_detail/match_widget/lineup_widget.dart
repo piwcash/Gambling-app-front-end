@@ -447,6 +447,7 @@ Row actionButtons({int? fixtureID, int? teamID}) {
             await controller.playerListing(
               fixtureID: fixtureID?.toString(),
               teamID: "",
+              type: VotePlayerType.best,
             );
           },
           borderRadius: BorderRadius.circular(12.r),
@@ -468,6 +469,7 @@ Row actionButtons({int? fixtureID, int? teamID}) {
             await controller.playerListing(
               fixtureID: fixtureID?.toString(),
               teamID: "",
+              type: VotePlayerType.worst,
             );
           },
           borderRadius: BorderRadius.circular(12.r),

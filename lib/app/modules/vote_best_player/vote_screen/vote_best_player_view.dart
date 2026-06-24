@@ -26,7 +26,7 @@ class VoteBestPlayerView extends GetView<VoteBestPlayerController> {
           child: Column(
             children: [
               yHeight(10.h),
-              const CommonHeader(title: AppStrings.voteBestPlayer),
+              Obx(() => CommonHeader(title: controller.voteScreenTitle)),
               yHeight(20.h),
               CommonSearchField(
                 controller: controller.searchController,

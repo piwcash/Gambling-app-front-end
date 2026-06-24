@@ -42,6 +42,7 @@ class MoreView extends GetView<MoreController> {
                 return profileCard(controller: controller);
               },
             ),
+
             yHeight(18.h),
             votesCard(),
             yHeight(14.h),

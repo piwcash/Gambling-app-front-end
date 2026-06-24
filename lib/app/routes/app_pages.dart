@@ -54,6 +54,7 @@ import '../modules/auth/your_favourite/your_favourites_list_view.dart';
 import '../modules/more/payment_method/payment_method_view.dart';
 import '../modules/vote_best_player/vote_screen/vote_best_player_binding.dart';
 import '../modules/vote_best_player/vote_screen/vote_best_player_view.dart';
+import '../modules/match_detail/match_widget/learder_board_widget.dart';
 part 'app_routes.dart';
 
 abstract class AppPages {
@@ -135,6 +136,11 @@ abstract class AppPages {
     GetPage(
       name: Routes.CHANGE_PASSWORD,
       page: () => const ChangePassword(),
+      binding: MoreBinding(),
+    ),
+    GetPage(
+      name: Routes.LEADERBOARD,
+      page: () => LeaderBoardWidget(),
       binding: MoreBinding(),
     ),
     GetPage(

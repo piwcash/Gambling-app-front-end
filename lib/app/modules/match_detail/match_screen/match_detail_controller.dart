@@ -5,6 +5,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/leader_board_model.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
 import 'package:sportbetting/app/models/over_view_model.dart';
 import 'package:sportbetting/app/models/player_lineup_model.dart';
@@ -25,6 +26,8 @@ class MatchDetailController extends GetxController {
   StandingModel? standingModel;
   StatisticModel? statisticModel;
   OverviewModel? overviewModel;
+  final RxBool isLeaderBoard = false.obs;
+  LeaderBoardModel? leaderBoardModel;
 
   bool isTabSelected(int index) => selectedTabIndex.value == index;
   bool isLineUp = false;
@@ -181,6 +184,30 @@ class MatchDetailController extends GetxController {
       isFavorite.value = true;
       matchDetailModel?.data?.isFavorite = 1;
       CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Leader Board Call
+  Future<void> leaderBoard({String? matchId}) async {
+    if (matchId == null || matchId.trim().isEmpty) return;
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.favoriteAddUrl, {
+        "team_id": matchId,
+      });
+      ApiResponse.getResponse(response);
+      leaderBoardModel = LeaderBoardModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.LEADERBOARD);
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);

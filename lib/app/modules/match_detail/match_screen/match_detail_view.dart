@@ -53,7 +53,21 @@ class MatchDetailView extends GetView<MatchDetailController> {
             ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
             leagueBar(),
             scoreHeader(),
-            yHeight(5.h),
+            Center(
+              child: InkWell(
+                onTap: () => controller.leaderBoard(
+                  matchId: controller.matchDetailModel?.data?.id?.toString(),
+                ),
+                child: AppText(
+                  text: 'LEADERBOARD',
+                  textSize: 18.spMin,
+                  color: AppColors.green00C951,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+              ),
+            ),
+            yHeight(12.h),
             Obx(
               () => _MatchTabs(
                 controller: controller,

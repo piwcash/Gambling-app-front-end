@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const LEADERBOARD = _Paths.LEADERBOARD;
   static const RECENT_TRANSACTION = _Paths.RECENT_TRANSACTION;
   static const Withdrawal = _Paths.Withdrawal;
   static const WALLET = _Paths.WALLET;
@@ -43,6 +44,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const LEADERBOARD = '/leader_board';
   static const RECENT_TRANSACTION = '/recen_transaction';
   static const Withdrawal = '/withdrawal';
   static const WALLET = '/wallet';

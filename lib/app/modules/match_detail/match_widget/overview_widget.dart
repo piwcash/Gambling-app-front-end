@@ -369,6 +369,7 @@ Padding actionButtons({int? fixtureID}) {
               await controller.playerListing(
                 fixtureID: fixtureID?.toString(),
                 teamID: "",
+                type: VotePlayerType.best,
               );
             },
             child: ActionButton(
@@ -389,6 +390,7 @@ Padding actionButtons({int? fixtureID}) {
               await controller.playerListing(
                 fixtureID: fixtureID?.toString(),
                 teamID: "",
+                type: VotePlayerType.worst,
               );
             },
             child: ActionButton(

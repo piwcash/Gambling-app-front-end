@@ -15,6 +15,7 @@ class VoteBestPlayerController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final RxString selectedTeam = VotePlayerFilter.all.obs;
   final RxString searchQuery = ''.obs;
+  final RxString selectedVoteType = VotePlayerType.best.obs;
   final Rxn<VotePlayerModel> selectedPlayer = Rxn<VotePlayerModel>();
   final RxBool showNamePublicly = true.obs;
   final RxBool isVoteConfirmed = false.obs;
@@ -61,6 +62,14 @@ class VoteBestPlayerController extends GetxController {
   String get confirmPlayerName =>
       selectedPlayer.value?.displayName ?? 'Rasmus Hojlund';
 
+  String get selectedVoteLabel {
+    return selectedVoteType.value == VotePlayerType.worst
+        ? 'Worst Player'
+        : 'Best Player';
+  }
+
+  String get voteScreenTitle => 'Vote for $selectedVoteLabel';
+
   void onFilterTap(String filter) {
     selectedTeam.value = filter;
   }
@@ -79,7 +88,7 @@ class VoteBestPlayerController extends GetxController {
     await playerDetail(
       fixtureID: playerListModel?.data?.fixtureId?.toString(),
       playerID: player.id?.toString(),
-      type: 'best',
+      type: selectedVoteType.value,
     );
   }
 
@@ -102,7 +111,7 @@ class VoteBestPlayerController extends GetxController {
       playerID:
           playerDetailModel?.data?.player?.id?.toString() ??
           selectedPlayer.value?.id?.toString(),
-      type: playerDetailModel?.data?.voteType ?? 'best',
+      type: playerDetailModel?.data?.voteType ?? selectedVoteType.value,
     );
   }
 
@@ -117,10 +126,20 @@ class VoteBestPlayerController extends GetxController {
   }
 
   // Player listing call Call
-  Future<void> playerListing({String? fixtureID, String? teamID}) async {
+  Future<void> playerListing({
+    String? fixtureID,
+    String? teamID,
+    String type = VotePlayerType.best,
+  }) async {
     if (fixtureID == null || fixtureID.trim().isEmpty) {
       return;
     }
+    selectedVoteType.value = type;
+    selectedTeam.value = VotePlayerFilter.all;
+    searchQuery.value = '';
+    searchController.clear();
+    selectedPlayer.value = null;
+    playerDetailModel = null;
     CustomLoaders.showLoading();
     update();
     try {
@@ -231,6 +250,11 @@ class VoteBestPlayerController extends GetxController {
 
 abstract class VotePlayerFilter {
   static const String all = 'All Players';
+}
+
+abstract class VotePlayerType {
+  static const String best = 'best';
+  static const String worst = 'worst';
 }
 
 class VotePlayerModel {
