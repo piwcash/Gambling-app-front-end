@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
-import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/comon_date_selector.dart';
 import 'package:sportbetting/app/common_widget/home_header.dart';
 import 'package:sportbetting/app/common_widget/live_match_shimmer.dart';
@@ -323,15 +322,7 @@ class MatchCard extends StatelessWidget {
                 ),
               ],
             ),
-            yHeight(12.h),
-            match.hasVoted
-                ? _VoteResult(match: match)
-                : CommonButton(
-                    height: 40,
-                    title: "Vote",
-                    textSize: 14.spMin,
-                    borderRadius: 8,
-                  ),
+            yHeight(5.h),
           ],
         ),
       ),
@@ -398,66 +389,6 @@ class _ScoreColumn extends StatelessWidget {
           fontFamily: AppStrings.fontFamilyManrope,
         ),
       ],
-    );
-  }
-}
-
-class _VoteResult extends StatelessWidget {
-  final HomeMatchModel match;
-  const _VoteResult({required this.match});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(10.w),
-      decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(7.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppText(
-            text: 'You voted',
-            color: AppColors.grey929292,
-            textSize: 14.spMin,
-            fontWeight: FontWeight.w500,
-            fontFamily: AppStrings.fontFamilyManrope,
-          ),
-          yHeight(5.h),
-          Row(
-            children: [
-              AppText(
-                text: '${match.homeVotePercent}%',
-                textSize: 14.spMin,
-                fontWeight: FontWeight.w700,
-                fontFamily: AppStrings.fontFamilyManrope,
-              ),
-              xWidth(10.w),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(3.r),
-                  child: LinearProgressIndicator(
-                    minHeight: 4.h,
-                    value: match.homeVotePercent / 100,
-                    backgroundColor: AppColors.black.withValues(alpha: 0.34),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppColors.amaranth,
-                    ),
-                  ),
-                ),
-              ),
-              xWidth(10.w),
-              AppText(
-                text: '${match.awayVotePercent}%',
-                textSize: 14.spMin,
-                fontWeight: FontWeight.w700,
-                fontFamily: AppStrings.fontFamilyManrope,
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

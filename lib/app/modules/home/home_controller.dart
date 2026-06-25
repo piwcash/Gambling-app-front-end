@@ -44,17 +44,7 @@ class HomeController extends GetxController {
   void selectDate(DateTime date) {
     if (_isSameDate(selectedDate.value, date)) return;
     selectedDate.value = date;
-
-    switch (selectedMatchTab.value) {
-      case 1:
-        fetchUpcomingFixtures();
-        break;
-      case 2:
-        fetchCompletedFixtures();
-        break;
-      default:
-        sportLeague();
-    }
+    fetchHomeFixtures();
   }
 
   List<HomeMatchModel> get selectedMatches {
@@ -87,23 +77,26 @@ class HomeController extends GetxController {
   Future<void> fetchHomeFixtures() async {
     isLoadSportFixture = true;
     update();
-    try {
-      final fixtures = await Future.wait([
-        _fetchSportFixtures(),
-        _fetchSportFixtures(status: 'upcoming'),
-        _fetchSportFixtures(status: 'completed'),
-      ]);
-      sportFixturesModel = fixtures[0];
-      upcomingSportFixturesModel = fixtures[1];
-      completedSportFixturesModel = fixtures[2];
-    } on ApiError catch (e) {
-      Get.snackbar("Error", e.message, colorText: AppColors.white);
-    } catch (e) {
-      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
-    } finally {
-      isLoadSportFixture = false;
-      update();
+    final errors = await Future.wait([
+      _loadFixtureBucket(
+        fetch: _fetchSportFixtures,
+        assign: (model) => sportFixturesModel = model,
+      ),
+      _loadFixtureBucket(
+        fetch: () => _fetchSportFixtures(status: 'upcoming'),
+        assign: (model) => upcomingSportFixturesModel = model,
+      ),
+      _loadFixtureBucket(
+        fetch: () => _fetchSportFixtures(status: 'completed'),
+        assign: (model) => completedSportFixturesModel = model,
+      ),
+    ]);
+    final failedRequests = errors.whereType<ApiError>().toList();
+    if (failedRequests.length == errors.length) {
+      _showApiError(failedRequests.first);
     }
+    isLoadSportFixture = false;
+    update();
   }
 
   Future<void> sportLeague() async {
@@ -114,9 +107,9 @@ class HomeController extends GetxController {
       isLoadSportFixture = false;
       update();
     } on ApiError catch (e) {
-      Get.snackbar("Error", e.message, colorText: AppColors.white);
+      _showApiError(e);
     } catch (e) {
-      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+      _showApiError(e);
     } finally {
       isLoadSportFixture = false;
       update();
@@ -132,9 +125,9 @@ class HomeController extends GetxController {
         status: 'upcoming',
       );
     } on ApiError catch (e) {
-      Get.snackbar("Error", e.message, colorText: AppColors.white);
+      _showApiError(e);
     } catch (e) {
-      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+      _showApiError(e);
     } finally {
       isLoadSportFixture = false;
       update();
@@ -150,9 +143,9 @@ class HomeController extends GetxController {
         status: 'completed',
       );
     } on ApiError catch (e) {
-      Get.snackbar("Error", e.message, colorText: AppColors.white);
+      _showApiError(e);
     } catch (e) {
-      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+      _showApiError(e);
     } finally {
       isLoadSportFixture = false;
       update();
@@ -172,12 +165,34 @@ class HomeController extends GetxController {
     return model;
   }
 
+  Future<ApiError?> _loadFixtureBucket({
+    required Future<SportFixturesModel> Function() fetch,
+    required void Function(SportFixturesModel model) assign,
+  }) async {
+    try {
+      assign(await fetch());
+      return null;
+    } on ApiError catch (e) {
+      return e;
+    } catch (e) {
+      return ApiError(error: e.toString());
+    }
+  }
+
+  void _showApiError(Object error) {
+    final message = error is ApiError ? error.message : error.toString();
+    Get.snackbar(
+      "Error",
+      message.trim().isEmpty ? 'Something went wrong.' : message,
+      colorText: AppColors.white,
+    );
+  }
+
   String _sportFixturesUrl({String? status}) {
-    if (status == null) return Constants.sportFixturesUrl;
     final params = <String, String>{
       'date': _selectedDateValue,
-      'status': status,
     };
+    if (status != null) params['status'] = status;
     return Uri(
       path: Constants.sportFixturesUrl,
       queryParameters: params,

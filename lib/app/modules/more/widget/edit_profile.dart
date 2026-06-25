@@ -48,8 +48,8 @@ class EditProfile extends GetView<MoreController> {
                             textInputAction: TextInputAction.done,
                             prefixIcon: AppAssets.iconsFullName.svg(),
                             inputFormatters: [
-                              FilteringTextInputFormatter.deny(
-                                RegExp(r'[0-9]'),
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'[a-zA-Z ]'),
                               ),
                             ],
                           ),

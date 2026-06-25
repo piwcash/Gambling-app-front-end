@@ -18,7 +18,7 @@ abstract class Constants {
   static const String token = 'authToken';
   static const String fcmToken = 'fcmToken';
   static const String email = 'email';
-  static const String phoneNumber = 'email';
+  static const String phoneNumber = 'phoneNumber';
 
   /* ------ SUB URL ----- */
 
@@ -75,4 +75,6 @@ abstract class Constants {
   static const String playerDetailUrl = "sport/player/vote/detail";
 
   static const String leaderboardUrl = "sport/fixture/leaderboard";
+
+  static const String notificationListUrl = "user/notifications";
 }

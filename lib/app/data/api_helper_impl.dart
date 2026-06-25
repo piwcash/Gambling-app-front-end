@@ -34,6 +34,7 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
 
   void addRequestModifier() {
     httpClient.addRequestModifier<dynamic>((request) {
+      request.headers['Accept'] = 'application/json';
       if (Storage.hasData(Constants.token)) {
         request.headers['Authorization'] =
             "Bearer " + Storage.getValue(Constants.token);

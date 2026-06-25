@@ -157,20 +157,7 @@ Widget logo() {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      AppAssets.imagesAppLogo.png(width: 80.w, fit: BoxFit.contain),
-      GestureDetector(
-        onTap: () => Get.toNamed(Routes.DASHBOARD),
-        child: AppText(
-          text: "Skip",
-          fontWeight: FontWeight.w700,
-          fontFamily: AppStrings.fontFamilyManrope,
-          color: AppColors.amaranth,
-          underline: true,
-          underlineColor: AppColors.amaranth,
-        ),
-      ),
-    ],
+    children: [AppAssets.imagesAppLogo.png(width: 80.w, fit: BoxFit.contain)],
   );
 }
 

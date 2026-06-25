@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
@@ -86,7 +87,8 @@ class _LeaderBoardTile extends StatelessWidget {
       child: Row(
         children: [
           CustomCacheNetworkImage(
-            img: player.image?.toString() ?? '',
+            img:
+                "${Constants.profilePhotoPathUrl}${player.image?.toString() ?? ""}",
             width: 48.w,
             height: 48.w,
             fit: BoxFit.cover,

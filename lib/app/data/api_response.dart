@@ -10,6 +10,7 @@ import 'errors/api_error.dart';
 abstract class ApiResponse {
   static T? getResponse<T>(Response<T> response) {
     final status = response.status;
+    final bodyString = response.bodyString;
 
     // if (status.connectionError) {
     //   throw const ApiError(
@@ -18,11 +19,12 @@ abstract class ApiResponse {
     //   );
     // }
 
-    if (response.bodyString == null) throw const ApiError();
+    if (bodyString == null || bodyString.trim().isEmpty) {
+      throw const ApiError(error: AppStrings.somethingWentWrong);
+    }
 
     try {
-      String result = response.bodyString!;
-      final res = jsonDecode(result);
+      final res = jsonDecode(bodyString);
       // ✅ Successful response
       if (response.isOk) {
         if (res is Map && res['errorcode'] != null) {
@@ -61,18 +63,20 @@ abstract class ApiResponse {
       } else if (response.unauthorized) {
         throw ApiError(
           type: ErrorType.unauthorize,
-          error: res['msg']?.toString() ?? AppStrings.unauthorize,
+          error: _messageFrom(res) ?? AppStrings.unauthorize,
         );
       } else {
         throw ApiError(
           type: ErrorType.response,
-          error: res['msg']?.toString() ?? AppStrings.unknownError,
+          error: _messageFrom(res) ?? AppStrings.unknownError,
         );
       }
     } on FormatException {
-      throw const ApiError(
-        type: ErrorType.unknownError,
-        error: AppStrings.unknownError,
+      throw ApiError(
+        type: response.isOk ? ErrorType.unknownError : ErrorType.response,
+        error: response.isOk
+            ? AppStrings.unknownError
+            : _fallbackMessageForStatus(response.statusCode),
       );
     } on TimeoutException catch (e) {
       throw ApiError(
@@ -80,5 +84,20 @@ abstract class ApiResponse {
         error: e.message?.toString() ?? AppStrings.connectionTimeout,
       );
     }
+  }
+
+  static String? _messageFrom(dynamic responseBody) {
+    if (responseBody is! Map) return null;
+    return responseBody['message']?.toString() ??
+        responseBody['msg']?.toString() ??
+        responseBody['error']?.toString();
+  }
+
+  static String _fallbackMessageForStatus(int? statusCode) {
+    if (statusCode == HttpStatus.unauthorized) return AppStrings.unauthorize;
+    if (statusCode != null && statusCode >= 500) {
+      return 'Server error. Please try again after some time.';
+    }
+    return AppStrings.somethingWentWrong;
   }
 }

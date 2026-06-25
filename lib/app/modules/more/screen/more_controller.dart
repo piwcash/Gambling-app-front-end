@@ -10,6 +10,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/notification_list_model.dart';
 import 'package:sportbetting/app/models/profile_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
@@ -37,6 +38,7 @@ class MoreController extends GetxController
   late CameraHelper cameraHelper;
   bool isLoadProfile = false;
   ProfileModel? profileModel;
+  NotificationListModel? notificationListModel;
 
   @override
   void onInit() {
@@ -125,7 +127,7 @@ class MoreController extends GetxController
         Get.toNamed(Routes.CONTACT_US);
         return;
       case 'Notifications':
-        Get.toNamed(Routes.NOTIFICATIONS);
+        notificationList();
         return;
       default:
         _showComingSoon(item.title);
@@ -318,6 +320,27 @@ class MoreController extends GetxController
       contactUsSubject.clear();
       contactUsMessage.clear();
       Get.back();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Notification listing
+  Future<void> notificationList() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.notificationListUrl);
+      ApiResponse.getResponse(response);
+      notificationListModel = NotificationListModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.NOTIFICATIONS);
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
