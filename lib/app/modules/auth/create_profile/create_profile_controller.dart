@@ -131,7 +131,8 @@ class CreateProfileController extends GetxController
       );
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.YOUR_FAVOURITE);
+      Get.toNamed(Routes.YOUR_FAVOURITES_LIST);
+      // Get.toNamed(Routes.YOUR_FAVOURITE);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {

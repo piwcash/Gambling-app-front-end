@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
@@ -7,6 +8,9 @@ import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sport_league_model.dart';
 
 class YourFavouriteController extends GetxController {
+  final TextEditingController searchController = TextEditingController();
+  String searchQuery = '';
+
   final clubFavorites = const [
     FavoriteTeam(name: 'Manchest...', league: 'Premier League'),
     FavoriteTeam(name: 'Arsenal', league: 'Premier League'),
@@ -21,6 +25,27 @@ class YourFavouriteController extends GetxController {
   bool isLoadSportLeaue = false;
   SportLeagueModel? sportLeagueModel;
   List<Datas> get sportLeagues => sportLeagueModel?.data?.data ?? <Datas>[];
+
+  List<Datas> get filteredSportLeagues {
+    final query = searchQuery.trim().toLowerCase();
+    if (query.isEmpty) return sportLeagues;
+
+    return sportLeagues.where((league) {
+      return (league.name ?? '').toLowerCase().contains(query) ||
+          (league.shortCode ?? '').toLowerCase().contains(query);
+    }).toList();
+  }
+
+  void onSearchChanged(String value) {
+    searchQuery = value;
+    update();
+  }
+
+  @override
+  void onClose() {
+    searchController.dispose();
+    super.onClose();
+  }
 
   // Fetch Sport League  Call
   Future<void> sportLeague() async {

@@ -32,11 +32,16 @@ class YourFavouritesListView extends GetView<YourFavouriteController> {
               yHeight(15.h),
               CommonHeader(title: AppStrings.yourFavorites),
               yHeight(21.h),
-              CommonSearchField(),
+              CommonSearchField(
+                controller: controller.searchController,
+                onChanged: controller.onSearchChanged,
+              ),
               yHeight(15.h),
               GetBuilder<YourFavouriteController>(
                 initState: (_) => controller.sportLeague(),
                 builder: (controller) {
+                  final sportLeagues = controller.filteredSportLeagues;
+
                   return Expanded(
                     child: SingleChildScrollView(
                       child: Column(
@@ -51,39 +56,17 @@ class YourFavouritesListView extends GetView<YourFavouriteController> {
                           yHeight(8.h),
                           if (controller.isLoadSportLeaue)
                             LeagueListShimmer()
-                          else if (controller.sportLeagues.isEmpty)
+                          else if (sportLeagues.isEmpty)
                             EmptyLeagueView()
                           else
-                            ...controller.sportLeagues.map(
+                            ...sportLeagues.map(
                               (league) => Padding(
                                 padding: EdgeInsets.only(bottom: 12.h),
                                 child: _LeagueCard(league: league),
                               ),
                             ),
 
-                          AppText(
-                            text: AppStrings.teamsAndClubs,
-                            fontFamily: AppStrings.fontFamilyManrope,
-                            color: AppColors.grey929292,
-                            fontWeight: FontWeight.w500,
-                          ),
-
-                          yHeight(8.h),
-                          const _TeamClubCard(
-                            title: 'Manchester City',
-                            subtitle: 'Premier League',
-                          ),
-                          yHeight(12.h),
-                          const _TeamClubCard(
-                            title: 'Arsenal',
-                            subtitle: 'La Liga',
-                          ),
-                          yHeight(12.h),
-                          const _TeamClubCard(
-                            title: 'Manchester United',
-                            subtitle: 'La Liga',
-                          ),
-                          yHeight(20.h),
+                          yHeight(15.h),
                           CommonButton(
                             title: AppStrings.continues,
                             onPressed: () => Get.toNamed(Routes.TOP_UP),
@@ -204,56 +187,4 @@ String _getInitials(String value) {
       .take(2)
       .map((word) => word[0].toUpperCase())
       .join();
-}
-
-class _TeamClubCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  const _TeamClubCard({required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 64.h,
-      padding: EdgeInsets.symmetric(horizontal: 14.w),
-      decoration: BoxDecoration(
-        color: AppColors.black0D1114,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
-      ),
-      child: Row(
-        children: [
-          AppAssets.imagesManchester.png(
-            width: 50,
-            height: 50,
-            fit: BoxFit.contain,
-          ),
-          xWidth(10.w),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: title,
-                  fontFamily: AppStrings.fontFamilyManrope,
-                  fontWeight: FontWeight.w700,
-                  maxlines: 1,
-                ),
-                yHeight(2.h),
-                AppText(
-                  text: subtitle,
-                  color: AppColors.grey929292,
-                  textSize: 12.spMin,
-                  fontWeight: FontWeight.w500,
-                  maxlines: 1,
-                ),
-              ],
-            ),
-          ),
-          AppAssets.iconsAddBtn.svg(),
-        ],
-      ),
-    );
-  }
 }
