@@ -103,7 +103,6 @@ class _FavoriteSection extends StatelessWidget {
                 .clamp(80.w, 115.w)
                 .toDouble();
             final cardHeight = (cardWidth * 2).clamp(92.h, 115.h).toDouble();
-
             return Wrap(
               spacing: spacing,
               runSpacing: 10.h,

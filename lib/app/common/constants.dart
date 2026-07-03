@@ -77,4 +77,6 @@ abstract class Constants {
   static const String leaderboardUrl = "sport/fixture/leaderboard";
 
   static const String notificationListUrl = "user/notifications";
+
+  static const String teamVoteUrl = "sport/make/team/vote";
 }

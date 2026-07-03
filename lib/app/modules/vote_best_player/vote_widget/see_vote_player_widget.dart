@@ -40,7 +40,8 @@ class SeeVotePlayerWidget extends GetView<VoteBestPlayerController> {
       rank: detail?.rank ?? player.rank,
       voteTitle: detail?.voteLabel ?? controller.selectedVoteLabel,
       balanceVotes:
-          int.tryParse(detail?.userBalance ?? '') ?? player.balanceVotes,
+          int.tryParse(detail?.userBalance.toString() ?? "0") ??
+          player.balanceVotes,
       voteCost: detail?.voteCost ?? player.voteCost,
       image: detail?.player?.imagePath ?? selectedPlayer?.imagePath ?? '',
       clubIcon: detail?.team?.imagePath ?? '',
@@ -294,6 +295,7 @@ class _VoteSummaryCard extends StatelessWidget {
           AppAssets.iconsHLine.svg(),
           yHeight(10.h),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppAssets.iconsVoteInfo.svg(width: 18.w),
               xWidth(7.w),
@@ -304,7 +306,7 @@ class _VoteSummaryCard extends StatelessWidget {
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyManrope,
-                  maxlines: 1,
+                  maxlines: 2,
                 ),
               ),
             ],

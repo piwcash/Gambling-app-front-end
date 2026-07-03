@@ -33,14 +33,14 @@ class ContactUs extends GetView<MoreController> {
                   icon: Icons.mail_outline,
                   iconBackgroundColor: Color(0xFF148800),
                   label: 'Email',
-                  value: 'support@fanvote.com',
+                  value: 'johnc@zapcash.biz',
                 ),
                 yHeight(15.h),
                 const _ContactInfoTile(
                   icon: Icons.phone_outlined,
                   iconBackgroundColor: Color(0xFF2E56AE),
                   label: 'Phone',
-                  value: '+1 (555) 123-4567',
+                  value: '+1 239-276-0223',
                 ),
                 yHeight(15.h),
                 const _ContactInfoTile(

@@ -21,16 +21,49 @@ class FavouritesController extends GetxController {
     favouriteListCall();
   }
 
-  List<favourite.Data> get filteredFavourites {
+  List<FavouriteMatchGroup> get filteredFavourites {
     final favourites = favouriteListingModel?.data ?? <favourite.Data>[];
     final query = searchQuery.value.trim().toLowerCase();
-    if (query.isEmpty) return favourites;
+    final filtered = query.isEmpty
+        ? favourites
+        : favourites.where((item) {
+            final team = item.team;
+            return (team?.name ?? '').toLowerCase().contains(query) ||
+                (team?.shortCode ?? '').toLowerCase().contains(query);
+          }).toList();
 
-    return favourites.where((item) {
-      final team = item.team;
-      return (team?.name ?? '').toLowerCase().contains(query) ||
-          (team?.shortCode ?? '').toLowerCase().contains(query);
-    }).toList();
+    return _groupByUserAndFixture(filtered);
+  }
+
+  List<FavouriteMatchGroup> _groupByUserAndFixture(
+    List<favourite.Data> favourites,
+  ) {
+    final grouped = <String, FavouriteMatchGroup>{};
+    final ungrouped = <FavouriteMatchGroup>[];
+
+    for (final item in favourites) {
+      final userId = item.userId;
+      final fixtureId = item.fixtureId;
+      if (userId == null || fixtureId == null) {
+        ungrouped.add(FavouriteMatchGroup(items: [item]));
+        continue;
+      }
+
+      final key = '$userId-$fixtureId';
+      grouped
+          .putIfAbsent(
+            key,
+            () => FavouriteMatchGroup(
+              userId: userId,
+              fixtureId: fixtureId,
+              items: <favourite.Data>[],
+            ),
+          )
+          .items
+          .add(item);
+    }
+
+    return [...grouped.values, ...ungrouped];
   }
 
   void onSearchChanged(String value) {
@@ -66,13 +99,18 @@ class FavouritesController extends GetxController {
   }
 
   // Remove Favourites Listing Call
-  Future<void> removeFavourite({String? teamID}) async {
-    if (teamID == null || teamID.trim().isEmpty) return;
+  Future<void> removeFavourite({String? fixtureId, String? teamId}) async {
+    if (fixtureId == null ||
+        fixtureId.trim().isEmpty ||
+        teamId == null ||
+        teamId.trim().isEmpty) {
+      return;
+    }
     CustomLoaders.showLoading();
     update();
     try {
       final response = await _apiHelper.postApi(Constants.removeFavouriteUrl, {
-        "team_id": teamID,
+        "fixture_id": fixtureId,
       });
       ApiResponse.getResponse(response);
       await favouriteListCall();
@@ -87,4 +125,12 @@ class FavouritesController extends GetxController {
       update();
     }
   }
+}
+
+class FavouriteMatchGroup {
+  final int? userId;
+  final int? fixtureId;
+  final List<favourite.Data> items;
+
+  const FavouriteMatchGroup({this.userId, this.fixtureId, required this.items});
 }

@@ -8,12 +8,12 @@ import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
-import 'package:sportbetting/app/models/leader_board_model.dart'
+import 'package:sportbetting/app/models/player_leader_board_model.dart'
     as leader_board;
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
 
-class LeaderBoardWidget extends GetView<MatchDetailController> {
-  const LeaderBoardWidget({super.key});
+class PlayerLearderBoardWidget extends GetView<MatchDetailController> {
+  const PlayerLearderBoardWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,27 +32,47 @@ class LeaderBoardWidget extends GetView<MatchDetailController> {
                 child: GetBuilder<MatchDetailController>(
                   builder: (controller) {
                     final leaderBoardPlayers =
-                        controller.leaderBoardModel?.data ??
+                        controller.playerLeaderBoardModel?.data ??
                         <leader_board.Data>[];
-
-                    if (leaderBoardPlayers.isEmpty) {
-                      return const Center(
-                        child: AppText(
-                          text: 'No leaderboard data available',
-                          color: AppColors.grey929292,
-                        ),
-                      );
-                    }
-
-                    return ListView.separated(
-                      padding: EdgeInsets.only(bottom: 26.h),
-                      itemCount: leaderBoardPlayers.length,
-                      separatorBuilder: (context, index) => yHeight(10.h),
-                      itemBuilder: (context, index) {
-                        return _LeaderBoardTile(
-                          player: leaderBoardPlayers[index],
-                        );
-                      },
+                    return RefreshIndicator(
+                      color: AppColors.amaranth,
+                      backgroundColor: AppColors.black0D1114,
+                      onRefresh: controller.refreshLeaderBoard,
+                      child: leaderBoardPlayers.isEmpty
+                          ? LayoutBuilder(
+                              builder: (context, constraints) {
+                                return ListView(
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  children: [
+                                    SizedBox(
+                                      height: constraints.maxHeight,
+                                      child: const Center(
+                                        child: AppText(
+                                          text:
+                                              'No player leaderboard data available.',
+                                          color: AppColors.grey929292,
+                                          textAlign: TextAlign.center,
+                                          lineHeight: 1.3,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            )
+                          : ListView.separated(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              padding: EdgeInsets.only(bottom: 26.h),
+                              itemCount: leaderBoardPlayers.length,
+                              separatorBuilder: (context, index) =>
+                                  yHeight(10.h),
+                              itemBuilder: (context, index) {
+                                return _LeaderBoardTile(
+                                  player: leaderBoardPlayers[index],
+                                );
+                              },
+                            ),
                     );
                   },
                 ),
@@ -65,7 +85,7 @@ class LeaderBoardWidget extends GetView<MatchDetailController> {
   }
 }
 
-class LearderBoardWidget extends LeaderBoardWidget {
+class LearderBoardWidget extends PlayerLearderBoardWidget {
   const LearderBoardWidget({super.key});
 }
 
@@ -101,7 +121,7 @@ class _LeaderBoardTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: player.name ?? 'Unknown player',
+                  text: player.name!.capitalize ?? 'Unknown player',
                   color: AppColors.whiteFCFDFD,
                   fontWeight: FontWeight.w700,
                   fontFamily: AppStrings.fontFamilyManrope,
@@ -109,7 +129,7 @@ class _LeaderBoardTile extends StatelessWidget {
                 ),
                 yHeight(3.h),
                 AppText(
-                  text: player.status ?? '',
+                  text: player.status ?? "",
                   color: AppColors.grey929292,
                   textSize: 12.spMin,
                   fontWeight: FontWeight.w600,
@@ -146,7 +166,6 @@ class _LeaderBoardTile extends StatelessWidget {
     if (status.contains('loos') || (player.points ?? 0) < 0) {
       return AppColors.redFF2C32;
     }
-
     return AppColors.green00C951;
   }
 }

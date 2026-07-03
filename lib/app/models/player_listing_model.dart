@@ -89,12 +89,12 @@ class HomeTeam {
 
 class Players {
   int? id;
-  int? fixtureId;
-  int? teamId;
-  int? playerId;
-  int? jerseyNumber;
-  int? positionId;
-  int? lineupType;
+  dynamic fixtureId;
+  dynamic teamId;
+  dynamic playerId;
+  dynamic jerseyNumber;
+  dynamic positionId;
+  dynamic lineupType;
   dynamic rating;
   String? stats;
   String? createdAt;
@@ -162,7 +162,7 @@ class Player {
   String? name;
   String? displayName;
   String? imagePath;
-  int? positionId;
+  dynamic positionId;
 
   Player({
     this.id,

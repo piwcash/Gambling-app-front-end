@@ -189,9 +189,7 @@ class HomeController extends GetxController {
   }
 
   String _sportFixturesUrl({String? status}) {
-    final params = <String, String>{
-      'date': _selectedDateValue,
-    };
+    final params = <String, String>{'date': _selectedDateValue};
     if (status != null) params['status'] = status;
     return Uri(
       path: Constants.sportFixturesUrl,

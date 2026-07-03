@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/common_widget/live_status_card.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
@@ -13,6 +14,8 @@ import 'package:sportbetting/app/modules/match_detail/match_widget/lineup_widget
 import 'package:sportbetting/app/modules/match_detail/match_widget/overview_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/standings_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/statics_widget.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/team_leader_board_widget.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/team_vote_sheet_widget.dart';
 import '../../../common_widget/custom_cache_networking_image.dart';
 import 'match_detail_controller.dart';
 
@@ -33,10 +36,16 @@ class MatchDetailView extends GetView<MatchDetailController> {
                 () => GestureDetector(
                   onTap: controller.isFavorite.value
                       ? null
-                      : () => controller.favoriteAdd(
-                          teamId: controller.matchDetailModel?.data?.homeTeamId
-                              ?.toString(),
-                        ),
+                      : () {
+                          final data = controller.matchDetailModel?.data;
+                          controller.favoriteAdd(
+                            fixtureId: data?.id,
+                            teamIds: [
+                              if (data?.homeTeamId != null) data!.homeTeamId!,
+                              if (data?.awayTeamId != null) data!.awayTeamId!,
+                            ],
+                          );
+                        },
                   child: controller.isFavorite.value
                       ? AppAssets.iconsFullFavourites.svg(
                           color: AppColors.amaranth,
@@ -53,20 +62,8 @@ class MatchDetailView extends GetView<MatchDetailController> {
             ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
             leagueBar(),
             scoreHeader(),
-            Center(
-              child: InkWell(
-                onTap: () => controller.leaderBoard(
-                  matchId: controller.matchDetailModel?.data?.id?.toString(),
-                ),
-                child: AppText(
-                  text: 'LEADERBOARD',
-                  textSize: 18.spMin,
-                  color: AppColors.green00C951,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppStrings.fontFamilyManrope,
-                ),
-              ),
-            ),
+            _winnerTeamButton(context).paddingSymmetric(horizontal: 15.w),
+
             yHeight(12.h),
             Obx(
               () => _MatchTabs(
@@ -124,6 +121,46 @@ class MatchDetailView extends GetView<MatchDetailController> {
       case MatchTimeStatus.unknown:
         return const SizedBox.shrink();
     }
+  }
+
+  Widget _winnerTeamButton(BuildContext context) {
+    final isMatchCompleted =
+        controller.matchTimeStatus == MatchTimeStatus.completed;
+    final data = controller.matchDetailModel?.data;
+    return CommonButton(
+      title: isMatchCompleted
+          ? "View Team Leaderboard"
+          : "Vote For Winner Team",
+      textSize: 13,
+      height: 42,
+      onPressed: isMatchCompleted
+          ? () => Get.to(
+              () => TeamLeaderBoardWidget(matchId: data?.id?.toString()),
+            )
+          : () {
+              showTeamVoteSheet(
+                context: context,
+                teams: [
+                  TeamVoteOption(
+                    teamId: data?.homeTeamId?.toString(),
+                    name: data?.homeTeam?.name ?? "Not update",
+                    shortCode: data?.homeTeam?.shortCode ?? "",
+                    icon: data?.homeTeam?.imagePath ?? "",
+                  ),
+                  TeamVoteOption(
+                    teamId: data?.awayTeamId?.toString(),
+                    name: data?.awayTeam?.name ?? "Not update",
+                    shortCode: data?.awayTeam?.shortCode ?? "",
+                    icon: data?.awayTeam?.imagePath ?? "",
+                  ),
+                ],
+                onConfirmVote: (team) => controller.teamVoteCall(
+                  fixtureId: data?.id?.toString(),
+                  teamId: team.teamId,
+                ),
+              );
+            },
+    );
   }
 
   Widget scoreHeader() {
@@ -316,3 +353,18 @@ class _SelectedTabBody extends GetView<MatchDetailController> {
     }
   }
 }
+
+// Center(
+//   child: InkWell(
+//     onTap: () => controller.leaderBoard(
+//       matchId: controller.matchDetailModel?.data?.id?.toString(),
+//     ),
+//     child: AppText(
+//       text: 'LEADERBOARD',
+//       textSize: 18.spMin,
+//       color: AppColors.green00C951,
+//       fontWeight: FontWeight.w600,
+//       fontFamily: AppStrings.fontFamilyManrope,
+//     ),
+//   ),
+// ),

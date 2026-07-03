@@ -5,12 +5,13 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
-import 'package:sportbetting/app/models/leader_board_model.dart';
+import 'package:sportbetting/app/models/player_leader_board_model.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
 import 'package:sportbetting/app/models/over_view_model.dart';
 import 'package:sportbetting/app/models/player_lineup_model.dart';
 import 'package:sportbetting/app/models/standing_model.dart';
 import 'package:sportbetting/app/models/statistic_model.dart';
+import 'package:sportbetting/app/models/team_leader_board_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 enum MatchTimeStatus { upcoming, live, completed, unknown }
@@ -27,7 +28,10 @@ class MatchDetailController extends GetxController {
   StatisticModel? statisticModel;
   OverviewModel? overviewModel;
   final RxBool isLeaderBoard = false.obs;
-  LeaderBoardModel? leaderBoardModel;
+  PlayerLeaderBoardModel? playerLeaderBoardModel;
+  TeamLeaderBoardModel? teamLeaderBoardModel;
+  String? _leaderBoardMatchId;
+  String _leaderBoardType = LeaderBoardType.player;
 
   bool isTabSelected(int index) => selectedTabIndex.value == index;
   bool isLineUp = false;
@@ -151,7 +155,7 @@ class MatchDetailController extends GetxController {
     }
   }
 
-  // Statistic Call
+  // -------- Statistic Call
   Future<void> statisticCall({String? id}) async {
     isStatistic = true;
     update();
@@ -172,13 +176,17 @@ class MatchDetailController extends GetxController {
   }
 
   // Favorites Add Call
-  Future<void> favoriteAdd({String? teamId}) async {
-    if (teamId == null || teamId.trim().isEmpty || isFavorite.value) return;
+  Future<void> favoriteAdd({
+    int? fixtureId,
+    List<int> teamIds = const [],
+  }) async {
+    if (fixtureId == null || teamIds.isEmpty || isFavorite.value) return;
     CustomLoaders.showLoading();
     update();
     try {
       final response = await _apiHelper.postApi(Constants.favoriteAddUrl, {
-        "team_id": teamId,
+        "fixture_id": fixtureId,
+        "team_ids": teamIds,
       });
       ApiResponse.getResponse(response);
       isFavorite.value = true;
@@ -196,16 +204,24 @@ class MatchDetailController extends GetxController {
   }
 
   // Leader Board Call
-  Future<void> leaderBoard({String? matchId}) async {
-    if (matchId == null || matchId.trim().isEmpty) return;
+  Future<void> leaderBoard({
+    String? matchId,
+    String type = LeaderBoardType.player,
+  }) async {
+    if (matchId == null || matchId.trim().isEmpty || type.trim().isEmpty) {
+      return;
+    }
+    _leaderBoardMatchId = matchId;
+    _leaderBoardType = type;
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.getApi(
+      final url = Uri.parse(
         '${Constants.leaderboardUrl}/$matchId',
-      );
+      ).replace(queryParameters: {'type': type}).toString();
+      final response = await _apiHelper.getApi(url);
       ApiResponse.getResponse(response);
-      leaderBoardModel = LeaderBoardModel.fromJson(response.body);
+      _setLeaderBoardModel(response.body, type);
       CustomLoaders.closeDialog();
       Get.toNamed(Routes.LEADERBOARD);
       update();
@@ -218,4 +234,99 @@ class MatchDetailController extends GetxController {
       update();
     }
   }
+
+  Future<void> refreshLeaderBoard() async {
+    final matchId =
+        _leaderBoardMatchId ?? matchDetailModel?.data?.id?.toString();
+    if (matchId == null || matchId.trim().isEmpty) return;
+
+    try {
+      final url = Uri.parse(
+        '${Constants.leaderboardUrl}/$matchId',
+      ).replace(queryParameters: {'type': _leaderBoardType}).toString();
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      _setLeaderBoardModel(response.body, _leaderBoardType);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      update();
+    }
+  }
+
+  Future<void> loadTeamLeaderBoard({String? fixtureId}) async {
+    final matchId =
+        fixtureId ??
+        _leaderBoardMatchId ??
+        matchDetailModel?.data?.id?.toString();
+    if (matchId == null || matchId.trim().isEmpty) return;
+
+    _leaderBoardMatchId = matchId;
+    _leaderBoardType = LeaderBoardType.team;
+    await refreshLeaderBoard();
+  }
+
+  void _setLeaderBoardModel(Map<String, dynamic> body, String type) {
+    if (type == LeaderBoardType.team) {
+      teamLeaderBoardModel = TeamLeaderBoardModel.fromJson(body);
+      return;
+    }
+    playerLeaderBoardModel = PlayerLeaderBoardModel.fromJson(body);
+  }
+
+  // Team Vote Call
+  Future<void> teamVoteCall({
+    String? fixtureId,
+    String? teamId,
+    String voteType = TeamVoteType.winner,
+  }) async {
+    if (fixtureId == null ||
+        fixtureId.trim().isEmpty ||
+        teamId == null ||
+        teamId.trim().isEmpty ||
+        voteType.trim().isEmpty) {
+      return;
+    }
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final url = Uri.parse(Constants.teamVoteUrl)
+          .replace(
+            queryParameters: {
+              "fixture_id": fixtureId,
+              "team_id": teamId,
+              "vote_type": voteType,
+            },
+          )
+          .toString();
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      _leaderBoardMatchId = fixtureId;
+      _leaderBoardType = LeaderBoardType.team;
+      CustomLoaders.closeDialog();
+      Get.offAllNamed(
+        Routes.VOTE_SUCCESS,
+        arguments: {'type': LeaderBoardType.team},
+      );
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+}
+
+abstract class TeamVoteType {
+  static const String winner = 'best';
+}
+
+abstract class LeaderBoardType {
+  static const String player = 'player';
+  static const String team = 'team';
 }

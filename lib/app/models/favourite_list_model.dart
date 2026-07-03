@@ -30,6 +30,7 @@ class FavouriteListingModel {
 class Data {
   int? id;
   int? userId;
+  int? fixtureId;
   int? teamId;
   String? createdAt;
   String? updatedAt;
@@ -38,6 +39,7 @@ class Data {
   Data({
     this.id,
     this.userId,
+    this.fixtureId,
     this.teamId,
     this.createdAt,
     this.updatedAt,
@@ -47,6 +49,7 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['user_id'];
+    fixtureId = json['fixture_id'];
     teamId = json['team_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -57,6 +60,7 @@ class Data {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['user_id'] = this.userId;
+    data['fixture_id'] = this.fixtureId;
     data['team_id'] = this.teamId;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;

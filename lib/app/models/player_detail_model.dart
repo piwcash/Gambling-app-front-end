@@ -26,10 +26,10 @@ class Data {
   String? fixtureId;
   String? voteType;
   String? voteLabel;
-  int? voteCount;
-  int? rank;
-  String? userBalance;
-  int? voteCost;
+  dynamic voteCount;
+  dynamic rank;
+  dynamic userBalance;
+  dynamic voteCost;
   Team? team;
   Player? player;
 
@@ -77,7 +77,7 @@ class Data {
 }
 
 class Team {
-  int? id;
+  dynamic id;
   String? name;
   String? shortCode;
   String? imagePath;
@@ -102,11 +102,11 @@ class Team {
 }
 
 class Player {
-  int? id;
+  dynamic id;
   String? name;
   String? displayName;
   String? imagePath;
-  int? positionId;
+  dynamic positionId;
 
   Player({
     this.id,

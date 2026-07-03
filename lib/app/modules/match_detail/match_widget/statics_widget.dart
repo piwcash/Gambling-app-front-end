@@ -196,11 +196,18 @@ class _StaticProgressBar extends StatelessWidget {
 }
 
 Widget actionButtons({int? fixtureID}) {
+  final matchController = Get.find<MatchDetailController>();
+  final isMatchCompleted =
+      matchController.matchTimeStatus == MatchTimeStatus.completed;
   return Row(
     children: [
       Expanded(
         child: InkWell(
           onTap: () async {
+            if (isMatchCompleted) {
+              await matchController.leaderBoard(matchId: fixtureID?.toString());
+              return;
+            }
             final controller = Get.isRegistered<VoteBestPlayerController>()
                 ? Get.find<VoteBestPlayerController>()
                 : Get.put(VoteBestPlayerController());
@@ -212,35 +219,38 @@ Widget actionButtons({int? fixtureID}) {
           },
           borderRadius: BorderRadius.circular(12.r),
           child: ActionButton(
-            title: 'Vote Best Player',
+            title: isMatchCompleted
+                ? 'View Player Leaderboard'
+                : 'Vote Best Player',
             backgroundColor: AppColors.amaranth,
             borderColor: AppColors.amaranth,
             textColor: AppColors.white,
           ),
         ),
       ),
-      xWidth(12.w),
-      Expanded(
-        child: InkWell(
-          onTap: () async {
-            final controller = Get.isRegistered<VoteBestPlayerController>()
-                ? Get.find<VoteBestPlayerController>()
-                : Get.put(VoteBestPlayerController());
-            await controller.playerListing(
-              fixtureID: fixtureID?.toString(),
-              teamID: "",
-              type: VotePlayerType.worst,
-            );
-          },
-          borderRadius: BorderRadius.circular(12.r),
-          child: ActionButton(
-            title: 'Vote Worst Player',
-            backgroundColor: AppColors.transparent,
-            borderColor: AppColors.amaranth,
-            textColor: AppColors.redFF2C32,
+      if (!isMatchCompleted) xWidth(12.w),
+      if (!isMatchCompleted)
+        Expanded(
+          child: InkWell(
+            onTap: () async {
+              final controller = Get.isRegistered<VoteBestPlayerController>()
+                  ? Get.find<VoteBestPlayerController>()
+                  : Get.put(VoteBestPlayerController());
+              await controller.playerListing(
+                fixtureID: fixtureID?.toString(),
+                teamID: "",
+                type: VotePlayerType.worst,
+              );
+            },
+            borderRadius: BorderRadius.circular(12.r),
+            child: ActionButton(
+              title: 'Vote Worst Player',
+              backgroundColor: AppColors.transparent,
+              borderColor: AppColors.amaranth,
+              textColor: AppColors.redFF2C32,
+            ),
           ),
         ),
-      ),
     ],
   );
 }

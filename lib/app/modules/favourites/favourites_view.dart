@@ -9,7 +9,6 @@ import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dar
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
-import 'package:sportbetting/app/models/favourite_list_model.dart' as favourite;
 import 'favourites_controller.dart';
 
 class FavouritesView extends GetView<FavouritesController> {
@@ -60,8 +59,7 @@ class FavouritesView extends GetView<FavouritesController> {
                             .trim()
                             .isNotEmpty,
                         onRefresh: controller.favouriteListCall,
-                        onRemove: (teamId) =>
-                            controller.removeFavourite(teamID: teamId),
+                        onRemove: controller.removeFavourite,
                       ),
                     );
                   },
@@ -76,10 +74,10 @@ class FavouritesView extends GetView<FavouritesController> {
 }
 
 class _FavouritesList extends StatelessWidget {
-  final List<favourite.Data> favourites;
+  final List<FavouriteMatchGroup> favourites;
   final bool isSearching;
   final Future<void> Function() onRefresh;
-  final ValueChanged<String> onRemove;
+  final void Function({String? fixtureId, String? teamId}) onRemove;
 
   const _FavouritesList({
     required this.favourites,
@@ -131,8 +129,8 @@ class _FavouritesList extends StatelessWidget {
 }
 
 class _FavouriteTeamCard extends StatelessWidget {
-  final favourite.Data favouriteItem;
-  final ValueChanged<String> onRemove;
+  final FavouriteMatchGroup favouriteItem;
+  final void Function({String? fixtureId, String? teamId}) onRemove;
 
   const _FavouriteTeamCard({
     required this.favouriteItem,
@@ -141,61 +139,122 @@ class _FavouriteTeamCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final team = favouriteItem.team;
+    final firstItem = favouriteItem.items.isNotEmpty
+        ? favouriteItem.items.first
+        : null;
+    final secondItem = favouriteItem.items.length > 1
+        ? favouriteItem.items[1]
+        : firstItem;
+    final firstTeam = firstItem?.team;
+    final secondTeam = secondItem?.team;
 
     return GestureDetector(
       child: Container(
-        height: 64.h,
+        height: 77.h,
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         decoration: BoxDecoration(
           color: AppColors.black0D1114,
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CustomCacheNetworkImage(
-              img: team?.imagePath ?? '',
-              width: 48.w,
-              height: 48.w,
-              fit: BoxFit.contain,
-              shape: ImageShape.circle,
-            ),
-            xWidth(10.w),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: team?.name ?? 'Unknown team',
-                    color: AppColors.whiteFCFDFD,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                    maxlines: 1,
-                  ),
-                  yHeight(4.h),
-                  AppText(
-                    text: team?.shortCode ?? '',
-                    textSize: 12.spMin,
-                    color: AppColors.grey929292,
-                    fontWeight: FontWeight.w500,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                    maxlines: 1,
-                  ),
-                ],
-              ),
-            ),
             GestureDetector(
               onTap: () {
-                final teamId = favouriteItem.teamId ?? team?.id;
-                if (teamId != null) onRemove(teamId.toString());
+                final teamId = firstItem?.teamId ?? firstTeam?.id;
+                final fixtureId =
+                    firstItem?.fixtureId ?? favouriteItem.fixtureId;
+                if (fixtureId != null && teamId != null) {
+                  onRemove(
+                    fixtureId: fixtureId.toString(),
+                    teamId: teamId.toString(),
+                  );
+                }
               },
               child: AppAssets.iconsFullFavourites.svg(
                 width: 20.w,
                 height: 20.w,
                 color: AppColors.redFF2C32,
               ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomCacheNetworkImage(
+                  img: firstTeam?.imagePath ?? '',
+                  width: 45.w,
+                  height: 45.w,
+                  fit: BoxFit.contain,
+                  shape: ImageShape.circle,
+                ),
+                xWidth(10.w),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      text: firstTeam?.name?.split(' ').first ?? 'Unknown team',
+                      color: AppColors.whiteFCFDFD,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                      maxlines: 1,
+                    ),
+                    yHeight(4.h),
+                    AppText(
+                      text: firstTeam?.shortCode ?? '',
+                      textSize: 12.spMin,
+                      color: AppColors.grey929292,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                      maxlines: 1,
+                    ),
+                  ],
+                ),
+                Spacer(),
+                AppText(
+                  text: "Vs",
+                  color: AppColors.grey676D73,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  textSize: 15,
+                  maxlines: 1,
+                ),
+                Spacer(),
+                // Vs
+                CustomCacheNetworkImage(
+                  img: secondTeam?.imagePath ?? '',
+                  width: 45.w,
+                  height: 45.w,
+                  fit: BoxFit.contain,
+                  shape: ImageShape.circle,
+                ),
+                xWidth(10.w),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      text:
+                          secondTeam?.name?.split(' ').first ?? 'Unknown team',
+                      color: AppColors.whiteFCFDFD,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                      maxlines: 1,
+                    ),
+                    yHeight(4.h),
+                    AppText(
+                      text: secondTeam?.shortCode ?? '',
+                      textSize: 12.spMin,
+                      color: AppColors.grey929292,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                      maxlines: 1,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),

@@ -8,11 +8,41 @@ import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/dashboard/dashboard_controller.dart';
+import 'package:sportbetting/app/modules/home/home_controller.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/team_leader_board_widget.dart';
 import 'package:sportbetting/app/modules/vote_best_player/vote_screen/vote_best_player_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class VoteSuccessfullyWidget extends GetView<VoteBestPlayerController> {
   const VoteSuccessfullyWidget({super.key});
+
+  String? get _voteType {
+    final arguments = Get.arguments;
+    if (arguments is Map) {
+      return arguments['type']?.toString();
+    }
+    return null;
+  }
+
+  void _openLeaderBoard() {
+    if (_voteType == LeaderBoardType.team) {
+      Get.to(() => const TeamLeaderBoardWidget());
+      return;
+    }
+    Get.toNamed(Routes.LEADERBOARD);
+  }
+
+  Future<void> _backToHome() async {
+    if (Get.isRegistered<DashboardController>()) {
+      await Get.delete<DashboardController>(force: true);
+    }
+    if (Get.isRegistered<HomeController>()) {
+      await Get.delete<HomeController>(force: true);
+    }
+    Get.offAllNamed(Routes.DASHBOARD);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,13 +86,13 @@ class VoteSuccessfullyWidget extends GetView<VoteBestPlayerController> {
                 yHeight(26.h),
                 CommonButton(
                   title: 'View Leaderboard',
-                  onPressed: () => Get.toNamed(Routes.LEADERBOARD),
+                  onPressed: _openLeaderBoard,
                 ),
                 yHeight(12.h),
                 CommonButton(
                   title: 'Back To Home',
                   backgroundColor: AppColors.black0D1114,
-                  onPressed: () => Get.offAllNamed(Routes.DASHBOARD),
+                  onPressed: _backToHome,
                   borderColor: AppColors.grey1C2024,
                 ),
                 const Spacer(flex: 28),
