@@ -243,9 +243,8 @@ class HomeController extends GetxController {
     final dateTime = DateTime.tryParse(startingAt);
     if (dateTime == null) return startingAt;
 
-    final localDateTime = dateTime.toLocal();
-    final hour = localDateTime.hour.toString().padLeft(2, '0');
-    final minute = localDateTime.minute.toString().padLeft(2, '0');
+    final hour = dateTime.hour.toString().padLeft(2, '0');
+    final minute = dateTime.minute.toString().padLeft(2, '0');
     return '$hour:$minute';
   }
 }

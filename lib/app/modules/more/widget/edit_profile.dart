@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common_widget/all_country.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
@@ -54,18 +55,7 @@ class EditProfile extends GetView<MoreController> {
                             ],
                           ),
                           yHeight(16.h),
-                          CustomTextField(
-                            controller: controller.editProfileCountry,
-                            label: AppStrings.country,
-                            hintText: AppStrings.selectCountry,
-                            textInputAction: TextInputAction.done,
-                            prefixIcon: AppAssets.iconsCountry.svg(),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.deny(
-                                RegExp(r'[0-9@#$%^&*()_]'),
-                              ),
-                            ],
-                          ),
+                          _countryDropdown(),
                           yHeight(24.h),
                         ],
                       ),
@@ -138,6 +128,103 @@ class EditProfile extends GetView<MoreController> {
       shape: ImageShape.circle,
       fit: BoxFit.cover,
       errorWidget: AppAssets.iconsProfileUpload.svg(width: 105.w),
+    );
+  }
+
+  Widget _countryDropdown() {
+    return StatefulBuilder(
+      builder: (context, setState) {
+        final selectedCountry =
+            AllCountry.countries.contains(controller.editProfileCountry.text)
+            ? controller.editProfileCountry.text
+            : null;
+
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: AppColors.black0D1114,
+            borderRadius: BorderRadius.circular(10.r),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  AppAssets.iconsCountry.svg(),
+                  SizedBox(width: 8.w),
+                  AppText(
+                    text: AppStrings.country,
+                    fontFamily: AppStrings.fontFamilyManrope,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+              yHeight(10.h),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  return PopupMenuButton<String>(
+                    color: AppColors.black0D1114,
+                    offset: Offset(0, 35.h),
+                    constraints: BoxConstraints(
+                      minWidth: constraints.maxWidth,
+                      maxWidth: constraints.maxWidth,
+                      maxHeight: 300.h,
+                    ),
+                    position: PopupMenuPosition.under,
+                    onSelected: (value) {
+                      setState(() {
+                        controller.editProfileCountry.text = value;
+                      });
+                    },
+                    itemBuilder: (context) => AllCountry.countries
+                        .map(
+                          (country) => PopupMenuItem<String>(
+                            value: country,
+                            child: Text(
+                              country,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppColors.white,
+                                fontSize: 16.spMin,
+                                fontFamily: AppStrings.fontFamilyManrope,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            selectedCountry ?? AppStrings.selectCountry,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: selectedCountry == null
+                                  ? AppColors.grey929292
+                                  : AppColors.white,
+                              fontSize: 16.spMin,
+                              fontFamily: AppStrings.fontFamilyManrope,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          color: AppColors.white,
+                          size: 24.w,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common_widget/all_country.dart';
+import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/common_widget/custom_text_field.dart';
@@ -52,18 +54,7 @@ class CreateProfileView extends GetView<CreateProfileController> {
                         ],
                       ),
                       yHeight(16.h),
-                      CustomTextField(
-                        controller: controller.countryController,
-                        label: AppStrings.country,
-                        hintText: AppStrings.selectCountry,
-                        textInputAction: TextInputAction.done,
-                        prefixIcon: AppAssets.iconsCountry.svg(),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.deny(
-                            RegExp(r'[0-9@#$%^&*()_]'),
-                          ),
-                        ],
-                      ),
+                      _countryDropdown(),
                       yHeight(16.h),
                       CustomTextField(
                         controller: controller.emailController,
@@ -106,6 +97,82 @@ class CreateProfileView extends GetView<CreateProfileController> {
                 fit: BoxFit.cover,
               ),
             ),
+    );
+  }
+
+  Widget _countryDropdown() {
+    return StatefulBuilder(
+      builder: (context, setState) {
+        final selectedCountry =
+            AllCountry.countries.contains(controller.countryController.text)
+            ? controller.countryController.text
+            : null;
+
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: AppColors.black0D1114,
+            borderRadius: BorderRadius.circular(10.r),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  AppAssets.iconsCountry.svg(),
+                  SizedBox(width: 8.w),
+                  AppText(
+                    text: AppStrings.country,
+                    fontFamily: AppStrings.fontFamilyManrope,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ],
+              ),
+              yHeight(10.h),
+              DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  value: selectedCountry,
+                  isExpanded: true,
+                  menuMaxHeight: 300.h,
+                  dropdownColor: AppColors.black0D1114,
+                  iconEnabledColor: AppColors.white,
+                  hint: Text(
+                    AppStrings.selectCountry,
+                    style: TextStyle(
+                      color: AppColors.grey929292,
+                      fontSize: 16.spMin,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 16.spMin,
+                    fontFamily: AppStrings.fontFamilyManrope,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  items: AllCountry.countries
+                      .map(
+                        (country) => DropdownMenuItem<String>(
+                          value: country,
+                          child: Text(country, overflow: TextOverflow.ellipsis),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) {
+                    if (value == null) return;
+                    setState(() {
+                      controller.countryController.text = value;
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

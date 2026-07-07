@@ -314,7 +314,10 @@ class MatchCard extends StatelessWidget {
                   logo: match.homeLogo,
                   alignment: CrossAxisAlignment.center,
                 ),
-                _ScoreColumn(match: match),
+                _ScoreColumn(
+                  match: match,
+                  selectedDate: controller.selectedDate.value,
+                ),
                 _TeamColumn(
                   name: match.awayTeam,
                   logo: match.awayLogo,
@@ -368,7 +371,9 @@ class _TeamColumn extends StatelessWidget {
 
 class _ScoreColumn extends StatelessWidget {
   final HomeMatchModel match;
-  const _ScoreColumn({required this.match});
+  final DateTime selectedDate;
+
+  const _ScoreColumn({required this.match, required this.selectedDate});
 
   @override
   Widget build(BuildContext context) {
@@ -382,7 +387,7 @@ class _ScoreColumn extends StatelessWidget {
         ),
         yHeight(8.h),
         AppText(
-          text: match.matchTime,
+          text: _formatEasternTime(match.matchTime, selectedDate),
           color: AppColors.grey929292,
           textSize: 14.spMin,
           fontWeight: FontWeight.w500,
@@ -391,4 +396,57 @@ class _ScoreColumn extends StatelessWidget {
       ],
     );
   }
+}
+
+String _formatEasternTime(String matchTime, DateTime selectedDate) {
+  final timeParts = matchTime.split(':');
+  if (timeParts.length != 2) return matchTime;
+
+  final hour = int.tryParse(timeParts.first);
+  final minute = int.tryParse(timeParts.last);
+  if (hour == null || minute == null) return matchTime;
+
+  final apiDateTime = DateTime.utc(
+    selectedDate.year,
+    selectedDate.month,
+    selectedDate.day,
+    hour,
+    minute,
+  );
+  final isDaylightTime = _isEasternDaylightTime(apiDateTime);
+  final easternDateTime = apiDateTime.add(
+    Duration(hours: isDaylightTime ? -4 : -5),
+  );
+  final hour12 = easternDateTime.hour % 12 == 0
+      ? 12
+      : easternDateTime.hour % 12;
+  final formattedHour = hour12.toString().padLeft(2, '0');
+  final formattedMinute = easternDateTime.minute.toString().padLeft(2, '0');
+  final period = easternDateTime.hour >= 12 ? 'PM' : 'AM';
+
+  return '$formattedHour:$formattedMinute $period';
+}
+
+bool _isEasternDaylightTime(DateTime utcDateTime) {
+  final dstStart = _secondSundayOfMarchUtc(utcDateTime.year);
+  final dstEnd = _firstSundayOfNovemberUtc(utcDateTime.year);
+
+  return !utcDateTime.isBefore(dstStart) && utcDateTime.isBefore(dstEnd);
+}
+
+DateTime _secondSundayOfMarchUtc(int year) {
+  final marchFirst = DateTime.utc(year, DateTime.march);
+  final daysUntilSunday = DateTime.sunday - marchFirst.weekday;
+  final firstSunday = marchFirst.add(Duration(days: daysUntilSunday));
+  final secondSunday = firstSunday.add(const Duration(days: 7));
+
+  return DateTime.utc(year, DateTime.march, secondSunday.day, 7);
+}
+
+DateTime _firstSundayOfNovemberUtc(int year) {
+  final novemberFirst = DateTime.utc(year, DateTime.november);
+  final daysUntilSunday = (DateTime.sunday - novemberFirst.weekday + 7) % 7;
+  final firstSunday = novemberFirst.add(Duration(days: daysUntilSunday));
+
+  return DateTime.utc(year, DateTime.november, firstSunday.day, 6);
 }

@@ -190,7 +190,7 @@ class MatchDetailView extends GetView<MatchDetailController> {
           ),
           yHeight(10.h),
           AppText(
-            text: formatDateTime(data?.startingAt ?? ""),
+            text: _formatEasternTime(data?.startingAt ?? ""),
             color: AppColors.grey929292,
             fontWeight: FontWeight.w500,
             fontFamily: AppStrings.fontFamilyManrope,
@@ -232,6 +232,79 @@ class MatchDetailView extends GetView<MatchDetailController> {
       ],
     );
   }
+}
+
+String _formatEasternTime(String startingAt) {
+  if (startingAt.trim().isEmpty) return '';
+
+  final dateTime = DateTime.tryParse(startingAt);
+  if (dateTime == null) return startingAt;
+
+  final apiDateTime = DateTime.utc(
+    dateTime.year,
+    dateTime.month,
+    dateTime.day,
+    dateTime.hour,
+    dateTime.minute,
+  );
+  final isDaylightTime = _isEasternDaylightTime(apiDateTime);
+  final easternDateTime = apiDateTime.add(
+    Duration(hours: isDaylightTime ? -4 : -5),
+  );
+  final hour12 = easternDateTime.hour % 12 == 0
+      ? 12
+      : easternDateTime.hour % 12;
+  final formattedHour = hour12.toString().padLeft(2, '0');
+  final formattedMinute = easternDateTime.minute.toString().padLeft(2, '0');
+  final period = easternDateTime.hour >= 12 ? 'PM' : 'AM';
+  final day = easternDateTime.day.toString().padLeft(2, '0');
+  final month = _monthName(easternDateTime.month);
+  final year = easternDateTime.year;
+
+  return '$day $month $year, $formattedHour:$formattedMinute $period';
+}
+
+String _monthName(int month) {
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  return months[month - 1];
+}
+
+bool _isEasternDaylightTime(DateTime utcDateTime) {
+  final dstStart = _secondSundayOfMarchUtc(utcDateTime.year);
+  final dstEnd = _firstSundayOfNovemberUtc(utcDateTime.year);
+
+  return !utcDateTime.isBefore(dstStart) && utcDateTime.isBefore(dstEnd);
+}
+
+DateTime _secondSundayOfMarchUtc(int year) {
+  final marchFirst = DateTime.utc(year, DateTime.march);
+  final daysUntilSunday = DateTime.sunday - marchFirst.weekday;
+  final firstSunday = marchFirst.add(Duration(days: daysUntilSunday));
+  final secondSunday = firstSunday.add(const Duration(days: 7));
+
+  return DateTime.utc(year, DateTime.march, secondSunday.day, 7);
+}
+
+DateTime _firstSundayOfNovemberUtc(int year) {
+  final novemberFirst = DateTime.utc(year, DateTime.november);
+  final daysUntilSunday = (DateTime.sunday - novemberFirst.weekday + 7) % 7;
+  final firstSunday = novemberFirst.add(Duration(days: daysUntilSunday));
+
+  return DateTime.utc(year, DateTime.november, firstSunday.day, 6);
 }
 
 Widget scoreBlock({int? homeScore, int? awayScore, int? staticCount}) {
@@ -353,18 +426,3 @@ class _SelectedTabBody extends GetView<MatchDetailController> {
     }
   }
 }
-
-// Center(
-//   child: InkWell(
-//     onTap: () => controller.leaderBoard(
-//       matchId: controller.matchDetailModel?.data?.id?.toString(),
-//     ),
-//     child: AppText(
-//       text: 'LEADERBOARD',
-//       textSize: 18.spMin,
-//       color: AppColors.green00C951,
-//       fontWeight: FontWeight.w600,
-//       fontFamily: AppStrings.fontFamilyManrope,
-//     ),
-//   ),
-// ),
