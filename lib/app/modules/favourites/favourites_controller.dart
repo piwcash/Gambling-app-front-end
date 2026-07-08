@@ -24,15 +24,21 @@ class FavouritesController extends GetxController {
   List<FavouriteMatchGroup> get filteredFavourites {
     final favourites = favouriteListingModel?.data ?? <favourite.Data>[];
     final query = searchQuery.value.trim().toLowerCase();
-    final filtered = query.isEmpty
-        ? favourites
-        : favourites.where((item) {
-            final team = item.team;
-            return (team?.name ?? '').toLowerCase().contains(query) ||
-                (team?.shortCode ?? '').toLowerCase().contains(query);
-          }).toList();
+    final groupedFavourites = _groupByUserAndFixture(favourites);
 
-    return _groupByUserAndFixture(filtered);
+    if (query.isEmpty) return groupedFavourites;
+
+    return groupedFavourites
+        .where(
+          (group) => group.items.any((item) => _matchesSearch(item, query)),
+        )
+        .toList();
+  }
+
+  bool _matchesSearch(favourite.Data item, String query) {
+    final team = item.team;
+    return (team?.name ?? '').toLowerCase().contains(query) ||
+        (team?.shortCode ?? '').toLowerCase().contains(query);
   }
 
   List<FavouriteMatchGroup> _groupByUserAndFixture(

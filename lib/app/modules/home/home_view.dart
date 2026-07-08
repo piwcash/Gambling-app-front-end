@@ -34,7 +34,7 @@ class HomeView extends GetView<HomeController> {
               totalVotes: 120,
             ),
             yHeight(15.h),
-            Obx(() => monthHeader(controller.selectedDate.value)),
+            Obx(() => monthHeader(context, controller)),
             yHeight(12.h),
             Obx(() => dateRange(controller)),
             yHeight(20.h),
@@ -78,7 +78,9 @@ class HomeView extends GetView<HomeController> {
   }
 }
 
-Widget monthHeader(DateTime selectedDate) {
+Widget monthHeader(BuildContext context, HomeController controller) {
+  final selectedDate = controller.selectedDate.value;
+
   return Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
@@ -90,7 +92,42 @@ Widget monthHeader(DateTime selectedDate) {
         fontFamily: AppStrings.fontFamilyManrope,
       ),
       const Spacer(),
-      AppAssets.iconsCalendar.svg(width: 20.w),
+      InkWell(
+        onTap: () async {
+          final pickedDate = await showDatePicker(
+            context: context,
+            initialDate: selectedDate,
+            firstDate: DateTime(selectedDate.year - 5),
+            lastDate: DateTime(selectedDate.year + 5),
+            builder: (context, child) {
+              return Theme(
+                data: Theme.of(context).copyWith(
+                  colorScheme: const ColorScheme.light(
+                    primary: AppColors.amaranth,
+                    onPrimary: AppColors.white,
+                    onSurface: AppColors.black,
+                  ),
+                  textButtonTheme: TextButtonThemeData(
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.amaranth,
+                    ),
+                  ),
+                ),
+                child: child!,
+              );
+            },
+          );
+
+          if (pickedDate != null) {
+            controller.selectDate(pickedDate);
+          }
+        },
+        borderRadius: BorderRadius.circular(20.r),
+        child: Padding(
+          padding: EdgeInsets.all(6.w),
+          child: AppAssets.iconsCalendar.svg(width: 20.w),
+        ),
+      ),
     ],
   );
 }
