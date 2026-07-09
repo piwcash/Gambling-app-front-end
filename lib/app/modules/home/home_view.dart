@@ -362,6 +362,12 @@ class MatchCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (match.hasVoted)
+              _VoteSectionBar(
+                homePercentage: match.homeVotePercent.toString(),
+                awayPercentage: match.awayVotePercent.toString(),
+                drawPercentage: "0",
+              ),
             yHeight(5.h),
           ],
         ),
@@ -403,6 +409,101 @@ class _TeamColumn extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+class _VoteSectionBar extends StatelessWidget {
+  final String homePercentage;
+  final String awayPercentage;
+  final String drawPercentage;
+
+  const _VoteSectionBar({
+    required this.homePercentage,
+    required this.awayPercentage,
+    required this.drawPercentage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final homePercentValue = _percentValue(homePercentage);
+    final votedPercent = homePercentValue / 100;
+
+    return Padding(
+      padding: EdgeInsets.only(top: 14.h),
+      child: Container(
+        padding: EdgeInsets.fromLTRB(10.w, 8.h, 10.w, 7.h),
+        decoration: BoxDecoration(
+          color: AppColors.black1C2024,
+          borderRadius: BorderRadius.circular(6.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppText(
+              text: 'You voted',
+              textSize: 14.spMin,
+              color: AppColors.grey929292,
+              fontWeight: FontWeight.w500,
+              fontFamily: AppStrings.fontFamilyManrope,
+            ),
+            yHeight(5.h),
+            Row(
+              children: [
+                AppText(
+                  text: _percentLabel(homePercentage),
+                  textSize: 14.spMin,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+                xWidth(10.w),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return Stack(
+                        children: [
+                          Container(
+                            height: 3.h,
+                            decoration: BoxDecoration(
+                              color: AppColors.black0D1114,
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                          ),
+                          Container(
+                            width: constraints.maxWidth * votedPercent,
+                            height: 3.h,
+                            decoration: BoxDecoration(
+                              color: AppColors.amaranth,
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+                xWidth(10.w),
+                AppText(
+                  text: _percentLabel(awayPercentage),
+                  textSize: 14.spMin,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  double _percentValue(String value) {
+    final parsed = double.tryParse(value.replaceAll('%', '').trim());
+    return (parsed ?? 0).clamp(0, 100).toDouble();
+  }
+
+  String _percentLabel(String value) {
+    final parsed = _percentValue(value);
+    return '${parsed.round()}%';
   }
 }
 

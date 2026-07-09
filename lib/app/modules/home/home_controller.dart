@@ -223,6 +223,8 @@ class HomeController extends GetxController {
   }
 
   HomeMatchModel _fixtureToMatch(Datas fixture) {
+    final prediction = fixture.prediction;
+
     return HomeMatchModel(
       id: fixture.id.toString(),
       league: fixture.league?.name ?? 'Unknown league',
@@ -234,7 +236,15 @@ class HomeController extends GetxController {
       homeLogo: fixture.homeTeam?.imagePath ?? "",
       awayLogo: fixture.awayTeam?.imagePath ?? "",
       leagueImagePath: fixture.league?.imagePath,
+      homeVotePercent: _roundPercent(prediction?.homeProbability),
+      awayVotePercent: _roundPercent(prediction?.awayProbability),
+      hasVoted: prediction != null,
     );
+  }
+
+  int _roundPercent(double? value) {
+    if (value == null) return 0;
+    return value.clamp(0, 100).round();
   }
 
   String _formatMatchTime(String? startingAt) {
@@ -275,8 +285,8 @@ class HomeMatchModel {
     required this.homeLogo,
     required this.awayLogo,
     this.leagueImagePath,
-    this.homeVotePercent = 12,
-    this.awayVotePercent = 50,
+    this.homeVotePercent = 0,
+    this.awayVotePercent = 0,
     this.hasVoted = true,
   });
 }

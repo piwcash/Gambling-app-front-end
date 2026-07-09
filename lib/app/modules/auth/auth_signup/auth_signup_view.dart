@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
@@ -160,6 +161,8 @@ Widget termsAndPrivacyText() {
             color: AppColors.amaranth,
             fontWeight: FontWeight.w700,
           ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () => Get.toNamed(Routes.TERM_CONDITION),
         ),
         const TextSpan(text: ' and '),
         TextSpan(
@@ -169,6 +172,8 @@ Widget termsAndPrivacyText() {
             fontWeight: FontWeight.w600,
             height: 1.35,
           ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () => Get.toNamed(Routes.PRIVACY_POLICY),
         ),
       ],
     ),

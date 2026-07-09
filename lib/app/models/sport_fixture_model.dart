@@ -117,6 +117,7 @@ class Datas {
   League? league;
   League? homeTeam;
   League? awayTeam;
+  Prediction? prediction;
 
   Datas({
     this.id,
@@ -133,6 +134,7 @@ class Datas {
     this.league,
     this.homeTeam,
     this.awayTeam,
+    this.prediction,
   });
 
   Datas.fromJson(Map<String, dynamic> json) {
@@ -153,6 +155,9 @@ class Datas {
         : null;
     awayTeam = json['away_team'] != null
         ? League.fromJson(json['away_team'])
+        : null;
+    prediction = json['prediction'] != null
+        ? Prediction.fromJson(json['prediction'])
         : null;
   }
 
@@ -177,6 +182,9 @@ class Datas {
     }
     if (this.awayTeam != null) {
       data['away_team'] = this.awayTeam!.toJson();
+    }
+    if (this.prediction != null) {
+      data['prediction'] = this.prediction!.toJson();
     }
     return data;
   }
@@ -204,6 +212,46 @@ class League {
     data['image_path'] = this.imagePath;
     data['short_code'] = this.shortCode;
     return data;
+  }
+}
+
+class Prediction {
+  int? id;
+  int? fixtureId;
+  double? homeProbability;
+  double? drawProbability;
+  double? awayProbability;
+
+  Prediction({
+    this.id,
+    this.fixtureId,
+    this.homeProbability,
+    this.drawProbability,
+    this.awayProbability,
+  });
+
+  Prediction.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    fixtureId = json['fixture_id'];
+    homeProbability = _toDouble(json['home_probability']);
+    drawProbability = _toDouble(json['draw_probability']);
+    awayProbability = _toDouble(json['away_probability']);
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = this.id;
+    data['fixture_id'] = this.fixtureId;
+    data['home_probability'] = this.homeProbability;
+    data['draw_probability'] = this.drawProbability;
+    data['away_probability'] = this.awayProbability;
+    return data;
+  }
+
+  double? _toDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString());
   }
 }
 
