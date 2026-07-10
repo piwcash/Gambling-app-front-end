@@ -362,7 +362,7 @@ class MatchCard extends StatelessWidget {
                 ),
               ],
             ),
-            if (match.hasVoted)
+            if (match.hasVoted && controller.selectedMatchTab.value != 2)
               _VoteSectionBar(
                 homePercentage: match.homeVotePercent.toString(),
                 awayPercentage: match.awayVotePercent.toString(),
