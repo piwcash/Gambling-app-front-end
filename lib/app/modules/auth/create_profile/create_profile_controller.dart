@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -131,8 +132,17 @@ class CreateProfileController extends GetxController
       );
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.YOUR_FAVOURITES_LIST);
-      // Get.toNamed(Routes.YOUR_FAVOURITE);
+      final stripeOnboardingUrl = _stripeOnboardingUrlFromResponse(
+        response.body ?? response.bodyString,
+      );
+      if (stripeOnboardingUrl.isEmpty) {
+        _showProfileError('Stripe onboarding URL not found.');
+        return;
+      }
+      Get.toNamed(
+        Routes.STRIPE_ONBOARDING,
+        arguments: {'url': stripeOnboardingUrl},
+      );
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
@@ -158,5 +168,20 @@ class CreateProfileController extends GetxController
       default:
         return 'image/jpeg';
     }
+  }
+
+  String _stripeOnboardingUrlFromResponse(dynamic responseBody) {
+    if (responseBody is String) {
+      try {
+        final decodedBody = jsonDecode(responseBody);
+        return _stripeOnboardingUrlFromResponse(decodedBody);
+      } on FormatException {
+        return '';
+      }
+    }
+    if (responseBody is! Map) return '';
+    final data = responseBody['data'];
+    if (data is! Map) return '';
+    return data['stripe_onboarding_url']?.toString() ?? '';
   }
 }

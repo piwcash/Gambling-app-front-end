@@ -47,8 +47,8 @@ class ContactUs extends GetView<MoreController> {
                   icon: Icons.location_on_outlined,
                   iconBackgroundColor: Color(0xFFE53658),
                   label: 'Address',
-                  value: '123 Football Street',
-                  caption: 'Sports City, SC 12345',
+                  value: '3845 Beck Blvd Ste 827Naples, Florida 34114-1218',
+                  caption: 'United States',
                 ),
                 yHeight(20.h),
                 AppText(

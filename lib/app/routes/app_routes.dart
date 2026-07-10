@@ -32,6 +32,7 @@ abstract class Routes {
   static const DASHBOARD = _Paths.DASHBOARD;
   static const YOUR_FAVOURITE = _Paths.YOUR_FAVOURITE;
   static const YOUR_FAVOURITES_LIST = _Paths.YOUR_FAVOURITES_LIST;
+  static const STRIPE_ONBOARDING = _Paths.STRIPE_ONBOARDING;
   static const UPDATE_PASSWORD = _Paths.UPDATE_PASSWORD;
   static const PASSWORD_CHANGE_SUCCESS = _Paths.PASSWORD_CHANGE_SUCCESS;
   static const VERIFICATIONCODE = _Paths.VERIFICATIONCODE;
@@ -75,6 +76,7 @@ abstract class _Paths {
   static const DASHBOARD = '/dashboard';
   static const YOUR_FAVOURITE = '/your_favourite';
   static const YOUR_FAVOURITES_LIST = '/your_favourites_list';
+  static const STRIPE_ONBOARDING = '/stripe_onboarding';
   static const UPDATE_PASSWORD = '/update_password';
   static const PASSWORD_CHANGE_SUCCESS = '/password_change_success';
   static const VERIFICATIONCODE = '/verification_code';

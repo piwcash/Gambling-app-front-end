@@ -46,6 +46,7 @@ import '../modules/auth/auth_login/auth_login_binding.dart';
 import '../modules/auth/auth_login/auth_login_view.dart';
 import '../modules/auth/create_profile/create_profile_binding.dart';
 import '../modules/auth/create_profile/create_profile_view.dart';
+import '../modules/auth/create_profile/stripe_onboarding_view.dart';
 import '../modules/auth/otp_verify/otp_verify_binding.dart';
 import '../modules/auth/otp_verify/otp_verify_view.dart';
 import '../modules/auth/your_favourite/your_favourite_binding.dart';
@@ -217,6 +218,10 @@ abstract class AppPages {
       name: Routes.YOUR_FAVOURITES_LIST,
       page: () => YourFavouritesListView(),
       binding: YourFavouriteBinding(),
+    ),
+    GetPage(
+      name: Routes.STRIPE_ONBOARDING,
+      page: () => const StripeOnboardingView(),
     ),
     GetPage(
       name: Routes.UPDATE_PASSWORD,
