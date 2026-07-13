@@ -133,6 +133,7 @@ class _ContactInfoTile extends StatelessWidget {
         border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 34.w,
@@ -154,7 +155,7 @@ class _ContactInfoTile extends StatelessWidget {
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppStrings.fontFamilyManrope,
-                ),
+                ),  
                 yHeight(2.h),
                 AppText(
                   text: value,

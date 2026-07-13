@@ -10,6 +10,7 @@ import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 import 'custom_cache_networking_image.dart';
@@ -17,14 +18,12 @@ import 'custom_cache_networking_image.dart';
 class HomeHeader extends StatelessWidget {
   final String userName;
   final String subtitle;
-  final int totalVotes;
   final VoidCallback? onVoteTap;
 
   const HomeHeader({
     super.key,
     required this.userName,
     required this.subtitle,
-    required this.totalVotes,
     this.onVoteTap,
   });
 
@@ -70,11 +69,76 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          // onTap: () => Get.toNamed(Routes.VOTE_BALANCE),
           onTap: () => Get.toNamed(Routes.WALLET),
-          child: AppAssets.iconsVoteCount.svg(height: 45.h),
+          child: GetBuilder<MoreController>(
+            builder: (controller) {
+              final tokens = controller.profileModel?.data?.tokens?.trim();
+              return _VoteCountBadge(
+                votes: (tokens == null || tokens.isEmpty) ? '0' : tokens,
+              );
+            },
+          ),
         ),
       ],
+    );
+  }
+}
+
+class _VoteCountBadge extends StatelessWidget {
+  final String votes;
+
+  const _VoteCountBadge({required this.votes});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 90.w,
+      height: 40.h,
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.white.withValues(alpha: 0.10),
+            AppColors.white.withValues(alpha: 0.20),
+            AppColors.white.withValues(alpha: 0.10),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(28.r),
+        border: Border.all(
+          color: AppColors.redFF2C32.withValues(alpha: 0.38),
+          width: 2,
+        ),
+      ),
+      child: Row(
+        children: [
+          AppAssets.iconsCoins.svg(),
+          xWidth(5.w),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: votes,
+                  textSize: 18.spMin,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.whiteFCFDFD,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+                AppText(
+                  text: 'Votes',
+                  textSize: 12.spMin,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey929292,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

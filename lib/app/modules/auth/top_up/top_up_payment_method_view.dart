@@ -11,7 +11,6 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/modules/auth/top_up/top_up_controller.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 
 class TopUpPaymentMethodView extends GetView<TopUpController> {
   const TopUpPaymentMethodView({super.key});
@@ -113,9 +112,11 @@ class TopUpPaymentMethodView extends GetView<TopUpController> {
                   ),
                 ),
               ),
-              CommonButton(
-                title: 'Pay 2.00',
-                onPressed: () => Get.toNamed(Routes.DASHBOARD),
+              Obx(
+                () => CommonButton(
+                  title: controller.payButtonTitle,
+                  onPressed: controller.purchaseTokens,
+                ),
               ),
               yHeight(33.h),
             ],

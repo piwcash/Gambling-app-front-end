@@ -35,6 +35,7 @@ dependencies:
   google_places_flutter: ^2.1.1
   path_provider: ^2.1.5
   webview_flutter: ^4.13.1
+  flutter_stripe: ^13.0.0
 
 
 

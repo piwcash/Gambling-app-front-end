@@ -19,6 +19,8 @@ abstract class Constants {
   static const String fcmToken = 'fcmToken';
   static const String email = 'email';
   static const String phoneNumber = 'phoneNumber';
+  static const String stripePublishableKey =
+      'pk_test_51ToBN6BykPo8cFCOcuWvDGtHjJFEcGSaxNuz8qj4KTFAMn5GIeDzqYBBZsQDsnyFbi1LXNzLdym5SeklsMcpRRF900SIYxsBmS';
 
   /* ------ SUB URL ----- */
 
@@ -79,4 +81,8 @@ abstract class Constants {
   static const String notificationListUrl = "user/notifications";
 
   static const String teamVoteUrl = "sport/make/team/vote";
+
+  static const String purchaseTokenUrl = "sport/tokens/purchase";
+
+  static const String confirmTokenPurchaseUrl = "sport/tokens/purchase/confirm";
 }

@@ -4,8 +4,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common/util/push_notification_service.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
@@ -39,6 +41,7 @@ abstract class Initializer {
         Get.printInfo(info: details.stack.toString());
       };
       await _initStorage();
+      await _initStripe();
       // await _initServices();
       runApp();
     }, (error, stack) {});
@@ -70,6 +73,11 @@ abstract class Initializer {
 
   static Future<void> _initStorage() async {
     await GetStorage.init();
+  }
+
+  static Future<void> _initStripe() async {
+    Stripe.publishableKey = Constants.stripePublishableKey;
+    await Stripe.instance.applySettings();
   }
 
   static void _initScreenPreference() {

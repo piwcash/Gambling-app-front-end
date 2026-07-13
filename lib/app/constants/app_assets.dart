@@ -12,17 +12,20 @@ abstract class AppAssets {
   static const String imagesUserPhoto = 'assets/images/user_photo.png';
   static const String imagesMatchReminder = 'assets/images/match_reminder.png';
   static const String imagesChangeSuccess = 'assets/images/change_success.png';
-  static const String imagesPaymentSuccess = 'assets/images/payment_success.png';
+  static const String imagesPaymentSuccess =
+      'assets/images/payment_success.png';
   static const String imagesChangePass = 'assets/images/change_pass.png';
   static const String imagesBalance = 'assets/images/balance.png';
   static const String imagesSplashScreen = 'assets/images/splash_screen.png';
   static const String imagesLeague = 'assets/images/league.png';
   static const String imagesAppLogo = 'assets/images/app_logo.png';
   static const String imagesPlayerPhoto = 'assets/images/player_photo.png';
-  static const String imagesFullPlayerImage = 'assets/images/full_player_image.png';
+  static const String imagesFullPlayerImage =
+      'assets/images/full_player_image.png';
   static const String imagesFootballfield = 'assets/images/footballfield.png';
   static const String imagesVisaCard = 'assets/images/visa_card.png';
-  static const String imagesVoteBalanceUpdate = 'assets/images/vote_balance_update.png';
+  static const String imagesVoteBalanceUpdate =
+      'assets/images/vote_balance_update.png';
   static const String imagesManchester = 'assets/images/manchester.png';
   static const String imagesSpecialGift = 'assets/images/special_gift.png';
   static const String imagesVerifyEmail = 'assets/images/verify_email.png';
@@ -75,7 +78,8 @@ abstract class AppAssets {
   static const String iconsAppleTrans = 'assets/icons/apple_trans.svg';
   static const String iconsFavourites = 'assets/icons/favourites.svg';
   static const String iconsManchester = 'assets/icons/manchester.svg';
-  static const String iconsVoteBalanceUpdate = 'assets/icons/vote_balance_update.svg';
+  static const String iconsVoteBalanceUpdate =
+      'assets/icons/vote_balance_update.svg';
   static const String iconsCelebrate = 'assets/icons/celebrate.svg';
   static const String iconsMore = 'assets/icons/more.svg';
   static const String iconsTrash = 'assets/icons/trash.svg';
@@ -97,4 +101,5 @@ abstract class AppAssets {
   static const String iconsShieldCheck = 'assets/icons/shield-check.svg';
   static const String iconsFcBayern = 'assets/icons/fc_bayern.svg';
   static const String iconsPaymentSuccess = 'assets/icons/payment_success.svg';
+  static const String iconsCoins = 'assets/icons/coin.svg';
 }

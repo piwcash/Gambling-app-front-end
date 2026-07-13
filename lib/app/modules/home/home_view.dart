@@ -31,7 +31,6 @@ class HomeView extends GetView<HomeController> {
             HomeHeader(
               userName: UserStorage.getUser()?.data?.fullName ?? "",
               subtitle: AppStrings.greatSeeyouback,
-              totalVotes: 120,
             ),
             yHeight(15.h),
             Obx(() => monthHeader(context, controller)),

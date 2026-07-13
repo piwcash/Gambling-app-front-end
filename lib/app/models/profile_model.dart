@@ -30,6 +30,7 @@ class Data {
   dynamic socialType;
   String? profilePhoto;
   String? country;
+  String? tokens;
   String? phoneNumber;
   int? isNotification;
   dynamic deviceType;
@@ -57,6 +58,7 @@ class Data {
     this.isTermConditionAccepted,
     this.createdAt,
     this.updatedAt,
+    this.tokens,
   });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -66,6 +68,7 @@ class Data {
     socialId = json['social_id'];
     socialType = json['social_type'];
     profilePhoto = json['profile_photo'];
+    tokens = json["tokens"];
     country = json['country'];
     phoneNumber = json['phone_number'];
     isNotification = json['is_notification'];
@@ -86,6 +89,7 @@ class Data {
     data['social_id'] = this.socialId;
     data['social_type'] = this.socialType;
     data['profile_photo'] = this.profilePhoto;
+    data['tokens'] = this.tokens;
     data['country'] = this.country;
     data['phone_number'] = this.phoneNumber;
     data['is_notification'] = this.isNotification;

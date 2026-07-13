@@ -47,6 +47,7 @@ class DashboardController extends GetxController {
   void onInit() {
     super.onInit();
     _registerControllers();
+    Get.find<MoreController>().fetchProfile();
   }
 
   void _registerControllers() {
