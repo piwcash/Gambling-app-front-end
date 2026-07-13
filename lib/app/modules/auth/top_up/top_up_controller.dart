@@ -60,6 +60,12 @@ class TopUpController extends GetxController {
       ? null
       : votePackages[selectedVotePackageIndex.value];
 
+  double get checkoutTopUpAmount {
+    final amount = _amountFromRouteArguments();
+    if (amount > 0) return amount;
+    return selectedTopUpAmount;
+  }
+
   double get selectedTopUpAmount {
     final manualValue = double.tryParse(manualAmount.value);
     if (manualValue != null && manualValue > 0) return manualValue;
@@ -72,7 +78,7 @@ class TopUpController extends GetxController {
   }
 
   String get payButtonTitle =>
-      'Pay \$${selectedTopUpAmount.toStringAsFixed(2)}';
+      'Pay \$${checkoutTopUpAmount.toStringAsFixed(2)}';
 
   String get successfulVoteMessage {
     final package = selectedVotePackage;
@@ -86,11 +92,14 @@ class TopUpController extends GetxController {
       _showTopUpError('Please select or enter a valid amount.');
       return;
     }
-    Get.toNamed(Routes.TOP_UP_PAYMENT);
+    Get.toNamed(
+      Routes.TOP_UP_PAYMENT,
+      arguments: {'amount': selectedTopUpAmount},
+    );
   }
 
   Future<void> purchaseTokens() async {
-    final amount = selectedTopUpAmount;
+    final amount = checkoutTopUpAmount;
     if (amount <= 0) {
       _showTopUpError('Please select or enter a valid amount.');
       return;
@@ -143,6 +152,15 @@ class TopUpController extends GetxController {
       CustomLoaders.closeDialog();
       update();
     }
+  }
+
+  double _amountFromRouteArguments() {
+    final arguments = Get.arguments;
+    if (arguments is! Map) return 0;
+
+    final amount = arguments['amount'];
+    if (amount is num) return amount.toDouble();
+    return double.tryParse(amount?.toString() ?? '') ?? 0;
   }
 
   Future<void> _presentStripePaymentSheet(String clientSecret) async {

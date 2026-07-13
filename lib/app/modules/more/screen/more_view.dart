@@ -44,7 +44,7 @@ class MoreView extends GetView<MoreController> {
             ),
 
             yHeight(18.h),
-            votesCard(),
+            votesCard(token: controller.profileModel?.data?.tokens ?? "0"),
             yHeight(14.h),
             sectionTitle(title: AppStrings.setting),
             yHeight(8.h),
@@ -155,7 +155,7 @@ Widget profileCard({MoreController? controller}) {
   );
 }
 
-Widget votesCard() {
+Widget votesCard({String? token}) {
   return Container(
     padding: const EdgeInsets.all(1),
     decoration: BoxDecoration(
@@ -201,7 +201,7 @@ Widget votesCard() {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     AppText(
-                      text: '120',
+                      text: token ?? "0",
                       textSize: 24.spMin,
                       color: AppColors.whiteFCFDFD,
                       fontWeight: FontWeight.w600,
