@@ -194,7 +194,6 @@ class PaymentMethodController extends GetxController {
       Get.snackbar("Error", "Card id not found.", colorText: AppColors.white);
       return;
     }
-
     CustomLoaders.showLoading();
     update();
     try {

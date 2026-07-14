@@ -64,10 +64,7 @@ class AddNewCardView extends GetView<PaymentMethodController> {
                         keyboardType: TextInputType.datetime,
                         textInputAction: TextInputAction.next,
                         prefixIcon: _FieldIcon(asset: AppAssets.iconsCalendar),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
-                          LengthLimitingTextInputFormatter(5),
-                        ],
+                        inputFormatters: [_ExpiryDateInputFormatter()],
                       ),
                       yHeight(12.h),
                       CustomTextField(
@@ -94,6 +91,29 @@ class AddNewCardView extends GetView<PaymentMethodController> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ExpiryDateInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
+    final limitedDigits = digits.length > 4 ? digits.substring(0, 4) : digits;
+    final buffer = StringBuffer();
+
+    for (var i = 0; i < limitedDigits.length; i++) {
+      if (i == 2) buffer.write('/');
+      buffer.write(limitedDigits[i]);
+    }
+
+    final text = buffer.toString();
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
     );
   }
 }
