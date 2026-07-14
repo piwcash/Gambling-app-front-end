@@ -234,7 +234,6 @@ class PaymentMethodController extends GetxController {
           final lastFour = card.lastFour ?? '';
           final expiryMonth = card.expiryMonth ?? '';
           final expiryYear = card.expiryYear ?? '';
-
           return PaymentCardModel(
             brandAsset: _brandAsset(brand),
             lastFourDigits: lastFour,
