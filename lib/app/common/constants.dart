@@ -85,4 +85,6 @@ abstract class Constants {
   static const String purchaseTokenUrl = "sport/tokens/purchase";
 
   static const String confirmTokenPurchaseUrl = "sport/tokens/purchase/confirm";
+
+  static const String addCardUrl = "user/cards";
 }

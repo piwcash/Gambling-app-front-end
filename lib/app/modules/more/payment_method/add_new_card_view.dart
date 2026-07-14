@@ -88,7 +88,7 @@ class AddNewCardView extends GetView<PaymentMethodController> {
                   ),
                 ),
               ),
-              CommonButton(title: 'Add Card', onPressed: Get.back),
+              CommonButton(title: 'Add Card', onPressed: controller.addCard),
               yHeight(33.h),
             ],
           ),

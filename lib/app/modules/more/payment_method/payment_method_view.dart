@@ -9,12 +9,33 @@ import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/models/card_listing_model.dart'
+    as card_listing;
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 import 'payment_method_controller.dart';
 
-class PaymentMethodView extends GetView<PaymentMethodController> {
+class PaymentMethodView extends StatefulWidget {
   const PaymentMethodView({super.key});
+
+  @override
+  State<PaymentMethodView> createState() => _PaymentMethodViewState();
+}
+
+class _PaymentMethodViewState extends State<PaymentMethodView> {
+  late final PaymentMethodController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.isRegistered<PaymentMethodController>()
+        ? Get.find<PaymentMethodController>()
+        : Get.put(PaymentMethodController());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.getCards();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,16 +51,35 @@ class PaymentMethodView extends GetView<PaymentMethodController> {
               const CommonHeader(title: 'Payment Method'),
               yHeight(20.h),
               Expanded(
-                child: Obx(
-                  () => ListView.separated(
-                    padding: EdgeInsets.zero,
-                    itemCount: controller.cards.length,
-                    separatorBuilder: (context, index) => yHeight(10.h),
-                    itemBuilder: (context, index) {
-                      final card = controller.cards[index];
-                      return _PaymentCardTile(card: card, onDelete: () {});
-                    },
-                  ),
+                child: GetBuilder<PaymentMethodController>(
+                  init: controller,
+                  builder: (controller) {
+                    final cards = controller.cardListingModel?.data ?? [];
+                    if (cards.isEmpty) {
+                      return Center(
+                        child: AppText(
+                          text: 'No cards added yet',
+                          textSize: 16.spMin,
+                          color: AppColors.greC9C9C9,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: AppStrings.fontFamilyManrope,
+                        ),
+                      );
+                    }
+
+                    return ListView.separated(
+                      padding: EdgeInsets.zero,
+                      itemCount: cards.length,
+                      separatorBuilder: (context, index) => yHeight(10.h),
+                      itemBuilder: (context, index) {
+                        final card = cards[index];
+                        return _PaymentCardTile(
+                          card: card,
+                          onDelete: () => controller.deleteCard(card.id),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
               CommonButton(
@@ -56,7 +96,7 @@ class PaymentMethodView extends GetView<PaymentMethodController> {
 }
 
 class _PaymentCardTile extends StatelessWidget {
-  final PaymentCardModel card;
+  final card_listing.Data card;
   final VoidCallback onDelete;
 
   const _PaymentCardTile({required this.card, required this.onDelete});
@@ -82,7 +122,7 @@ class _PaymentCardTile extends StatelessWidget {
               color: AppColors.black1C2024,
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: Image.asset(card.brandAsset, fit: BoxFit.contain),
+            child: Image.asset(_brandAsset(card.brand), fit: BoxFit.contain),
           ),
           xWidth(9.w),
           Expanded(
@@ -104,7 +144,7 @@ class _PaymentCardTile extends StatelessWidget {
                     ),
                     xWidth(8.w),
                     AppText(
-                      text: card.lastFourDigits,
+                      text: card.lastFour ?? '',
                       textSize: 18.spMin,
                       color: AppColors.whiteFCFDFD,
                       fontWeight: FontWeight.w500,
@@ -113,7 +153,8 @@ class _PaymentCardTile extends StatelessWidget {
                   ],
                 ),
                 AppText(
-                  text: 'Expires ${card.expiresAt}',
+                  text:
+                      'Expires ${_formatExpiry(card.expiryMonth, card.expiryYear)}',
                   textSize: 14.spMin,
                   color: AppColors.greC9C9C9,
                   fontWeight: FontWeight.w400,
@@ -122,9 +163,33 @@ class _PaymentCardTile extends StatelessWidget {
               ],
             ),
           ),
-          AppAssets.iconsTrash.svg(width: 17.w),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onDelete,
+            child: Padding(
+              padding: EdgeInsets.all(8.w),
+              child: AppAssets.iconsTrash.svg(width: 17.w),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  String _brandAsset(String? brand) {
+    final normalizedBrand = brand?.toLowerCase() ?? '';
+    if (normalizedBrand.contains('master')) return AppAssets.imagesMarterCard;
+    return AppAssets.imagesVisaCard;
+  }
+
+  String _formatExpiry(String? month, String? year) {
+    final expiryMonth = month ?? '';
+    final expiryYear = year ?? '';
+    if (expiryMonth.isEmpty && expiryYear.isEmpty) return '';
+    final paddedMonth = expiryMonth.padLeft(2, '0');
+    final shortYear = expiryYear.length > 2
+        ? expiryYear.substring(expiryYear.length - 2)
+        : expiryYear;
+    return '$paddedMonth/$shortYear';
   }
 }

@@ -44,7 +44,7 @@ class MoreView extends GetView<MoreController> {
             ),
 
             yHeight(18.h),
-            votesCard(token: controller.profileModel?.data?.tokens ?? "0"),
+            votesCard(token: controller.profileModel?.data?.tokens),
             yHeight(14.h),
             sectionTitle(title: AppStrings.setting),
             yHeight(8.h),

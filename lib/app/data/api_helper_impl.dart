@@ -62,4 +62,10 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
     printInfo(info: "url us :-> $url");
     return await post(url, body);
   }
+
+  @override
+  Future<Response<dynamic>> deleteApi(url) async {
+    printInfo(info: "url us :-> $url");
+    return await delete(url);
+  }
 }
