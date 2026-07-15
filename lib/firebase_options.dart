@@ -2,7 +2,7 @@
 // ignore_for_file: type=lint
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
-    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+    show defaultTargetPlatform, TargetPlatform;
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
@@ -16,9 +16,6 @@ import 'package:flutter/foundation.dart'
 /// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
-    if (kIsWeb) {
-      return web;
-    }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
@@ -46,34 +43,24 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBi7J9klCUruxX9ThBZ78CkoF7tEvRC_8M',
-    appId: '1:964046967558:web:d6de91e0e31b6815bc0487',
-    messagingSenderId: '964046967558',
-    projectId: 'capturepro-110e2',
-    authDomain: 'capturepro-110e2.firebaseapp.com',
-    storageBucket: 'capturepro-110e2.firebasestorage.app',
-    measurementId: 'G-MF1LNYEF93',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCJ4WyhGYPxlCJC7-J1jjxtCrPi6dPQ3Uk',
-    appId: '1:964046967558:android:9bd18cc7feabf750bc0487',
-    messagingSenderId: '964046967558',
-    projectId: 'capturepro-110e2',
-    storageBucket: 'capturepro-110e2.firebasestorage.app',
+    apiKey: 'AIzaSyADwPvUgUa7i8stQQO5J30R2RL-WkEGBvI',
+    appId: '1:399243952155:android:516846aa207ec54c18b8be',
+    messagingSenderId: '399243952155',
+    projectId: 'bettingapps-d34a5',
+    storageBucket: 'bettingapps-d34a5.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBP5jPgrt_zfyO2Q3MkIFbonQtSAp6ElnM',
-    appId: '1:964046967558:ios:e69cf62c5f0b1c41bc0487',
-    messagingSenderId: '964046967558',
-    projectId: 'capturepro-110e2',
-    storageBucket: 'capturepro-110e2.firebasestorage.app',
+    apiKey: 'AIzaSyBgjaEAxrBxBChe9mK7i8--qvsArFsjav0',
+    appId: '1:399243952155:ios:28631808a440e71318b8be',
+    messagingSenderId: '399243952155',
+    projectId: 'bettingapps-d34a5',
+    storageBucket: 'bettingapps-d34a5.firebasestorage.app',
     androidClientId:
-        '964046967558-meh9jdgpeuv4k1u4aklo04s42lbejd4h.apps.googleusercontent.com',
+        '399243952155-srgrn54fglbt2vid6ip9jmrnti9pmemn.apps.googleusercontent.com',
     iosClientId:
-        '964046967558-idjjvdjh4mdikjdfe95i7pd3pkah3m2v.apps.googleusercontent.com',
-    iosBundleId: 'com.cap.capturepro',
+        '399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0.apps.googleusercontent.com',
+    iosBundleId: 'com.betting.app',
   );
 }

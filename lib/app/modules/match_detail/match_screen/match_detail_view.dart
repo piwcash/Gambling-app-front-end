@@ -34,18 +34,23 @@ class MatchDetailView extends GetView<MatchDetailController> {
               title: AppStrings.matchDetails,
               actionWidget: Obx(
                 () => GestureDetector(
-                  onTap: controller.isFavorite.value
-                      ? null
-                      : () {
-                          final data = controller.matchDetailModel?.data;
-                          controller.favoriteAdd(
-                            fixtureId: data?.id,
-                            teamIds: [
-                              if (data?.homeTeamId != null) data!.homeTeamId!,
-                              if (data?.awayTeamId != null) data!.awayTeamId!,
-                            ],
-                          );
-                        },
+                  onTap: () {
+                    final data = controller.matchDetailModel?.data;
+                    if (controller.isFavorite.value) {
+                      controller.removeFavourite(
+                        fixtureId: data?.id?.toString(),
+                        teamId: data?.homeTeamId?.toString(),
+                      );
+                    } else {
+                      controller.favoriteAdd(
+                        fixtureId: data?.id,
+                        teamIds: [
+                          if (data?.homeTeamId != null) data!.homeTeamId!,
+                          if (data?.awayTeamId != null) data!.awayTeamId!,
+                        ],
+                      );
+                    }
+                  },
                   child: controller.isFavorite.value
                       ? AppAssets.iconsFullFavourites.svg(
                           color: AppColors.amaranth,

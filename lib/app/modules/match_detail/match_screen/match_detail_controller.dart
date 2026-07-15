@@ -203,6 +203,34 @@ class MatchDetailController extends GetxController {
     }
   }
 
+  Future<void> removeFavourite({String? fixtureId, String? teamId}) async {
+    if (fixtureId == null ||
+        fixtureId.trim().isEmpty ||
+        teamId == null ||
+        teamId.trim().isEmpty) {
+      return;
+    }
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.removeFavouriteUrl, {
+        "fixture_id": fixtureId,
+      });
+      ApiResponse.getResponse(response);
+      isFavorite.value = false;
+      matchDetailModel?.data?.isFavorite = 0;
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
   // Leader Board Call
   Future<void> leaderBoard({
     String? matchId,

@@ -24,17 +24,17 @@ class PaymentMethodController extends GetxController {
   final RxList<VotePackageModel> votePackages = <VotePackageModel>[
     const VotePackageModel(
       votes: '10 Votes',
-      price: '\$2.00',
+      price: '\$1.00',
       color: AppColors.amaranth,
     ),
     const VotePackageModel(
-      votes: '25 Votes',
+      votes: '50 Votes',
       price: '\$5.00',
       color: AppColors.grey929292,
     ),
     const VotePackageModel(
       votes: '100 Votes',
-      price: '\$15.00',
+      price: '\$10.00',
       color: AppColors.yellowD28D0E,
     ),
   ].obs;
@@ -124,15 +124,6 @@ class PaymentMethodController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      await Stripe.instance.dangerouslyUpdateCardDetails(
-        CardDetails(
-          number: cardNumber,
-          expirationMonth: expiry.month,
-          expirationYear: expiry.year,
-          cvc: cvv,
-        ),
-      );
-
       final paymentMethod = await Stripe.instance.createPaymentMethod(
         params: PaymentMethodParams.card(
           paymentMethodData: PaymentMethodData(
@@ -151,6 +142,7 @@ class PaymentMethodController extends GetxController {
         'is_default': cards.isEmpty ? 1 : 0,
       });
       ApiResponse.getResponse(response);
+      _clearCardFields();
       CustomLoaders.closeDialog();
       Get.back();
       await getCards();
@@ -227,7 +219,6 @@ class PaymentMethodController extends GetxController {
   List<PaymentCardModel> _cardsFromCardListing(CardListingModel? model) {
     final cardList = model?.data;
     if (cardList == null) return cards.toList();
-
     return cardList
         .map((card) {
           final brand = card.brand ?? '';
@@ -278,6 +269,13 @@ class PaymentMethodController extends GetxController {
 
   void _showCardError(String message) {
     Get.snackbar('Error', message, colorText: AppColors.white);
+  }
+
+  void _clearCardFields() {
+    cardNumberController.clear();
+    cardholderNameController.clear();
+    expiryDateController.clear();
+    cvvController.clear();
   }
 }
 

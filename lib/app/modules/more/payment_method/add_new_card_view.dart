@@ -78,7 +78,7 @@ class AddNewCardView extends GetView<PaymentMethodController> {
                         ),
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(4),
+                          LengthLimitingTextInputFormatter(3),
                         ],
                       ),
                     ],

@@ -1,6 +1,6 @@
 {
-    "name": "capturepro",
-    "short_name": "capturepro",
+    "name": "bettingapp",
+    "short_name": "bettingapp",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

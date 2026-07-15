@@ -20,9 +20,9 @@ import 'package:sportbetting/firebase_options.dart';
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   try {
-    // await Firebase.initializeApp(
-    //   options: DefaultFirebaseOptions.currentPlatform,
-    // );
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   } catch (_) {}
   printLog("Background notification received: ${message.messageId}");
 }
@@ -42,19 +42,19 @@ abstract class Initializer {
       };
       await _initStorage();
       await _initStripe();
-      // await _initServices();
+      await _initServices();
       runApp();
     }, (error, stack) {});
   }
 
-  static Future<void> initServices() async {
+  static Future<void> _initServices() async {
     try {
       await _initStorage();
       WidgetsFlutterBinding.ensureInitialized();
 
       if (Platform.isAndroid) {
         await Firebase.initializeApp(
-          name: "capturepro",
+          name: "bettingapp",
           options: DefaultFirebaseOptions.currentPlatform,
         );
       } else {
