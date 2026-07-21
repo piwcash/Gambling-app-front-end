@@ -7,6 +7,11 @@ import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sport_fixture_model.dart';
+import 'package:sportbetting/app/models/wallet_transaction_model.dart'
+    as wallet_transaction;
+import 'package:sportbetting/app/routes/app_pages.dart';
+
+import '../../common_widget/custome_loader.dart';
 
 class HomeController extends GetxController {
   static const Duration _liveMatchDuration = Duration(hours: 3);
@@ -23,6 +28,7 @@ class HomeController extends GetxController {
   SportFixturesModel? upcomingSportFixturesModel;
   SportFixturesModel? completedSportFixturesModel;
   bool isLoadSportFixture = false;
+  wallet_transaction.WalletTransactonModel? walletTransactonModel;
 
   @override
   void onInit() {
@@ -256,6 +262,30 @@ class HomeController extends GetxController {
     final hour = dateTime.hour.toString().padLeft(2, '0');
     final minute = dateTime.minute.toString().padLeft(2, '0');
     return '$hour:$minute';
+  }
+
+  // Wallet transaction API
+
+  Future<void> fetchTransaction() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.transactionUrl);
+      ApiResponse.getResponse(response);
+      walletTransactonModel = wallet_transaction.WalletTransactonModel.fromJson(
+        response.body,
+      );
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.WALLET);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
   }
 }
 

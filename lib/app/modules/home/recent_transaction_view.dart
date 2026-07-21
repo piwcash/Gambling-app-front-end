@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
+import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/models/wallet_transaction_model.dart'
+    as wallet_transaction;
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 
-class RecentTransactionView extends StatelessWidget {
+class RecentTransactionView extends GetView<HomeController> {
   const RecentTransactionView({super.key});
-
-  static const List<String> _filters = ['All', 'Incoming', 'Outgoing'];
 
   @override
   Widget build(BuildContext context) {
@@ -23,25 +25,42 @@ class RecentTransactionView extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 28.h),
           children: [
             const CommonHeader(title: 'Recent Transactions'),
-            yHeight(24.h),
-            Row(
-              children: [
-                for (final filter in _filters) ...[
-                  Expanded(
-                    child: _TransactionFilterChip(
-                      title: filter,
-                      isSelected: filter == _filters.first,
+            yHeight(30.h),
+
+            GetBuilder<HomeController>(
+              builder: (controller) {
+                final transactions =
+                    controller
+                        .walletTransactonModel
+                        ?.data
+                        ?.transactions
+                        ?.data ??
+                    [];
+
+                if (transactions.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 18.h),
+                    child: AppText(
+                      text: 'No transactions found',
+                      textAlign: TextAlign.center,
+                      textSize: 14.spMin,
+                      color: AppColors.grey929292,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyManrope,
                     ),
-                  ),
-                  if (filter != _filters.last) xWidth(12.w),
-                ],
-              ],
+                  );
+                }
+
+                return Column(
+                  children: [
+                    for (final transaction in transactions) ...[
+                      _TransactionItem(transaction: transaction),
+                      if (transaction != transactions.last) yHeight(10.h),
+                    ],
+                  ],
+                );
+              },
             ),
-            yHeight(16.h),
-            for (final transaction in transactions) ...[
-              _TransactionItem(transaction: transaction),
-              if (transaction != transactions.last) yHeight(10.h),
-            ],
           ],
         ),
       ),
@@ -49,42 +68,15 @@ class RecentTransactionView extends StatelessWidget {
   }
 }
 
-class _TransactionFilterChip extends StatelessWidget {
-  final String title;
-  final bool isSelected;
-  const _TransactionFilterChip({required this.title, required this.isSelected});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 33.h,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isSelected ? AppColors.amaranth : AppColors.transparent,
-        borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(
-          color: isSelected
-              ? AppColors.amaranth
-              : AppColors.white.withValues(alpha: 0.12),
-        ),
-      ),
-      child: AppText(
-        text: title,
-        color: isSelected ? AppColors.whiteFCFDFD : AppColors.grey929292,
-        fontWeight: FontWeight.w600,
-        fontFamily: AppStrings.fontFamilyManrope,
-      ),
-    );
-  }
-}
-
 class _TransactionItem extends StatelessWidget {
-  final TransactionItemData transaction;
+  final wallet_transaction.Datas transaction;
 
   const _TransactionItem({required this.transaction});
 
   @override
   Widget build(BuildContext context) {
+    final isIncoming = _isIncomingTransaction(transaction);
+
     return Container(
       height: 58.h,
       padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -95,7 +87,7 @@ class _TransactionItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          transaction.icon.svg(width: 30.w, height: 30.w),
+          _transactionIcon(transaction).svg(width: 30.w, height: 30.w),
           xWidth(9.w),
           Expanded(
             child: Column(
@@ -103,30 +95,94 @@ class _TransactionItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: transaction.title,
+                  text: _transactionTitle(transaction),
                   color: AppColors.whiteFCFDFD,
                   fontWeight: FontWeight.w700,
                   fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
                 ),
                 yHeight(2.h),
                 AppText(
-                  text: transaction.date,
+                  text: _formatTransactionDate(transaction.createdAt),
                   textSize: 12.spMin,
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
                 ),
               ],
             ),
           ),
           AppText(
-            text: transaction.amount,
-            color: transaction.amountColor,
+            text: _formatTransactionAmount(transaction, isIncoming),
+            color: isIncoming ? AppColors.green00C951 : AppColors.redFF2C32,
             fontWeight: FontWeight.w700,
             fontFamily: AppStrings.fontFamilyManrope,
           ),
         ],
       ),
     );
+  }
+
+  bool _isIncomingTransaction(wallet_transaction.Datas transaction) {
+    final type = transaction.type?.toLowerCase() ?? '';
+    return type.contains('purchase') ||
+        type.contains('deposit') ||
+        type.contains('credit') ||
+        type.contains('won') ||
+        type.contains('win');
+  }
+
+  String _transactionIcon(wallet_transaction.Datas transaction) {
+    if (_isIncomingTransaction(transaction)) return AppAssets.iconsBitAdd;
+    return AppAssets.iconsBitLoss;
+  }
+
+  String _transactionTitle(wallet_transaction.Datas transaction) {
+    final type = transaction.type?.trim();
+    if (type == null || type.isEmpty) {
+      return transaction.status ?? 'Transaction';
+    }
+
+    return type
+        .split(RegExp(r'[_\s-]+'))
+        .where((word) => word.isNotEmpty)
+        .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+        .join(' ');
+  }
+
+  String _formatTransactionAmount(
+    wallet_transaction.Datas transaction,
+    bool isIncoming,
+  ) {
+    final amount = transaction.tokenAmount ?? transaction.amountInCents ?? 0;
+    final sign = isIncoming ? '+' : '-';
+    return '$sign$amount TK';
+  }
+
+  String _formatTransactionDate(String? value) {
+    if (value == null || value.trim().isEmpty) return '--';
+
+    final dateTime = DateTime.tryParse(value)?.toLocal();
+    if (dateTime == null) return value;
+
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final hour = dateTime.hour % 12 == 0 ? 12 : dateTime.hour % 12;
+    final minute = dateTime.minute.toString().padLeft(2, '0');
+    final period = dateTime.hour >= 12 ? 'PM' : 'AM';
+    return '${months[dateTime.month - 1]} ${dateTime.day}, ${dateTime.year} - $hour:$minute $period';
   }
 }

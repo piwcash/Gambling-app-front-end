@@ -1,22 +1,28 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/card_listing_model.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
 import '../../../common_widget/custome_loader.dart';
 import '../../../data/api_response.dart';
 
 class PaymentMethodController extends GetxController {
+  final manualAmountController = TextEditingController();
   final cardNumberController = TextEditingController();
   final cardholderNameController = TextEditingController();
   final expiryDateController = TextEditingController();
   final cvvController = TextEditingController();
   final RxInt selectedVotePackageIndex = 0.obs;
   final RxInt selectedPaymentCardIndex = 0.obs;
+  final RxString manualAmount = ''.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
   CardListingModel? cardListingModel;
   bool isGettingCards = false;
@@ -65,6 +71,20 @@ class PaymentMethodController extends GetxController {
   PaymentCardModel? get selectedPaymentCard =>
       cards.isEmpty ? null : cards[selectedPaymentCardIndex.value];
 
+  double get selectedTopUpAmount {
+    final manualValue = double.tryParse(manualAmount.value);
+    if (manualValue != null && manualValue > 0) return manualValue;
+
+    final package = selectedVotePackage;
+    if (package == null) return 0;
+
+    return double.tryParse(package.price.replaceAll(RegExp(r'[^0-9.]'), '')) ??
+        0;
+  }
+
+  String get payButtonTitle =>
+      'Pay \$${selectedTopUpAmount.toStringAsFixed(2)}';
+
   String get successfulVoteMessage {
     final package = selectedVotePackage;
     if (package == null) return 'Votes have been added to your account.';
@@ -90,12 +110,88 @@ class PaymentMethodController extends GetxController {
   }
 
   @override
+  void onInit() {
+    super.onInit();
+    manualAmountController.addListener(_syncManualAmount);
+  }
+
+  @override
   void onClose() {
+    manualAmountController.removeListener(_syncManualAmount);
+    manualAmountController.dispose();
     cardNumberController.dispose();
     cardholderNameController.dispose();
     expiryDateController.dispose();
     cvvController.dispose();
     super.onClose();
+  }
+
+  void _syncManualAmount() {
+    manualAmount.value = manualAmountController.text.trim();
+  }
+
+  // Purchase Token for Vote balance
+  Future<void> purchaseTokens() async {
+    final amount = selectedTopUpAmount;
+    if (amount <= 0) {
+      _showCardError('Please select or enter a valid amount.');
+      return;
+    }
+    final selectedStripeCard = selectedPaymentCard;
+
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final body = <String, dynamic>{
+        'amount': amount.toStringAsFixed(2),
+      };
+      final stripePaymentMethodId =
+          selectedStripeCard?.stripePaymentMethodId.trim();
+      if (stripePaymentMethodId != null && stripePaymentMethodId.isNotEmpty) {
+        body['stripe_payment_method_id'] = stripePaymentMethodId;
+      }
+
+      final response = await _apiHelper.postApi(Constants.purchaseTokenUrl, body);
+      final data = ApiResponse.getResponse(response) ?? response.body;
+      final paymentIntent = _paymentIntentFromResponse(
+        data ?? response.bodyString,
+      );
+
+      if (!paymentIntent.hasPaymentDetails) {
+        _showCardError(
+          'Payment intent created, but payment details not found.',
+        );
+        return;
+      }
+
+      CustomLoaders.closeDialog();
+      await _presentStripePaymentSheet(
+        paymentIntent.clientSecret,
+        selectedStripeCard,
+      );
+      CustomLoaders.showLoading();
+
+      await _confirmTokenPurchase(paymentIntent.transactionId);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.PAYMENT_SUCCESS);
+    } on StripeException catch (e) {
+      if (e.error.code != FailureCode.Canceled) {
+        Get.snackbar(
+          'Error',
+          e.error.localizedMessage ??
+              e.error.message ??
+              'Payment was not completed.',
+          colorText: AppColors.white,
+        );
+      }
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
   }
 
   // Add New Card
@@ -124,16 +220,8 @@ class PaymentMethodController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      final paymentMethod = await Stripe.instance.createPaymentMethod(
-        params: PaymentMethodParams.card(
-          paymentMethodData: PaymentMethodData(
-            billingDetails: BillingDetails(name: cardholderName),
-          ),
-        ),
-      );
-
       final response = await _apiHelper.postApi(Constants.addCardUrl, {
-        'stripe_payment_method_id': paymentMethod.id,
+        "stripe_payment_method_id": "card",
         'cardholder_name': cardholderName,
         'brand': _cardBrand(cardNumber),
         'last_four': cardNumber.substring(cardNumber.length - 4),
@@ -229,6 +317,8 @@ class PaymentMethodController extends GetxController {
             brandAsset: _brandAsset(brand),
             lastFourDigits: lastFour,
             expiresAt: _formatExpiry(expiryMonth, expiryYear),
+            stripePaymentMethodId: card.stripePaymentMethodId ?? '',
+            cardholderName: card.cardholderName ?? '',
           );
         })
         .where((card) => card.lastFourDigits.isNotEmpty)
@@ -277,6 +367,86 @@ class PaymentMethodController extends GetxController {
     expiryDateController.clear();
     cvvController.clear();
   }
+
+  Future<void> _presentStripePaymentSheet(
+    String clientSecret,
+    PaymentCardModel? selectedStripeCard,
+  ) async {
+    final cardholderName = selectedStripeCard?.cardholderName.trim();
+    await Stripe.instance.initPaymentSheet(
+      paymentSheetParameters: SetupPaymentSheetParameters(
+        paymentIntentClientSecret: clientSecret,
+        merchantDisplayName: AppStrings.appName,
+        billingDetails: cardholderName == null || cardholderName.isEmpty
+            ? null
+            : BillingDetails(name: cardholderName),
+        style: ThemeMode.dark,
+      ),
+    );
+    await Stripe.instance.presentPaymentSheet();
+  }
+
+  Future<void> _confirmTokenPurchase(String transactionId) async {
+    final response = await _apiHelper.postApi(
+      Constants.confirmTokenPurchaseUrl,
+      {'transaction_id': transactionId},
+    );
+    ApiResponse.getResponse(response);
+  }
+
+  _TokenPurchaseIntent _paymentIntentFromResponse(dynamic responseBody) {
+    if (responseBody is String) {
+      try {
+        return _paymentIntentFromResponse(jsonDecode(responseBody));
+      } on FormatException {
+        return const _TokenPurchaseIntent();
+      }
+    }
+
+    if (responseBody is! Map) return const _TokenPurchaseIntent();
+
+    final directValue = _paymentIntentFromMap(responseBody);
+    if (directValue.hasPaymentDetails) return directValue;
+
+    final data = responseBody['data'];
+    if (data is Map) return _paymentIntentFromMap(data);
+
+    return const _TokenPurchaseIntent();
+  }
+
+  _TokenPurchaseIntent _paymentIntentFromMap(Map responseBody) {
+    return _TokenPurchaseIntent(
+      transactionId:
+          responseBody['transaction_id']?.toString() ??
+          responseBody['transactionId']?.toString() ??
+          '',
+      paymentIntentId:
+          responseBody['payment_intent_id']?.toString() ??
+          responseBody['payment_intent']?.toString() ??
+          '',
+      clientSecret:
+          responseBody['client_secret']?.toString() ??
+          responseBody['payment_intent_client_secret']?.toString() ??
+          '',
+    );
+  }
+}
+
+class _TokenPurchaseIntent {
+  final String transactionId;
+  final String paymentIntentId;
+  final String clientSecret;
+
+  const _TokenPurchaseIntent({
+    this.transactionId = '',
+    this.paymentIntentId = '',
+    this.clientSecret = '',
+  });
+
+  bool get hasPaymentDetails =>
+      transactionId.isNotEmpty &&
+      paymentIntentId.isNotEmpty &&
+      clientSecret.isNotEmpty;
 }
 
 class _CardExpiry {
@@ -309,10 +479,14 @@ class PaymentCardModel {
   final String brandAsset;
   final String lastFourDigits;
   final String expiresAt;
+  final String stripePaymentMethodId;
+  final String cardholderName;
 
   const PaymentCardModel({
     required this.brandAsset,
     required this.lastFourDigits,
     required this.expiresAt,
+    this.stripePaymentMethodId = '',
+    this.cardholderName = '',
   });
 }

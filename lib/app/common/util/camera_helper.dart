@@ -64,14 +64,19 @@ class CameraHelper {
 
                 await Future.delayed(const Duration(milliseconds: 300));
 
-                FilePickerResult? result = await FilePicker.platform.pickFiles(
+                FilePickerResult? result = await FilePicker.pickFiles(
                   type: FileType.custom,
                   allowedExtensions: ['pdf'],
                 );
 
                 if (result != null) {
                   PlatformFile file = result.files.first;
-                  callback.onSuccessFile(file.path!, fileType ?? "", '');
+                  final path = file.path;
+                  if (path == null || path.isEmpty) {
+                    Get.snackbar("File", "Unable to read selected file");
+                    return;
+                  }
+                  callback.onSuccessFile(path, fileType ?? "", '');
                 } else {
                   Get.snackbar("File", "No file selected");
                 }

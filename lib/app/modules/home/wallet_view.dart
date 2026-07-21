@@ -8,10 +8,12 @@ import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/models/wallet_transaction_model.dart'
+    as wallet_transaction;
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
-class WalletView extends StatelessWidget {
+class WalletView extends GetView<HomeController> {
   const WalletView({super.key});
 
   @override
@@ -25,7 +27,15 @@ class WalletView extends StatelessWidget {
           children: [
             const CommonHeader(title: 'Wallet'),
             yHeight(22.h),
-            const _WalletBalanceCard(),
+            GetBuilder<HomeController>(
+              builder: (controller) {
+                return _WalletBalanceCard(
+                  tokens:
+                      controller.walletTransactonModel?.data?.currentTokens ??
+                      '0',
+                );
+              },
+            ),
             yHeight(18.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -53,10 +63,42 @@ class WalletView extends StatelessWidget {
               fontFamily: AppStrings.fontFamilyManrope,
             ),
             yHeight(10.h),
-            for (final transaction in transactions) ...[
-              _TransactionItem(transaction: transaction),
-              if (transaction != transactions.last) yHeight(10.h),
-            ],
+            GetBuilder<HomeController>(
+              builder: (controller) {
+                final transactions =
+                    controller
+                        .walletTransactonModel
+                        ?.data
+                        ?.transactions
+                        ?.data ??
+                    [];
+                final previewTransactions = transactions.take(3).toList();
+
+                if (transactions.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 18.h),
+                    child: AppText(
+                      text: 'No transactions found',
+                      textAlign: TextAlign.center,
+                      textSize: 14.spMin,
+                      color: AppColors.grey929292,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: AppStrings.fontFamilyManrope,
+                    ),
+                  );
+                }
+
+                return Column(
+                  children: [
+                    for (final transaction in previewTransactions) ...[
+                      _TransactionItem(transaction: transaction),
+                      if (transaction != previewTransactions.last)
+                        yHeight(10.h),
+                    ],
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -65,7 +107,9 @@ class WalletView extends StatelessWidget {
 }
 
 class _WalletBalanceCard extends StatelessWidget {
-  const _WalletBalanceCard();
+  final String tokens;
+
+  const _WalletBalanceCard({required this.tokens});
 
   @override
   Widget build(BuildContext context) {
@@ -108,16 +152,8 @@ class _WalletBalanceCard extends StatelessWidget {
                   ),
                   yHeight(3.h),
                   AppText(
-                    text: '1,500 Tokens',
+                    text: '$tokens Tokens',
                     textSize: 30.spMin,
-                    color: AppColors.whiteFCFDFD,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                  ),
-                  yHeight(3.h),
-                  AppText(
-                    text: '= \$150.00',
-                    textSize: 14.spMin,
                     color: AppColors.whiteFCFDFD,
                     fontWeight: FontWeight.w700,
                     fontFamily: AppStrings.fontFamilyManrope,
@@ -133,12 +169,14 @@ class _WalletBalanceCard extends StatelessWidget {
 }
 
 class _TransactionItem extends StatelessWidget {
-  final TransactionItemData transaction;
+  final wallet_transaction.Datas transaction;
 
   const _TransactionItem({required this.transaction});
 
   @override
   Widget build(BuildContext context) {
+    final isIncoming = _isIncomingTransaction(transaction);
+
     return Container(
       height: 58.h,
       padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -149,7 +187,7 @@ class _TransactionItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          transaction.icon.svg(),
+          _transactionIcon(transaction).svg(),
           xWidth(9.w),
           Expanded(
             child: Column(
@@ -157,30 +195,94 @@ class _TransactionItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: transaction.title,
+                  text: _transactionTitle(transaction),
                   color: AppColors.whiteFCFDFD,
                   fontWeight: FontWeight.w700,
                   fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
                 ),
                 yHeight(2.h),
                 AppText(
-                  text: transaction.date,
+                  text: _formatTransactionDate(transaction.createdAt),
                   textSize: 12.spMin,
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyManrope,
+                  maxlines: 1,
                 ),
               ],
             ),
           ),
           AppText(
-            text: transaction.amount,
-            color: transaction.amountColor,
+            text: _formatTransactionAmount(transaction, isIncoming),
+            color: isIncoming ? AppColors.green00C951 : AppColors.redFF2C32,
             fontWeight: FontWeight.w700,
             fontFamily: AppStrings.fontFamilyManrope,
           ),
         ],
       ),
     );
+  }
+
+  bool _isIncomingTransaction(wallet_transaction.Datas transaction) {
+    final type = transaction.type?.toLowerCase() ?? '';
+    return type.contains('purchase') ||
+        type.contains('deposit') ||
+        type.contains('credit') ||
+        type.contains('won') ||
+        type.contains('win');
+  }
+
+  String _transactionIcon(wallet_transaction.Datas transaction) {
+    if (_isIncomingTransaction(transaction)) return AppAssets.iconsBitAdd;
+    return AppAssets.iconsBitLoss;
+  }
+
+  String _transactionTitle(wallet_transaction.Datas transaction) {
+    final type = transaction.type?.trim();
+    if (type == null || type.isEmpty) {
+      return transaction.status ?? 'Transaction';
+    }
+
+    return type
+        .split(RegExp(r'[_\s-]+'))
+        .where((word) => word.isNotEmpty)
+        .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+        .join(' ');
+  }
+
+  String _formatTransactionAmount(
+    wallet_transaction.Datas transaction,
+    bool isIncoming,
+  ) {
+    final amount = transaction.tokenAmount ?? transaction.amountInCents ?? 0;
+    final sign = isIncoming ? '+' : '-';
+    return '$sign$amount TK';
+  }
+
+  String _formatTransactionDate(String? value) {
+    if (value == null || value.trim().isEmpty) return '--';
+
+    final dateTime = DateTime.tryParse(value)?.toLocal();
+    if (dateTime == null) return value;
+
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final hour = dateTime.hour % 12 == 0 ? 12 : dateTime.hour % 12;
+    final minute = dateTime.minute.toString().padLeft(2, '0');
+    final period = dateTime.hour >= 12 ? 'PM' : 'AM';
+    return '${months[dateTime.month - 1]} ${dateTime.day}, ${dateTime.year} - $hour:$minute $period';
   }
 }

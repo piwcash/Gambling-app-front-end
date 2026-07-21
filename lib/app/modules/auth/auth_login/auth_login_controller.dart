@@ -31,6 +31,7 @@ class AuthLoginController extends GetxController {
   final obscurePassword = true.obs;
   final socialLoginInProgress = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
+  var _isGoogleSignInInitialized = false;
 
   @override
   void onInit() {
@@ -74,6 +75,10 @@ class AuthLoginController extends GetxController {
         SocialLoginProvider.apple => await _signInWithApple(),
         SocialLoginProvider.facebook || SocialLoginProvider.x => null,
       };
+    } on GoogleSignInException catch (error) {
+      if (error.code != GoogleSignInExceptionCode.canceled) {
+        _showSocialLoginError(error.description);
+      }
     } on FirebaseAuthException catch (error) {
       if (!_isCancellation(error.code)) {
         _showSocialLoginError(error.message);
@@ -100,13 +105,14 @@ class AuthLoginController extends GetxController {
   }
 
   Future<UserCredential?> _signInWithGoogle() async {
-    final account = await GoogleSignIn().signIn();
-    if (account == null) {
-      return null;
+    final googleSignIn = GoogleSignIn.instance;
+    if (!_isGoogleSignInInitialized) {
+      await googleSignIn.initialize();
+      _isGoogleSignInInitialized = true;
     }
-    final authentication = await account.authentication;
+    final account = await googleSignIn.authenticate();
+    final authentication = account.authentication;
     final credential = GoogleAuthProvider.credential(
-      accessToken: authentication.accessToken,
       idToken: authentication.idToken,
     );
     return FirebaseAuth.instance.signInWithCredential(credential);

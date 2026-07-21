@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/storage/user_storage.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
@@ -10,9 +9,8 @@ import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/home/home_controller.dart';
 import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
-
 import 'custom_cache_networking_image.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -69,7 +67,12 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: () => Get.toNamed(Routes.WALLET),
+          onTap: () {
+            final controller = Get.isRegistered<HomeController>()
+                ? Get.find<HomeController>()
+                : Get.put(HomeController());
+            controller.fetchTransaction();
+          },
           child: GetBuilder<MoreController>(
             builder: (controller) {
               final tokens = controller.profileModel?.data?.tokens?.trim();
@@ -92,7 +95,7 @@ class _VoteCountBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 90.w,
+      width: 105.w,
       height: 40.h,
       padding: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(
@@ -112,30 +115,29 @@ class _VoteCountBadge extends StatelessWidget {
         ),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           AppAssets.iconsCoins.svg(),
           xWidth(5.w),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: votes,
-                  textSize: 18.spMin,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.whiteFCFDFD,
-                  fontFamily: AppStrings.fontFamilyManrope,
-                ),
-                AppText(
-                  text: 'Votes',
-                  textSize: 12.spMin,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey929292,
-                  fontFamily: AppStrings.fontFamilyManrope,
-                ),
-              ],
-            ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(
+                text: votes,
+                textSize: 18.spMin,
+                fontWeight: FontWeight.w700,
+                color: AppColors.whiteFCFDFD,
+                fontFamily: AppStrings.fontFamilyManrope,
+              ),
+              AppText(
+                text: 'Votes',
+                textSize: 12.spMin,
+                fontWeight: FontWeight.w400,
+                color: AppColors.grey929292,
+                fontFamily: AppStrings.fontFamilyManrope,
+              ),
+            ],
           ),
         ],
       ),

@@ -15,8 +15,24 @@ import 'package:sportbetting/app/routes/app_pages.dart';
 
 import 'payment_method_controller.dart';
 
-class VoteBalanceView extends GetView<PaymentMethodController> {
+class VoteBalanceView extends StatefulWidget {
   const VoteBalanceView({super.key});
+
+  @override
+  State<VoteBalanceView> createState() => _VoteBalanceViewState();
+}
+
+class _VoteBalanceViewState extends State<VoteBalanceView> {
+  late final PaymentMethodController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<PaymentMethodController>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.getCards();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +77,7 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
                         ),
                       ),
                       CustomTextField(
-                        controller: TextEditingController(),
+                        controller: controller.manualAmountController,
                         label: 'Add Manual',
                         hintText: '\$0.00',
                         keyboardType: const TextInputType.numberWithOptions(
@@ -105,7 +121,9 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
                           ),
                         ],
                       ),
-                      yHeight(10.h),
+                      yHeight(15.h),
+                      // const _OrPayWithDivider(),
+                      // yHeight(15.h),
                       Obx(
                         () => Column(
                           children: List.generate(controller.cards.length, (
@@ -129,31 +147,13 @@ class VoteBalanceView extends GetView<PaymentMethodController> {
                         onTap: () => Get.toNamed(Routes.ADD_NEW_CARD),
                       ),
                       yHeight(15.h),
-                      const _OrPayWithDivider(),
-                      yHeight(15.h),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _WalletButton(
-                              asset: AppAssets.iconsAppleTrans,
-                              label: 'Pay',
-                              logoWidth: 20.w,
-                            ),
-                          ),
-                          xWidth(15.w),
-                          Expanded(
-                            child: _WalletButton(
-                              asset: AppAssets.iconsGoogleTrans,
-                              label: 'Pay',
-                              logoWidth: 18.w,
-                            ),
-                          ),
-                        ],
-                      ),
-                      yHeight(20.h),
-                      CommonButton(
-                        title: "Pay \$2.00",
-                        onPressed: () => Get.toNamed(Routes.PAYMENT_SUCCESS),
+
+                      yHeight(40.h),
+                      Obx(
+                        () => CommonButton(
+                          title: controller.payButtonTitle,
+                          onPressed: controller.purchaseTokens,
+                        ),
                       ),
                       yHeight(15.h),
                     ],
@@ -370,70 +370,6 @@ class _AddNewCardTile extends StatelessWidget {
   }
 }
 
-class _OrPayWithDivider extends StatelessWidget {
-  const _OrPayWithDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Divider(color: AppColors.white.withValues(alpha: 0.08)),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 9.w),
-          child: AppText(
-            text: 'OR PAY WITH',
-            textSize: 12.spMin,
-            fontWeight: FontWeight.w400,
-            color: AppColors.grey929292,
-          ),
-        ),
-        Expanded(
-          child: Divider(color: AppColors.white.withValues(alpha: 0.08)),
-        ),
-      ],
-    );
-  }
-}
-
-class _WalletButton extends StatelessWidget {
-  final String asset;
-  final String label;
-  final double logoWidth;
-
-  const _WalletButton({
-    required this.asset,
-    required this.label,
-    required this.logoWidth,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 45.h,
-      decoration: BoxDecoration(
-        color: AppColors.black0D1114,
-        borderRadius: BorderRadius.circular(6.r),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          asset.svg(width: logoWidth, height: 18.w),
-          xWidth(6.w),
-          AppText(
-            text: label,
-            textSize: 20.spMin,
-            fontWeight: FontWeight.w600,
-            color: AppColors.whiteFCFDFD,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _RadioIndicator extends StatelessWidget {
   final bool isSelected;
 
@@ -461,3 +397,88 @@ class _RadioIndicator extends StatelessWidget {
     );
   }
 }
+
+   // const _OrPayWithDivider(),
+                      // yHeight(15.h),
+                      // Row(
+                      //   children: [
+                      //     Expanded(
+                      //       child: _WalletButton(
+                      //         asset: AppAssets.iconsAppleTrans,
+                      //         label: 'Pay',
+                      //         logoWidth: 20.w,
+                      //       ),
+                      //     ),
+                      //     xWidth(15.w),
+                      //     Expanded(
+                      //       child: _WalletButton(
+                      //         asset: AppAssets.iconsGoogleTrans,
+                      //         label: 'Pay',
+                      //         logoWidth: 18.w,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+// class _OrPayWithDivider extends StatelessWidget {
+//   const _OrPayWithDivider();
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Row(
+//       children: [
+//         Expanded(
+//           child: Divider(color: AppColors.white.withValues(alpha: 0.08)),
+//         ),
+//         Padding(
+//           padding: EdgeInsets.symmetric(horizontal: 9.w),
+//           child: AppText(
+//             text: 'OR PAY WITH',
+//             textSize: 12.spMin,
+//             fontWeight: FontWeight.w400,
+//             color: AppColors.grey929292,
+//           ),
+//         ),
+//         Expanded(
+//           child: Divider(color: AppColors.white.withValues(alpha: 0.08)),
+//         ),
+//       ],
+//     );
+//   }
+// }
+
+// class _WalletButton extends StatelessWidget {
+//   final String asset;
+//   final String label;
+//   final double logoWidth;
+
+//   const _WalletButton({
+//     required this.asset,
+//     required this.label,
+//     required this.logoWidth,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       height: 45.h,
+//       decoration: BoxDecoration(
+//         color: AppColors.black0D1114,
+//         borderRadius: BorderRadius.circular(6.r),
+//         border: Border.all(color: AppColors.white.withValues(alpha: 0.06)),
+//       ),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           asset.svg(width: logoWidth, height: 18.w),
+//           xWidth(6.w),
+//           AppText(
+//             text: label,
+//             textSize: 20.spMin,
+//             fontWeight: FontWeight.w600,
+//             color: AppColors.whiteFCFDFD,
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

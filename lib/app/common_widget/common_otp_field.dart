@@ -5,7 +5,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 
-class CommonOtpField extends StatelessWidget {
+class CommonOtpField extends StatefulWidget {
   final TextEditingController controller;
   final int length;
   final ValueChanged<String>? onChanged;
@@ -22,6 +22,34 @@ class CommonOtpField extends StatelessWidget {
   });
 
   @override
+  State<CommonOtpField> createState() => _CommonOtpFieldState();
+}
+
+class _CommonOtpFieldState extends State<CommonOtpField> {
+  late PinInputController _pinController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pinController = PinInputController(textController: widget.controller);
+  }
+
+  @override
+  void didUpdateWidget(covariant CommonOtpField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      _pinController.dispose();
+      _pinController = PinInputController(textController: widget.controller);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pinController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -31,48 +59,46 @@ class CommonOtpField extends StatelessWidget {
         final outerHorizontalPadding = 7.w;
         final maxFieldWidth = 70.w;
         final calculatedFieldWidth =
-            (availableWidth / length) - (outerHorizontalPadding * 2);
+            (availableWidth / widget.length) - (outerHorizontalPadding * 2);
         final fieldWidth = calculatedFieldWidth.clamp(1.0, maxFieldWidth);
 
-        return PinCodeTextField(
-          appContext: context,
-          controller: controller,
-          autoDisposeControllers: false,
-          length: length,
-          autoFocus: autoFocus,
+        return MaterialPinField(
+          pinController: _pinController,
+          length: widget.length,
+          autoFocus: widget.autoFocus,
           keyboardType: TextInputType.number,
           textInputAction: TextInputAction.done,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          cursorColor: AppColors.white,
-          cursorHeight: 18.h,
-          animationType: AnimationType.none,
-          enableActiveFill: true,
+          enableHapticFeedback: false,
+          autoDismissKeyboard: false,
           mainAxisAlignment: MainAxisAlignment.center,
-
-          pinTheme: PinTheme(
-            shape: PinCodeFieldShape.box,
+          theme: MaterialPinTheme(
+            shape: MaterialPinShape.outlined,
             borderRadius: BorderRadius.circular(15.r),
-            fieldHeight: 42.h,
-            fieldWidth: fieldWidth.toDouble(),
-            fieldOuterPadding: EdgeInsets.symmetric(
-              horizontal: outerHorizontalPadding,
-            ),
+            cellSize: Size(fieldWidth.toDouble(), 42.h),
+            spacing: outerHorizontalPadding * 2,
             borderWidth: 1.2.w,
-            activeColor: AppColors.amaranth,
-            selectedColor: AppColors.amaranth,
-            inactiveColor: AppColors.white.withValues(alpha: 0.12),
-            activeFillColor: AppColors.backgroundColor,
-            selectedFillColor: AppColors.backgroundColor,
-            inactiveFillColor: AppColors.backgroundColor,
+            focusedBorderWidth: 1.2.w,
+            borderColor: AppColors.white.withValues(alpha: 0.12),
+            focusedBorderColor: AppColors.amaranth,
+            filledBorderColor: AppColors.amaranth,
+            completeBorderColor: AppColors.amaranth,
+            fillColor: AppColors.backgroundColor,
+            focusedFillColor: AppColors.backgroundColor,
+            filledFillColor: AppColors.backgroundColor,
+            completeFillColor: AppColors.backgroundColor,
+            cursorColor: AppColors.white,
+            cursorHeight: 18.h,
+            entryAnimation: MaterialPinAnimation.none,
+            textStyle: TextStyle(
+              color: AppColors.white,
+              fontFamily: AppStrings.fontFamilyManrope,
+              fontSize: 20.spMin,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-          textStyle: TextStyle(
-            color: AppColors.white,
-            fontFamily: AppStrings.fontFamilyManrope,
-            fontSize: 20.spMin,
-            fontWeight: FontWeight.w500,
-          ),
-          onChanged: onChanged ?? (_) {},
-          onCompleted: onCompleted,
+          onChanged: widget.onChanged ?? (_) {},
+          onCompleted: widget.onCompleted,
         );
       },
     );
