@@ -42,9 +42,11 @@ abstract class Routes {
   static const AUTH_SIGNUP = _Paths.AUTH_SIGNUP;
   static const AUTH_LOGIN = _Paths.AUTH_LOGIN;
   static const ONBOARDING = _Paths.ONBOARDING;
+  static const WITHDRAWALSUCCESS = _Paths.WITHDRAWALSUCCESS;
 }
 
 abstract class _Paths {
+  static const WITHDRAWALSUCCESS = '/withdrawal_success';
   static const LEADERBOARD = '/leader_board';
   static const RECENT_TRANSACTION = '/recen_transaction';
   static const Withdrawal = '/withdrawal';

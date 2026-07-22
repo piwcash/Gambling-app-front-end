@@ -172,9 +172,9 @@ class PaymentMethodController extends GetxController {
       );
       CustomLoaders.showLoading();
 
-      await _confirmTokenPurchase(paymentIntent.transactionId);
+      final receipt = await _confirmTokenPurchase(paymentIntent.transactionId);
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.PAYMENT_SUCCESS);
+      Get.toNamed(Routes.PAYMENT_SUCCESS, arguments: receipt);
     } on StripeException catch (e) {
       if (e.error.code != FailureCode.Canceled) {
         Get.snackbar(
@@ -270,8 +270,8 @@ class PaymentMethodController extends GetxController {
   }
 
   // Delete Card
-  Future<void> deleteCard(int? cardId) async {
-    if (cardId == null) {
+  Future<void> deleteCard(String? paymentMethodId) async {
+    if (paymentMethodId == null || paymentMethodId.trim().isEmpty) {
       Get.snackbar("Error", "Card id not found.", colorText: AppColors.white);
       return;
     }
@@ -279,10 +279,14 @@ class PaymentMethodController extends GetxController {
     update();
     try {
       final response = await _apiHelper.deleteApi(
-        '${Constants.addCardUrl}/$cardId',
+        '${Constants.addCardUrl}/$paymentMethodId',
       );
       ApiResponse.getResponse(response);
-      cardListingModel?.data?.removeWhere((card) => card.id == cardId);
+      cardListingModel?.data?.removeWhere(
+        (card) =>
+            card.paymentMethodId == paymentMethodId ||
+            card.stripePaymentMethodId == paymentMethodId,
+      );
       cards.assignAll(_cardsFromCardListing(cardListingModel));
       update();
     } on ApiError catch (e) {
@@ -318,7 +322,8 @@ class PaymentMethodController extends GetxController {
             brandAsset: _brandAsset(brand),
             lastFourDigits: lastFour,
             expiresAt: _formatExpiry(expiryMonth, expiryYear),
-            stripePaymentMethodId: card.stripePaymentMethodId ?? '',
+            stripePaymentMethodId:
+                card.paymentMethodId ?? card.stripePaymentMethodId ?? '',
             cardholderName: card.cardholderName ?? '',
           );
         })
@@ -387,12 +392,19 @@ class PaymentMethodController extends GetxController {
     await Stripe.instance.presentPaymentSheet();
   }
 
-  Future<void> _confirmTokenPurchase(String transactionId) async {
+  Future<Map<String, dynamic>> _confirmTokenPurchase(
+    String transactionId,
+  ) async {
     final response = await _apiHelper.postApi(
       Constants.confirmTokenPurchaseUrl,
       {'transaction_id': transactionId},
     );
-    ApiResponse.getResponse(response);
+    final data = ApiResponse.getResponse(response) ?? response.body;
+    if (data is Map<String, dynamic>) {
+      final receipt = data['data'];
+      if (receipt is Map<String, dynamic>) return receipt;
+    }
+    return <String, dynamic>{};
   }
 
   _TokenPurchaseIntent _paymentIntentFromResponse(dynamic responseBody) {

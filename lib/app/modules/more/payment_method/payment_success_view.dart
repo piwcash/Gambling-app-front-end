@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -46,7 +47,7 @@ class PaymentSuccessView extends GetView<PaymentMethodController> {
                 ),
                 yHeight(8.h),
                 AppText(
-                  text: '10 votes have been added to your account.',
+                  text: 'Your votes have been added to your account.',
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
@@ -82,6 +83,8 @@ class _PaymentDetailCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final receipt = _paymentReceiptFromArguments();
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
@@ -93,16 +96,68 @@ class _PaymentDetailCard extends StatelessWidget {
         ),
       ),
       child: Column(
-        children: const [
-          _PaymentDetailRow(label: 'Amount Paid', value: r'$2.00'),
-          _PaymentDetailRow(label: 'Transaction ID', value: 'HGJH534534'),
+        children: [
+          _PaymentDetailRow(label: 'Amount Paid', value: receipt.amountPaid),
           _PaymentDetailRow(
-            label: 'Date & Time',
-            value: 'May 11, 2026 | 10:30 AM',
+            label: 'Transaction ID',
+            value: receipt.transactionId,
           ),
+          _PaymentDetailRow(label: 'Date & Time', value: receipt.dateTime),
         ],
       ),
     );
+  }
+
+  _PaymentReceipt _paymentReceiptFromArguments() {
+    final arguments = Get.arguments;
+    if (arguments is Map) {
+      return _PaymentReceipt.fromMap(arguments);
+    }
+    return const _PaymentReceipt();
+  }
+}
+
+class _PaymentReceipt {
+  final String amountPaid;
+  final String transactionId;
+  final String dateTime;
+
+  const _PaymentReceipt({
+    this.amountPaid = r'$2.00',
+    this.transactionId = 'HGJH534534',
+    this.dateTime = 'May 11, 2026 | 10:30 AM',
+  });
+
+  factory _PaymentReceipt.fromMap(Map receipt) {
+    return _PaymentReceipt(
+      amountPaid: _formatAmount(
+        receipt['amount_paid'],
+        receipt['currency']?.toString(),
+      ),
+      transactionId:
+          receipt['transaction_reference']?.toString() ??
+          receipt['transaction_id']?.toString() ??
+          'HGJH534534',
+      dateTime: _formatDateTime(receipt['date_time']),
+    );
+  }
+
+  static String _formatAmount(dynamic amount, String? currency) {
+    final value = double.tryParse(amount?.toString() ?? '');
+    if (value == null) return r'$2.00';
+
+    final symbol = currency?.toUpperCase() == 'USD' ? r'$' : '';
+    return '$symbol${value.toStringAsFixed(2)}';
+  }
+
+  static String _formatDateTime(dynamic dateTime) {
+    final value = dateTime?.toString().trim() ?? '';
+    if (value.isEmpty) return 'May 11, 2026 | 10:30 AM';
+
+    final parsedDate = DateTime.tryParse(value);
+    if (parsedDate == null) return value;
+
+    return DateFormat('MMMM d, yyyy | h:mm a').format(parsedDate);
   }
 }
 

@@ -297,9 +297,13 @@ class HomeController extends GetxController {
       final response = await _apiHelper.postApi(Constants.withdrawalUrl, {
         "amount": amount,
       });
-      ApiResponse.getResponse(response);
+      final data = ApiResponse.getResponse(response) ?? response.body;
+      final receipt = data is Map ? data['data'] : null;
       CustomLoaders.closeDialog();
-      Get.back();
+      Get.toNamed(
+        Routes.WITHDRAWALSUCCESS,
+        arguments: receipt is Map ? receipt : null,
+      );
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);

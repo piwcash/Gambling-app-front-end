@@ -19,6 +19,7 @@ import 'package:sportbetting/app/modules/home/home_binding.dart';
 import 'package:sportbetting/app/modules/home/home_view.dart';
 import 'package:sportbetting/app/modules/home/recent_transaction_view.dart';
 import 'package:sportbetting/app/modules/home/wallet_view.dart';
+import 'package:sportbetting/app/modules/home/withdrawal_success_view.dart';
 import 'package:sportbetting/app/modules/home/withdrawal_view.dart';
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_binding.dart';
 import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_view.dart';
@@ -172,6 +173,12 @@ abstract class AppPages {
     GetPage(
       name: Routes.WALLET,
       page: () => const WalletView(),
+      binding: HomeBinding(),
+    ),
+
+    GetPage(
+      name: Routes.WITHDRAWALSUCCESS,
+      page: () => const WithdrawalSuccessView(),
       binding: HomeBinding(),
     ),
     GetPage(

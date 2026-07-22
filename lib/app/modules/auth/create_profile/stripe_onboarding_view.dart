@@ -114,7 +114,7 @@ class _StripeOnboardingViewState extends State<StripeOnboardingView> {
                 actionWidget: TextButton(
                   onPressed: _goToFavourites,
                   child: Text(
-                    'Done',
+                    '',
                     style: TextStyle(
                       color: AppColors.kPrimaryColor,
                       fontSize: 14.spMin,

@@ -14,7 +14,7 @@ abstract class Constants {
   static const String termsAndConditionUrl =
       "https://lokesh-dev.parastechnologies.in/sports-betting/terms-condtions";
 
-  static const timeout = Duration(seconds: 10);
+  static const timeout = Duration(seconds: 15);
   static const String token = 'authToken';
   static const String fcmToken = 'fcmToken';
   static const String email = 'email';

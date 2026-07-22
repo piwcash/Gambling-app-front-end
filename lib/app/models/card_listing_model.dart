@@ -30,6 +30,7 @@ class CardListingModel {
 class Data {
   int? id;
   int? userId;
+  String? paymentMethodId;
   String? stripePaymentMethodId;
   String? cardholderName;
   String? brand;
@@ -43,6 +44,7 @@ class Data {
   Data({
     this.id,
     this.userId,
+    this.paymentMethodId,
     this.stripePaymentMethodId,
     this.cardholderName,
     this.brand,
@@ -57,12 +59,14 @@ class Data {
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     userId = json['user_id'];
-    stripePaymentMethodId = json['stripe_payment_method_id'];
+    paymentMethodId = json['payment_method_id'];
+    stripePaymentMethodId =
+        json['stripe_payment_method_id'] ?? json['payment_method_id'];
     cardholderName = json['cardholder_name'];
     brand = json['brand'];
-    lastFour = json['last_four'];
-    expiryMonth = json['expiry_month'];
-    expiryYear = json['expiry_year'];
+    lastFour = json['last_four']?.toString();
+    expiryMonth = json['expiry_month']?.toString();
+    expiryYear = json['expiry_year']?.toString();
     isDefault = json['is_default'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -72,6 +76,7 @@ class Data {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = this.id;
     data['user_id'] = this.userId;
+    data['payment_method_id'] = this.paymentMethodId;
     data['stripe_payment_method_id'] = this.stripePaymentMethodId;
     data['cardholder_name'] = this.cardholderName;
     data['brand'] = this.brand;

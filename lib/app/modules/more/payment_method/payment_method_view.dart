@@ -4,14 +4,12 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
-import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/models/card_listing_model.dart'
     as card_listing;
-import 'package:sportbetting/app/routes/app_pages.dart';
 
 import 'payment_method_controller.dart';
 
@@ -75,17 +73,19 @@ class _PaymentMethodViewState extends State<PaymentMethodView> {
                         final card = cards[index];
                         return _PaymentCardTile(
                           card: card,
-                          onDelete: () => controller.deleteCard(card.id),
+                          onDelete: () => controller.deleteCard(
+                            card.paymentMethodId ?? card.stripePaymentMethodId,
+                          ),
                         );
                       },
                     );
                   },
                 ),
               ),
-              CommonButton(
-                title: 'Add New Card',
-                onPressed: () => Get.toNamed(Routes.ADD_NEW_CARD),
-              ),
+              // CommonButton(
+              //   title: 'Add New Card',
+              //   onPressed: () => Get.toNamed(Routes.ADD_NEW_CARD),
+              // ),
               yHeight(33.h),
             ],
           ),
