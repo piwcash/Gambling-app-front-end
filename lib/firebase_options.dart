@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart'
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
-/// Example:
+/// Example:y
 /// ```dart
 /// import 'firebase_options.dart';
 /// // ...
@@ -44,23 +44,23 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyADwPvUgUa7i8stQQO5J30R2RL-WkEGBvI',
-    appId: '1:399243952155:android:516846aa207ec54c18b8be',
-    messagingSenderId: '399243952155',
-    projectId: 'bettingapps-d34a5',
-    storageBucket: 'bettingapps-d34a5.firebasestorage.app',
+    apiKey: 'AIzaSyCD9LhYojz-dfucJrEWRbLThy6m_wHroyo',
+    appId: '1:229816440970:android:eda74042a7072dac2d7573',
+    messagingSenderId: '229816440970',
+    projectId: 'betting-app-f1785',
+    storageBucket: 'betting-app-f1785.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBgjaEAxrBxBChe9mK7i8--qvsArFsjav0',
-    appId: '1:399243952155:ios:28631808a440e71318b8be',
-    messagingSenderId: '399243952155',
-    projectId: 'bettingapps-d34a5',
-    storageBucket: 'bettingapps-d34a5.firebasestorage.app',
+    apiKey: 'AIzaSyB3jGnebWTvQkDdK5gxHbGx4yT8YBGeitY',
+    appId: '1:229816440970:ios:0a4fdb0419e0fb392d7573',
+    messagingSenderId: '229816440970',
+    projectId: 'betting-app-f1785',
+    storageBucket: 'betting-app-f1785.firebasestorage.app',
     androidClientId:
-        '399243952155-srgrn54fglbt2vid6ip9jmrnti9pmemn.apps.googleusercontent.com',
+        '229816440970-1l6rpq4a2g034ae66ekl5ss00m5k6742.apps.googleusercontent.com',
     iosClientId:
-        '399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0.apps.googleusercontent.com',
+        '229816440970-84ddlms2v3rls3m69c2bhvludep7g37i.apps.googleusercontent.com',
     iosBundleId: 'com.betting.app',
   );
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
@@ -117,6 +119,8 @@ class AuthSignupController extends GetxController {
         "phone_number": phoneController.text.trim(),
         "password": passwordController.text.trim(),
         "is_term_condition_accepted": acceptTerms.value == true ? "1" : "0",
+        "device_type": Platform.isAndroid ? "android" : "ios",
+        "device_token": Storage.getValue(Constants.fcmToken),
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

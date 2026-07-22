@@ -1,49 +1,40 @@
 {
   "project_info": {
-    "project_number": "399243952155",
-    "project_id": "bettingapps-d34a5",
-    "storage_bucket": "bettingapps-d34a5.firebasestorage.app"
+    "project_number": "229816440970",
+    "project_id": "betting-app-f1785",
+    "storage_bucket": "betting-app-f1785.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:399243952155:android:516846aa207ec54c18b8be",
+        "mobilesdk_app_id": "1:229816440970:android:eda74042a7072dac2d7573",
         "android_client_info": {
           "package_name": "com.betting.app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "399243952155-srgrn54fglbt2vid6ip9jmrnti9pmemn.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.betting.app",
-            "certificate_hash": "402e10b325ae35359fc9864f0bcacf97d90bfec1"
-          }
-        },
-        {
-          "client_id": "399243952155-g86pvge293qsmq1i1at2q8eqe71cdhjj.apps.googleusercontent.com",
+          "client_id": "229816440970-1l6rpq4a2g034ae66ekl5ss00m5k6742.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyADwPvUgUa7i8stQQO5J30R2RL-WkEGBvI"
+          "current_key": "AIzaSyCD9LhYojz-dfucJrEWRbLThy6m_wHroyo"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "399243952155-g86pvge293qsmq1i1at2q8eqe71cdhjj.apps.googleusercontent.com",
+              "client_id": "229816440970-1l6rpq4a2g034ae66ekl5ss00m5k6742.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0.apps.googleusercontent.com",
+              "client_id": "229816440970-84ddlms2v3rls3m69c2bhvludep7g37i.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.betting.app",
-                "app_store_id": "6791045595"
+                "bundle_id": "com.betting.app"
               }
             }
           ]

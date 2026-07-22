@@ -25,7 +25,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0</string>
+				<string>com.googleusercontent.apps.229816440970-84ddlms2v3rls3m69c2bhvludep7g37i</string>
 			</array>
 		</dict>
 	</array>
@@ -34,7 +34,7 @@
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<true/>
 	<key>GIDClientID</key>
-	<string>399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0.apps.googleusercontent.com</string>
+	<string>229816440970-84ddlms2v3rls3m69c2bhvludep7g37i.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>google</string>

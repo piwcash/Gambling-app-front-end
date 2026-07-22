@@ -142,16 +142,17 @@ class PaymentMethodController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      final body = <String, dynamic>{
-        'amount': amount.toStringAsFixed(2),
-      };
-      final stripePaymentMethodId =
-          selectedStripeCard?.stripePaymentMethodId.trim();
+      final body = <String, dynamic>{'amount': amount.toStringAsFixed(2)};
+      final stripePaymentMethodId = selectedStripeCard?.stripePaymentMethodId
+          .trim();
       if (stripePaymentMethodId != null && stripePaymentMethodId.isNotEmpty) {
         body['stripe_payment_method_id'] = stripePaymentMethodId;
       }
 
-      final response = await _apiHelper.postApi(Constants.purchaseTokenUrl, body);
+      final response = await _apiHelper.postApi(
+        Constants.purchaseTokenUrl,
+        body,
+      );
       final data = ApiResponse.getResponse(response) ?? response.body;
       final paymentIntent = _paymentIntentFromResponse(
         data ?? response.bodyString,
@@ -224,7 +225,7 @@ class PaymentMethodController extends GetxController {
         "stripe_payment_method_id": "card",
         'cardholder_name': cardholderName,
         'brand': _cardBrand(cardNumber),
-        'last_four': cardNumber.substring(cardNumber.length - 4),
+        'last_four': cardNumber,
         'expiry_month': expiry.month,
         'expiry_year': expiry.year,
         'is_default': cards.isEmpty ? 1 : 0,

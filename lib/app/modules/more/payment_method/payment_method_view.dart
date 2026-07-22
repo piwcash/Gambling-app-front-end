@@ -144,7 +144,7 @@ class _PaymentCardTile extends StatelessWidget {
                     ),
                     xWidth(8.w),
                     AppText(
-                      text: card.lastFour ?? '',
+                      text: _lastFourDigits(card.lastFour),
                       textSize: 18.spMin,
                       color: AppColors.whiteFCFDFD,
                       fontWeight: FontWeight.w500,
@@ -191,5 +191,11 @@ class _PaymentCardTile extends StatelessWidget {
         ? expiryYear.substring(expiryYear.length - 2)
         : expiryYear;
     return '$paddedMonth/$shortYear';
+  }
+
+  String _lastFourDigits(String? value) {
+    final digits = value?.replaceAll(RegExp(r'\D'), '') ?? '';
+    if (digits.length <= 4) return digits;
+    return digits.substring(digits.length - 4);
   }
 }

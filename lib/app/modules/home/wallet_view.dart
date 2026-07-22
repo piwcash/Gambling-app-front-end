@@ -22,84 +22,100 @@ class WalletView extends GetView<HomeController> {
       backgroundColor: AppColors.backgroundColor,
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 28.h),
-          children: [
-            const CommonHeader(title: 'Wallet'),
-            yHeight(22.h),
-            GetBuilder<HomeController>(
-              builder: (controller) {
-                return _WalletBalanceCard(
-                  tokens:
-                      controller.walletTransactonModel?.data?.currentTokens ??
-                      '0',
-                );
-              },
-            ),
-            yHeight(18.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () => Get.toNamed(Routes.VOTE_BALANCE),
-                  child: AppAssets.iconsAddToken.svg(),
-                ),
-                GestureDetector(
-                  onTap: () => Get.toNamed(Routes.Withdrawal),
-                  child: AppAssets.iconsWithdraw.svg(),
-                ),
-                GestureDetector(
-                  onTap: () => Get.toNamed(Routes.RECENT_TRANSACTION),
-                  child: AppAssets.iconsTransaction.svg(),
-                ),
-              ],
-            ),
-            yHeight(18.h),
-            AppText(
-              text: 'Recent Transactions',
-              textSize: 14.spMin,
-              color: AppColors.whiteFCFDFD,
-              fontWeight: FontWeight.w700,
-              fontFamily: AppStrings.fontFamilyManrope,
-            ),
-            yHeight(10.h),
-            GetBuilder<HomeController>(
-              builder: (controller) {
-                final transactions =
-                    controller
-                        .walletTransactonModel
-                        ?.data
-                        ?.transactions
-                        ?.data ??
-                    [];
-                final previewTransactions = transactions.take(3).toList();
-
-                if (transactions.isEmpty) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(vertical: 18.h),
-                    child: AppText(
-                      text: 'No transactions found',
-                      textAlign: TextAlign.center,
-                      textSize: 14.spMin,
-                      color: AppColors.grey929292,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: AppStrings.fontFamilyManrope,
-                    ),
+        child: RefreshIndicator(
+          color: AppColors.amaranth,
+          backgroundColor: AppColors.black0D1114,
+          onRefresh: () => controller.fetchTransaction(openWallet: false),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 28.h),
+            children: [
+              const CommonHeader(title: 'Wallet'),
+              yHeight(22.h),
+              GetBuilder<HomeController>(
+                builder: (controller) {
+                  return _WalletBalanceCard(
+                    tokens:
+                        controller.walletTransactonModel?.data?.currentTokens ??
+                        '0',
                   );
-                }
+                },
+              ),
+              yHeight(18.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  GestureDetector(
+                    onTap: () => Get.toNamed(Routes.VOTE_BALANCE),
+                    child: AppAssets.iconsAddToken.svg(),
+                  ),
+                  GestureDetector(
+                    onTap: () => Get.toNamed(
+                      Routes.Withdrawal,
+                      arguments: {
+                        'currentTokens':
+                            controller
+                                .walletTransactonModel
+                                ?.data
+                                ?.currentTokens ??
+                            '0',
+                      },
+                    ),
+                    child: AppAssets.iconsWithdraw.svg(),
+                  ),
+                  GestureDetector(
+                    onTap: () => Get.toNamed(Routes.RECENT_TRANSACTION),
+                    child: AppAssets.iconsTransaction.svg(),
+                  ),
+                ],
+              ),
+              yHeight(18.h),
+              AppText(
+                text: 'Recent Transactions',
+                textSize: 14.spMin,
+                color: AppColors.whiteFCFDFD,
+                fontWeight: FontWeight.w700,
+                fontFamily: AppStrings.fontFamilyManrope,
+              ),
+              yHeight(10.h),
+              GetBuilder<HomeController>(
+                builder: (controller) {
+                  final transactions =
+                      controller
+                          .walletTransactonModel
+                          ?.data
+                          ?.transactions
+                          ?.data ??
+                      [];
+                  final previewTransactions = transactions.take(3).toList();
 
-                return Column(
-                  children: [
-                    for (final transaction in previewTransactions) ...[
-                      _TransactionItem(transaction: transaction),
-                      if (transaction != previewTransactions.last)
-                        yHeight(10.h),
+                  if (transactions.isEmpty) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 18.h),
+                      child: AppText(
+                        text: 'No transactions found',
+                        textAlign: TextAlign.center,
+                        textSize: 14.spMin,
+                        color: AppColors.grey929292,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: AppStrings.fontFamilyManrope,
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    children: [
+                      for (final transaction in previewTransactions) ...[
+                        _TransactionItem(transaction: transaction),
+                        if (transaction != previewTransactions.last)
+                          yHeight(10.h),
+                      ],
                     ],
-                  ],
-                );
-              },
-            ),
-          ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

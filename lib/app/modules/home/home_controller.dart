@@ -266,7 +266,7 @@ class HomeController extends GetxController {
 
   // Wallet transaction API
 
-  Future<void> fetchTransaction() async {
+  Future<void> fetchTransaction({bool openWallet = true}) async {
     CustomLoaders.showLoading();
     update();
     try {
@@ -276,7 +276,30 @@ class HomeController extends GetxController {
         response.body,
       );
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.WALLET);
+      if (openWallet) {
+        Get.toNamed(Routes.WALLET);
+      }
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  Future<void> withdrawalCall({String? amount}) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.withdrawalUrl, {
+        "amount": amount,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      Get.back();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);

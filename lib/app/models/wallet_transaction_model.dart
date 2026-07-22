@@ -53,10 +53,10 @@ class Transactions {
   int? lastPage;
   String? lastPageUrl;
   List<Links>? links;
-  Null nextPageUrl;
+  dynamic nextPageUrl;
   String? path;
   int? perPage;
-  Null prevPageUrl;
+  dynamic prevPageUrl;
   int? to;
   int? total;
 
@@ -138,8 +138,8 @@ class Datas {
   int? balanceAfter;
   String? provider;
   String? providerTransactionId;
-  Null failureReason;
-  Null metadata;
+  dynamic failureReason;
+  dynamic metadata;
   String? completedAt;
   String? createdAt;
   String? updatedAt;

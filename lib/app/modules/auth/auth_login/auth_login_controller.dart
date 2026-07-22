@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -75,6 +77,10 @@ class AuthLoginController extends GetxController {
         SocialLoginProvider.apple => await _signInWithApple(),
         SocialLoginProvider.facebook || SocialLoginProvider.x => null,
       };
+      final user = credential?.user;
+      if (user != null) {
+        await _socialLoginCall(provider: provider, user: user);
+      }
     } on GoogleSignInException catch (error) {
       if (error.code != GoogleSignInExceptionCode.canceled) {
         _showSocialLoginError(error.description);
@@ -88,9 +94,6 @@ class AuthLoginController extends GetxController {
     } finally {
       CustomLoaders.closeDialog();
       socialLoginInProgress.value = false;
-    }
-    if (credential?.user != null) {
-      Get.offAllNamed(Routes.DASHBOARD);
     }
   }
 
@@ -123,6 +126,25 @@ class AuthLoginController extends GetxController {
       ..addScope('email')
       ..addScope('name');
     return FirebaseAuth.instance.signInWithProvider(provider);
+  }
+
+  Future<void> _socialLoginCall({
+    required SocialLoginProvider provider,
+    required User user,
+  }) async {
+    final response = await _apiHelper.postApi(Constants.socialLoginUrl, {
+      "social_id": user.uid,
+      "social_type": _providerName(provider).toLowerCase(),
+      "email": user.email,
+      "full_name": user.displayName,
+      "device_type": Platform.isAndroid ? "android" : "ios",
+      "device_token": Storage.getValue(Constants.fcmToken),
+    });
+    final data = ApiResponse.getResponse(response);
+    final signupModel = SignupModel.fromJson(data);
+    await Storage.saveValue(Constants.token, signupModel.token ?? '');
+    await Storage.saveValue('signup_data', signupModel.toJson());
+    Get.offAllNamed(Routes.DASHBOARD);
   }
 
   bool _isCancellation(String code) {
@@ -207,6 +229,8 @@ class AuthLoginController extends GetxController {
       final response = await _apiHelper.postApi(Constants.loginUrl, {
         "phone_number": phoneController.text.trim(),
         "password": passwordController.text.trim(),
+        "device_type": Platform.isAndroid ? "android" : "ios",
+        "device_token": Storage.getValue(Constants.fcmToken),
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

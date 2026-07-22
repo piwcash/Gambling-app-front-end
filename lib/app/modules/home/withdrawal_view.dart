@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -10,9 +11,53 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/home/home_controller.dart';
 
-class WithdrawalView extends StatelessWidget {
+class WithdrawalView extends StatefulWidget {
   const WithdrawalView({super.key});
+
+  @override
+  State<WithdrawalView> createState() => _WithdrawalViewState();
+}
+
+class _WithdrawalViewState extends State<WithdrawalView> {
+  final TextEditingController _amountController = TextEditingController();
+  final HomeController _homeController = Get.find<HomeController>();
+  String? _selectedAmount;
+
+  bool get _hasAmount =>
+      _selectedAmount != null ||
+      (double.tryParse(_amountController.text.trim()) ?? 0) > 0;
+
+  String get _withdrawalAmount =>
+      (_selectedAmount ?? _amountController.text.trim()).replaceAll('\$', '');
+
+  String get _currentTokens {
+    final arguments = Get.arguments;
+    if (arguments is Map) {
+      return arguments['currentTokens']?.toString() ?? '0';
+    }
+    return '0';
+  }
+
+  @override
+  void dispose() {
+    _amountController.dispose();
+    super.dispose();
+  }
+
+  void _selectAmount(String amount) {
+    setState(() {
+      _selectedAmount = amount;
+      _amountController.clear();
+    });
+  }
+
+  void _onManualAmountChanged(String value) {
+    setState(() {
+      if (value.isNotEmpty) _selectedAmount = null;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +73,10 @@ class WithdrawalView extends StatelessWidget {
                 children: [
                   const CommonHeader(title: 'Vote Balance'),
                   yHeight(22.h),
-                  const _WalletBalanceCard(),
+                  _WalletBalanceCard(tokens: _currentTokens),
                   yHeight(18.h),
                   CustomTextField(
-                    controller: TextEditingController(),
+                    controller: _amountController,
                     label: 'Enter withdrawal amount',
                     hintText: '\$0.00',
                     keyboardType: const TextInputType.numberWithOptions(
@@ -42,6 +87,7 @@ class WithdrawalView extends StatelessWidget {
                         RegExp(r'^\d*\.?\d{0,2}'),
                       ),
                     ],
+                    onChanged: _onManualAmountChanged,
                     prefixIcon: AppText(
                       text: '\$',
                       textSize: 14.spMin,
@@ -64,7 +110,8 @@ class WithdrawalView extends StatelessWidget {
                         Expanded(
                           child: _WithdrawalAmountChip(
                             amount: amount,
-                            isSelected: amount == _withdrawalAmounts.first,
+                            isSelected: amount == _selectedAmount,
+                            onTap: () => _selectAmount(amount),
                           ),
                         ),
                         if (amount != _withdrawalAmounts.last) xWidth(12.w),
@@ -76,7 +123,14 @@ class WithdrawalView extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(15.w, 0, 15.w, 30.h),
-              child: CommonButton(title: 'Continue'),
+              child: CommonButton(
+                title: 'Continue',
+                onPressed: _hasAmount
+                    ? () => _homeController.withdrawalCall(
+                        amount: _withdrawalAmount,
+                      )
+                    : null,
+              ),
             ),
           ],
         ),
@@ -88,35 +142,45 @@ class WithdrawalView extends StatelessWidget {
 class _WithdrawalAmountChip extends StatelessWidget {
   final String amount;
   final bool isSelected;
+  final VoidCallback onTap;
 
-  const _WithdrawalAmountChip({required this.amount, required this.isSelected});
+  const _WithdrawalAmountChip({
+    required this.amount,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 33.h,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isSelected ? AppColors.amaranth : AppColors.transparent,
-        borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(
-          color: isSelected
-              ? AppColors.amaranth
-              : AppColors.white.withValues(alpha: 0.12),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 33.h,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.amaranth : AppColors.transparent,
+          borderRadius: BorderRadius.circular(8.r),
+          border: Border.all(
+            color: isSelected
+                ? AppColors.amaranth
+                : AppColors.white.withValues(alpha: 0.12),
+          ),
         ),
-      ),
-      child: AppText(
-        text: amount,
-        color: AppColors.whiteFCFDFD,
-        fontWeight: FontWeight.w700,
-        fontFamily: AppStrings.fontFamilyManrope,
+        child: AppText(
+          text: amount,
+          color: AppColors.whiteFCFDFD,
+          fontWeight: FontWeight.w700,
+          fontFamily: AppStrings.fontFamilyManrope,
+        ),
       ),
     );
   }
 }
 
 class _WalletBalanceCard extends StatelessWidget {
-  const _WalletBalanceCard();
+  final String tokens;
+
+  const _WalletBalanceCard({required this.tokens});
 
   @override
   Widget build(BuildContext context) {
@@ -159,16 +223,8 @@ class _WalletBalanceCard extends StatelessWidget {
                   ),
                   yHeight(3.h),
                   AppText(
-                    text: '1,500 Tokens',
+                    text: '$tokens Tokens',
                     textSize: 30.spMin,
-                    color: AppColors.whiteFCFDFD,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: AppStrings.fontFamilyManrope,
-                  ),
-                  yHeight(3.h),
-                  AppText(
-                    text: '= \$150.00',
-                    textSize: 14.spMin,
                     color: AppColors.whiteFCFDFD,
                     fontWeight: FontWeight.w700,
                     fontFamily: AppStrings.fontFamilyManrope,
@@ -183,4 +239,4 @@ class _WalletBalanceCard extends StatelessWidget {
   }
 }
 
-const List<String> _withdrawalAmounts = ['\$10', '\$20', '\$30', 'All'];
+const List<String> _withdrawalAmounts = ['\$10', '\$20', '\$30', '40'];

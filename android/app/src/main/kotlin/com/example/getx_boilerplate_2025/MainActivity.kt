@@ -1,4 +1,4 @@
-package com.nathan.calculatorapp
+package com.betting.app
 
 import io.flutter.embedding.android.FlutterActivity
 

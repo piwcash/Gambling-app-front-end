@@ -89,4 +89,6 @@ abstract class Constants {
   static const String addCardUrl = "user/cards";
 
   static const String transactionUrl = "user/transactions";
+
+  static const String withdrawalUrl = "user/withdraw/tokens";
 }

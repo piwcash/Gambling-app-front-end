@@ -3,23 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0.apps.googleusercontent.com</string>
+	<string>229816440970-84ddlms2v3rls3m69c2bhvludep7g37i.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.399243952155-2dimrr68rc6qov8i9f93p8h5q2jfbtj0</string>
-	<key>ANDROID_CLIENT_ID</key>
-	<string>399243952155-srgrn54fglbt2vid6ip9jmrnti9pmemn.apps.googleusercontent.com</string>
+	<string>com.googleusercontent.apps.229816440970-84ddlms2v3rls3m69c2bhvludep7g37i</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBgjaEAxrBxBChe9mK7i8--qvsArFsjav0</string>
+	<string>AIzaSyB3jGnebWTvQkDdK5gxHbGx4yT8YBGeitY</string>
 	<key>GCM_SENDER_ID</key>
-	<string>399243952155</string>
+	<string>229816440970</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.betting.app</string>
 	<key>PROJECT_ID</key>
-	<string>bettingapps-d34a5</string>
+	<string>betting-app-f1785</string>
 	<key>STORAGE_BUCKET</key>
-	<string>bettingapps-d34a5.firebasestorage.app</string>
+	<string>betting-app-f1785.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:399243952155:ios:28631808a440e71318b8be</string>
+	<string>1:229816440970:ios:0a4fdb0419e0fb392d7573</string>
 </dict>
 </plist>

@@ -163,10 +163,10 @@ Widget logo() {
 
 Widget socialLoginIcon({required AuthLoginController controller}) {
   final socialIcons = [
-    (icon: AppAssets.iconsFacebookLogo, provider: SocialLoginProvider.facebook),
+    // (icon: AppAssets.iconsFacebookLogo, provider: SocialLoginProvider.facebook),
     (icon: AppAssets.iconsGoogleLogo, provider: SocialLoginProvider.google),
     (icon: AppAssets.iconsAppleLogo, provider: SocialLoginProvider.apple),
-    (icon: AppAssets.iconsXLogo, provider: SocialLoginProvider.x),
+    // (icon: AppAssets.iconsXLogo, provider: SocialLoginProvider.x),
   ];
   return Stack(
     clipBehavior: Clip.none,

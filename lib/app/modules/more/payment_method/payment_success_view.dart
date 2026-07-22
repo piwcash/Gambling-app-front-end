@@ -8,6 +8,7 @@ import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/dashboard/dashboard_controller.dart';
 import 'package:sportbetting/app/modules/more/payment_method/payment_method_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
@@ -55,10 +56,7 @@ class PaymentSuccessView extends GetView<PaymentMethodController> {
                 yHeight(18.h),
                 const _PaymentDetailCard(),
                 yHeight(18.h),
-                CommonButton(
-                  title: 'Go To Home',
-                  onPressed: () => Get.offAllNamed(Routes.DASHBOARD),
-                ),
+                CommonButton(title: 'Go To Home', onPressed: _goToHome),
                 const Spacer(flex: 31),
               ],
             ),
@@ -66,6 +64,16 @@ class PaymentSuccessView extends GetView<PaymentMethodController> {
         ],
       ),
     );
+  }
+
+  void _goToHome() {
+    if (Get.isRegistered<DashboardController>()) {
+      Get.find<DashboardController>().selectedIndex.value = 0;
+      Get.until((route) => route.settings.name == Routes.DASHBOARD);
+      return;
+    }
+
+    Get.offAllNamed(Routes.DASHBOARD);
   }
 }
 

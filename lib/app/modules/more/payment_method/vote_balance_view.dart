@@ -303,7 +303,7 @@ class _PaymentCardTile extends StatelessWidget {
                       ),
                       xWidth(9.w),
                       AppText(
-                        text: card.lastFourDigits,
+                        text: _lastFourDigits(card.lastFourDigits),
                         textSize: 18.spMin,
                         color: AppColors.whiteFCFDFD,
                         fontWeight: FontWeight.w600,
@@ -324,6 +324,12 @@ class _PaymentCardTile extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _lastFourDigits(String value) {
+    final digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.length <= 4) return digits;
+    return digits.substring(digits.length - 4);
   }
 }
 
