@@ -11,7 +11,6 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 
 import 'payment_method_controller.dart';
 
@@ -143,9 +142,7 @@ class _VoteBalanceViewState extends State<VoteBalanceView> {
                           }),
                         ),
                       ),
-                      _AddNewCardTile(
-                        onTap: () => Get.toNamed(Routes.ADD_NEW_CARD),
-                      ),
+                      _AddNewCardTile(onTap: controller.addCard),
                       yHeight(15.h),
 
                       yHeight(40.h),
@@ -404,27 +401,27 @@ class _RadioIndicator extends StatelessWidget {
   }
 }
 
-   // const _OrPayWithDivider(),
-                      // yHeight(15.h),
-                      // Row(
-                      //   children: [
-                      //     Expanded(
-                      //       child: _WalletButton(
-                      //         asset: AppAssets.iconsAppleTrans,
-                      //         label: 'Pay',
-                      //         logoWidth: 20.w,
-                      //       ),
-                      //     ),
-                      //     xWidth(15.w),
-                      //     Expanded(
-                      //       child: _WalletButton(
-                      //         asset: AppAssets.iconsGoogleTrans,
-                      //         label: 'Pay',
-                      //         logoWidth: 18.w,
-                      //       ),
-                      //     ),
-                      //   ],
-                      // ),
+// const _OrPayWithDivider(),
+// yHeight(15.h),
+// Row(
+//   children: [
+//     Expanded(
+//       child: _WalletButton(
+//         asset: AppAssets.iconsAppleTrans,
+//         label: 'Pay',
+//         logoWidth: 20.w,
+//       ),
+//     ),
+//     xWidth(15.w),
+//     Expanded(
+//       child: _WalletButton(
+//         asset: AppAssets.iconsGoogleTrans,
+//         label: 'Pay',
+//         logoWidth: 18.w,
+//       ),
+//     ),
+//   ],
+// ),
 // class _OrPayWithDivider extends StatelessWidget {
 //   const _OrPayWithDivider();
 

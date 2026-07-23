@@ -2,7 +2,6 @@ import 'package:adaptive_action_sheet/adaptive_action_sheet.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
@@ -42,7 +41,7 @@ class CameraHelper {
                 if (!ctx.mounted) return;
                 Navigator.of(ctx).pop();
                 await Future.delayed(const Duration(milliseconds: 300));
-                getImageWithCropping(ImageSource.gallery, fileType);
+                getImage(ImageSource.gallery, fileType);
               }
             },
           ),
@@ -85,7 +84,7 @@ class CameraHelper {
                   if (!ctx.mounted) return;
                   Navigator.of(ctx).pop(); // Close sheet
                   await Future.delayed(const Duration(milliseconds: 300));
-                  getImageWithCropping(ImageSource.camera, fileType);
+                  getImage(ImageSource.camera, fileType);
                 }
               }
             },
@@ -106,10 +105,7 @@ class CameraHelper {
     }
   }
 
-  Future<void> getImageWithCropping(
-    ImageSource imageSource,
-    String? fileType,
-  ) async {
+  Future<void> getImage(ImageSource imageSource, String? fileType) async {
     XFile? imageFile = await picker.pickImage(source: imageSource);
 
     if (imageFile == null) {
@@ -117,40 +113,7 @@ class CameraHelper {
       return;
     }
 
-    CroppedFile? croppedFile = await ImageCropper().cropImage(
-      compressQuality: 85,
-      maxWidth: 1920,
-      maxHeight: 1920,
-      sourcePath: imageFile.path,
-      uiSettings: [
-        AndroidUiSettings(
-          toolbarTitle: 'Cropper',
-          initAspectRatio: CropAspectRatioPreset.original,
-          aspectRatioPresets: [
-            CropAspectRatioPreset.square,
-            CropAspectRatioPreset.ratio3x2,
-            CropAspectRatioPreset.original,
-            CropAspectRatioPreset.ratio4x3,
-            CropAspectRatioPreset.ratio16x9,
-          ],
-          lockAspectRatio: false,
-        ),
-        IOSUiSettings(
-          title: 'Cropper',
-          aspectRatioPresets: [
-            CropAspectRatioPreset.square,
-            CropAspectRatioPreset.ratio3x2,
-            CropAspectRatioPreset.original,
-            CropAspectRatioPreset.ratio4x3,
-            CropAspectRatioPreset.ratio16x9,
-          ],
-        ),
-      ],
-    );
-
-    if (croppedFile != null) {
-      callback.onSuccessFile(croppedFile.path, fileType ?? "", '');
-    }
+    callback.onSuccessFile(imageFile.path, fileType ?? "", '');
   }
 
   Future<bool> isCameraEnabled() async {

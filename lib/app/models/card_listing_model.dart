@@ -67,7 +67,7 @@ class Data {
     lastFour = json['last_four']?.toString();
     expiryMonth = json['expiry_month']?.toString();
     expiryYear = json['expiry_year']?.toString();
-    isDefault = json['is_default'];
+    isDefault = _boolFromJson(json['is_default']);
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -87,5 +87,16 @@ class Data {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     return data;
+  }
+
+  bool? _boolFromJson(dynamic value) {
+    if (value is bool) return value;
+    if (value is num) return value == 1;
+    if (value is String) {
+      final normalizedValue = value.toLowerCase().trim();
+      if (normalizedValue == 'true' || normalizedValue == '1') return true;
+      if (normalizedValue == 'false' || normalizedValue == '0') return false;
+    }
+    return null;
   }
 }

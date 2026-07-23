@@ -15,6 +15,7 @@ import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sign_up_model.dart';
+import 'package:sportbetting/app/models/socail_login_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 import 'package:sportbetting/firebase_options.dart';
 
@@ -34,6 +35,7 @@ class AuthLoginController extends GetxController {
   final socialLoginInProgress = false.obs;
   final ApiHelper _apiHelper = ApiHelper.to;
   var _isGoogleSignInInitialized = false;
+  SocialLoginModel? socialLoginModel;
 
   @override
   void onInit() {
@@ -144,6 +146,14 @@ class AuthLoginController extends GetxController {
     final signupModel = SignupModel.fromJson(data);
     await Storage.saveValue(Constants.token, signupModel.token ?? '');
     await Storage.saveValue('signup_data', signupModel.toJson());
+    final step = signupModel.data?.step?.toString();
+    if (step == '1') {
+      Get.offAllNamed(Routes.CREATE_PROFILE);
+      return;
+    } else if (step == '2') {
+      Get.offAllNamed(Routes.TOP_UP);
+    }
+
     Get.offAllNamed(Routes.DASHBOARD);
   }
 

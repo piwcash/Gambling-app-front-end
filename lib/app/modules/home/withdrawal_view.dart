@@ -239,4 +239,4 @@ class _WalletBalanceCard extends StatelessWidget {
   }
 }
 
-const List<String> _withdrawalAmounts = ['\$10', '\$20', '\$30', '40'];
+const List<String> _withdrawalAmounts = ['\$10', '\$20', '\$30', '\$40'];

@@ -11,6 +11,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/dashboard/dashboard_controller.dart';
 import 'package:sportbetting/app/modules/more/payment_method/payment_method_controller.dart';
+import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class PaymentSuccessView extends GetView<PaymentMethodController> {
@@ -67,7 +68,11 @@ class PaymentSuccessView extends GetView<PaymentMethodController> {
     );
   }
 
-  void _goToHome() {
+  Future<void> _goToHome() async {
+    if (Get.isRegistered<MoreController>()) {
+      await Get.find<MoreController>().fetchProfile();
+    }
+
     if (Get.isRegistered<DashboardController>()) {
       Get.find<DashboardController>().selectedIndex.value = 0;
       Get.until((route) => route.settings.name == Routes.DASHBOARD);
@@ -98,10 +103,12 @@ class _PaymentDetailCard extends StatelessWidget {
       child: Column(
         children: [
           _PaymentDetailRow(label: 'Amount Paid', value: receipt.amountPaid),
+
           _PaymentDetailRow(
             label: 'Transaction ID',
             value: receipt.transactionId,
           ),
+
           _PaymentDetailRow(label: 'Date & Time', value: receipt.dateTime),
         ],
       ),
@@ -189,7 +196,9 @@ class _PaymentDetailRow extends StatelessWidget {
               fontWeight: FontWeight.w600,
               fontFamily: AppStrings.fontFamilyManrope,
               textAlign: TextAlign.right,
-              maxlines: 1,
+              textSize: 14.spMin,
+              maxlines: 2,
+              lineHeight: 1.4,
             ),
           ),
         ],

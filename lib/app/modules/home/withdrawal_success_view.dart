@@ -9,6 +9,7 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
+import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
 
 class WithdrawalSuccessView extends GetView<HomeController> {
   const WithdrawalSuccessView({super.key});
@@ -64,12 +65,27 @@ class WithdrawalSuccessView extends GetView<HomeController> {
                   lineHeight: 1.25,
                 ),
                 yHeight(18.h),
-                CommonButton(title: 'Done', onPressed: () => Get.back()),
+                CommonButton(
+                  title: 'Done',
+                  onPressed: () async {
+                    Get.back();
+                    if (Get.isRegistered<MoreController>()) {
+                      await Get.find<MoreController>().fetchProfile();
+                    }
+                  },
+                ),
                 yHeight(15.h),
                 CommonButton(
                   title: 'View Transaction History',
                   backgroundColor: AppColors.transparent,
                   borderColor: AppColors.doveGray,
+                  onPressed: () async {
+                    Get.back();
+                    Get.back();
+                    if (Get.isRegistered<MoreController>()) {
+                      await Get.find<MoreController>().fetchProfile();
+                    }
+                  },
                 ),
                 const Spacer(flex: 31),
               ],

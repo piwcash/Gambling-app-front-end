@@ -69,7 +69,9 @@ class PaymentMethodController extends GetxController {
       : votePackages[selectedVotePackageIndex.value];
 
   PaymentCardModel? get selectedPaymentCard =>
-      cards.isEmpty ? null : cards[selectedPaymentCardIndex.value];
+      cards.isEmpty || selectedPaymentCardIndex.value >= cards.length
+      ? null
+      : cards[selectedPaymentCardIndex.value];
 
   double get selectedTopUpAmount {
     final manualValue = double.tryParse(manualAmount.value);
@@ -166,10 +168,7 @@ class PaymentMethodController extends GetxController {
       }
 
       CustomLoaders.closeDialog();
-      await _presentStripePaymentSheet(
-        paymentIntent.clientSecret,
-        selectedStripeCard,
-      );
+      await _presentStripePaymentSheet(paymentIntent, selectedStripeCard);
       CustomLoaders.showLoading();
 
       final receipt = await _confirmTokenPurchase(paymentIntent.transactionId);
@@ -197,45 +196,35 @@ class PaymentMethodController extends GetxController {
 
   // Add New Card
   Future<void> addCard() async {
-    final cardNumber = cardNumberController.text.trim();
-    final cardholderName = cardholderNameController.text.trim();
-    final cvv = cvvController.text.trim();
-    final expiry = _parseExpiryDate(expiryDateController.text.trim());
-
-    if (cardNumber.length < 12) {
-      _showCardError('Please enter a valid card number.');
-      return;
-    }
-    if (cardholderName.isEmpty) {
-      _showCardError('Please enter cardholder name.');
-      return;
-    }
-    if (expiry == null) {
-      _showCardError('Please enter expiry date in MM/YY format.');
-      return;
-    }
-    if (cvv.length < 3) {
-      _showCardError('Please enter a valid CVV.');
-      return;
-    }
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.postApi(Constants.addCardUrl, {
-        "stripe_payment_method_id": "card",
-        'cardholder_name': cardholderName,
-        'brand': _cardBrand(cardNumber),
-        'last_four': cardNumber,
-        'expiry_month': expiry.month,
-        'expiry_year': expiry.year,
-        'is_default': cards.isEmpty ? 1 : 0,
-      });
-      ApiResponse.getResponse(response);
-      _clearCardFields();
+      final response = await _apiHelper.postApi(Constants.addCardUrl, {});
+      final data = ApiResponse.getResponse(response) ?? response.body;
+      final setupIntent = _cardSetupIntentFromResponse(data);
+      if (!setupIntent.hasRequiredDetails) {
+        _showCardError('Unable to start card setup. Please try again.');
+        return;
+      }
+
       CustomLoaders.closeDialog();
-      Get.back();
+      await _presentAddCardPaymentSheet(setupIntent);
+      _clearCardFields();
       await getCards();
+      Get.snackbar(
+        'Success',
+        'Card added successfully',
+        colorText: AppColors.white,
+      );
       update();
+    } on StripeException catch (e) {
+      if (e.error.code != FailureCode.Canceled) {
+        Get.snackbar(
+          'Error',
+          e.error.localizedMessage ?? e.error.message ?? 'Something went wrong',
+          colorText: AppColors.white,
+        );
+      }
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
@@ -257,6 +246,7 @@ class PaymentMethodController extends GetxController {
       final data = ApiResponse.getResponse(response) ?? response.body;
       cardListingModel = _cardListingFromResponse(data ?? response.body);
       cards.assignAll(_cardsFromCardListing(cardListingModel));
+      _selectDefaultCard();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
@@ -325,29 +315,28 @@ class PaymentMethodController extends GetxController {
             stripePaymentMethodId:
                 card.paymentMethodId ?? card.stripePaymentMethodId ?? '',
             cardholderName: card.cardholderName ?? '',
+            isDefault: card.isDefault ?? false,
           );
         })
         .where((card) => card.lastFourDigits.isNotEmpty)
         .toList();
   }
 
-  _CardExpiry? _parseExpiryDate(String value) {
-    final parts = value.split('/');
-    if (parts.length != 2) return null;
-
-    final month = int.tryParse(parts[0]);
-    final year = int.tryParse(parts[1]);
-    if (month == null || year == null || month < 1 || month > 12) return null;
-
-    return _CardExpiry(month: month, year: year < 100 ? 2000 + year : year);
-  }
-
-  String _cardBrand(String cardNumber) {
-    if (cardNumber.startsWith('4')) return 'visa';
-    if (RegExp(r'^(5[1-5]|2[2-7])').hasMatch(cardNumber)) {
-      return 'mastercard';
+  void _selectDefaultCard() {
+    if (cards.isEmpty) {
+      selectedPaymentCardIndex.value = 0;
+      return;
     }
-    return 'card';
+
+    final defaultCardIndex = cards.indexWhere((card) => card.isDefault);
+    if (defaultCardIndex != -1) {
+      selectedPaymentCardIndex.value = defaultCardIndex;
+      return;
+    }
+
+    if (selectedPaymentCardIndex.value >= cards.length) {
+      selectedPaymentCardIndex.value = 0;
+    }
   }
 
   String _brandAsset(String brand) {
@@ -375,13 +364,19 @@ class PaymentMethodController extends GetxController {
   }
 
   Future<void> _presentStripePaymentSheet(
-    String clientSecret,
+    _TokenPurchaseIntent paymentIntent,
     PaymentCardModel? selectedStripeCard,
   ) async {
     final cardholderName = selectedStripeCard?.cardholderName.trim();
     await Stripe.instance.initPaymentSheet(
       paymentSheetParameters: SetupPaymentSheetParameters(
-        paymentIntentClientSecret: clientSecret,
+        paymentIntentClientSecret: paymentIntent.clientSecret,
+        customerId: paymentIntent.customerId.isEmpty
+            ? null
+            : paymentIntent.customerId,
+        customerEphemeralKeySecret: paymentIntent.ephemeralKeySecret.isEmpty
+            ? null
+            : paymentIntent.ephemeralKeySecret,
         merchantDisplayName: AppStrings.appName,
         billingDetails: cardholderName == null || cardholderName.isEmpty
             ? null
@@ -390,6 +385,60 @@ class PaymentMethodController extends GetxController {
       ),
     );
     await Stripe.instance.presentPaymentSheet();
+  }
+
+  Future<void> _presentAddCardPaymentSheet(_CardSetupIntent setupIntent) async {
+    await Stripe.instance.initPaymentSheet(
+      paymentSheetParameters: SetupPaymentSheetParameters(
+        setupIntentClientSecret: setupIntent.setupIntentClientSecret,
+        customerId: setupIntent.customerId,
+        customerEphemeralKeySecret: setupIntent.ephemeralKeySecret,
+        merchantDisplayName: AppStrings.appName,
+        style: ThemeMode.system,
+      ),
+    );
+    await Stripe.instance.presentPaymentSheet();
+  }
+
+  _CardSetupIntent _cardSetupIntentFromResponse(dynamic responseBody) {
+    if (responseBody is String) {
+      try {
+        return _cardSetupIntentFromResponse(jsonDecode(responseBody));
+      } on FormatException {
+        return const _CardSetupIntent();
+      }
+    }
+
+    if (responseBody is! Map) return const _CardSetupIntent();
+
+    final directValue = _cardSetupIntentFromMap(responseBody);
+    if (directValue.hasRequiredDetails) return directValue;
+
+    final data = responseBody['data'];
+    if (data is Map) return _cardSetupIntentFromMap(data);
+
+    return const _CardSetupIntent();
+  }
+
+  _CardSetupIntent _cardSetupIntentFromMap(Map responseBody) {
+    return _CardSetupIntent(
+      setupIntentClientSecret:
+          responseBody['setup_intent_client_secret']?.toString() ??
+          responseBody['setupIntentClientSecret']?.toString() ??
+          '',
+      customerId:
+          responseBody['customer_id']?.toString() ??
+          responseBody['customer']?.toString() ??
+          responseBody['customerId']?.toString() ??
+          '',
+      ephemeralKeySecret:
+          responseBody['ephemeral_key_secret']?.toString() ??
+          responseBody['ephemeral_key']?.toString() ??
+          responseBody['customer_ephemeral_key_secret']?.toString() ??
+          responseBody['ephemeralKeySecret']?.toString() ??
+          responseBody['customerEphemeralKeySecret']?.toString() ??
+          '',
+    );
   }
 
   Future<Map<String, dynamic>> _confirmTokenPurchase(
@@ -441,6 +490,18 @@ class PaymentMethodController extends GetxController {
           responseBody['client_secret']?.toString() ??
           responseBody['payment_intent_client_secret']?.toString() ??
           '',
+      customerId:
+          responseBody['customer_id']?.toString() ??
+          responseBody['customer']?.toString() ??
+          responseBody['customerId']?.toString() ??
+          '',
+      ephemeralKeySecret:
+          responseBody['ephemeral_key_secret']?.toString() ??
+          responseBody['ephemeral_key']?.toString() ??
+          responseBody['customer_ephemeral_key_secret']?.toString() ??
+          responseBody['ephemeralKeySecret']?.toString() ??
+          responseBody['customerEphemeralKeySecret']?.toString() ??
+          '',
     );
   }
 }
@@ -449,11 +510,15 @@ class _TokenPurchaseIntent {
   final String transactionId;
   final String paymentIntentId;
   final String clientSecret;
+  final String customerId;
+  final String ephemeralKeySecret;
 
   const _TokenPurchaseIntent({
     this.transactionId = '',
     this.paymentIntentId = '',
     this.clientSecret = '',
+    this.customerId = '',
+    this.ephemeralKeySecret = '',
   });
 
   bool get hasPaymentDetails =>
@@ -462,11 +527,21 @@ class _TokenPurchaseIntent {
       clientSecret.isNotEmpty;
 }
 
-class _CardExpiry {
-  final int month;
-  final int year;
+class _CardSetupIntent {
+  final String setupIntentClientSecret;
+  final String customerId;
+  final String ephemeralKeySecret;
 
-  const _CardExpiry({required this.month, required this.year});
+  const _CardSetupIntent({
+    this.setupIntentClientSecret = '',
+    this.customerId = '',
+    this.ephemeralKeySecret = '',
+  });
+
+  bool get hasRequiredDetails =>
+      setupIntentClientSecret.isNotEmpty &&
+      customerId.isNotEmpty &&
+      ephemeralKeySecret.isNotEmpty;
 }
 
 class PaymentReceiptItemModel {
@@ -494,6 +569,7 @@ class PaymentCardModel {
   final String expiresAt;
   final String stripePaymentMethodId;
   final String cardholderName;
+  final bool isDefault;
 
   const PaymentCardModel({
     required this.brandAsset,
@@ -501,5 +577,6 @@ class PaymentCardModel {
     required this.expiresAt,
     this.stripePaymentMethodId = '',
     this.cardholderName = '',
+    this.isDefault = false,
   });
 }

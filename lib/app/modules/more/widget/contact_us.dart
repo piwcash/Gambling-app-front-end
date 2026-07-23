@@ -74,7 +74,7 @@ class ContactUs extends GetView<MoreController> {
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.done,
                   prefixIcon: AppAssets.iconsEmail.svg(),
-                  readOnly: true,
+                  readOnly: controller.contactUsEmail.text.trim().isNotEmpty,
                 ),
                 yHeight(12.h),
                 CustomTextField(
@@ -155,7 +155,7 @@ class _ContactInfoTile extends StatelessWidget {
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppStrings.fontFamilyManrope,
-                ),  
+                ),
                 yHeight(2.h),
                 AppText(
                   text: value,

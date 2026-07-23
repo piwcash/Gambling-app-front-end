@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/common/util/camera_helper.dart';
+import 'package:sportbetting/app/common/util/validators.dart';
 import 'package:sportbetting/app/common_widget/custome_loader.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
@@ -352,9 +353,15 @@ class MoreController extends GetxController
   }
 
   bool _validateContactUsFields() {
+    final email = contactUsEmail.text.trim();
     final subject = contactUsSubject.text.trim();
     final message = contactUsMessage.text.trim();
+    final emailError = Validators.validateEmail(email);
 
+    if (emailError != null) {
+      _showContactUsError(emailError);
+      return false;
+    }
     if (subject.isEmpty) {
       _showContactUsError("Subject can't be empty.");
       return false;
