@@ -143,7 +143,7 @@ class AuthLoginController extends GetxController {
       "device_token": Storage.getValue(Constants.fcmToken),
     });
     final data = ApiResponse.getResponse(response);
-    final signupModel = SignupModel.fromJson(data);
+    final signupModel = SignupModel.fromJson(_normalizedSocialLoginData(data));
     await Storage.saveValue(Constants.token, signupModel.token ?? '');
     await Storage.saveValue('signup_data', signupModel.toJson());
     final step = signupModel.data?.step?.toString();
@@ -152,9 +152,28 @@ class AuthLoginController extends GetxController {
       return;
     } else if (step == '2') {
       Get.offAllNamed(Routes.TOP_UP);
+    } else {
+      Get.offAllNamed(Routes.DASHBOARD);
+    }
+  }
+
+  Map<String, dynamic> _normalizedSocialLoginData(dynamic data) {
+    if (data is! Map) return <String, dynamic>{};
+
+    final normalizedData = Map<String, dynamic>.from(data);
+    final userData = normalizedData['data'];
+    if (userData is Map) {
+      final normalizedUserData = Map<String, dynamic>.from(userData);
+      normalizedUserData['phone_number'] = userData['phone_number']?.toString();
+      normalizedUserData['step'] = userData['step']?.toString();
+      normalizedUserData['created_at'] = userData['created_at']?.toString();
+      normalizedUserData['updated_at'] = userData['updated_at']?.toString();
+      normalizedData['data'] = normalizedUserData;
     }
 
-    Get.offAllNamed(Routes.DASHBOARD);
+    normalizedData['message'] = data['message']?.toString();
+    normalizedData['token'] = data['token']?.toString();
+    return normalizedData;
   }
 
   bool _isCancellation(String code) {

@@ -279,8 +279,22 @@ class _TransactionItem extends StatelessWidget {
   String _formatTransactionDate(String? value) {
     if (value == null || value.trim().isEmpty) return '--';
 
-    final dateTime = DateTime.tryParse(value)?.toLocal();
-    if (dateTime == null) return value;
+    final parsedDateTime = DateTime.tryParse(value);
+    if (parsedDateTime == null) return value;
+
+    final utcDateTime = parsedDateTime.isUtc
+        ? parsedDateTime
+        : DateTime.utc(
+            parsedDateTime.year,
+            parsedDateTime.month,
+            parsedDateTime.day,
+            parsedDateTime.hour,
+            parsedDateTime.minute,
+            parsedDateTime.second,
+          );
+    final dateTime = utcDateTime.add(
+      Duration(hours: _isEasternDaylightTime(utcDateTime) ? -4 : -5),
+    );
 
     const months = [
       'Jan',
@@ -300,5 +314,29 @@ class _TransactionItem extends StatelessWidget {
     final minute = dateTime.minute.toString().padLeft(2, '0');
     final period = dateTime.hour >= 12 ? 'PM' : 'AM';
     return '${months[dateTime.month - 1]} ${dateTime.day}, ${dateTime.year} - $hour:$minute $period';
+  }
+
+  bool _isEasternDaylightTime(DateTime utcDateTime) {
+    final dstStart = _secondSundayOfMarchUtc(utcDateTime.year);
+    final dstEnd = _firstSundayOfNovemberUtc(utcDateTime.year);
+
+    return !utcDateTime.isBefore(dstStart) && utcDateTime.isBefore(dstEnd);
+  }
+
+  DateTime _secondSundayOfMarchUtc(int year) {
+    final marchFirst = DateTime.utc(year, DateTime.march);
+    final daysUntilSunday = (DateTime.sunday - marchFirst.weekday + 7) % 7;
+    final firstSunday = marchFirst.add(Duration(days: daysUntilSunday));
+    final secondSunday = firstSunday.add(const Duration(days: 7));
+
+    return DateTime.utc(year, DateTime.march, secondSunday.day, 7);
+  }
+
+  DateTime _firstSundayOfNovemberUtc(int year) {
+    final novemberFirst = DateTime.utc(year, DateTime.november);
+    final daysUntilSunday = (DateTime.sunday - novemberFirst.weekday + 7) % 7;
+    final firstSunday = novemberFirst.add(Duration(days: daysUntilSunday));
+
+    return DateTime.utc(year, DateTime.november, firstSunday.day, 6);
   }
 }

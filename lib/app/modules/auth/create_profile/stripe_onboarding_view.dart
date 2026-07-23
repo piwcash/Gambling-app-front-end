@@ -17,7 +17,7 @@ class StripeOnboardingView extends StatefulWidget {
 class _StripeOnboardingViewState extends State<StripeOnboardingView> {
   late final WebViewController _webViewController;
   late final Uri _onboardingUri;
-  int _loadingProgress = 0;
+  bool _isLoading = true;
   bool _hasNavigatedToFavourites = false;
 
   @override
@@ -33,20 +33,15 @@ class _StripeOnboardingViewState extends State<StripeOnboardingView> {
       ..setBackgroundColor(AppColors.backgroundColor)
       ..setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (progress) {
-            if (!mounted) return;
-            setState(() => _loadingProgress = progress);
+          onPageStarted: (url) {
+            _handleUrlChange(url);
+            _setLoading(true);
           },
-          onPageStarted: _handleUrlChange,
-          onUrlChange: (change) {
-            final url = change.url;
-            if (url == null) return;
+          onPageFinished: (url) {
+            _setLoading(false);
             _handleUrlChange(url);
           },
-          onPageFinished: (_) {
-            if (!mounted) return;
-            setState(() => _loadingProgress = 100);
-          },
+          onWebResourceError: (_) => _setLoading(false),
         ),
       );
 
@@ -59,6 +54,11 @@ class _StripeOnboardingViewState extends State<StripeOnboardingView> {
     }
 
     _webViewController.loadRequest(_onboardingUri);
+  }
+
+  void _setLoading(bool value) {
+    if (!mounted) return;
+    setState(() => _isLoading = value);
   }
 
   void _handleUrlChange(String url) {
@@ -124,16 +124,17 @@ class _StripeOnboardingViewState extends State<StripeOnboardingView> {
                 ),
               ),
               yHeight(18.h),
-              if (_loadingProgress < 100)
-                LinearProgressIndicator(
-                  value: _loadingProgress / 100,
-                  color: AppColors.kPrimaryColor,
-                  backgroundColor: AppColors.black0D1114,
-                ),
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: WebViewWidget(controller: _webViewController),
+                child: Stack(
+                  children: [
+                    WebViewWidget(controller: _webViewController),
+                    if (_isLoading)
+                      Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.kPrimaryColor,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],

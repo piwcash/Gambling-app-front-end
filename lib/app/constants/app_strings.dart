@@ -9,7 +9,8 @@ abstract class AppStrings {
   static const String appName = 'Sport Betting';
   static const String noInternet = 'No internet. Please try again later.';
   static const String logOut = 'Log out';
-  static const String somethingWentWrong = 'Something went wrong.';
+  static const String somethingWentWrong =
+      'Please check your internet connection';
   static const emailAddress = 'Email Address';
   static const fullName = 'Full Name';
   static const enterFullName = 'Enter full name';

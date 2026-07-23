@@ -48,7 +48,9 @@ abstract class ApiResponse {
 
       // ✅ Handle 400 specifically
       if (response.statusCode == 400 && res is Map) {
-        final message = res['message']?.toString() ?? "Something went wrong.";
+        final message =
+            res['message']?.toString() ??
+            "Please check your internet connection";
         throw ApiError(type: ErrorType.response, error: message);
       }
 

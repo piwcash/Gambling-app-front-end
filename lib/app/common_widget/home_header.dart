@@ -92,6 +92,11 @@ class _VoteCountBadge extends StatelessWidget {
 
   const _VoteCountBadge({required this.votes});
 
+  String get _displayVotes {
+    if (votes.length <= 4) return votes;
+    return '${votes.substring(0, 4)}..';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -124,7 +129,8 @@ class _VoteCountBadge extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
-                text: votes,
+                text: _displayVotes,
+                maxlines: 1,
                 textSize: 18.spMin,
                 fontWeight: FontWeight.w700,
                 color: AppColors.whiteFCFDFD,

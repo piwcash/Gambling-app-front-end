@@ -88,6 +88,8 @@ class TopUpController extends GetxController {
   }
 
   void goToPaymentMethod() {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     if (selectedTopUpAmount <= 0) {
       _showTopUpError('Please select or enter a valid amount.');
       return;

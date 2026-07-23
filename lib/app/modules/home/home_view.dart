@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -11,6 +13,7 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
+import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
 import '../../common/storage/user_storage.dart';
 import '../../common_widget/custom_cache_networking_image.dart';
 import '../../common_widget/live_status_card.dart';
@@ -28,9 +31,13 @@ class HomeView extends GetView<HomeController> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(15.w, 5.h, 15.w, 108.h),
           children: [
-            HomeHeader(
-              userName: UserStorage.getUser()?.data?.fullName ?? "",
-              subtitle: AppStrings.greatSeeyouback,
+            GetBuilder<MoreController>(
+              builder: (moreController) {
+                return HomeHeader(
+                  userName: _homeUserName(moreController),
+                  subtitle: AppStrings.greatSeeyouback,
+                );
+              },
             ),
             yHeight(15.h),
             Obx(() => monthHeader(context, controller)),
@@ -75,6 +82,15 @@ class HomeView extends GetView<HomeController> {
       ),
     );
   }
+}
+
+String _homeUserName(MoreController moreController) {
+  final profileName = moreController.profileModel?.data?.fullName?.trim();
+  if (profileName != null && profileName.isNotEmpty) return profileName;
+
+  final storedName = Storage.getValue(Constants.userName)?.toString().trim();
+  if (storedName != null && storedName.isNotEmpty) return storedName;
+  return UserStorage.getUser()?.data?.fullName?.trim() ?? '';
 }
 
 Widget monthHeader(BuildContext context, HomeController controller) {

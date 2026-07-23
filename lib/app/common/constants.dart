@@ -19,6 +19,7 @@ abstract class Constants {
   static const String fcmToken = 'fcmToken';
   static const String email = 'email';
   static const String phoneNumber = 'phoneNumber';
+  static const String userName = 'userName';
   static const String stripePublishableKey =
       'pk_test_51ToBN6BykPo8cFCOcuWvDGtHjJFEcGSaxNuz8qj4KTFAMn5GIeDzqYBBZsQDsnyFbi1LXNzLdym5SeklsMcpRRF900SIYxsBmS';
 
@@ -91,4 +92,6 @@ abstract class Constants {
   static const String transactionUrl = "user/transactions";
 
   static const String withdrawalUrl = "user/withdraw/tokens";
+
+  static const String payWithSaveCarUrl = "sport/tokens/purchase/saved-card";
 }

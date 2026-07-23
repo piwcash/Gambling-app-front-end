@@ -164,7 +164,45 @@ class _PaymentReceipt {
     final parsedDate = DateTime.tryParse(value);
     if (parsedDate == null) return value;
 
-    return DateFormat('MMMM d, yyyy | h:mm a').format(parsedDate);
+    final utcDateTime = parsedDate.isUtc
+        ? parsedDate
+        : DateTime.utc(
+            parsedDate.year,
+            parsedDate.month,
+            parsedDate.day,
+            parsedDate.hour,
+            parsedDate.minute,
+            parsedDate.second,
+          );
+    final easternDateTime = utcDateTime.add(
+      Duration(hours: _isEasternDaylightTime(utcDateTime) ? -4 : -5),
+    );
+
+    return DateFormat('MMMM d, yyyy | h:mm a').format(easternDateTime);
+  }
+
+  static bool _isEasternDaylightTime(DateTime utcDateTime) {
+    final dstStart = _secondSundayOfMarchUtc(utcDateTime.year);
+    final dstEnd = _firstSundayOfNovemberUtc(utcDateTime.year);
+
+    return !utcDateTime.isBefore(dstStart) && utcDateTime.isBefore(dstEnd);
+  }
+
+  static DateTime _secondSundayOfMarchUtc(int year) {
+    final marchFirst = DateTime.utc(year, DateTime.march);
+    final daysUntilSunday = (DateTime.sunday - marchFirst.weekday + 7) % 7;
+    final firstSunday = marchFirst.add(Duration(days: daysUntilSunday));
+    final secondSunday = firstSunday.add(const Duration(days: 7));
+
+    return DateTime.utc(year, DateTime.march, secondSunday.day, 7);
+  }
+
+  static DateTime _firstSundayOfNovemberUtc(int year) {
+    final novemberFirst = DateTime.utc(year, DateTime.november);
+    final daysUntilSunday = (DateTime.sunday - novemberFirst.weekday + 7) % 7;
+    final firstSunday = novemberFirst.add(Duration(days: daysUntilSunday));
+
+    return DateTime.utc(year, DateTime.november, firstSunday.day, 6);
   }
 }
 

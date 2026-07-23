@@ -134,13 +134,14 @@ class PaymentMethodController extends GetxController {
 
   // Purchase Token for Vote balance
   Future<void> purchaseTokens() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     final amount = selectedTopUpAmount;
     if (amount <= 0) {
       _showCardError('Please select or enter a valid amount.');
       return;
     }
     final selectedStripeCard = selectedPaymentCard;
-
     CustomLoaders.showLoading();
     update();
     try {
@@ -221,7 +222,9 @@ class PaymentMethodController extends GetxController {
       if (e.error.code != FailureCode.Canceled) {
         Get.snackbar(
           'Error',
-          e.error.localizedMessage ?? e.error.message ?? 'Something went wrong',
+          e.error.localizedMessage ??
+              e.error.message ??
+              'Please check your internet connection',
           colorText: AppColors.white,
         );
       }
@@ -278,6 +281,44 @@ class PaymentMethodController extends GetxController {
             card.stripePaymentMethodId == paymentMethodId,
       );
       cards.assignAll(_cardsFromCardListing(cardListingModel));
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // PAY WITH SAVE CARD
+  Future<void> payWithSaveCard() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    final amount = selectedTopUpAmount;
+    if (amount <= 0) {
+      _showCardError('Please select or enter a valid amount.');
+      return;
+    }
+
+    final paymentMethodId = selectedPaymentCard?.stripePaymentMethodId.trim();
+    if (paymentMethodId == null || paymentMethodId.isEmpty) {
+      _showCardError('Please select a saved card.');
+      return;
+    }
+
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.payWithSaveCarUrl, {
+        "amount": amount.toStringAsFixed(2),
+        "payment_method_id": paymentMethodId,
+      });
+      final data = ApiResponse.getResponse(response) ?? response.body;
+      final receipt = _receiptFromResponse(data ?? response.bodyString);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.PAYMENT_SUCCESS, arguments: receipt);
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
@@ -384,6 +425,7 @@ class PaymentMethodController extends GetxController {
         style: ThemeMode.dark,
       ),
     );
+    FocusManager.instance.primaryFocus?.unfocus();
     await Stripe.instance.presentPaymentSheet();
   }
 
@@ -397,6 +439,7 @@ class PaymentMethodController extends GetxController {
         style: ThemeMode.system,
       ),
     );
+    FocusManager.instance.primaryFocus?.unfocus();
     await Stripe.instance.presentPaymentSheet();
   }
 
@@ -453,6 +496,29 @@ class PaymentMethodController extends GetxController {
       final receipt = data['data'];
       if (receipt is Map<String, dynamic>) return receipt;
     }
+    return <String, dynamic>{};
+  }
+
+  Map<String, dynamic> _receiptFromResponse(dynamic responseBody) {
+    if (responseBody is String) {
+      try {
+        return _receiptFromResponse(jsonDecode(responseBody));
+      } on FormatException {
+        return <String, dynamic>{};
+      }
+    }
+
+    if (responseBody is Map<String, dynamic>) {
+      final receipt = responseBody['data'];
+      if (receipt is Map<String, dynamic>) return receipt;
+      if (receipt is Map) return Map<String, dynamic>.from(receipt);
+      return responseBody;
+    }
+
+    if (responseBody is Map) {
+      return _receiptFromResponse(Map<String, dynamic>.from(responseBody));
+    }
+
     return <String, dynamic>{};
   }
 

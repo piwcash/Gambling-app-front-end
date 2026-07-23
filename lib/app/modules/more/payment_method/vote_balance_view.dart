@@ -149,7 +149,7 @@ class _VoteBalanceViewState extends State<VoteBalanceView> {
                       Obx(
                         () => CommonButton(
                           title: controller.payButtonTitle,
-                          onPressed: controller.purchaseTokens,
+                          onPressed: controller.payWithSaveCard,
                         ),
                       ),
                       yHeight(15.h),

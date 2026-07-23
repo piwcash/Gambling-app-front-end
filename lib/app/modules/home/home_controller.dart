@@ -189,7 +189,9 @@ class HomeController extends GetxController {
     final message = error is ApiError ? error.message : error.toString();
     Get.snackbar(
       "Error",
-      message.trim().isEmpty ? 'Something went wrong.' : message,
+      message.trim().isEmpty
+          ? 'Please check your internet connection'
+          : message,
       colorText: AppColors.white,
     );
   }

@@ -126,9 +126,12 @@ class _WithdrawalViewState extends State<WithdrawalView> {
               child: CommonButton(
                 title: 'Continue',
                 onPressed: _hasAmount
-                    ? () => _homeController.withdrawalCall(
-                        amount: _withdrawalAmount,
-                      )
+                    ? () {
+                        FocusManager.instance.primaryFocus?.unfocus();
+                        _homeController.withdrawalCall(
+                          amount: _withdrawalAmount,
+                        );
+                      }
                     : null,
               ),
             ),

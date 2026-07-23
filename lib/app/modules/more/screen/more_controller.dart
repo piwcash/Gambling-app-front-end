@@ -226,9 +226,11 @@ class MoreController extends GetxController
         formData,
       );
       ApiResponse.getResponse(response);
+      Storage.saveValue(Constants.userName, editProfileName.text.trim());
       CustomLoaders.closeDialog();
       fetchProfile();
       Get.back();
+      update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
