@@ -592,7 +592,6 @@ DateTime _secondSundayOfMarchUtc(int year) {
   final daysUntilSunday = DateTime.sunday - marchFirst.weekday;
   final firstSunday = marchFirst.add(Duration(days: daysUntilSunday));
   final secondSunday = firstSunday.add(const Duration(days: 7));
-
   return DateTime.utc(year, DateTime.march, secondSunday.day, 7);
 }
 
