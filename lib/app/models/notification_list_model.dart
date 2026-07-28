@@ -29,17 +29,17 @@ class NotificationListModel {
 
 class Data {
   int? id;
-  Null senderId;
+  dynamic senderId;
   int? receiverId;
   String? type;
   String? title;
   String? message;
-  Null data;
+  Datas? data;
   bool? isRead;
   String? readAt;
   String? createdAt;
   String? updatedAt;
-  Null sender;
+  dynamic sender;
 
   Data({
     this.id,
@@ -63,7 +63,7 @@ class Data {
     type = json['type'];
     title = json['title'];
     message = json['message'];
-    data = json['data'];
+    data = json['data'] != null ? Datas.fromJson(json['data']) : null;
     isRead = json['is_read'];
     readAt = json['read_at'];
     createdAt = json['created_at'];
@@ -79,12 +79,30 @@ class Data {
     data['type'] = this.type;
     data['title'] = this.title;
     data['message'] = this.message;
-    data['data'] = this.data;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
     data['is_read'] = this.isRead;
     data['read_at'] = this.readAt;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['sender'] = this.sender;
+    return data;
+  }
+}
+
+class Datas {
+  int? adminId;
+
+  Datas({this.adminId});
+
+  Datas.fromJson(Map<String, dynamic> json) {
+    adminId = json['admin_id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['admin_id'] = this.adminId;
     return data;
   }
 }

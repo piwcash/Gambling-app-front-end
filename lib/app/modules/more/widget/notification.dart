@@ -32,7 +32,6 @@ class NotificationView extends GetView<MoreController> {
                   builder: (controller) {
                     final notifications =
                         controller.notificationListModel?.data ?? [];
-
                     if (notifications.isEmpty) {
                       return Center(
                         child: AppText(
@@ -43,7 +42,6 @@ class NotificationView extends GetView<MoreController> {
                         ),
                       );
                     }
-
                     return ListView.separated(
                       padding: EdgeInsets.only(bottom: 32.h),
                       itemBuilder: (context, index) {
@@ -94,7 +92,7 @@ class _NotificationCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: title.isEmpty ? 'Notification' : title,
+                  text: title.isEmpty ? 'Notification' : title.capitalize ?? "",
                   color: AppColors.whiteFCFDFD,
                   fontWeight: FontWeight.w600,
                   fontFamily: AppStrings.fontFamilyManrope,
@@ -102,9 +100,7 @@ class _NotificationCard extends StatelessWidget {
                 ),
                 yHeight(3.h),
                 AppText(
-                  text: message.isEmpty
-                      ? 'No message available'
-                      : message.capitalize.toString(),
+                  text: message.isEmpty ? 'No message available' : message,
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   fontFamily: AppStrings.fontFamilyManrope,

@@ -103,7 +103,6 @@ class _PaymentDetailCard extends StatelessWidget {
       child: Column(
         children: [
           _PaymentDetailRow(label: 'Amount Paid', value: receipt.amountPaid),
-
           _PaymentDetailRow(
             label: 'Transaction ID',
             value: receipt.transactionId,
@@ -120,7 +119,7 @@ class _PaymentDetailCard extends StatelessWidget {
     if (arguments is Map) {
       return _PaymentReceipt.fromMap(arguments);
     }
-    return const _PaymentReceipt();
+    return _PaymentReceipt();
   }
 }
 
@@ -129,11 +128,11 @@ class _PaymentReceipt {
   final String transactionId;
   final String dateTime;
 
-  const _PaymentReceipt({
+  _PaymentReceipt({
     this.amountPaid = r'$2.00',
     this.transactionId = 'HGJH534534',
-    this.dateTime = 'May 11, 2026 | 10:30 AM',
-  });
+    String? dateTime,
+  }) : dateTime = dateTime ?? _formatDateTime(null);
 
   factory _PaymentReceipt.fromMap(Map receipt) {
     return _PaymentReceipt(
@@ -145,7 +144,13 @@ class _PaymentReceipt {
           receipt['transaction_reference']?.toString() ??
           receipt['transaction_id']?.toString() ??
           'HGJH534534',
-      dateTime: _formatDateTime(receipt['date_time']),
+      dateTime: _formatDateTime(
+        receipt['date_time'] ??
+            receipt['created_at'] ??
+            receipt['updated_at'] ??
+            receipt['createdAt'] ??
+            receipt['updatedAt'],
+      ),
     );
   }
 
@@ -159,7 +164,9 @@ class _PaymentReceipt {
 
   static String _formatDateTime(dynamic dateTime) {
     final value = dateTime?.toString().trim() ?? '';
-    if (value.isEmpty) return 'May 11, 2026 | 10:30 AM';
+    if (value.isEmpty) {
+      return DateFormat('MMMM d, yyyy | h:mm a').format(DateTime.now());
+    }
 
     final parsedDate = DateTime.tryParse(value);
     if (parsedDate == null) return value;
