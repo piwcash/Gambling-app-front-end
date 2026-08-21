@@ -60,7 +60,7 @@ class _OverviewWidgerState extends State<OverviewWidger> {
 
         if (!hasOverviewData) {
           return Padding(
-            padding: EdgeInsets.symmetric(vertical: 45.h),
+            padding: EdgeInsets.symmetric(vertical: 100.h),
             child: const Center(
               child: AppText(
                 text: 'No overview data available',

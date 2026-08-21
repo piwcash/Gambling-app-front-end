@@ -34,15 +34,29 @@ class StandingsWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 15.w),
       child: GetBuilder<MatchDetailController>(
         builder: (controller) {
-          final standingTeams = _standingTeamsFromController(controller, teams);
+          final standingTeams = _standingTeamsFromController(controller);
           return Column(
             children: [
               if (controller.isStanding) ...{
                 StandingShimmer(),
               } else ...{
-                _StandingsTable(teams: standingTeams),
+                if (standingTeams.isEmpty)
+                  SizedBox(
+                    height: 200.h,
+                    child: Center(
+                      child: AppText(
+                        text: 'No data found',
+                        textSize: 14.spMin,
+                        color: AppColors.grey929292,
+                      ),
+                    ),
+                  )
+                else
+                  _StandingsTable(teams: standingTeams),
                 yHeight(15.h),
-                actionButtons(fixtureID: fixtureID ?? 0),
+                (standingTeams.isEmpty)
+                    ? SizedBox()
+                    : actionButtons(fixtureID: fixtureID ?? 0),
               },
             ],
           );
@@ -74,10 +88,9 @@ class StandingTeam {
 
 List<StandingTeam> _standingTeamsFromController(
   MatchDetailController controller,
-  List<StandingTeam> fallbackTeams,
 ) {
   final standings = controller.standingModel?.data ?? [];
-  if (standings.isEmpty) return fallbackTeams;
+  if (standings.isEmpty) return [];
 
   final homeTeamId = controller.matchDetailModel?.data?.homeTeamId;
   final awayTeamId = controller.matchDetailModel?.data?.awayTeamId;
