@@ -159,6 +159,7 @@ class MoreController extends GetxController
       final response = await _apiHelper.getApi(Constants.fetchProfileUrl);
       ApiResponse.getResponse(response);
       profileModel = ProfileModel.fromJson(response.body);
+      await Storage.saveValue('signup_data', profileModel!.toJson());
       isLoadProfile = false;
       update();
     } on ApiError catch (e) {

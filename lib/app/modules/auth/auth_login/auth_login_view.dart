@@ -30,7 +30,6 @@ class AuthLoginView extends GetView<AuthLoginController> {
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: AutofillGroup(
                   child: Form(
-                    key: controller.formKey,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,

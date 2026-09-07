@@ -78,7 +78,7 @@ class OtpVerifyController extends GetxController {
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.postApi(Constants.signupUrl, {
+      final response = await _apiHelper.postApi(Constants.forgotPasswordUrl, {
         "phone_number": phoneNumber,
       });
       ApiResponse.getResponse(response);

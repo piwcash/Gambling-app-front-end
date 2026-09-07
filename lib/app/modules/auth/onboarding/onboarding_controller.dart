@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/common/storage/storage.dart';
@@ -22,7 +23,14 @@ class OnboardingController extends GetxController {
 
   void navigateToNextScreen() {
     final token = Storage.getValue<String>(Constants.token)?.trim() ?? '';
-    Get.offAllNamed(token.isNotEmpty ? Routes.DASHBOARD : Routes.AUTH_LOGIN);
+    if (token.isEmpty) {
+      Get.offAllNamed(Routes.AUTH_LOGIN);
+      return;
+    }
+
+    final signupData = Storage.getValue<Map<String, dynamic>>('signup_data');
+    final step = signupData?['data']?['step']?.toString().trim();
+    Get.offAllNamed(step == "1" ? Routes.OTP_VERIFY : Routes.DASHBOARD);
   }
 
   @override
