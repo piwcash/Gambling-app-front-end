@@ -1,3 +1,4 @@
+import 'package:sportbetting/app/modules/betting/betting_preview_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -38,6 +39,28 @@ class HomeView extends GetView<HomeController> {
                   subtitle: AppStrings.greatSeeyouback,
                 );
               },
+            ),
+            yHeight(15.h),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () =>
+                        Get.to(() => const BettingPreviewView(jackpot: true)),
+                    icon: const Icon(Icons.emoji_events_outlined),
+                    label: const Text('Jackpot'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () =>
+                        Get.to(() => const BettingPreviewView(jackpot: false)),
+                    icon: const Icon(Icons.people_outline),
+                    label: const Text('Versus'),
+                  ),
+                ),
+              ],
             ),
             yHeight(15.h),
             Obx(() => monthHeader(context, controller)),

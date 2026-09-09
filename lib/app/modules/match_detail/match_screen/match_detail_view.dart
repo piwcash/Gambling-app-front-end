@@ -133,9 +133,7 @@ class MatchDetailView extends GetView<MatchDetailController> {
         controller.matchTimeStatus == MatchTimeStatus.completed;
     final data = controller.matchDetailModel?.data;
     return CommonButton(
-      title: isMatchCompleted
-          ? "View Team Leaderboard"
-          : "Vote For Winner Team",
+      title: isMatchCompleted ? "View Team Leaderboard" : "Bet on Match",
       textSize: 13,
       height: 42,
       onPressed: isMatchCompleted
@@ -159,10 +157,6 @@ class MatchDetailView extends GetView<MatchDetailController> {
                     icon: data?.awayTeam?.imagePath ?? "",
                   ),
                 ],
-                onConfirmVote: (team) => controller.teamVoteCall(
-                  fixtureId: data?.id?.toString(),
-                  teamId: team.teamId,
-                ),
               );
             },
     );

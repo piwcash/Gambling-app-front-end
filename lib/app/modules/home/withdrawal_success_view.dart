@@ -35,7 +35,7 @@ class WithdrawalSuccessView extends GetView<HomeController> {
                 AppAssets.iconsStarTick.svg(width: 75.w, height: 75.w),
                 yHeight(18.h),
                 AppText(
-                  text: 'Withdrawal Request \nSubmit!',
+                  text: 'Withdrawal Request\nSubmitted',
                   color: AppColors.whiteFCFDFD,
                   textSize: 29.spMin,
                   fontWeight: FontWeight.w700,
@@ -45,8 +45,7 @@ class WithdrawalSuccessView extends GetView<HomeController> {
                 ),
                 yHeight(8.h),
                 AppText(
-                  text:
-                      'Your withdrawal of \$500 has been summited\nsuccessfully.',
+                  text: 'Your withdrawal request has been submitted.',
                   color: AppColors.grey929292,
                   fontWeight: FontWeight.w500,
                   textAlign: TextAlign.center,
@@ -121,7 +120,7 @@ class _PaymentDetailCard extends StatelessWidget {
             value: receipt.amountPaid,
           ),
           _PaymentDetailRow(
-            label: 'Plateform Fee(%)',
+            label: 'Convenience fee',
             value: receipt.platformFee,
             valueColor: AppColors.redFF2C32,
           ),
@@ -162,10 +161,10 @@ class _PaymentReceipt {
   final String status;
 
   const _PaymentReceipt({
-    this.amountPaid = r'$500.00',
-    this.platformFee = r'$25.00',
-    this.amountReceived = r'$475.00',
-    this.transactionId = 'HGJH534534',
+    this.amountPaid = '—',
+    this.platformFee = '—',
+    this.amountReceived = '—',
+    this.transactionId = '—',
     this.status = 'Pending',
   });
 
@@ -180,17 +179,17 @@ class _PaymentReceipt {
       transactionId:
           receipt['transaction_reference']?.toString() ??
           receipt['transaction_id']?.toString() ??
-          'HGJH534534',
+          '—',
       status: _formatStatus(receipt['status']),
     );
   }
 
   static String _formatAmount(dynamic amount, String? currency) {
     final value = double.tryParse(amount?.toString() ?? '');
-    if (value == null) return r'$2.00';
+    if (value == null) return '—';
 
-    final symbol = currency?.toUpperCase() == 'USD' ? r'$' : '';
-    return '$symbol${value.toStringAsFixed(2)}';
+    final code = currency?.trim().toUpperCase() ?? '';
+    return '${value.toStringAsFixed(2)}${code.isEmpty ? '' : ' $code'}';
   }
 
   static String _formatStatus(dynamic status) {

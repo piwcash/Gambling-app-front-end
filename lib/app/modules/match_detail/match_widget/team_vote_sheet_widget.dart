@@ -38,55 +38,93 @@ class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
       ),
       child: SafeArea(
         top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AppText(
-              text: 'Team Voting',
-              color: AppColors.white,
-              fontWeight: FontWeight.w700,
-              fontFamily: AppStrings.fontFamilyManrope,
-            ),
-            yHeight(10.h),
-            for (var index = 0; index < widget.teams.length; index++) ...[
-              _TeamVoteTile(
-                team: widget.teams[index],
-                isSelected: selectedIndex == index,
-                onTap: () => setState(() => selectedIndex = index),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppText(
+                text: 'Match Betting',
+                color: AppColors.white,
+                fontWeight: FontWeight.w700,
+                fontFamily: AppStrings.fontFamilyManrope,
               ),
-              if (index != widget.teams.length - 1) SizedBox(height: 9.h),
-            ],
-            yHeight(22.h),
-            Row(
-              children: [
-                Expanded(
-                  child: CommonButton(
-                    title: 'Cancel',
-                    backgroundColor: AppColors.black0D1114,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
+              yHeight(10.h),
+              for (var index = 0; index < widget.teams.length; index++) ...[
+                _TeamVoteTile(
+                  team: widget.teams[index],
+                  isSelected: selectedIndex == index,
+                  onTap: () => setState(() => selectedIndex = index),
                 ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: CommonButton(
-                    title: 'Confirm Vote',
-                    backgroundColor: AppColors.amaranth,
-                    onPressed: widget.teams.isEmpty
-                        ? null
-                        : () {
-                            final selectedTeam = widget.teams[selectedIndex];
-                            if (widget.onConfirmVote != null) {
-                              widget.onConfirmVote!(selectedTeam);
-                            } else {
-                              Navigator.of(context).pop();
-                            }
-                          },
-                  ),
-                ),
+                if (index != widget.teams.length - 1) SizedBox(height: 9.h),
               ],
-            ),
-          ],
+              yHeight(9.h),
+              _TeamVoteTile(
+                team: const TeamVoteOption(
+                  name: 'Draw',
+                  shortCode: 'Tie',
+                  icon: '',
+                ),
+                isSelected: selectedIndex == widget.teams.length,
+                onTap: () =>
+                    setState(() => selectedIndex = widget.teams.length),
+              ),
+              yHeight(16.h),
+              const AppText(text: 'Buy-in: 25 HTG'),
+              yHeight(8.h),
+              const AppText(
+                text:
+                    'Starting share: 33.33% per outcome. Live shares are not available yet.',
+              ),
+              yHeight(8.h),
+              const AppText(
+                text:
+                    'Example: at 70% support, a winning 25 HTG bet returns 31.25 HTG including your stake and after the 5% stake fee.',
+              ),
+              yHeight(22.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: CommonButton(
+                      title: 'Cancel',
+                      backgroundColor: AppColors.black0D1114,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: CommonButton(
+                      title: 'Review Bet',
+                      backgroundColor: AppColors.amaranth,
+                      onPressed: widget.teams.isEmpty
+                          ? null
+                          : () {
+                              final outcome =
+                                  selectedIndex == widget.teams.length
+                                  ? 'Draw'
+                                  : widget.teams[selectedIndex].name;
+                              showDialog<void>(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: const Text('Review bet'),
+                                  content: Text(
+                                    '$outcome\nStake: 25 HTG\n\nEstimated return will be available with live selection percentages.\n\nBetting is not available yet. No bet has been placed.',
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(context),
+                                      child: const Text('Back'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -229,6 +267,9 @@ class _TeamIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (path.isEmpty) {
+      return const Icon(Icons.sports_soccer, color: Colors.white, size: 42);
+    }
     if (path.startsWith('http')) {
       return CustomCacheNetworkImage(
         img: path,

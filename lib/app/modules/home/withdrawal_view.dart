@@ -30,7 +30,7 @@ class _WithdrawalViewState extends State<WithdrawalView> {
       (double.tryParse(_amountController.text.trim()) ?? 0) > 0;
 
   String get _withdrawalAmount =>
-      (_selectedAmount ?? _amountController.text.trim()).replaceAll('\$', '');
+      (_selectedAmount ?? _amountController.text.trim()).replaceAll(' HTG', '');
 
   String get _currentTokens {
     final arguments = Get.arguments;
@@ -71,14 +71,14 @@ class _WithdrawalViewState extends State<WithdrawalView> {
               child: ListView(
                 padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 24.h),
                 children: [
-                  const CommonHeader(title: 'Vote Balance'),
+                  const CommonHeader(title: 'Withdraw'),
                   yHeight(22.h),
                   _WalletBalanceCard(tokens: _currentTokens),
                   yHeight(18.h),
                   CustomTextField(
                     controller: _amountController,
                     label: 'Enter withdrawal amount',
-                    hintText: '\$0.00',
+                    hintText: '0.00',
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
@@ -89,7 +89,7 @@ class _WithdrawalViewState extends State<WithdrawalView> {
                     ],
                     onChanged: _onManualAmountChanged,
                     prefixIcon: AppText(
-                      text: '\$',
+                      text: 'HTG',
                       textSize: 14.spMin,
                       color: AppColors.whiteFCFDFD,
                       fontWeight: FontWeight.w800,
@@ -98,7 +98,7 @@ class _WithdrawalViewState extends State<WithdrawalView> {
                   ),
                   yHeight(18.h),
                   AppText(
-                    text: 'Minimum Withdrawal: \$10',
+                    text: 'Convenience fee: 5%',
                     fontWeight: FontWeight.w600,
                     color: AppColors.white,
                     fontFamily: AppStrings.fontFamilyManrope,
@@ -117,6 +117,21 @@ class _WithdrawalViewState extends State<WithdrawalView> {
                         if (amount != _withdrawalAmounts.last) xWidth(12.w),
                       ],
                     ],
+                  ),
+                  yHeight(24.h),
+                  AppText(
+                    text:
+                        'Estimated fee: ${((double.tryParse(_withdrawalAmount) ?? 0) * .05).toStringAsFixed(2)} HTG',
+                  ),
+                  yHeight(10.h),
+                  AppText(
+                    text:
+                        'Estimated amount received: ${((double.tryParse(_withdrawalAmount) ?? 0) * .95).toStringAsFixed(2)} HTG',
+                  ),
+                  yHeight(10.h),
+                  const AppText(
+                    text:
+                        'Final fee and amount are confirmed when your withdrawal is processed.',
                   ),
                 ],
               ),
@@ -242,4 +257,9 @@ class _WalletBalanceCard extends StatelessWidget {
   }
 }
 
-const List<String> _withdrawalAmounts = ['\$10', '\$20', '\$30', '\$40'];
+const List<String> _withdrawalAmounts = [
+  '100 HTG',
+  '250 HTG',
+  '500 HTG',
+  '1000 HTG',
+];
