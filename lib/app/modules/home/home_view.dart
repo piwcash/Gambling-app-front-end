@@ -365,13 +365,16 @@ class MatchCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AppText(
-                  text: match.league,
-                  color: AppColors.grey929292,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: AppStrings.fontFamilyManrope,
+                Expanded(
+                  child: AppText(
+                    text: match.league,
+                    color: AppColors.grey929292,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: AppStrings.fontFamilyManrope,
+                    maxlines: 1,
+                  ),
                 ),
-                const Spacer(),
+                SizedBox(width: 8.w),
                 (controller.selectedMatchTab.value == 0)
                     ? AppAssets.iconsLive.svg()
                     : (controller.selectedMatchTab.value == 1)

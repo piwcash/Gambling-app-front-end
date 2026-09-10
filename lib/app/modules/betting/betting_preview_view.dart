@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sportbetting/app/modules/betting/versus_requests_view.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
@@ -101,7 +102,9 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: AppText(
+            lineHeight: 1.4,
             text: 'Enter goal times as minutes, for example 23 or 45+2.',
+            color: AppColors.black,
           ),
         ),
       );
@@ -113,6 +116,8 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: AppText(
+            color: AppColors.black,
+            lineHeight: 1.4,
             text:
                 'Add one scorer and goal time for every predicted goal, matching each team’s score.',
           ),
@@ -126,6 +131,8 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: AppText(
+            lineHeight: 1.4,
+            color: AppColors.black,
             text: 'Enter a valid phone number and a stake greater than zero.',
           ),
         ),
@@ -140,15 +147,17 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
         ),
         content: SingleChildScrollView(
           child: AppText(
+            color: AppColors.black,
+            lineHeight: 1.4,
             text: widget.jackpot
-                ? 'Home ${_home.text} – ${_away.text} Away\n${_goals.map((g) => '${g.home ? "Home" : "Away"}: ${g.player.text}, ${g.minute.text} min').join('\n')}\n\nEntry: 1,000 HTG\nPrize: 50,000 HTG\n\nMatch selection and entry are not available yet. No bet has been placed.'
-                : 'Opponent: ${_phone.text}\nEach player: ${_stake.text} HTG\nTotal pot: ${int.parse(_stake.text) * 2} HTG\n\nAfter accepting, your opponent chooses the match. Team selection follows. A draw loses both stakes.\n\nInvitations are not available yet. No request has been sent.',
+                ? 'Home ${_home.text} – ${_away.text} Away\n${_goals.map((g) => '${g.home ? "Home" : "Away"}: ${g.player.text}, ${g.minute.text} min').join('\n')}\n\nEntry: 1,000\nPrize: 50,000 \nMatch selection and entry are not available yet. No bet has been placed.'
+                : 'Opponent: ${_phone.text}\nEach player: ${_stake.text} \nTotal pot: ${int.parse(_stake.text) * 2} \nAfter accepting, your opponent chooses the match. Team selection follows. A draw loses both stakes.\n\nInvitations are not available yet. No request has been sent.',
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const AppText(text: 'Back to edit'),
+            child: const AppText(color: AppColors.black, text: 'Back to edit'),
           ),
         ],
       ),
@@ -182,9 +191,7 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppText(
-                        text: widget.jackpot
-                            ? '50,000 HTG'
-                            : 'Challenge a friend',
+                        text: widget.jackpot ? '50,000' : 'Challenge a friend',
                         textSize: 20,
                       ),
                       yHeight(10),
@@ -194,7 +201,7 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
                         fontFamily: AppStrings.fontFamilyManrope,
                         lineHeight: 1.4,
                         text: widget.jackpot
-                            ? '1,000 HTG entry • Shared jackpot\nPredict the final score, every scorer and every goal time correctly.'
+                            ? '1,000 entry • Shared jackpot\nPredict the final score, every scorer and every goal time correctly.'
                             : 'Find an opponent by phone number. Both players contribute an equal stake. The winner receives the whole pot; a draw loses both stakes.',
                       ),
                     ],
@@ -277,7 +284,7 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
                 ),
               ] else ...[
                 _field('Opponent phone number (with country code)', _phone),
-                _field('Stake per player (HTG)', _stake, numeric: true),
+                _field('Stake per player', _stake, numeric: true),
                 AppText(
                   lineHeight: 1.4,
                   textSize: 15,
@@ -291,6 +298,17 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
                 title: widget.jackpot ? 'Review prediction' : 'Review request',
                 onPressed: _review,
               ),
+              if (!widget.jackpot) ...[
+                yHeight(16),
+                OutlinedButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const VersusRequestsView(),
+                    ),
+                  ),
+                  child: const AppText(text: 'View requests'),
+                ),
+              ],
               yHeight(16),
               AppText(
                 text: 'Preview only. Betting is not available yet.',
