@@ -122,7 +122,7 @@ class _VoteCountBadge extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AppAssets.iconsCoins.svg(),
+          AppAssets.iconsCoin.svg(),
           xWidth(5.w),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

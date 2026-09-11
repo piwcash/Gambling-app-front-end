@@ -5,6 +5,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/odd_winning_percentage_model.dart';
 import 'package:sportbetting/app/models/player_leader_board_model.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
 import 'package:sportbetting/app/models/over_view_model.dart';
@@ -30,6 +31,7 @@ class MatchDetailController extends GetxController {
   final RxBool isLeaderBoard = false.obs;
   PlayerLeaderBoardModel? playerLeaderBoardModel;
   TeamLeaderBoardModel? teamLeaderBoardModel;
+  OddWinningPercentageModel? oddWinningPercentageModel;
   String? _leaderBoardMatchId;
   String _leaderBoardType = LeaderBoardType.player;
 
@@ -348,8 +350,130 @@ class MatchDetailController extends GetxController {
       update();
     }
   }
+
+  //  Odd Winning Percentage Showing
+  Future<void> oddWinningPercentageCall({required String? fixtureId}) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final url = Uri.parse(
+        Constants.oddWinningPercentageUrl,
+      ).replace(queryParameters: {'fixture_id': fixtureId}).toString();
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      oddWinningPercentageModel = OddWinningPercentageModel.fromJson(
+        response.body,
+      );
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Versus Request
+  Future<void> versusRequestCall({
+    required String opponentPhone,
+    required int betAmount,
+  }) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.versusRequestUrl, {
+        "opponent_phone": opponentPhone,
+        "bet_amount": betAmount,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Join Jackpot
+  Future<void> joinJackpotCall({
+    required int fixtureId,
+    required int predictedHomeScore,
+    required int predictedAwayScore,
+    required List<Map<String, dynamic>> predictedScorers,
+  }) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.joinJackpotUrl, {
+        "fixture_id": fixtureId,
+        "predicted_home_score": predictedHomeScore,
+        "predicted_away_score": predictedAwayScore,
+        "predicted_scorers": predictedScorers,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Accetp or Decline request versus
+  Future<void> accepOrDeclineCall({required int id}) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final url = Constants.respondToVersusUrl(id);
+      final response = await _apiHelper.getApi(url);
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Incoming versus
+
+  Future<void> incomingVerseCall() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(
+        Constants.incomingVerseRequestUrl,
+      );
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
 }
 
+//  ---------- Model ------------------
 abstract class TeamVoteType {
   static const String winner = 'best';
 }

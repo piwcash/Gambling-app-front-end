@@ -1,5 +1,7 @@
+import 'package:sportbetting/app/models/odd_winning_percentage_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -8,6 +10,7 @@ import 'package:sportbetting/app/common_widget/custom_cache_networking_image.dar
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/betting_preview_view.dart';
 
 class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
   late int selectedIndex;
@@ -28,6 +31,7 @@ class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final odds = widget.odds?.data;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(15.w, 21.h, 15.w, 20.h),
@@ -58,30 +62,51 @@ class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
                 ),
                 if (index != widget.teams.length - 1) SizedBox(height: 9.h),
               ],
-              yHeight(9.h),
-              _TeamVoteTile(
-                team: const TeamVoteOption(
-                  name: 'Draw',
-                  shortCode: 'Tie',
-                  icon: '',
+              // Add this section for odd winning percentages section
+              yHeight(15.h),
+
+              if (odds != null) ...[
+                AppText(
+                  text:
+                      'Home team has a ${odds.homeWin?.percentage ?? "—"}% chance of winning, based on ${odds.homeWin?.betCount ?? 0} bets. '
+                      'Away team has a ${odds.awayWin?.percentage ?? "—"}% chance of winning, based on ${odds.awayWin?.betCount ?? 0} bets. '
+                      'There is a ${odds.tie?.percentage ?? "—"}% chance of a tie, based on ${odds.tie?.betCount ?? 0} bets. '
+                      'A total of ${odds.totalBets ?? 0} bets have been placed. '
+                      'The cost per bet is ${odds.betCost?.toString() ?? "—"}.',
+                  color: AppColors.white,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  lineHeight: 1.5,
+                  textSize: 13.spMin,
+                  maxlines: 5,
+                  textAlign: TextAlign.center,
                 ),
-                isSelected: selectedIndex == widget.teams.length,
-                onTap: () =>
-                    setState(() => selectedIndex = widget.teams.length),
+
+                yHeight(13.h),
+              ],
+              // Jackpot And Versus
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () =>
+                          Get.to(() => const BettingPreviewView(jackpot: true)),
+                      icon: const Icon(Icons.emoji_events_outlined),
+                      label: const Text('Jackpot'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Get.to(
+                        () => const BettingPreviewView(jackpot: false),
+                      ),
+                      icon: const Icon(Icons.people_outline),
+                      label: const Text('Versus'),
+                    ),
+                  ),
+                ],
               ),
-              yHeight(16.h),
-              const AppText(text: 'Buy-in: 25 HTG'),
-              yHeight(8.h),
-              const AppText(
-                text:
-                    'Starting share: 33.33% per outcome. Live shares are not available yet.',
-              ),
-              yHeight(8.h),
-              const AppText(
-                text:
-                    'Example: at 70% support, a winning 25 HTG bet returns 31.25 HTG including your stake and after the 5% stake fee.',
-              ),
-              yHeight(22.h),
+              yHeight(15.h),
               Row(
                 children: [
                   Expanded(
@@ -94,30 +119,17 @@ class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
                   SizedBox(width: 12.w),
                   Expanded(
                     child: CommonButton(
-                      title: 'Review Bet',
+                      title: 'Confirm Vote',
                       backgroundColor: AppColors.amaranth,
                       onPressed: widget.teams.isEmpty
                           ? null
                           : () {
-                              final outcome =
-                                  selectedIndex == widget.teams.length
-                                  ? 'Draw'
-                                  : widget.teams[selectedIndex].name;
-                              showDialog<void>(
-                                context: context,
-                                builder: (context) => AlertDialog(
-                                  title: const Text('Review bet'),
-                                  content: Text(
-                                    '$outcome\nStake: 25 HTG\n\nEstimated return will be available with live selection percentages.\n\nBetting is not available yet. No bet has been placed.',
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(context),
-                                      child: const Text('Back'),
-                                    ),
-                                  ],
-                                ),
-                              );
+                              final selectedTeam = widget.teams[selectedIndex];
+                              if (widget.onConfirmVote != null) {
+                                widget.onConfirmVote!(selectedTeam);
+                              } else {
+                                Navigator.of(context).pop();
+                              }
                             },
                     ),
                   ),
@@ -146,12 +158,14 @@ class TeamVoteOption {
 }
 
 class TeamVoteSheetWidget extends StatefulWidget {
+  final OddWinningPercentageModel? odds;
   final List<TeamVoteOption> teams;
   final int initialSelectedIndex;
   final ValueChanged<TeamVoteOption>? onConfirmVote;
 
   const TeamVoteSheetWidget({
     super.key,
+    this.odds,
     this.teams = const [
       TeamVoteOption(
         name: 'Man United',
@@ -289,6 +303,7 @@ class _TeamIcon extends StatelessWidget {
 
 Future<T?> showTeamVoteSheet<T>({
   required BuildContext context,
+  OddWinningPercentageModel? odds,
   List<TeamVoteOption>? teams,
   int initialSelectedIndex = 0,
   ValueChanged<TeamVoteOption>? onConfirmVote,
@@ -299,6 +314,7 @@ Future<T?> showTeamVoteSheet<T>({
     barrierColor: AppColors.black.withValues(alpha: .72),
     isScrollControlled: true,
     builder: (_) => TeamVoteSheetWidget(
+      odds: odds,
       teams:
           teams ??
           const [

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:sportbetting/app/modules/betting/versus_requests_view.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sportbetting/app/common/util/extensions.dart';
+import 'package:sportbetting/app/constants/app_assets.dart';
+import 'package:sportbetting/app/common_widget/custom_text_field.dart';
+import 'package:get/get.dart';
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/versus_requests_view.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
 
 /// Local forms only. Submission awaits the betting API integration.
 class BettingPreviewView extends StatefulWidget {
@@ -20,7 +27,7 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
   final _home = TextEditingController();
   final _away = TextEditingController();
   final _phone = TextEditingController();
-  final _stake = TextEditingController(text: '25');
+  final _stake = TextEditingController(text: '');
   final List<
     ({TextEditingController player, TextEditingController minute, bool home})
   >
@@ -91,7 +98,7 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
     );
   }
 
-  void _review() {
+  Future<void> _review() async {
     if (!_form.currentState!.validate()) return;
     if (widget.jackpot &&
         _goals.any(
@@ -139,6 +146,17 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
       );
       return;
     }
+    if (!widget.jackpot) {
+      Get.toNamed(
+        Routes.VERSUS_REQUEST_SUCCESS,
+        arguments: {'opponentPhone': _phone.text.trim()},
+      );
+      // await Get.find<MatchDetailController>().versusRequestCall(
+      //   opponentPhone: _phone.text.trim(),
+      //   betAmount: int.parse(_stake.text.trim()),
+      // );
+      return;
+    }
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -173,42 +191,75 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
       ),
       child: Scaffold(
         appBar: AppBar(
-          title: AppText(
-            text: widget.jackpot ? 'Jackpot' : 'Versus',
-            textSize: 18,
-            fontWeight: FontWeight.w600,
+          leading: IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => Navigator.of(context).maybePop(),
+            icon: AppAssets.iconsBackIcon.svg(width: 20.w, height: 15.h),
           ),
+          title: widget.jackpot
+              ? const AppText(
+                  text: 'Jackpot',
+                  textSize: 18,
+                  fontWeight: FontWeight.w600,
+                )
+              : null,
+          backgroundColor: widget.jackpot ? null : AppColors.backgroundColor,
+          surfaceTintColor: widget.jackpot ? null : Colors.transparent,
         ),
-        body: Form(
-          key: _form,
-          child: ListView(
-            padding: const EdgeInsets.all(15),
-            children: [
-              Card(
+        bottomNavigationBar: widget.jackpot
+            ? null
+            : SafeArea(
+                top: false,
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.fromLTRB(15, 12, 15, 16),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      AppText(
-                        text: widget.jackpot ? '50,000' : 'Challenge a friend',
-                        textSize: 20,
+                      CommonButton(
+                        title: 'Send Request',
+                        backgroundColor: const Color(0xFFE50914),
+                        onPressed: _review,
                       ),
-                      yHeight(10),
-                      AppText(
-                        textSize: 14,
-                        fontWeight: FontWeight.w400,
-                        fontFamily: AppStrings.fontFamilyManrope,
-                        lineHeight: 1.4,
-                        text: widget.jackpot
-                            ? '1,000 entry • Shared jackpot\nPredict the final score, every scorer and every goal time correctly.'
-                            : 'Find an opponent by phone number. Both players contribute an equal stake. The winner receives the whole pot; a draw loses both stakes.',
+                      yHeight(12),
+                      CommonButton(
+                        title: 'View Request',
+                        backgroundColor: AppColors.black0D1114,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const VersusRequestsView(),
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
-              yHeight(10),
+        body: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(15),
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: widget.jackpot ? '50,000' : 'Challenge a Friend',
+                    textSize: 20,
+                  ),
+                  yHeight(10),
+                  AppText(
+                    textSize: 15,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: AppStrings.fontFamilyManrope,
+                    lineHeight: 1.3,
+                    color: AppColors.grey929292,
+                    text: widget.jackpot
+                        ? '1,000 entry • Shared jackpot\nPredict the final score, every scorer and every goal time correctly.'
+                        : 'Find an opponent by phone number. Both players contribute an equal stake. The winner receives the whole pot; a draw means both players lose their stakes.',
+                  ),
+                ],
+              ),
+              yHeight(18),
               if (widget.jackpot) ...[
                 const ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -283,40 +334,61 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
                   label: const AppText(text: 'Add predicted goal'),
                 ),
               ] else ...[
-                _field('Opponent phone number (with country code)', _phone),
-                _field('Stake per player', _stake, numeric: true),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: CustomTextField(
+                    controller: _phone,
+                    label: 'Opponent phone number',
+                    prefixIcon: const Icon(Icons.phone_outlined, size: 16),
+                    hintText: 'Enter phone number with country code',
+                    keyboardType: TextInputType.phone,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Required';
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: CustomTextField(
+                    controller: _stake,
+                    label: 'Bet Amount',
+                    hintText: 'Enter bet amount',
+                    prefixIcon: const Icon(Icons.payments_outlined, size: 16),
+                    keyboardType: TextInputType.number,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Required';
+                      }
+                      if (int.tryParse(value) == null || int.parse(value) < 0) {
+                        return 'Enter a valid whole number';
+                      }
+                      return null;
+                    },
+                  ),
+                ),
                 AppText(
-                  lineHeight: 1.4,
-                  textSize: 15,
+                  lineHeight: 1.5,
+                  textSize: 14,
                   color: AppColors.grey676D73,
                   text:
                       '1. Send a request\n2. Opponent accepts and chooses a match\n3. Select teams and confirm equal stakes\n4. Follow the match and result',
                 ),
               ],
-              yHeight(24),
-              CommonButton(
-                title: widget.jackpot ? 'Review prediction' : 'Review request',
-                onPressed: _review,
-              ),
-              if (!widget.jackpot) ...[
+              if (widget.jackpot) ...[
+                yHeight(24),
+                CommonButton(title: 'Review prediction', onPressed: _review),
                 yHeight(16),
-                OutlinedButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const VersusRequestsView(),
-                    ),
-                  ),
-                  child: const AppText(text: 'View requests'),
+                AppText(
+                  text: 'Preview only. Betting is not available yet.',
+                  textAlign: TextAlign.center,
+                  textSize: 15,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  color: AppColors.grey676D73,
                 ),
               ],
-              yHeight(16),
-              AppText(
-                text: 'Preview only. Betting is not available yet.',
-                textAlign: TextAlign.center,
-                textSize: 15,
-                fontFamily: AppStrings.fontFamilyManrope,
-                color: AppColors.grey676D73,
-              ),
             ],
           ),
         ),

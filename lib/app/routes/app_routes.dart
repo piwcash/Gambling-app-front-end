@@ -1,6 +1,9 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const BETTING_MATCH_CONFIRM = _Paths.BETTING_MATCH_CONFIRM;
+  static const VERSUS_DETAIL = _Paths.VERSUS_DETAIL;
+  static const VERSUS_REQUEST_SUCCESS = _Paths.VERSUS_REQUEST_SUCCESS;
   static const LEADERBOARD = _Paths.LEADERBOARD;
   static const RECENT_TRANSACTION = _Paths.RECENT_TRANSACTION;
   static const Withdrawal = _Paths.Withdrawal;
@@ -46,6 +49,9 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const BETTING_MATCH_CONFIRM = '/betting_match_confirm';
+  static const VERSUS_DETAIL = '/versus_detail';
+  static const VERSUS_REQUEST_SUCCESS = '/versus_request_success';
   static const WITHDRAWALSUCCESS = '/withdrawal_success';
   static const LEADERBOARD = '/leader_board';
   static const RECENT_TRANSACTION = '/recen_transaction';

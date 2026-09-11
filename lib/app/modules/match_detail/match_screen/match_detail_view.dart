@@ -140,9 +140,14 @@ class MatchDetailView extends GetView<MatchDetailController> {
           ? () => Get.to(
               () => TeamLeaderBoardWidget(matchId: data?.id?.toString()),
             )
-          : () {
+          : () async {
+              await controller.oddWinningPercentageCall(
+                fixtureId: data?.id?.toString(),
+              );
+              if (!context.mounted) return;
               showTeamVoteSheet(
                 context: context,
+                odds: controller.oddWinningPercentageModel,
                 teams: [
                   TeamVoteOption(
                     teamId: data?.homeTeamId?.toString(),
@@ -157,6 +162,10 @@ class MatchDetailView extends GetView<MatchDetailController> {
                     icon: data?.awayTeam?.imagePath ?? "",
                   ),
                 ],
+                onConfirmVote: (team) => controller.teamVoteCall(
+                  fixtureId: data?.id?.toString(),
+                  teamId: team.teamId,
+                ),
               );
             },
     );

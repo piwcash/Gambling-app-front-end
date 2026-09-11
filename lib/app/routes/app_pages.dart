@@ -1,4 +1,7 @@
-import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/betting_match_confirm_view.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/versus_detail_view.dart';
+import 'package:get/get.dart';
+import 'package:sportbetting/app/modules/match_detail/match_widget/verse_request_successfully.dart';
 import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_binding.dart';
 import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_view.dart';
 import 'package:sportbetting/app/modules/auth/forgot_password/forgot_binding.dart';
@@ -144,6 +147,25 @@ abstract class AppPages {
       name: Routes.LEADERBOARD,
       page: () => PlayerLearderBoardWidget(),
       binding: MoreBinding(),
+    ),
+    GetPage(
+      name: Routes.BETTING_MATCH_CONFIRM,
+      page: () => const BettingMatchConfirmView(),
+    ),
+    GetPage(
+      name: Routes.VERSUS_DETAIL,
+      page: () => const VersusDetailView(),
+    ),
+    GetPage(
+      name: Routes.VERSUS_REQUEST_SUCCESS,
+      page: () {
+        final arguments = Get.arguments;
+        return VerseRequestSuccessfully(
+          opponentPhone: arguments is Map
+              ? arguments['opponentPhone']?.toString() ?? ''
+              : '',
+        );
+      },
     ),
     GetPage(
       name: Routes.VOTE_SUCCESS,

@@ -71,6 +71,30 @@ flutter:
 
 
   fonts:
+    - family: Lunasima
+      fonts:
+        - asset: assets/fonts/Lunasima-Regular.ttf
+          weight: 400
+    - family: Noto Sans Display
+      fonts:
+        - asset: assets/fonts/NotoSansDisplay.ttf
+          weight: 400
+    - family: Great Vibes
+      fonts:
+        - asset: assets/fonts/GreatVibes-Regular.ttf
+          weight: 400
+    - family: Cinzel Decorative
+      fonts:
+        - asset: assets/fonts/CinzelDecorative-Regular.ttf
+          weight: 400
+    - family: Cormorant Infant
+      fonts:
+        - asset: assets/fonts/CormorantInfant.ttf
+          weight: 400
+    - family: Style Script
+      fonts:
+        - asset: assets/fonts/StyleScript-Regular.ttf
+          weight: 400
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope-Regular.ttf
