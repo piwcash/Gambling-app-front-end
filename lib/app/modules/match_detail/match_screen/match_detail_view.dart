@@ -17,6 +17,7 @@ import 'package:sportbetting/app/modules/match_detail/match_widget/statics_widge
 import 'package:sportbetting/app/modules/match_detail/match_widget/team_leader_board_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/team_vote_sheet_widget.dart';
 import '../../../common_widget/custom_cache_networking_image.dart';
+import '../match_widget/jackpot_listing_view.dart';
 import 'match_detail_controller.dart';
 
 class MatchDetailView extends GetView<MatchDetailController> {
@@ -67,9 +68,21 @@ class MatchDetailView extends GetView<MatchDetailController> {
             ).paddingSymmetric(horizontal: 15.w, vertical: 10.h),
             leagueBar(),
             scoreHeader(),
+
             _winnerTeamButton(context).paddingSymmetric(horizontal: 15.w),
 
-            yHeight(12.h),
+            yHeight(5.h),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const JackpotDetailsScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.emoji_events_outlined),
+              label: const Text('View Jackpot'),
+            ),
+            yHeight(5.h),
             Obx(
               () => _MatchTabs(
                 controller: controller,
@@ -144,9 +157,13 @@ class MatchDetailView extends GetView<MatchDetailController> {
               await controller.oddWinningPercentageCall(
                 fixtureId: data?.id?.toString(),
               );
+              await controller.squadPlayerListingCall(
+                fixtureId: data?.id?.toString(),
+              );
               if (!context.mounted) return;
               showTeamVoteSheet(
                 context: context,
+                fixtureId: data?.id?.toString(),
                 odds: controller.oddWinningPercentageModel,
                 teams: [
                   TeamVoteOption(

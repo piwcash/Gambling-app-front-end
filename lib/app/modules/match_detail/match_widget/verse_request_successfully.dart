@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
 
 class VerseRequestSuccessfully extends StatelessWidget {
   const VerseRequestSuccessfully({super.key, required this.opponentPhone});
@@ -68,7 +70,7 @@ class VerseRequestSuccessfully extends StatelessWidget {
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
-                        horizontal: 13.w,
+                        horizontal: 10.w,
                         vertical: 18.h,
                       ),
                       decoration: BoxDecoration(
@@ -104,6 +106,15 @@ class VerseRequestSuccessfully extends StatelessWidget {
                               fontFamily: AppStrings.fontFamilyManrope,
                               fontWeight: FontWeight.w600,
                               maxlines: 2,
+                            ),
+                          ),
+                          SizedBox(width: 10.w),
+                          CommonButton(
+                            title: "Back",
+                            height: 27.h,
+                            width: 70.w,
+                            onPressed: () => Navigator.of(context).popUntil(
+                              ModalRoute.withName(Routes.MATCH_DETAIL),
                             ),
                           ),
                         ],

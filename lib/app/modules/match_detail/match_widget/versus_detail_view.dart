@@ -5,8 +5,9 @@ import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
 
-import '../../../routes/app_pages.dart';
+import '../match_screen/match_detail_controller.dart';
 
 /// Request details UI. Returns the selected response to the caller.
 class VersusDetailView extends StatefulWidget {
@@ -14,10 +15,12 @@ class VersusDetailView extends StatefulWidget {
     super.key,
     this.opponentName = 'Leslie Alexander',
     this.betAmount = 25,
+    this.profilePhoto,
   });
 
   final String opponentName;
-  final int betAmount;
+  final int? betAmount;
+  final String? profilePhoto;
 
   @override
   State<VersusDetailView> createState() => _VersusDetailViewState();
@@ -26,8 +29,38 @@ class VersusDetailView extends StatefulWidget {
 class _VersusDetailViewState extends State<VersusDetailView> {
   int _selectedTeam = 0;
   static const _red = Color(0xFFE50914);
+  bool _submitting = false;
 
-  Widget _team(int index, String name, String league, String asset) {
+  Future<void> _chooseTeam() async {
+    if (_submitting) return;
+    final arguments = Get.arguments;
+    final requestId = arguments is Map
+        ? int.tryParse(arguments['requestId']?.toString() ?? '')
+        : null;
+    final controller = Get.find<MatchDetailController>();
+    final match = controller.matchDetailModel?.data;
+    // The accepted response's fixture_id is passed as teamId by this flow.
+    final teamId = arguments is Map && arguments.containsKey('teamId')
+        ? int.tryParse(arguments['teamId']?.toString() ?? '')
+        : (_selectedTeam == 0 ? match?.homeTeamId : match?.awayTeamId);
+    if (requestId == null || requestId <= 0 || teamId == null || teamId <= 0) {
+      Get.snackbar(
+        'Error',
+        'Request or team details are unavailable.',
+        colorText: AppColors.white,
+      );
+      return;
+    }
+    _submitting = true;
+    try {
+      Get.toNamed(Routes.BETTING_MATCH_CONFIRM);
+      // await controller.chooseTeamCall(id: requestId, teamId: teamId);
+    } finally {
+      _submitting = false;
+    }
+  }
+
+  Widget _team(int index, String name, String subtitle, String imageUrl) {
     final selected = _selectedTeam == index;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -45,7 +78,23 @@ class _VersusDetailViewState extends State<VersusDetailView> {
           ),
           child: Row(
             children: [
-              Image.asset(asset, width: 40, height: 40, fit: BoxFit.contain),
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: imageUrl.trim().isEmpty
+                    ? const Icon(
+                        Icons.shield_outlined,
+                        color: AppColors.grey929292,
+                      )
+                    : Image.network(
+                        imageUrl,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const Icon(
+                          Icons.shield_outlined,
+                          color: AppColors.grey929292,
+                        ),
+                      ),
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -58,7 +107,7 @@ class _VersusDetailViewState extends State<VersusDetailView> {
                     ),
                     const SizedBox(height: 3),
                     AppText(
-                      text: league,
+                      text: subtitle,
                       textSize: 12,
                       color: AppColors.grey929292,
                     ),
@@ -80,6 +129,8 @@ class _VersusDetailViewState extends State<VersusDetailView> {
 
   @override
   Widget build(BuildContext context) {
+    final fixture =
+        Get.find<MatchDetailController>().versusMatchDeatilModel?.data?.fixture;
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
@@ -102,10 +153,16 @@ class _VersusDetailViewState extends State<VersusDetailView> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(15, 25, 15, 20),
           children: [
-            const Center(
+            Center(
               child: CircleAvatar(
                 radius: 38,
-                backgroundImage: AssetImage(AppAssets.imagesUserPhoto),
+                backgroundImage: const AssetImage(AppAssets.imagesUserPhoto),
+                foregroundImage: widget.profilePhoto?.isNotEmpty == true
+                    ? NetworkImage(widget.profilePhoto!)
+                    : null,
+                onForegroundImageError: widget.profilePhoto?.isNotEmpty == true
+                    ? (_, _) {}
+                    : null,
               ),
             ),
             const SizedBox(height: 13),
@@ -147,7 +204,7 @@ class _VersusDetailViewState extends State<VersusDetailView> {
                         ),
                         const SizedBox(height: 4),
                         AppText(
-                          text: '${widget.betAmount} Token',
+                          text: '${widget.betAmount ?? '—'} Token',
                           textSize: 24,
                           fontWeight: FontWeight.w700,
                         ),
@@ -160,11 +217,16 @@ class _VersusDetailViewState extends State<VersusDetailView> {
             const SizedBox(height: 24),
             _team(
               0,
-              'Manchester City',
-              'Premier League',
-              'assets/images/manchester_team.png',
+              fixture?.homeTeam?.name ?? 'Home Team',
+              fixture?.homeTeam?.shortCode ?? '',
+              fixture?.homeTeam?.imagePath ?? '',
             ),
-            _team(1, 'Arsenal', 'La Liga', 'assets/images/fc_bayern_team.png'),
+            _team(
+              1,
+              fixture?.awayTeam?.name ?? 'Away Team',
+              fixture?.awayTeam?.shortCode ?? '',
+              fixture?.awayTeam?.imagePath ?? '',
+            ),
           ],
         ),
       ),
@@ -176,18 +238,18 @@ class _VersusDetailViewState extends State<VersusDetailView> {
             mainAxisSize: MainAxisSize.min,
             children: [
               CommonButton(
-                title: 'Accept',
+                title: 'View ',
                 backgroundColor: _red,
                 height: 48,
-                onPressed: () => Get.toNamed(Routes.BETTING_MATCH_CONFIRM),
+                onPressed: _chooseTeam,
               ),
               const SizedBox(height: 12),
               CommonButton(
-                title: 'Reject',
+                title: 'Back',
                 backgroundColor: const Color(0xFF1C2024),
                 height: 48,
-                onPressed: () =>
-                    Navigator.of(context).pop({'status': 'Declined'}),
+                onPressed: () => Get.toNamed(Routes.BETTING_MATCH_CONFIRM),
+                // Navigator.of(context).pop({'status': 'Declined'}),
               ),
             ],
           ),

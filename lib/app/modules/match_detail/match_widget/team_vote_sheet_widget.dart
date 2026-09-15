@@ -95,10 +95,19 @@ class _TeamVoteSheetWidgetState extends State<TeamVoteSheetWidget> {
                     ),
                   ),
                   const SizedBox(width: 12),
+
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => Get.to(
-                        () => const BettingPreviewView(jackpot: false),
+                        () => BettingPreviewView(
+                          jackpot: false,
+                          fixtureId: widget.fixtureId,
+                          teamId: widget.teams.isEmpty
+                              ? null
+                              : int.tryParse(
+                                  widget.teams[selectedIndex].teamId ?? '',
+                                ),
+                        ),
                       ),
                       icon: const Icon(Icons.people_outline),
                       label: const Text('Versus'),
@@ -159,6 +168,7 @@ class TeamVoteOption {
 
 class TeamVoteSheetWidget extends StatefulWidget {
   final OddWinningPercentageModel? odds;
+  final String? fixtureId;
   final List<TeamVoteOption> teams;
   final int initialSelectedIndex;
   final ValueChanged<TeamVoteOption>? onConfirmVote;
@@ -166,6 +176,7 @@ class TeamVoteSheetWidget extends StatefulWidget {
   const TeamVoteSheetWidget({
     super.key,
     this.odds,
+    this.fixtureId,
     this.teams = const [
       TeamVoteOption(
         name: 'Man United',
@@ -304,6 +315,7 @@ class _TeamIcon extends StatelessWidget {
 Future<T?> showTeamVoteSheet<T>({
   required BuildContext context,
   OddWinningPercentageModel? odds,
+  String? fixtureId,
   List<TeamVoteOption>? teams,
   int initialSelectedIndex = 0,
   ValueChanged<TeamVoteOption>? onConfirmVote,
@@ -315,6 +327,7 @@ Future<T?> showTeamVoteSheet<T>({
     isScrollControlled: true,
     builder: (_) => TeamVoteSheetWidget(
       odds: odds,
+      fixtureId: fixtureId,
       teams:
           teams ??
           const [

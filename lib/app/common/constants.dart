@@ -97,13 +97,19 @@ abstract class Constants {
 
   static const String oddWinningPercentageUrl = "sport/fixture/team-odds";
 
+  static const String playerSquadUrl = "sport/fixture/squad";
+
   static const String versusRequestUrl = "versus/request";
 
   static String respondToVersusUrl(int id) => "versus/$id/respond";
 
-  static String chooseVersusTeamUrl(int id) => "versus/{id}/choose-team";
+  static String chooseVersusTeamUrl(int id) => "versus/$id/choose-team";
 
   static const String joinJackpotUrl = "sport/jackpot/join";
 
   static const String incomingVerseRequestUrl = "versus/incoming";
+
+  static const String versusMineUrl = "versus/mine";
+
+  static const String showVersusMatchDetailUrl = "versus";
 }

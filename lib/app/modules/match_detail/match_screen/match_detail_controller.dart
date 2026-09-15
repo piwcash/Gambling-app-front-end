@@ -10,9 +10,13 @@ import 'package:sportbetting/app/models/player_leader_board_model.dart';
 import 'package:sportbetting/app/models/match_detail_model.dart';
 import 'package:sportbetting/app/models/over_view_model.dart';
 import 'package:sportbetting/app/models/player_lineup_model.dart';
+import 'package:sportbetting/app/models/player_listing_bet_model.dart';
 import 'package:sportbetting/app/models/standing_model.dart';
 import 'package:sportbetting/app/models/statistic_model.dart';
 import 'package:sportbetting/app/models/team_leader_board_model.dart';
+import 'package:sportbetting/app/models/versus_incoming_model.dart';
+import 'package:sportbetting/app/models/versus_match_detail.dart';
+import 'package:sportbetting/app/models/versus_mine_model.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 enum MatchTimeStatus { upcoming, live, completed, unknown }
@@ -32,6 +36,11 @@ class MatchDetailController extends GetxController {
   PlayerLeaderBoardModel? playerLeaderBoardModel;
   TeamLeaderBoardModel? teamLeaderBoardModel;
   OddWinningPercentageModel? oddWinningPercentageModel;
+  PlayerListingBetModel? playerListingBetModel;
+  VersusIncomingModel? versusIncomingModel;
+  VersusMineModel? versusMineModel;
+  VersusMatchDeatilModel? versusMatchDeatilModel;
+
   String? _leaderBoardMatchId;
   String _leaderBoardType = LeaderBoardType.player;
 
@@ -376,19 +385,17 @@ class MatchDetailController extends GetxController {
     }
   }
 
-  // Versus Request
-  Future<void> versusRequestCall({
-    required String opponentPhone,
-    required int betAmount,
-  }) async {
+  //  Squad Player lisitng
+  Future<void> squadPlayerListingCall({required String? fixtureId}) async {
     CustomLoaders.showLoading();
     update();
     try {
-      final response = await _apiHelper.postApi(Constants.versusRequestUrl, {
-        "opponent_phone": opponentPhone,
-        "bet_amount": betAmount,
-      });
+      final url = Uri.parse(
+        Constants.playerSquadUrl,
+      ).replace(queryParameters: {'fixture_id': fixtureId}).toString();
+      final response = await _apiHelper.getApi(url);
       ApiResponse.getResponse(response);
+      playerListingBetModel = PlayerListingBetModel.fromJson(response.body);
       CustomLoaders.closeDialog();
       update();
     } on ApiError catch (e) {
@@ -399,6 +406,37 @@ class MatchDetailController extends GetxController {
       CustomLoaders.closeDialog();
       update();
     }
+  }
+
+  // Versus Request
+  Future<bool> versusRequestCall({
+    required String opponentPhone,
+    required int betAmount,
+    required String fixtureID,
+    required int teamId,
+  }) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.versusRequestUrl, {
+        "opponent_phone": opponentPhone,
+        "bet_amount": betAmount,
+        'fixture_id': fixtureID,
+        'team_id': teamId,
+      });
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      update();
+      return true;
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+    return false;
   }
 
   // Join Jackpot
@@ -419,6 +457,7 @@ class MatchDetailController extends GetxController {
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
+      Get.back();
       update();
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
@@ -430,16 +469,43 @@ class MatchDetailController extends GetxController {
     }
   }
 
+  Map<String, dynamic>? acceptedVersusData;
+
   // Accetp or Decline request versus
-  Future<void> accepOrDeclineCall({required int id}) async {
+  Future<bool> accepOrDeclineCall({
+    required int id,
+    required String action,
+    int? teamId,
+  }) async {
+    acceptedVersusData = null;
+    if (action != 'accept' && action != 'decline') {
+      Get.snackbar("Error", "Invalid action.", colorText: AppColors.white);
+      return false;
+    }
+    if (action == 'accept' && (teamId == null || teamId <= 0)) {
+      Get.snackbar(
+        "Error",
+        "Select a fixture to accept the request.",
+        colorText: AppColors.white,
+      );
+      return false;
+    }
     CustomLoaders.showLoading();
     update();
     try {
+      print(teamId);
       final url = Constants.respondToVersusUrl(id);
-      final response = await _apiHelper.getApi(url);
+      final response = await _apiHelper.postApi(url, {
+        'action': action,
+        if (action == 'accept') 'team_id': teamId,
+      });
       ApiResponse.getResponse(response);
+      if (action == 'accept' && response.body['data'] is Map) {
+        acceptedVersusData = Map<String, dynamic>.from(response.body['data']);
+      }
       CustomLoaders.closeDialog();
       update();
+      return true;
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
@@ -448,6 +514,7 @@ class MatchDetailController extends GetxController {
       CustomLoaders.closeDialog();
       update();
     }
+    return false;
   }
 
   // Incoming versus
@@ -460,6 +527,48 @@ class MatchDetailController extends GetxController {
         Constants.incomingVerseRequestUrl,
       );
       ApiResponse.getResponse(response);
+      versusIncomingModel = VersusIncomingModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  Future<void> mineVersusCall() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.versusMineUrl);
+      ApiResponse.getResponse(response);
+      versusMineModel = VersusMineModel.fromJson(response.body);
+      CustomLoaders.closeDialog();
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Choose team and accept
+  Future<void> versusMatchDeatilCall({required int id}) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(
+        '${Constants.showVersusMatchDetailUrl}/$id',
+      );
+      ApiResponse.getResponse(response);
+      versusMatchDeatilModel = VersusMatchDeatilModel.fromJson(response.body);
       CustomLoaders.closeDialog();
       update();
     } on ApiError catch (e) {
@@ -482,3 +591,24 @@ abstract class LeaderBoardType {
   static const String player = 'player';
   static const String team = 'team';
 }
+// // Choose team and accept
+  // Future<void> chooseTeamCall({required int id, int? teamId}) async {
+  //   print("id: $id and prefixed_id: $teamId");
+  //   CustomLoaders.showLoading();
+  //   update();
+  //   try {
+  //     final url = Constants.chooseVersusTeamUrl(id);
+  //     final response = await _apiHelper.postApi(url, {'team_id': 642});
+  //     ApiResponse.getResponse(response);
+  //     CustomLoaders.closeDialog();
+  //     Get.toNamed(Routes.BETTING_MATCH_CONFIRM);
+  //     update();
+  //   } on ApiError catch (e) {
+  //     Get.snackbar("Error", e.message, colorText: AppColors.white);
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+  //   } finally {
+  //     CustomLoaders.closeDialog();
+  //     update();
+  //   }
+  // }

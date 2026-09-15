@@ -154,7 +154,15 @@ abstract class AppPages {
     ),
     GetPage(
       name: Routes.VERSUS_DETAIL,
-      page: () => const VersusDetailView(),
+      page: () {
+        final arguments = Get.arguments;
+        final data = arguments is Map ? arguments : const {};
+        return VersusDetailView(
+          opponentName: data['opponentName']?.toString() ?? 'Unknown player',
+          betAmount: int.tryParse(data['betAmount']?.toString() ?? ''),
+          profilePhoto: data['profilePhoto']?.toString(),
+        );
+      },
     ),
     GetPage(
       name: Routes.VERSUS_REQUEST_SUCCESS,

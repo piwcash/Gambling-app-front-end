@@ -1,4 +1,6 @@
+import 'package:sportbetting/app/modules/match_detail/match_screen/match_detail_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:sportbetting/app/common/constants.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,7 +11,16 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 
-/// Sample requests until the versus API is connected.
+typedef _Request = ({
+  int? id,
+  String name,
+  String phone,
+  String? photo,
+  int? stake,
+  String status,
+});
+
+/// Sent and received versus requests.
 class VersusRequestsView extends StatefulWidget {
   const VersusRequestsView({super.key});
 
@@ -20,25 +31,133 @@ class VersusRequestsView extends StatefulWidget {
 class _VersusRequestsViewState extends State<VersusRequestsView> {
   bool _showSent = true;
   static const _red = Color(0xFFE50914);
-  final _sentRequests = [
-    (name: 'Alex', stake: 25, status: 'Pending'),
-    (name: 'John', stake: 50, status: 'Pending'),
-  ];
-  final _versusRequests = [
-    (name: 'Alex', stake: 25, status: 'Pending'),
-    (name: 'John', stake: 50, status: 'Pending'),
-    (name: 'David', stake: 100, status: 'Pending'),
-  ];
+  final _controller = Get.find<MatchDetailController>();
+  List<_Request> _sentRequests = [];
+  List<_Request> _versusRequests = [];
+  bool _loading = false;
+  bool _responding = false;
 
-  void _respondToRequest(int index, String status) {
-    setState(() {
-      final request = _versusRequests[index];
-      _versusRequests[index] = (
-        name: request.name,
-        stake: request.stake,
-        status: status,
-      );
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadRequests(true);
     });
+  }
+
+  String _status(String? value) {
+    final status = value?.trim() ?? '';
+    if (status.isEmpty) return 'Unknown';
+    return status[0].toUpperCase() + status.substring(1).toLowerCase();
+  }
+
+  Future<void> _loadRequests(bool sent) async {
+    if (_loading) return;
+    setState(() {
+      _showSent = sent;
+      _loading = true;
+    });
+    try {
+      if (sent) {
+        await _controller.mineVersusCall();
+        if (!mounted) return;
+        setState(() {
+          _sentRequests = (_controller.versusMineModel?.data ?? [])
+              .map(
+                (request) => (
+                  id: request.id,
+                  name: request.opponent?.fullName ?? 'Unknown player',
+                  phone:
+                      request.opponent?.phoneNumber ??
+                      'Phone number unavailable',
+                  photo: request.opponent?.profilePhoto,
+                  stake: request.betAmount,
+                  status: _status(request.status),
+                ),
+              )
+              .toList();
+        });
+      } else {
+        await _controller.incomingVerseCall();
+        if (!mounted) return;
+        setState(() {
+          _versusRequests = (_controller.versusIncomingModel?.data ?? [])
+              .map(
+                (request) => (
+                  id: request.id,
+                  name: request.challenger?.fullName ?? 'Unknown player',
+                  phone:
+                      request.challenger?.phoneNumber ??
+                      'Phone number unavailable',
+                  photo: request.challenger?.profilePhoto,
+                  stake: request.betAmount,
+                  status: _status(request.status),
+                ),
+              )
+              .toList();
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _respondToRequest(int index, String action) async {
+    if (_responding || _loading) return;
+    final request = _versusRequests[index];
+    final id = request.id;
+    if (id == null) {
+      Get.snackbar(
+        'Error',
+        'Request ID is unavailable.',
+        colorText: AppColors.white,
+      );
+      return;
+    }
+    int? teamId;
+    if (action == 'accept') {
+      for (final incoming in _controller.versusIncomingModel?.data ?? []) {
+        if (incoming.id == id) {
+          // final homeTeamId = incoming.fixture?.homeTeam?.id;
+          final awayTeamId = incoming.fixture?.awayTeam?.id;
+          teamId = awayTeamId;
+          break;
+        }
+      }
+      if (teamId == null || teamId <= 0) {
+        Get.snackbar(
+          'Error',
+          'Home and away team IDs are unavailable for this request.',
+          colorText: AppColors.white,
+        );
+        return;
+      }
+    }
+    setState(() => _responding = true);
+    try {
+      final success = await _controller.accepOrDeclineCall(
+        id: id,
+        action: action,
+        teamId: teamId,
+      );
+      if (!mounted || !success) return;
+      if (action == 'accept') {
+        await _controller.versusMatchDeatilCall(id: id);
+        if (!mounted) return;
+        await Get.toNamed(
+          Routes.VERSUS_DETAIL,
+          arguments: {
+            ..._detailArguments(request),
+            'requestId': _controller.acceptedVersusData?['id'],
+            'teamId': _controller.acceptedVersusData?['fixture_id'],
+          },
+        );
+        if (!mounted) return;
+      }
+      await _loadRequests(false);
+    } finally {
+      if (mounted) setState(() => _responding = false);
+    }
   }
 
   Widget _tab(String title, bool sent) {
@@ -47,7 +166,7 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
       child: SizedBox(
         height: 42,
         child: OutlinedButton(
-          onPressed: () => setState(() => _showSent = sent),
+          onPressed: _loading || _responding ? null : () => _loadRequests(sent),
           style: OutlinedButton.styleFrom(
             backgroundColor: selected ? _red : Colors.transparent,
             foregroundColor: selected ? Colors.white : AppColors.grey929292,
@@ -68,12 +187,30 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
     );
   }
 
+  Map<String, dynamic> _detailArguments(_Request request) {
+    final photo = request.photo?.trim() ?? '';
+    final photoUrl = photo.startsWith('https://') || photo.startsWith('http://')
+        ? photo
+        : '${Constants.profilePhotoPathUrl}$photo';
+    return {
+      'requestId': request.id,
+      'opponentName': request.name,
+      'opponentPhone': request.phone,
+      'profilePhoto': photo.isEmpty ? null : photoUrl,
+      'betAmount': request.stake,
+      'status': request.status,
+    };
+  }
+
   Widget _requestCard(int index) {
     final request = (_showSent ? _sentRequests : _versusRequests)[index];
+    final photo = request.photo?.trim() ?? '';
+    final photoUrl = photo.startsWith('https://') || photo.startsWith('http://')
+        ? photo
+        : '${Constants.profilePhotoPathUrl}$photo';
     final pending = request.status == 'Pending';
     final accepted = request.status == 'Accepted';
     return GestureDetector(
-      onTap: _showSent ? null : () => Get.toNamed(Routes.VERSUS_DETAIL),
       child: Container(
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(13),
@@ -87,9 +224,16 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 24,
-                  backgroundImage: AssetImage(AppAssets.imagesUserPhoto),
+                  backgroundImage: const AssetImage(AppAssets.imagesUserPhoto),
+                  foregroundImage: photo.isNotEmpty
+                      ? NetworkImage(photoUrl)
+                      : null,
+                  onForegroundImageError:
+                      request.photo?.trim().isNotEmpty == true
+                      ? (_, _) {}
+                      : null,
                 ),
                 const SizedBox(width: 9),
                 Expanded(
@@ -104,14 +248,13 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
                       ),
                       const SizedBox(height: 2),
                       AppText(
-                        text: 'Phone number unavailable',
+                        text: request.phone,
                         textSize: 14,
                         color: AppColors.grey929292,
                       ),
                       const SizedBox(height: 2),
                       AppText(
-                        text:
-                            'Stake per player: ${request.stake}\nTotal pot: ${request.stake * 2}',
+                        text: 'Stake per player: ${request.stake ?? '—'}',
                         textSize: 14,
                         lineHeight: 1.5,
                         color: AppColors.grey929292,
@@ -130,9 +273,9 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
                       color: const Color(0xFFFFD326),
                       borderRadius: BorderRadius.circular(13),
                     ),
-                    child: const Text(
-                      'Pending',
-                      style: TextStyle(
+                    child: Text(
+                      request.status,
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -163,7 +306,9 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        onPressed: () => _respondToRequest(index, 'Declined'),
+                        onPressed: _loading || _responding
+                            ? null
+                            : () => _respondToRequest(index, 'decline'),
                         child: const Text(
                           'Decline',
                           style: TextStyle(
@@ -183,7 +328,9 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        onPressed: () => _respondToRequest(index, 'Accepted'),
+                        onPressed: _loading || _responding
+                            ? null
+                            : () => _respondToRequest(index, 'accept'),
                         child: const Text(
                           'Accept',
                           style: TextStyle(
@@ -263,11 +410,21 @@ class _VersusRequestsViewState extends State<VersusRequestsView> {
                 ),
                 const SizedBox(height: 22),
                 Expanded(
-                  child: ListView.builder(
-                    itemCount:
-                        (_showSent ? _sentRequests : _versusRequests).length,
-                    itemBuilder: (_, index) => _requestCard(index),
-                  ),
+                  child: (_showSent ? _sentRequests : _versusRequests).isEmpty
+                      ? Center(
+                          child: AppText(
+                            text: _loading
+                                ? 'Loading requests...'
+                                : 'No requests found',
+                            color: AppColors.grey929292,
+                          ),
+                        )
+                      : ListView.builder(
+                          itemCount:
+                              (_showSent ? _sentRequests : _versusRequests)
+                                  .length,
+                          itemBuilder: (_, index) => _requestCard(index),
+                        ),
                 ),
               ],
             ),
