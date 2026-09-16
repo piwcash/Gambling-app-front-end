@@ -112,4 +112,8 @@ abstract class Constants {
   static const String versusMineUrl = "versus/mine";
 
   static const String showVersusMatchDetailUrl = "versus";
+
+  static const String jackpotListUrl = "sport/jackpots";
+
+  static const String jackpotListDetailUrl = "sport/jackpot/details";
 }

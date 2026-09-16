@@ -16,9 +16,8 @@ import 'package:sportbetting/app/modules/match_detail/match_widget/standings_wid
 import 'package:sportbetting/app/modules/match_detail/match_widget/statics_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/team_leader_board_widget.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/team_vote_sheet_widget.dart';
-import 'package:sportbetting/app/routes/app_pages.dart';
 import '../../../common_widget/custom_cache_networking_image.dart';
-import '../../jackpot_listing/jackpot_list_detail_view.dart';
+import '../../jackpot_listing/jackpot_listing_controller.dart';
 import 'match_detail_controller.dart';
 
 class MatchDetailView extends GetView<MatchDetailController> {
@@ -74,7 +73,13 @@ class MatchDetailView extends GetView<MatchDetailController> {
 
             yHeight(5.h),
             OutlinedButton.icon(
-              onPressed: () => Get.toNamed(Routes.JACKPOT_LISTING),
+              onPressed: () async {
+                final jackpotController =
+                    Get.isRegistered<JackpotListingController>()
+                    ? Get.find<JackpotListingController>()
+                    : Get.put(JackpotListingController());
+                await jackpotController.jackpotListCall();
+              },
               icon: const Icon(Icons.emoji_events_outlined),
               label: const Text('View Jackpot'),
             ),

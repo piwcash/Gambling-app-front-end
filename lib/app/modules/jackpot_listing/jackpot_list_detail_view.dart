@@ -1,145 +1,164 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/export.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/player_back_icon.dart';
 
-class JackpotDetailsScreen extends StatelessWidget {
+import 'jackpot_listing_controller.dart';
+
+class JackpotDetailsScreen extends GetView<JackpotListingController> {
   const JackpotDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Replace these with your API response/model values
-    const String jackpotAmount = "50,000";
-    const String entries = "1,000 entry • Shared jackpot";
+    return GetBuilder<JackpotListingController>(
+      builder: (controller) {
+        final jackpot = controller.jackpotDetailModel?.data;
+        final entry = jackpot?.entry;
+        final scorers = entry?.scorers;
+        final isEntryEmpty =
+            entry == null ||
+            (entry.predictedHomeScore == null &&
+                entry.predictedAwayScore == null &&
+                (entry.homeTeamName?.trim().isEmpty ?? true) &&
+                (entry.result?.trim().isEmpty ?? true) &&
+                entry.tokensWon == null &&
+                (scorers?.isEmpty ?? true));
+        return Scaffold(
+          backgroundColor: AppColors.backgroundColor,
+          appBar: AppBar(
+            backgroundColor: AppColors.backgroundColor,
+            elevation: 0,
+            leading: const BackIconButton().paddingOnly(left: 20),
+          ),
+          body: SafeArea(
+            bottom: false,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 5),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Header
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Expanded(
+                            child: AppText(
+                              text: "Jackpot Details",
+                              color: Colors.white,
+                              textSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          AppText(
+                            text: intFormat(jackpot?.prizePool ?? 0),
+                            color: Colors.red,
+                            textSize: 20,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ],
+                      ),
 
-    const int homeScore = 2;
-    const int awayScore = 2;
+                      yHeight(10),
 
-    const String homeTeam = "Home Team";
+                      AppText(
+                        text:
+                            '${intFormat(jackpot?.entryFee ?? 0)} entry • Shared jackpot',
+                        color: const Color(0xFFB8BCC2),
+                        textSize: 13,
+                      ),
 
-    const String player1 = "Player 1";
-    const String goal1Minute = "25'";
+                      AppText(
+                        text: jackpot?.description ?? '',
+                        color: Color(0xFF9EA3AA),
+                        textSize: 13,
+                        lineHeight: 1.45,
+                        fontWeight: FontWeight.w400,
+                      ),
 
-    const String player2 = "Player 2";
-    const String goal2Minute = "67'";
+                      yHeight(24),
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.backgroundColor,
-        elevation: 0,
-        leading: const BackIconButton().paddingOnly(left: 20),
-      ),
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Header
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Expanded(
-                    child: AppText(
-                      text: "Jackpot Details",
-                      color: Colors.white,
-                      textSize: 20,
-                      fontWeight: FontWeight.w700,
+                      // Success message
+                      if (jackpot?.hasEntered == true) ...[
+                        _successCard(jackpot?.submissionStatus ?? ''),
+                        yHeight(24),
+                      ],
+
+                      if (entry != null && !isEntryEmpty) ...[
+                        // Home Score
+                        _dataCard(
+                          icon: Icons.sports_soccer,
+                          title: "Home team final score",
+                          value: entry.predictedHomeScore?.toString() ?? '-',
+                        ),
+
+                        yHeight(14),
+
+                        // Away Score
+                        _dataCard(
+                          icon: Icons.sports_soccer,
+                          title: "Away team final score",
+                          value: entry.predictedAwayScore?.toString() ?? '-',
+                        ),
+
+                        yHeight(14),
+
+                        // Home Team
+                        _dataCard(
+                          icon: Icons.sports_soccer,
+                          title: "Home Team",
+                          value: entry.homeTeamName ?? '',
+                        ),
+
+                        for (
+                          var index = 0;
+                          index < (scorers?.length ?? 0);
+                          index++
+                        ) ...[
+                          yHeight(14),
+                          _goalCard(
+                            title:
+                                'Goal ${scorers![index].goalNumber ?? index + 1}: Scorer',
+                            player: scorers[index].playerName ?? '',
+                            minute: scorers[index].minute ?? '',
+                          ),
+                        ],
+                      ],
+                    ],
+                  ),
+                ),
+                if (isEntryEmpty)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: AppText(
+                        text: 'No entry details available for this jackpot.',
+                        color: Color(0xFF9EA3AA),
+                        textSize: 14,
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
-                  AppText(
-                    text: jackpotAmount,
-                    color: Colors.red,
-                    textSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ],
-              ),
-
-              yHeight(10),
-
-              AppText(
-                text: entries,
-                color: const Color(0xFFB8BCC2),
-                textSize: 13,
-              ),
-
-              const AppText(
-                text:
-                    "Predict the final score, every scorer, and every goal\n"
-                    "time correctly.",
-                color: Color(0xFF9EA3AA),
-                textSize: 13,
-                lineHeight: 1.45,
-                fontWeight: FontWeight.w400,
-              ),
-
-              yHeight(24),
-
-              // Success message
-              _successCard(),
-
-              yHeight(24),
-
-              // Home Score
-              _dataCard(
-                icon: Icons.sports_soccer,
-                title: "Home team final score",
-                value: homeScore.toString(),
-              ),
-
-              yHeight(14),
-
-              // Away Score
-              _dataCard(
-                icon: Icons.sports_soccer,
-                title: "Away team final score",
-                value: awayScore.toString(),
-              ),
-
-              yHeight(14),
-
-              // Home Team
-              _dataCard(
-                icon: Icons.sports_soccer,
-                title: "Home Team",
-                value: homeTeam,
-              ),
-
-              yHeight(14),
-
-              // Goal 1
-              _goalCard(
-                title: "Goal 1: Scorer",
-                player: player1,
-                minute: goal1Minute,
-              ),
-
-              yHeight(14),
-
-              // Goal 2
-              _goalCard(
-                title: "Goal 2: Scorer",
-                player: player2,
-                minute: goal2Minute,
-              ),
-
-              yHeight(30),
-
-              // Back Button
-              CommonButton(
+              ],
+            ),
+          ),
+          bottomNavigationBar: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: CommonButton(
                 title: "Back",
                 onPressed: () => Navigator.pop(context),
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -147,7 +166,7 @@ class JackpotDetailsScreen extends StatelessWidget {
   // Success Card
   // ----------------------------------------------------------
 
-  Widget _successCard() {
+  Widget _successCard(String submissionStatus) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -179,7 +198,7 @@ class JackpotDetailsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: "Match Submission Received",
+                  text: submissionStatus,
                   color: Colors.white,
                   textSize: 16,
                   fontWeight: FontWeight.w600,

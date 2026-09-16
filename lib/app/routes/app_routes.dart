@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const JACKPOT_DETAILS = _Paths.JACKPOT_DETAILS;
   static const JACKPOT_LISTING = _Paths.JACKPOT_LISTING;
   static const BETTING_MATCH_CONFIRM = _Paths.BETTING_MATCH_CONFIRM;
   static const VERSUS_DETAIL = _Paths.VERSUS_DETAIL;
@@ -50,6 +51,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const JACKPOT_DETAILS = '/jackpot_details';
   static const JACKPOT_LISTING = '/jackpot_listing';
   static const BETTING_MATCH_CONFIRM = '/betting_match_confirm';
   static const VERSUS_DETAIL = '/versus_detail';

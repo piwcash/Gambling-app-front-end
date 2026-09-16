@@ -26,112 +26,116 @@ class JackpotListingView extends GetView<JackpotListingController> {
         ),
       ),
       body: SafeArea(
-        child: ListView.separated(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
-          itemCount: 2,
-          separatorBuilder: (context, index) => yHeight(14),
-          itemBuilder: (context, index) {
-            return Material(
-              color: const Color(0xFF0D1217),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: Color(0xFF1C242C)),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const JackpotDetailsScreen(),
-                  ),
+        bottom: false,
+        child: GetBuilder<JackpotListingController>(
+          builder: (controller) => ListView.separated(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
+            itemCount: controller.jackpotListModel?.data?.length ?? 0,
+            separatorBuilder: (context, index) => yHeight(14),
+            itemBuilder: (context, index) {
+              final jackpot = controller.jackpotListModel!.data![index];
+              return Material(
+                color: const Color(0xFF0D1217),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: Color(0xFF1C242C)),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: AppText(
-                              text: 'Jackpot ${index + 1}',
-                              color: Colors.white,
-                              textSize: 18,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const AppText(
-                            text: '50,000',
-                            color: Colors.red,
-                            textSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ],
-                      ),
-                      yHeight(10),
-                      const AppText(
-                        text: '1,000 entry • Shared jackpot',
-                        color: Color(0xFFB8BCC2),
-                        textSize: 13,
-                      ),
-                      yHeight(10),
-                      const AppText(
-                        text:
-                            'Predict the final score, every scorer, and every goal time correctly.',
-                        color: Color(0xFF9EA3AA),
-                        textSize: 13,
-                        lineHeight: 1.45,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      yHeight(18),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF021C10),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFF075C2E)),
-                        ),
-                        child: Row(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => controller.jackpotDetailCall(jackpot.fixtureId),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
                           children: [
-                            const Icon(
-                              Icons.emoji_events,
-                              color: Color(0xFF24D46B),
-                              size: 22,
-                            ),
-                            xWidth(10),
-                            const Expanded(
+                            Expanded(
                               child: AppText(
-                                text: 'Match Submission Received',
-                                color: Color(0xFF24D46B),
-                                textSize: 13,
-                                lineHeight: 1.3,
-                                fontWeight: FontWeight.w600,
+                                text: jackpot.title ?? '',
+                                color: Colors.white,
+                                textSize: 18,
+                                fontWeight: FontWeight.w700,
                               ),
+                            ),
+                            AppText(
+                              text: intFormat(jackpot.prizePool ?? 0),
+                              color: Colors.red,
+                              textSize: 20,
+                              fontWeight: FontWeight.w700,
                             ),
                           ],
                         ),
-                      ),
-                      yHeight(18),
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AppText(
-                            text: 'View details',
-                            color: Colors.white,
-                            textSize: 14,
-                          ),
-                          Icon(
-                            Icons.chevron_right,
-                            color: Colors.white,
-                            size: 20,
+                        yHeight(10),
+                        AppText(
+                          text:
+                              '${intFormat(jackpot.entryFee ?? 0)} entry • Shared jackpot',
+                          color: Color(0xFFB8BCC2),
+                          textSize: 13,
+                        ),
+                        yHeight(10),
+                        AppText(
+                          text: jackpot.description ?? '',
+                          color: Color(0xFF9EA3AA),
+                          textSize: 13,
+                          lineHeight: 1.45,
+                          fontWeight: FontWeight.w400,
+                        ),
+                        if (jackpot.hasEntered == true) ...[
+                          yHeight(18),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF021C10),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: const Color(0xFF075C2E),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.emoji_events,
+                                  color: Color(0xFF24D46B),
+                                  size: 22,
+                                ),
+                                xWidth(10),
+                                Expanded(
+                                  child: AppText(
+                                    text: jackpot.submissionStatus ?? '',
+                                    color: Color(0xFF24D46B),
+                                    textSize: 13,
+                                    lineHeight: 1.3,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ],
-                      ),
-                    ],
+                        yHeight(18),
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppText(
+                              text: 'View details',
+                              color: Colors.white,
+                              textSize: 14,
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
