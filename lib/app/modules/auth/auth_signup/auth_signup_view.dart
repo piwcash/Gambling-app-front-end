@@ -23,6 +23,7 @@ class AuthSignupView extends GetView<AuthSignupController> {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       body: SafeArea(
+        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
@@ -35,7 +36,7 @@ class AuthSignupView extends GetView<AuthSignupController> {
                     children: [
                       yHeight(15.h),
                       AppAssets.imagesAppLogo.png(width: 80.w),
-                      yHeight(25.h),
+                      yHeight(15.h),
                       AppText(
                         text: AppStrings.createAccount,
                         fontFamily: AppStrings.fontFamilyManrope,
@@ -50,7 +51,7 @@ class AuthSignupView extends GetView<AuthSignupController> {
                         textSize: 15.spMin,
                         fontWeight: FontWeight.w400,
                       ),
-                      yHeight(20.h),
+                      yHeight(18.h),
                       CustomTextField(
                         controller: controller.phoneController,
                         label: AppStrings.phoneNumber,
@@ -59,7 +60,7 @@ class AuthSignupView extends GetView<AuthSignupController> {
                         textInputAction: TextInputAction.next,
                         prefixIcon: AppAssets.iconsPhone.svg(),
                       ),
-                      yHeight(16.h),
+                      yHeight(15.h),
                       Obx(
                         () => CustomTextField(
                           controller: controller.passwordController,
@@ -83,7 +84,7 @@ class AuthSignupView extends GetView<AuthSignupController> {
                           ),
                         ),
                       ),
-                      yHeight(16.h),
+                      yHeight(15.h),
                       Obx(
                         () => CustomTextField(
                           controller: controller.confirmPasswordController,
@@ -122,12 +123,36 @@ class AuthSignupView extends GetView<AuthSignupController> {
                           Expanded(child: termsAndPrivacyText()),
                         ],
                       ),
-                      yHeight(18.h),
+                      yHeight(10.h),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(
+                            () => CommonCheckbox(
+                              value: controller.allowTwilioOtp.value,
+                              onChanged: (value) =>
+                                  controller.allowTwilioOtp.value = value,
+                            ),
+                          ),
+                          xWidth(8.w),
+                          Expanded(
+                            child: AppText(
+                              text: 'I agree to receive OTP SMS via Twilio.',
+                              fontFamily: AppStrings.fontFamilyManrope,
+                              color: AppColors.grey929292,
+                              textSize: 16.spMin,
+                              fontWeight: FontWeight.w400,
+                              lineHeight: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                      yHeight(25.h),
                       CommonButton(
                         title: AppStrings.signUpButton,
                         onPressed: controller.submitSignup,
                       ),
-                      yHeight(23.h),
+                      yHeight(15.h),
                       Center(child: alreadyAccount()),
                       yHeight(24.h),
                     ],

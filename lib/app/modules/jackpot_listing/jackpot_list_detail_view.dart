@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/export.dart';
+import 'package:sportbetting/app/common/util/helper.dart';
+import 'package:sportbetting/app/common_widget/app_text.dart';
+import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/common_widget/common_button.dart';
+import 'package:sportbetting/app/common_widget/player_back_icon.dart';
 
 class JackpotDetailsScreen extends StatelessWidget {
   const JackpotDetailsScreen({super.key});
@@ -22,16 +27,11 @@ class JackpotDetailsScreen extends StatelessWidget {
     const String goal2Minute = "67'";
 
     return Scaffold(
-      backgroundColor: const Color(0xFF02070D),
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF02070D),
+        backgroundColor: AppColors.backgroundColor,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
+        leading: const BackIconButton().paddingOnly(left: 20),
       ),
       body: SafeArea(
         bottom: false,
@@ -45,49 +45,46 @@ class JackpotDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(
-                    child: Text(
-                      "Jackpot Details",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    jackpotAmount,
-                    style: const TextStyle(
-                      color: Colors.red,
-                      fontSize: 20,
+                    child: AppText(
+                      text: "Jackpot Details",
+                      color: Colors.white,
+                      textSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
+                  ),
+                  AppText(
+                    text: jackpotAmount,
+                    color: Colors.red,
+                    textSize: 20,
+                    fontWeight: FontWeight.w700,
                   ),
                 ],
               ),
 
-              const SizedBox(height: 10),
+              yHeight(10),
 
-              Text(
-                entries,
-                style: const TextStyle(color: Color(0xFFB8BCC2), fontSize: 13),
+              AppText(
+                text: entries,
+                color: const Color(0xFFB8BCC2),
+                textSize: 13,
               ),
 
-              const Text(
-                "Predict the final score, every scorer, and every goal\n"
-                "time correctly.",
-                style: TextStyle(
-                  color: Color(0xFF9EA3AA),
-                  fontSize: 13,
-                  height: 1.45,
-                ),
+              const AppText(
+                text:
+                    "Predict the final score, every scorer, and every goal\n"
+                    "time correctly.",
+                color: Color(0xFF9EA3AA),
+                textSize: 13,
+                lineHeight: 1.45,
+                fontWeight: FontWeight.w400,
               ),
 
-              const SizedBox(height: 24),
+              yHeight(24),
 
               // Success message
               _successCard(),
 
-              const SizedBox(height: 24),
+              yHeight(24),
 
               // Home Score
               _dataCard(
@@ -96,7 +93,7 @@ class JackpotDetailsScreen extends StatelessWidget {
                 value: homeScore.toString(),
               ),
 
-              const SizedBox(height: 14),
+              yHeight(14),
 
               // Away Score
               _dataCard(
@@ -105,7 +102,7 @@ class JackpotDetailsScreen extends StatelessWidget {
                 value: awayScore.toString(),
               ),
 
-              const SizedBox(height: 14),
+              yHeight(14),
 
               // Home Team
               _dataCard(
@@ -114,7 +111,7 @@ class JackpotDetailsScreen extends StatelessWidget {
                 value: homeTeam,
               ),
 
-              const SizedBox(height: 14),
+              yHeight(14),
 
               // Goal 1
               _goalCard(
@@ -123,7 +120,7 @@ class JackpotDetailsScreen extends StatelessWidget {
                 minute: goal1Minute,
               ),
 
-              const SizedBox(height: 14),
+              yHeight(14),
 
               // Goal 2
               _goalCard(
@@ -132,7 +129,7 @@ class JackpotDetailsScreen extends StatelessWidget {
                 minute: goal2Minute,
               ),
 
-              const SizedBox(height: 30),
+              yHeight(30),
 
               // Back Button
               CommonButton(
@@ -177,26 +174,23 @@ class JackpotDetailsScreen extends StatelessWidget {
 
           const SizedBox(width: 14),
 
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Match Submission Received",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                AppText(
+                  text: "Match Submission Received",
+                  color: Colors.white,
+                  textSize: 16,
+                  fontWeight: FontWeight.w600,
                 ),
-                SizedBox(height: 6),
-                Text(
-                  "Your prediction has been submitted successfully.",
-                  style: TextStyle(
-                    color: Color(0xFFA5ACA9),
-                    fontSize: 14,
-                    height: 1.3,
-                  ),
+                yHeight(6),
+                AppText(
+                  text: "Your prediction has been submitted successfully.",
+                  color: const Color(0xFFA5ACA9),
+                  textSize: 14,
+                  lineHeight: 1.3,
+                  fontWeight: FontWeight.w400,
                 ),
               ],
             ),
@@ -232,26 +226,22 @@ class JackpotDetailsScreen extends StatelessWidget {
 
               const SizedBox(width: 12),
 
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Color(0xFFE4E6E8),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
+              AppText(
+                text: title,
+                color: const Color(0xFFE4E6E8),
+                textSize: 14,
+                fontWeight: FontWeight.w400,
               ),
             ],
           ),
 
-          const SizedBox(height: 14),
+          yHeight(14),
 
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
+          AppText(
+            text: value,
+            color: Colors.white,
+            textSize: 14,
+            fontWeight: FontWeight.w500,
           ),
         ],
       ),
@@ -284,40 +274,40 @@ class JackpotDetailsScreen extends StatelessWidget {
 
               const SizedBox(width: 12),
 
-              Text(
-                title,
-                style: const TextStyle(color: Color(0xFFE4E6E8), fontSize: 16),
+              AppText(
+                text: title,
+                color: const Color(0xFFE4E6E8),
+                textSize: 16,
+                fontWeight: FontWeight.w400,
               ),
             ],
           ),
 
-          const SizedBox(height: 14),
+          yHeight(14),
 
-          Text(
-            player,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
+          AppText(
+            text: player,
+            color: Colors.white,
+            textSize: 15,
+            fontWeight: FontWeight.w500,
           ),
 
-          const SizedBox(height: 12),
+          yHeight(12),
 
-          const Text(
-            "Goal minute",
-            style: TextStyle(color: Color(0xFF8F969D), fontSize: 14),
+          const AppText(
+            text: "Goal minute",
+            color: Color(0xFF8F969D),
+            textSize: 14,
+            fontWeight: FontWeight.w400,
           ),
 
-          const SizedBox(height: 4),
+          yHeight(4),
 
-          Text(
-            minute,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
+          AppText(
+            text: minute,
+            color: Colors.white,
+            textSize: 15,
+            fontWeight: FontWeight.w500,
           ),
         ],
       ),

@@ -1,6 +1,8 @@
 import 'package:sportbetting/app/modules/match_detail/match_widget/betting_match_confirm_view.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/versus_detail_view.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/modules/jackpot_listing/jackpot_listing_view.dart';
+import 'package:sportbetting/app/modules/jackpot_listing/jackpot_listing_binding.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/verse_request_successfully.dart';
 import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_binding.dart';
 import 'package:sportbetting/app/modules/auth/auth_signup/auth_signup_view.dart';
@@ -68,6 +70,11 @@ abstract class AppPages {
   static const INITIAL = Routes.ONBOARDING;
 
   static final routes = [
+    GetPage(
+      name: Routes.JACKPOT_LISTING,
+      page: () => const JackpotListingView(),
+      binding: JackpotListingBinding(),
+    ),
     GetPage(
       name: Routes.TOP_UP_PAYMENT,
       page: () => const TopUpPaymentMethodView(),

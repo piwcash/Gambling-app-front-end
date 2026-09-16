@@ -23,6 +23,7 @@ class AuthSignupController extends GetxController {
   final obscurePassword = true.obs;
   final obscureConfirmPassword = true.obs;
   final acceptTerms = false.obs;
+  final allowTwilioOtp = false.obs;
 
   final ApiHelper _apiHelper = ApiHelper.to;
 
