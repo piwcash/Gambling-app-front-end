@@ -4,7 +4,6 @@ import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
 import 'package:sportbetting/app/common_widget/player_back_icon.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
-import 'jackpot_list_detail_view.dart';
 import 'jackpot_listing_controller.dart';
 
 class JackpotListingView extends GetView<JackpotListingController> {

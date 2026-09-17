@@ -120,6 +120,7 @@ class AuthSignupController extends GetxController {
         "phone_number": phoneController.text.trim(),
         "password": passwordController.text.trim(),
         "is_term_condition_accepted": acceptTerms.value == true ? "1" : "0",
+        "is_otp_accepted": allowTwilioOtp.value == true ? "1" : "0",
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),
       });
