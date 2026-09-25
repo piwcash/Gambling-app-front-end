@@ -49,6 +49,10 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
     super.initState();
     if (!widget.jackpot) return;
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _showJackpotHelp();
+    });
+
     if (Get.isRegistered<MatchDetailController>()) {
       _fixture.text =
           Get.find<MatchDetailController>().matchDetailModel?.data?.id
@@ -69,6 +73,40 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
         home: sample.home,
       ));
     }
+  }
+
+  Future<void> _showJackpotHelp() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.black0D1114,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text(
+          'How Jackpot works',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        ),
+        content: const SingleChildScrollView(
+          child: Text(
+            '1. Predict the final score for both teams in this match.\n\n'
+            '2. For each predicted goal, select the scorer from that team’s player list. Switch between Home Team and Away Team to complete both sides.\n\n'
+            '3. Enter the minute of every goal. You can use added time, such as 45+2. For a 0–0 prediction, no scorers are needed.\n\n'
+            '4. Check your prediction, then tap Send Request to submit your jackpot entry.\n\n'
+            'To win, the final score, every scorer, and every goal time must all be correct. This is a shared jackpot. Check the jackpot listing for the entry fee and prize pool.\n\n'
+            'You can view your submitted prediction from Match Details → View Jackpot.',
+            style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text(
+              'Got it',
+              style: TextStyle(color: AppColors.amaranth),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   void _syncGoals(String _) {
@@ -579,6 +617,14 @@ class _BettingPreviewViewState extends State<BettingPreviewView> {
           backgroundColor: AppColors.backgroundColor,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
+          actions: [
+            if (widget.jackpot)
+              IconButton(
+                tooltip: 'How Jackpot works',
+                onPressed: _showJackpotHelp,
+                icon: const Icon(Icons.help_outline, color: Colors.white),
+              ),
+          ],
         ),
         body: Form(
           key: _form,
