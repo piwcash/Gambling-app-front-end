@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const SELECT_INTERFACE = _Paths.SELECT_INTERFACE;
   static const JACKPOT_DETAILS = _Paths.JACKPOT_DETAILS;
   static const JACKPOT_LISTING = _Paths.JACKPOT_LISTING;
   static const BETTING_MATCH_CONFIRM = _Paths.BETTING_MATCH_CONFIRM;
@@ -31,6 +32,7 @@ abstract class Routes {
   static const VOTE_BEST_PLAYER = _Paths.VOTE_BEST_PLAYER;
   static const MATCH_DETAIL = _Paths.MATCH_DETAIL;
   static const HOME = _Paths.HOME;
+  static const NOTES = _Paths.NOTES;
   static const MORE = _Paths.MORE;
   static const FAVOURITES = _Paths.FAVOURITES;
   static const SEARCH = _Paths.SEARCH;
@@ -44,6 +46,8 @@ abstract class Routes {
   static const FORGOT = _Paths.FORGOT;
   static const OTP_VERIFY = _Paths.OTP_VERIFY;
   static const CREATE_PROFILE = _Paths.CREATE_PROFILE;
+  static const AGENT_ADDRESS = _Paths.AGENT_ADDRESS;
+  static const GOVERNMENT_DOCUMENT = _Paths.GOVERNMENT_DOCUMENT;
   static const AUTH_SIGNUP = _Paths.AUTH_SIGNUP;
   static const AUTH_LOGIN = _Paths.AUTH_LOGIN;
   static const ONBOARDING = _Paths.ONBOARDING;
@@ -51,6 +55,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const SELECT_INTERFACE = '/select_interface';
   static const JACKPOT_DETAILS = '/jackpot_details';
   static const JACKPOT_LISTING = '/jackpot_listing';
   static const BETTING_MATCH_CONFIRM = '/betting_match_confirm';
@@ -82,6 +87,7 @@ abstract class _Paths {
   static const VOTE_BEST_PLAYER = '/vote_best_player';
   static const MATCH_DETAIL = '/match_detail';
   static const HOME = '/home';
+  static const NOTES = '/notes';
   static const MORE = '/more';
   static const FAVOURITES = '/favourites';
   static const SEARCH = '/search';
@@ -95,6 +101,8 @@ abstract class _Paths {
   static const FORGOT = '/forgot';
   static const OTP_VERIFY = '/otp_verify';
   static const CREATE_PROFILE = '/create_profile';
+  static const AGENT_ADDRESS = '/agent_address';
+  static const GOVERNMENT_DOCUMENT = '/government_document';
   static const AUTH_SIGNUP = '/auth_signup';
   static const AUTH_LOGIN = '/auth_login';
   static const ONBOARDING = '/onboarding';

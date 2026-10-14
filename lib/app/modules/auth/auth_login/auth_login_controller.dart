@@ -16,12 +16,17 @@ import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sign_up_model.dart';
 import 'package:sportbetting/app/models/socail_login_model.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 import 'package:sportbetting/firebase_options.dart';
 
 enum SocialLoginProvider { facebook, google, apple, x }
 
 class AuthLoginController extends GetxController {
+  String get userType => Get.isRegistered<SelectInterfaceController>()
+      ? Get.find<SelectInterfaceController>().selectedInterface.value
+      : 'User';
+
   static const String _rememberLoginKey = 'remember_login';
   static const String _rememberedPhoneKey = 'remembered_phone_number';
   static const String _rememberedPasswordKey = 'remembered_password';
@@ -260,6 +265,7 @@ class AuthLoginController extends GetxController {
         "password": passwordController.text.trim(),
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),
+        "role": userType,
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

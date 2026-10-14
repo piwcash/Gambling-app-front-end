@@ -12,9 +12,14 @@ import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
 import 'package:sportbetting/app/models/sign_up_model.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class AuthSignupController extends GetxController {
+  String get userType => Get.isRegistered<SelectInterfaceController>()
+      ? Get.find<SelectInterfaceController>().selectedInterface.value
+      : 'User';
+
   final formKey = GlobalKey<FormState>();
   final phoneController = TextEditingController();
   final passwordController = TextEditingController();
@@ -65,7 +70,6 @@ class AuthSignupController extends GetxController {
     final phoneNumber = phoneController.text.trim();
     final password = passwordController.text.trim();
     final confirmPassword = confirmPasswordController.text.trim();
-
     final phoneError = _validatePhoneNumber(phoneNumber);
     if (phoneError != null) {
       showSignupError(phoneError);
@@ -123,6 +127,7 @@ class AuthSignupController extends GetxController {
         "is_otp_accepted": allowTwilioOtp.value == true ? "1" : "0",
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),
+        "role": userType,
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

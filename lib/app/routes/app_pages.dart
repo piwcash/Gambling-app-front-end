@@ -1,6 +1,8 @@
 import 'package:sportbetting/app/modules/match_detail/match_widget/betting_match_confirm_view.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/versus_detail_view.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_view.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_binding.dart';
 import 'package:sportbetting/app/modules/jackpot_listing/jackpot_list_detail_view.dart';
 import 'package:sportbetting/app/modules/jackpot_listing/jackpot_listing_view.dart';
 import 'package:sportbetting/app/modules/jackpot_listing/jackpot_listing_binding.dart';
@@ -23,6 +25,7 @@ import 'package:sportbetting/app/modules/favourites/favourites_binding.dart';
 import 'package:sportbetting/app/modules/favourites/favourites_view.dart';
 import 'package:sportbetting/app/modules/home/home_binding.dart';
 import 'package:sportbetting/app/modules/home/home_view.dart';
+import 'package:sportbetting/app/modules/home/note_view.dart';
 import 'package:sportbetting/app/modules/home/recent_transaction_view.dart';
 import 'package:sportbetting/app/modules/home/wallet_view.dart';
 import 'package:sportbetting/app/modules/home/withdrawal_success_view.dart';
@@ -52,6 +55,8 @@ import 'package:sportbetting/app/modules/vote_best_player/vote_widget/vote_succe
 import '../modules/auth/auth_login/auth_login_binding.dart';
 import '../modules/auth/auth_login/auth_login_view.dart';
 import '../modules/auth/create_profile/create_profile_binding.dart';
+import '../modules/auth/create_profile/agent_address.dart';
+import '../modules/auth/create_profile/goverment_document_view.dart';
 import '../modules/auth/create_profile/create_profile_view.dart';
 import '../modules/auth/create_profile/stripe_onboarding_view.dart';
 import '../modules/auth/otp_verify/otp_verify_binding.dart';
@@ -68,9 +73,14 @@ part 'app_routes.dart';
 abstract class AppPages {
   const AppPages._();
 
-  static const INITIAL = Routes.ONBOARDING;
+  static const INITIAL = Routes.NOTES;
 
   static final routes = [
+    GetPage(
+      name: Routes.SELECT_INTERFACE,
+      page: () => const SelectInterfaceView(),
+      binding: SelectInterfaceBinding(),
+    ),
     GetPage(
       name: Routes.JACKPOT_DETAILS,
       page: () => const JackpotDetailsScreen(),
@@ -234,6 +244,7 @@ abstract class AppPages {
       page: () => const HomeView(),
       binding: HomeBinding(),
     ),
+    GetPage(name: Routes.NOTES, page: () => const NoteView()),
     GetPage(
       name: Routes.Withdrawal,
       page: () => const WithdrawalView(),
@@ -301,6 +312,15 @@ abstract class AppPages {
     GetPage(
       name: Routes.CREATE_PROFILE,
       page: () => CreateProfileView(),
+      binding: CreateProfileBinding(),
+    ),
+    GetPage(
+      name: Routes.GOVERNMENT_DOCUMENT,
+      page: () => const GovermentDocumentView(),
+    ),
+    GetPage(
+      name: Routes.AGENT_ADDRESS,
+      page: () => const AgentAddressView(),
       binding: CreateProfileBinding(),
     ),
     GetPage(

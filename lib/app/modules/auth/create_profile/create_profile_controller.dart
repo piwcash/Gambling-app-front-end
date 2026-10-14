@@ -17,6 +17,13 @@ import 'package:sportbetting/app/routes/app_pages.dart';
 class CreateProfileController extends GetxController
     implements CameraOnCompleteListener {
   final formKey = GlobalKey<FormState>();
+  final addressFormKey = GlobalKey<FormState>();
+  final houseNumberController = TextEditingController();
+  final streetController = TextEditingController();
+  final cityController = TextEditingController();
+  final stateController = TextEditingController();
+  final postalCodeController = TextEditingController();
+  final addressCountryController = TextEditingController();
   final fullNameController = TextEditingController();
   final countryController = TextEditingController();
   final emailController = TextEditingController();
@@ -97,8 +104,53 @@ class CreateProfileController extends GetxController
     Get.snackbar('Error', message, colorText: AppColors.white);
   }
 
+  String? validateAddressField(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
+      return '$fieldName ${AppStrings.cantBeEmpty}';
+    }
+    return null;
+  }
+
+  String? validatePostalCode(String? value) {
+    final requiredError = validateAddressField(value, 'Postal Code');
+    if (requiredError != null) return requiredError;
+    if (!RegExp(
+      r'^[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$',
+    ).hasMatch(value!.trim())) {
+      return 'Enter a valid postal code.';
+    }
+    return null;
+  }
+
+  void submitAddress() {
+    final fields = {
+      'House/Flat number': houseNumberController.text,
+      'Street / Area / Locality': streetController.text,
+      'City': cityController.text,
+      'State': stateController.text,
+      'Postal Code': postalCodeController.text,
+      'Country': addressCountryController.text,
+    };
+    for (final field in fields.entries) {
+      final error = field.key == 'Postal Code'
+          ? validatePostalCode(field.value)
+          : validateAddressField(field.value, field.key);
+      if (error != null) {
+        _showProfileError(error);
+        return;
+      }
+    }
+    Get.toNamed(Routes.GOVERNMENT_DOCUMENT);
+  }
+
   @override
   void onClose() {
+    houseNumberController.dispose();
+    streetController.dispose();
+    cityController.dispose();
+    stateController.dispose();
+    postalCodeController.dispose();
+    addressCountryController.dispose();
     fullNameController.dispose();
     countryController.dispose();
     emailController.dispose();

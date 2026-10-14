@@ -23,7 +23,7 @@ class OnboardingController extends GetxController {
   void navigateToNextScreen() {
     final token = Storage.getValue<String>(Constants.token)?.trim() ?? '';
     if (token.isEmpty) {
-      Get.offAllNamed(Routes.AUTH_LOGIN);
+      Get.offAllNamed(Routes.SELECT_INTERFACE);
       return;
     }
     final signupData = Storage.getValue<Map<String, dynamic>>('signup_data');

@@ -22,6 +22,9 @@ class CustomTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final FormFieldValidator<String>? validator;
   final bool? readOnly;
+  final bool showLabel;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry? padding;
 
   const CustomTextField({
     super.key,
@@ -39,12 +42,16 @@ class CustomTextField extends StatelessWidget {
     this.autofillHints,
     this.onChanged,
     this.validator,
+    this.showLabel = true,
+    this.onTap,
+    this.padding,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
         color: AppColors.black0D1114,
         borderRadius: BorderRadius.circular(10.r),
@@ -54,20 +61,22 @@ class CustomTextField extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              if (prefixIcon != null) ...[prefixIcon!, SizedBox(width: 8.w)],
-              AppText(
-                text: label,
-                fontFamily: AppStrings.fontFamilyManrope,
-                fontWeight: FontWeight.w600,
-              ),
-              if (labelTrailing != null) ...[const Spacer(), labelTrailing!],
-            ],
-          ),
-          yHeight(10.h),
+          if (showLabel)
+            Row(
+              children: [
+                if (prefixIcon != null) ...[prefixIcon!, SizedBox(width: 8.w)],
+                AppText(
+                  text: label,
+                  fontFamily: AppStrings.fontFamilyManrope,
+                  fontWeight: FontWeight.w600,
+                ),
+                if (labelTrailing != null) ...[const Spacer(), labelTrailing!],
+              ],
+            ),
+          if (showLabel) yHeight(10.h),
           TextFormField(
             readOnly: readOnly ?? false,
+            onTap: onTap,
             controller: controller,
             obscureText: obscureText,
             keyboardType: keyboardType,

@@ -8,14 +8,17 @@ abstract class AppAssets {
   static const String imagesClubBg = 'assets/images/club_bg.png';
   static const String imagesBlcVote = 'assets/images/blc_vote.png';
   static const String imagesVoteSuccess = 'assets/images/vote_success.png';
+  static const String imagesUploadDocument = 'assets/images/upload_document.png';
   static const String imagesCelerbrate = 'assets/images/celerbrate.png';
   static const String imagesFcBayernTeam = 'assets/images/fc_bayern_team.png';
   static const String imagesVoteBlcUp = 'assets/images/vote_blc_up.png';
   static const String imagesManchesterTeam = 'assets/images/manchester_team.png';
+  static const String imagesSlectinterfaces = 'assets/images/slectinterfaces.png';
   static const String imagesUserPhoto = 'assets/images/user_photo.png';
   static const String imagesMatchReminder = 'assets/images/match_reminder.png';
   static const String imagesChangeSuccess = 'assets/images/change_success.png';
   static const String imagesPaymentSuccess = 'assets/images/payment_success.png';
+  static const String imagesSelectUser = 'assets/images/select_user.png';
   static const String imagesChangePass = 'assets/images/change_pass.png';
   static const String imagesBalance = 'assets/images/balance.png';
   static const String imagesSplashScreen = 'assets/images/splash_screen.png';
