@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -88,7 +89,11 @@ class _StripeOnboardingViewState extends State<StripeOnboardingView> {
   void _goToFavourites() {
     if (_hasNavigatedToFavourites) return;
     _hasNavigatedToFavourites = true;
-    Get.offNamed(Routes.YOUR_FAVOURITES_LIST);
+    final isAgent =
+        Get.isRegistered<SelectInterfaceController>() &&
+        Get.find<SelectInterfaceController>().selectedInterface.value ==
+            'Agent';
+    Get.offNamed(isAgent ? Routes.AGENT_ADDRESS : Routes.YOUR_FAVOURITES_LIST);
   }
 
   Future<void> _handleBack() async {

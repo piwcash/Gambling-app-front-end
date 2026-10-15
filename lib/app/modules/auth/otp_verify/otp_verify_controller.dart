@@ -9,6 +9,7 @@ import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_controller.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class OtpVerifyController extends GetxController {
@@ -106,7 +107,9 @@ class OtpVerifyController extends GetxController {
       });
       ApiResponse.getResponse(response);
       CustomLoaders.closeDialog();
-      Get.toNamed(Routes.CREATE_PROFILE);
+      final isAgent = Get.isRegistered<SelectInterfaceController>() &&
+          Get.find<SelectInterfaceController>().selectedInterface.value == 'Agent';
+      Get.toNamed(isAgent ? Routes.AGENT_PROFILE : Routes.CREATE_PROFILE);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {

@@ -1,6 +1,8 @@
 import 'package:sportbetting/app/modules/match_detail/match_widget/betting_match_confirm_view.dart';
 import 'package:sportbetting/app/modules/match_detail/match_widget/versus_detail_view.dart';
 import 'package:get/get.dart';
+import 'package:sportbetting/app/modules/auth/agent_profile/agent_profile_view.dart';
+import 'package:sportbetting/app/modules/auth/agent_profile/agent_profile_binding.dart';
 import 'package:sportbetting/app/modules/select_interface/select_interface_view.dart';
 import 'package:sportbetting/app/modules/select_interface/select_interface_binding.dart';
 import 'package:sportbetting/app/modules/jackpot_listing/jackpot_list_detail_view.dart';
@@ -55,8 +57,8 @@ import 'package:sportbetting/app/modules/vote_best_player/vote_widget/vote_succe
 import '../modules/auth/auth_login/auth_login_binding.dart';
 import '../modules/auth/auth_login/auth_login_view.dart';
 import '../modules/auth/create_profile/create_profile_binding.dart';
-import '../modules/auth/create_profile/agent_address.dart';
-import '../modules/auth/create_profile/goverment_document_view.dart';
+import '../modules/auth/agent_profile/agent_address.dart';
+import '../modules/auth/agent_profile/goverment_document_view.dart';
 import '../modules/auth/create_profile/create_profile_view.dart';
 import '../modules/auth/create_profile/stripe_onboarding_view.dart';
 import '../modules/auth/otp_verify/otp_verify_binding.dart';
@@ -73,9 +75,14 @@ part 'app_routes.dart';
 abstract class AppPages {
   const AppPages._();
 
-  static const INITIAL = Routes.NOTES;
+  static const INITIAL = Routes.ONBOARDING;
 
   static final routes = [
+    GetPage(
+      name: Routes.AGENT_PROFILE,
+      page: () => const AgentProfileView(),
+      binding: AgentProfileBinding(),
+    ),
     GetPage(
       name: Routes.SELECT_INTERFACE,
       page: () => const SelectInterfaceView(),

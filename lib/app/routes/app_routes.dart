@@ -1,6 +1,7 @@
 part of 'app_pages.dart';
 
 abstract class Routes {
+  static const AGENT_PROFILE = _Paths.AGENT_PROFILE;
   static const SELECT_INTERFACE = _Paths.SELECT_INTERFACE;
   static const JACKPOT_DETAILS = _Paths.JACKPOT_DETAILS;
   static const JACKPOT_LISTING = _Paths.JACKPOT_LISTING;
@@ -55,6 +56,7 @@ abstract class Routes {
 }
 
 abstract class _Paths {
+  static const AGENT_PROFILE = '/agent_profile';
   static const SELECT_INTERFACE = '/select_interface';
   static const JACKPOT_DETAILS = '/jackpot_details';
   static const JACKPOT_LISTING = '/jackpot_listing';

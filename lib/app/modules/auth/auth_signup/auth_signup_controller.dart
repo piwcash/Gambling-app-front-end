@@ -127,7 +127,7 @@ class AuthSignupController extends GetxController {
         "is_otp_accepted": allowTwilioOtp.value == true ? "1" : "0",
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),
-        "role": userType,
+        "role": userType.toLowerCase(),
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

@@ -265,7 +265,7 @@ class AuthLoginController extends GetxController {
         "password": passwordController.text.trim(),
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),
-        "role": userType,
+        "role": userType.toLowerCase(),
       });
       final data = ApiResponse.getResponse(response);
       // Save user model

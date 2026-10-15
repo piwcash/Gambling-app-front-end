@@ -9,6 +9,6 @@ class SelectInterfaceController extends GetxController {
   }
 
   void onContinue() {
-    Get.toNamed(Routes.AGENT_ADDRESS);
+    Get.toNamed(Routes.AUTH_LOGIN);
   }
 }

@@ -8,7 +8,7 @@ import 'package:sportbetting/app/common_widget/common_button.dart';
 import 'package:sportbetting/app/common_widget/common_header.dart';
 import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
-import 'create_profile_controller.dart';
+import '../create_profile/create_profile_controller.dart';
 
 class AgentAddressView extends GetView<CreateProfileController> {
   const AgentAddressView({super.key});

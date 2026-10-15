@@ -116,4 +116,6 @@ abstract class Constants {
   static const String jackpotListUrl = "sport/jackpots";
 
   static const String jackpotListDetailUrl = "sport/jackpot/details";
+
+  static const String agentCreateProfileUrl = "agent/complete/profile";
 }
