@@ -27,6 +27,8 @@ class AgentProfileController extends GetxController
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final dateOfBirthController = TextEditingController();
+  final agentEmail = TextEditingController();
+
   final ssnController = TextEditingController();
   DateTime? dateOfBirth;
   late CameraHelper cameraHelper;
@@ -70,6 +72,15 @@ class AgentProfileController extends GetxController
         _showProfileError(error);
         return false;
       }
+    }
+    final email = agentEmail.text.trim();
+    if (email.isEmpty) {
+      _showProfileError('Email ${AppStrings.cantBeEmpty}');
+      return false;
+    }
+    if (!GetUtils.isEmail(email)) {
+      _showProfileError('Please enter a valid email address.');
+      return false;
     }
     if (dateOfBirth == null) {
       _showProfileError('Please select your date of birth.');
@@ -176,6 +187,7 @@ class AgentProfileController extends GetxController
         'date_of_birth': DateFormat('yyyy-MM-dd').format(dateOfBirth!),
         'ssn': ssnController.text.trim(),
         "country": "US",
+        "email": agentEmail.text.trim(),
       });
       final response = await _apiHelper.postApi(
         Constants.agentCreateProfileUrl,

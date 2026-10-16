@@ -74,6 +74,15 @@ class AgentProfileView extends GetView<AgentProfileController> {
                       ),
                       yHeight(16.h),
                       CustomTextField(
+                        controller: controller.agentEmail,
+                        label: AppStrings.emailAddress,
+                        hintText: AppStrings.emailHint,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.done,
+                        prefixIcon: AppAssets.iconsEmail.svg(),
+                      ),
+                      yHeight(16.h),
+                      CustomTextField(
                         controller: controller.ssnController,
                         label: 'SSN (USA)',
                         hintText: '123-456-789',
