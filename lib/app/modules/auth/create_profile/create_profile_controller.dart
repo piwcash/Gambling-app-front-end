@@ -122,27 +122,6 @@ class CreateProfileController extends GetxController
     return null;
   }
 
-  void submitAddress() {
-    final fields = {
-      'House/Flat number': houseNumberController.text,
-      'Street / Area / Locality': streetController.text,
-      'City': cityController.text,
-      'State': stateController.text,
-      'Postal Code': postalCodeController.text,
-      'Country': addressCountryController.text,
-    };
-    for (final field in fields.entries) {
-      final error = field.key == 'Postal Code'
-          ? validatePostalCode(field.value)
-          : validateAddressField(field.value, field.key);
-      if (error != null) {
-        _showProfileError(error);
-        return;
-      }
-    }
-    Get.toNamed(Routes.GOVERNMENT_DOCUMENT);
-  }
-
   @override
   void onClose() {
     houseNumberController.dispose();

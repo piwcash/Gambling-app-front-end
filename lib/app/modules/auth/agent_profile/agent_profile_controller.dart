@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -147,7 +148,7 @@ class AgentProfileController extends GetxController
         return;
       }
     }
-    Get.toNamed(Routes.GOVERNMENT_DOCUMENT);
+    agentAddress();
   }
 
   @override
@@ -206,6 +207,33 @@ class AgentProfileController extends GetxController
         Routes.STRIPE_ONBOARDING,
         arguments: {'url': stripeOnboardingUrl},
       );
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Agent address
+  // OTP verify Call
+  Future<void> agentAddress() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.agentAddressUrl, {
+        "house_flat_number": houseNumberController.text.trim(),
+        "street_area_locality": streetController.text.trim(),
+        "city": cityController.text.trim(),
+        "state": stateController.text.trim(),
+        "postal_code": postalCodeController.text.trim(),
+        "country": addressCountryController.text.trim(),
+      });
+      CustomLoaders.closeDialog();
+      ApiResponse.getResponse(response);
+      Get.toNamed(Routes.GOVERNMENT_DOCUMENT);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
