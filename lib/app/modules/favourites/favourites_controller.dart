@@ -25,9 +25,7 @@ class FavouritesController extends GetxController {
     final favourites = favouriteListingModel?.data ?? <favourite.Data>[];
     final query = searchQuery.value.trim().toLowerCase();
     final groupedFavourites = _groupByUserAndFixture(favourites);
-
     if (query.isEmpty) return groupedFavourites;
-
     return groupedFavourites
         .where(
           (group) => group.items.any((item) => _matchesSearch(item, query)),
@@ -46,7 +44,6 @@ class FavouritesController extends GetxController {
   ) {
     final grouped = <String, FavouriteMatchGroup>{};
     final ungrouped = <FavouriteMatchGroup>[];
-
     for (final item in favourites) {
       final userId = item.userId;
       final fixtureId = item.fixtureId;
@@ -54,7 +51,6 @@ class FavouritesController extends GetxController {
         ungrouped.add(FavouriteMatchGroup(items: [item]));
         continue;
       }
-
       final key = '$userId-$fixtureId';
       grouped
           .putIfAbsent(
