@@ -1,7 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -28,12 +26,15 @@ class AgentProfileController extends GetxController
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final dateOfBirthController = TextEditingController();
+  final documentType = TextEditingController();
+
   final agentEmail = TextEditingController();
 
   final ssnController = TextEditingController();
   DateTime? dateOfBirth;
   late CameraHelper cameraHelper;
   String? uploadImag;
+  String? uploadGovermentImg;
 
   final ApiHelper _apiHelper = ApiHelper.to;
 
@@ -45,7 +46,11 @@ class AgentProfileController extends GetxController
 
   @override
   void onSuccessFile(String file, String fileType, String thumbnail) {
-    uploadImag = file;
+    if (fileType == 'government_document') {
+      uploadGovermentImg = file;
+    } else {
+      uploadImag = file;
+    }
     update();
   }
 
@@ -218,7 +223,6 @@ class AgentProfileController extends GetxController
   }
 
   // Agent address
-  // OTP verify Call
   Future<void> agentAddress() async {
     CustomLoaders.showLoading();
     update();
@@ -234,6 +238,42 @@ class AgentProfileController extends GetxController
       CustomLoaders.closeDialog();
       ApiResponse.getResponse(response);
       Get.toNamed(Routes.GOVERNMENT_DOCUMENT);
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Agent upload goverment document
+  Future<void> govermentDocument() async {
+    final imagePath = uploadGovermentImg ?? '';
+    if (imagePath.isEmpty || !File(imagePath).existsSync()) {
+      _showProfileError('Selected profile image is no longer available.');
+      return;
+    }
+    final imageFile = File(imagePath);
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final formData = FormData({
+        'document_front': MultipartFile(
+          imageFile,
+          filename: imageFile.path.split(Platform.pathSeparator).last,
+          contentType: _imageContentType(imageFile.path),
+        ),
+        'document_type': documentType.text.trim(),
+      });
+      final response = await _apiHelper.postApi(
+        Constants.agentGovermentDocUrl,
+        formData,
+      );
+      ApiResponse.getResponse(response);
+      CustomLoaders.closeDialog();
+      Get.toNamed(Routes.DASHBOARD);
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {

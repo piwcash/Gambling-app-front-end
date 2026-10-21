@@ -100,7 +100,7 @@ class _VoteCountBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 105.w,
+      width: 100.w,
       height: 40.h,
       padding: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(

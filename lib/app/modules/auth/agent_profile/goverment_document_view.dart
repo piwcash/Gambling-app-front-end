@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
 import 'package:sportbetting/app/common_widget/app_text.dart';
@@ -8,8 +11,9 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/common_widget/player_back_icon.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/modules/auth/agent_profile/agent_profile_controller.dart';
 
-class GovermentDocumentView extends StatelessWidget {
+class GovermentDocumentView extends GetView<AgentProfileController> {
   const GovermentDocumentView({
     super.key,
     this.onDocumentTap,
@@ -47,6 +51,7 @@ class GovermentDocumentView extends StatelessWidget {
                 child: ListView(
                   children: [
                     CustomTextField(
+                      controller: controller.documentType,
                       label: 'Choose Document',
                       hintText: 'Select document type',
                       readOnly: true,
@@ -63,7 +68,29 @@ class GovermentDocumentView extends StatelessWidget {
                       ),
                     ),
                     yHeight(14.h),
-                    AppAssets.imagesUploadDocument.png(),
+                    GetBuilder<AgentProfileController>(
+                      builder: (controller) {
+                        final selectedImage = controller.uploadGovermentImg;
+                        return GestureDetector(
+                          onTap:
+                              onUploadTap ??
+                              () => controller.cameraHelper.openImagePicker(
+                                fileType: 'government_document',
+                              ),
+                          child: selectedImage == null || selectedImage.isEmpty
+                              ? AppAssets.imagesUploadDocument.png()
+                              : ClipRRect(
+                                  borderRadius: BorderRadius.circular(16.r),
+                                  child: Image.file(
+                                    File(selectedImage),
+                                    width: double.infinity,
+                                    height: 200.h,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                        );
+                      },
+                    ),
                     yHeight(24.h),
                   ],
                 ),
@@ -71,7 +98,7 @@ class GovermentDocumentView extends StatelessWidget {
               yHeight(20.h),
               CommonButton(
                 title: 'Continue',
-                onPressed: onContinue,
+                onPressed: onContinue ?? controller.govermentDocument,
                 borderRadius: 10,
                 textSize: 14.spMin,
               ),
