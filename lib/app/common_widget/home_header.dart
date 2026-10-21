@@ -11,6 +11,8 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/modules/home/home_controller.dart';
 import 'package:sportbetting/app/modules/more/screen/more_controller.dart';
+import 'package:sportbetting/app/modules/select_interface/select_interface_controller.dart';
+import 'package:sportbetting/app/routes/app_pages.dart';
 import 'custom_cache_networking_image.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -66,6 +68,16 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
+        if (Get.isRegistered<SelectInterfaceController>() &&
+            Get.find<SelectInterfaceController>().selectedInterface.value ==
+                'Agent')
+          InkWell(
+            onTap: () => Get.toNamed(Routes.NOTES),
+            child: AppAssets.iconsFileText
+                .svg(width: 20.r)
+                .paddingSymmetric(horizontal: 10.r),
+          ),
+
         GestureDetector(
           onTap: () {
             final controller = Get.isRegistered<HomeController>()
