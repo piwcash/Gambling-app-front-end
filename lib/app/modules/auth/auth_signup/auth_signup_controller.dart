@@ -63,6 +63,15 @@ class AuthSignupController extends GetxController {
       return;
     }
 
+    if (!allowTwilioOtp.value) {
+      Get.snackbar(
+        'Error',
+        'Please agree to receive SMS/text messages for OTP verification.',
+        colorText: AppColors.white,
+      );
+      return;
+    }
+
     await signupUser();
   }
 

@@ -122,4 +122,6 @@ abstract class Constants {
   static const String agentAddressUrl = "agent/address";
 
   static const String agentGovermentDocUrl = "agent/document";
+
+  static const String addNotesUrl = "agent/notes";
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:sportbetting/app/common/constants.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
@@ -264,6 +265,58 @@ class HomeController extends GetxController {
     final hour = dateTime.hour.toString().padLeft(2, '0');
     final minute = dateTime.minute.toString().padLeft(2, '0');
     return '$hour:$minute';
+  }
+
+  final noteTitleController = TextEditingController();
+  final noteReminderController = TextEditingController();
+  final noteDescriptionController = TextEditingController();
+  bool _isAddingNote = false;
+
+  void clearNoteFields() {
+    noteTitleController.clear();
+    noteReminderController.clear();
+    noteDescriptionController.clear();
+  }
+
+  @override
+  void onClose() {
+    noteTitleController.dispose();
+    noteReminderController.dispose();
+    noteDescriptionController.dispose();
+    super.onClose();
+  }
+
+  // Agent section add notes functionality
+  Future<bool> addNotes({DateTime? reminderAt}) async {
+    if (_isAddingNote) return false;
+    if (noteTitleController.text.trim().isEmpty) {
+      Get.snackbar('Error', 'Please enter a title', colorText: AppColors.white);
+      return false;
+    }
+    _isAddingNote = true;
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.postApi(Constants.addNotesUrl, {
+        "title": noteTitleController.text.trim(),
+        "reminder_at": reminderAt == null
+            ? ''
+            : DateFormat("yyyy-MM-dd'T'HH:mm:ss'+00:00'")
+                .format(reminderAt.toUtc()),
+        "description": noteDescriptionController.text.trim(),
+      });
+      ApiResponse.getResponse(response);
+      return true;
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      _isAddingNote = false;
+      update();
+    }
+    return false;
   }
 
   // Wallet transaction API

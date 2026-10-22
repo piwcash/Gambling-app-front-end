@@ -68,15 +68,15 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        if (Get.isRegistered<SelectInterfaceController>() &&
-            Get.find<SelectInterfaceController>().selectedInterface.value ==
-                'Agent')
-          InkWell(
-            onTap: () => Get.toNamed(Routes.NOTES),
-            child: AppAssets.iconsFileText
-                .svg(width: 20.r)
-                .paddingSymmetric(horizontal: 10.r),
-          ),
+        // if (Get.isRegistered<SelectInterfaceController>() &&
+        //     Get.find<SelectInterfaceController>().selectedInterface.value ==
+        //         'Agent')
+        InkWell(
+          onTap: () => Get.toNamed(Routes.NOTES),
+          child: AppAssets.iconsFileText
+              .svg(width: 20.r)
+              .paddingSymmetric(horizontal: 10.r),
+        ),
 
         GestureDetector(
           onTap: () {

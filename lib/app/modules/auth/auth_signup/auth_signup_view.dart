@@ -137,7 +137,14 @@ class AuthSignupView extends GetView<AuthSignupController> {
                           xWidth(8.w),
                           Expanded(
                             child: AppText(
-                              text: 'I agree to receive OTP SMS via Twilio.',
+                              text:
+                                  'I agree to receive SMS/text messages from '
+                                  '${AppStrings.appName} at the phone number '
+                                  'provided above for account verification '
+                                  '(one-time passwords). Message frequency '
+                                  'varies based on verification requests. '
+                                  'Msg & data rates may apply. '
+                                  'Reply STOP to cancel, HELP for help.',
                               fontFamily: AppStrings.fontFamilyManrope,
                               color: AppColors.grey929292,
                               textSize: 16.spMin,

@@ -11,6 +11,7 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'home_controller.dart';
 
 class NoteView extends StatefulWidget {
   const NoteView({super.key, this.onAddNote, this.onDeleteNote});
@@ -30,34 +31,6 @@ class _NoteViewState extends State<NoteView> {
       time: '10:30 AM',
       description:
           'Review odds for tomorrow’s matches and compare with market trends. Focus on premier League and La Liga game.',
-    ),
-    (
-      title: 'Review yesterday results',
-      date: 'May 7, 2026',
-      time: '06:15 PM',
-      description:
-          'Analyze yesterday’s voting results and check accuracy. Update my strategy based on performance.',
-    ),
-    (
-      title: 'Update voting strategy',
-      date: 'May 6, 2026',
-      time: '02:40 PM',
-      description:
-          'Adjust strategy for upcoming weekend matches. Focus on top teams and recent form.',
-    ),
-    (
-      title: 'Player performance notes',
-      date: 'May 5, 2026',
-      time: '11:20 AM',
-      description:
-          'Track Key player stats, injuries and team form. check recent head-to-head records.',
-    ),
-    (
-      title: 'Upcoming fixtures to watch',
-      date: 'May 3, 2026',
-      time: '9:45 AM',
-      description:
-          'List of important matches this week. Focus on high-value games for voting.',
     ),
   ];
 
@@ -204,17 +177,13 @@ class _AddNoteSheet extends StatefulWidget {
 }
 
 class _AddNoteSheetState extends State<_AddNoteSheet> {
-  final _title = TextEditingController();
-  final _reminder = TextEditingController();
-  final _description = TextEditingController();
+  final HomeController _controller = Get.find<HomeController>();
   DateTime? _reminderAt;
 
   @override
-  void dispose() {
-    _title.dispose();
-    _reminder.dispose();
-    _description.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    _controller.clearNoteFields();
   }
 
   Future<void> _pickReminder() async {
@@ -241,7 +210,9 @@ class _AddNoteSheetState extends State<_AddNoteSheet> {
       time.hour,
       time.minute,
     );
-    _reminder.text = DateFormat('MMM d, yyyy • hh:mm a').format(_reminderAt!);
+    _controller.noteReminderController.text = DateFormat(
+      'MMM d, yyyy • hh:mm a',
+    ).format(_reminderAt!);
   }
 
   Widget _reminderPickerTheme(BuildContext context, Widget? child) {
@@ -265,17 +236,15 @@ class _AddNoteSheetState extends State<_AddNoteSheet> {
     );
   }
 
-  void _save() {
-    if (_title.text.trim().isEmpty) {
-      Get.snackbar('Error', 'Please enter a title', colorText: AppColors.white);
-      return;
-    }
+  Future<void> _save() async {
+    final saved = await _controller.addNotes(reminderAt: _reminderAt);
+    if (!saved || !mounted) return;
     final now = DateTime.now();
     Navigator.of(context).pop((
-      title: _title.text.trim(),
+      title: _controller.noteTitleController.text.trim(),
       date: DateFormat('MMM d, yyyy').format(now),
       time: DateFormat('hh:mm a').format(now),
-      description: _description.text.trim(),
+      description: _controller.noteDescriptionController.text.trim(),
     ));
   }
 
@@ -314,14 +283,14 @@ class _AddNoteSheetState extends State<_AddNoteSheet> {
                 ),
                 yHeight(12.h),
                 CustomTextField(
-                  controller: _title,
+                  controller: _controller.noteTitleController,
                   label: 'Title',
                   hintText: 'Enter Note Title...',
                   textInputAction: TextInputAction.next,
                 ),
                 yHeight(14.h),
                 CustomTextField(
-                  controller: _reminder,
+                  controller: _controller.noteReminderController,
                   label: 'Reminder (Optional)',
                   hintText: 'Select date & time',
                   readOnly: true,
@@ -354,7 +323,7 @@ class _AddNoteSheetState extends State<_AddNoteSheet> {
                       ),
                       yHeight(10.h),
                       TextFormField(
-                        controller: _description,
+                        controller: _controller.noteDescriptionController,
                         minLines: 6,
                         maxLines: 6,
                         keyboardType: TextInputType.multiline,
