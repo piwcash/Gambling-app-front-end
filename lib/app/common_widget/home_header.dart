@@ -72,7 +72,14 @@ class HomeHeader extends StatelessWidget {
         //     Get.find<SelectInterfaceController>().selectedInterface.value ==
         //         'Agent')
         InkWell(
-          onTap: () => Get.toNamed(Routes.NOTES),
+          onTap: () async {
+            final controller = Get.isRegistered<HomeController>()
+                ? Get.find<HomeController>()
+                : Get.put(HomeController());
+            if (await controller.fetchNotes()) {
+              Get.toNamed(Routes.NOTES);
+            }
+          },
           child: AppAssets.iconsFileText
               .svg(width: 20.r)
               .paddingSymmetric(horizontal: 10.r),

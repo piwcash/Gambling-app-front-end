@@ -11,6 +11,7 @@ import 'package:sportbetting/app/common_widget/custom_text_field.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
+import 'package:sportbetting/app/models/notes_model.dart';
 import 'home_controller.dart';
 
 class NoteView extends StatefulWidget {
@@ -24,15 +25,7 @@ class NoteView extends StatefulWidget {
 }
 
 class _NoteViewState extends State<NoteView> {
-  final _notes = [
-    (
-      title: 'Check next match odds',
-      date: 'May 8, 2026',
-      time: '10:30 AM',
-      description:
-          'Review odds for tomorrow’s matches and compare with market trends. Focus on premier League and La Liga game.',
-    ),
-  ];
+  final HomeController _controller = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +50,25 @@ class _NoteViewState extends State<NoteView> {
               ),
               yHeight(24.h),
               Expanded(
-                child: ListView.separated(
-                  itemCount: _notes.length,
-                  separatorBuilder: (context, index) => yHeight(14.h),
-                  itemBuilder: (context, index) => _noteCard(index),
+                child: GetBuilder<HomeController>(
+                  builder: (controller) {
+                    final notes =
+                        controller.noteListModel?.data?.data ?? <Dataed>[];
+                    if (notes.isEmpty) {
+                      return const Center(
+                        child: AppText(
+                          text: 'No notes found',
+                          color: AppColors.grey929292,
+                        ),
+                      );
+                    }
+                    return ListView.separated(
+                      itemCount: notes.length,
+                      separatorBuilder: (context, index) => yHeight(14.h),
+                      itemBuilder: (context, index) =>
+                          _noteCard(notes[index], index),
+                    );
+                  },
                 ),
               ),
             ],
@@ -87,12 +95,15 @@ class _NoteViewState extends State<NoteView> {
           builder: (_) => const _AddNoteSheet(),
         );
     if (note != null && mounted) {
-      setState(() => _notes.insert(0, note));
+      await _controller.fetchNotes();
     }
   }
 
-  Widget _noteCard(int index) {
-    final note = _notes[index];
+  Widget _noteCard(Dataed note, int index) {
+    final createdAt = DateTime.tryParse(note.createdAt ?? '')?.toLocal();
+    final dateTime = createdAt == null
+        ? ''
+        : '${DateFormat('MMM d, yyyy').format(createdAt)}   •   ${DateFormat('hh:mm a').format(createdAt)}';
     return Container(
       padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
@@ -124,14 +135,14 @@ class _NoteViewState extends State<NoteView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      text: note.title,
+                      text: note.title.toString().capitalize ?? '',
                       textSize: 16.spMin,
                       fontWeight: FontWeight.w500,
                       lineHeight: 1.3,
                     ),
                     yHeight(3.h),
                     AppText(
-                      text: '${note.date}   •   ${note.time}',
+                      text: dateTime,
                       textSize: 14.spMin,
                       fontWeight: FontWeight.w400,
                       color: AppColors.grey929292,
@@ -144,9 +155,13 @@ class _NoteViewState extends State<NoteView> {
                 tooltip: 'Delete note',
                 padding: EdgeInsets.zero,
                 constraints: BoxConstraints(minWidth: 32.w, minHeight: 38.w),
-                onPressed: widget.onDeleteNote == null
+                onPressed: note.id == null
                     ? null
-                    : () => widget.onDeleteNote!(index),
+                    : () async {
+                        await _controller.deleteNotes(note.id.toString());
+                        await _controller.fetchNotes();
+                        widget.onDeleteNote?.call(index);
+                      },
                 icon: AppAssets.iconsTrash.svg(
                   width: 20.w,
                   height: 20.w,
@@ -157,7 +172,7 @@ class _NoteViewState extends State<NoteView> {
           ),
           yHeight(14.h),
           AppText(
-            text: note.description,
+            text: note.description ?? '',
             textSize: 14.spMin,
             fontWeight: FontWeight.w400,
             color: AppColors.greC9C9C9,

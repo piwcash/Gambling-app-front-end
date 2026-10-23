@@ -7,6 +7,7 @@ import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/data/api_helper.dart';
 import 'package:sportbetting/app/data/api_response.dart';
 import 'package:sportbetting/app/data/errors/api_error.dart';
+import 'package:sportbetting/app/models/notes_model.dart';
 import 'package:sportbetting/app/models/sport_fixture_model.dart';
 import 'package:sportbetting/app/models/wallet_transaction_model.dart'
     as wallet_transaction;
@@ -30,6 +31,7 @@ class HomeController extends GetxController {
   SportFixturesModel? completedSportFixturesModel;
   bool isLoadSportFixture = false;
   wallet_transaction.WalletTransactonModel? walletTransactonModel;
+  NoteListModel? noteListModel;
 
   @override
   void onInit() {
@@ -301,8 +303,9 @@ class HomeController extends GetxController {
         "title": noteTitleController.text.trim(),
         "reminder_at": reminderAt == null
             ? ''
-            : DateFormat("yyyy-MM-dd'T'HH:mm:ss'+00:00'")
-                .format(reminderAt.toUtc()),
+            : DateFormat(
+                "yyyy-MM-dd'T'HH:mm:ss'+00:00'",
+              ).format(reminderAt.toUtc()),
         "description": noteDescriptionController.text.trim(),
       });
       ApiResponse.getResponse(response);
@@ -319,8 +322,48 @@ class HomeController extends GetxController {
     return false;
   }
 
-  // Wallet transaction API
+  // Fetch notes listing
+  Future<bool> fetchNotes() async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.getApi(Constants.addNotesUrl);
+      ApiResponse.getResponse(response);
+      noteListModel = NoteListModel.fromJson(response.body);
+      return true;
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      _isAddingNote = false;
+      update();
+    }
+    return false;
+  }
 
+  // Delete Notes
+  Future<void> deleteNotes(String? id) async {
+    CustomLoaders.showLoading();
+    update();
+    try {
+      final response = await _apiHelper.deleteApi(
+        '${Constants.addNotesUrl}/$id',
+      );
+      ApiResponse.getResponse(response);
+      update();
+    } on ApiError catch (e) {
+      Get.snackbar("Error", e.message, colorText: AppColors.white);
+    } catch (e) {
+      Get.snackbar("Error", e.toString(), colorText: AppColors.white);
+    } finally {
+      CustomLoaders.closeDialog();
+      update();
+    }
+  }
+
+  // Wallet transaction API
   Future<void> fetchTransaction({bool openWallet = true}) async {
     CustomLoaders.showLoading();
     update();
