@@ -1,14 +1,20 @@
 import 'package:get/get.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
 
 class SelectInterfaceController extends GetxController {
-  final selectedInterface = 'User'.obs;
+  static const selectedInterfaceKey = 'selected_interface';
 
-  void selectInterface(String interface) {
+  final selectedInterface =
+      (Storage.getValue<String>(selectedInterfaceKey) ?? 'User').obs;
+
+  Future<void> selectInterface(String interface) async {
     selectedInterface.value = interface;
+    await Storage.saveValue(selectedInterfaceKey, interface);
   }
 
-  void onContinue() {
+  Future<void> onContinue() async {
+    await Storage.saveValue(selectedInterfaceKey, selectedInterface.value);
     Get.toNamed(Routes.AUTH_LOGIN);
   }
 }

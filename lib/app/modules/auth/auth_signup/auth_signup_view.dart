@@ -59,6 +59,43 @@ class AuthSignupView extends GetView<AuthSignupController> {
                         keyboardType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
                         prefixIcon: AppAssets.iconsPhone.svg(),
+                        inputLeading: Obx(
+                          () => DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              value: controller.countryCode.value,
+                              isDense: true,
+                              menuMaxHeight: 300.h,
+                              dropdownColor: AppColors.black0D1114,
+                              style: TextStyle(
+                                color: AppColors.white,
+                                fontSize: 16.spMin,
+                                fontFamily: AppStrings.fontFamilyManrope,
+                              ),
+                              icon: Icon(
+                                Icons.keyboard_arrow_down,
+                                color: AppColors.grey929292,
+                                size: 20.spMin,
+                              ),
+                              selectedItemBuilder: (context) =>
+                                  AuthSignupController.countryCodes
+                                      .map((code) => Text(code))
+                                      .toList(),
+                              items: AuthSignupController.countryCodes
+                                  .map(
+                                    (code) => DropdownMenuItem(
+                                      value: code,
+                                      child: Text(code),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (value) {
+                                if (value != null) {
+                                  controller.countryCode.value = value;
+                                }
+                              },
+                            ),
+                          ),
+                        ),
                       ),
                       yHeight(15.h),
                       Obx(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:sportbetting/app/common/constants.dart';
+import 'package:sportbetting/app/common/storage/storage.dart';
 import 'package:sportbetting/app/common/storage/user_storage.dart';
 import 'package:sportbetting/app/common/util/extensions.dart';
 import 'package:sportbetting/app/common/util/helper.dart';
@@ -68,22 +69,23 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        // if (Get.isRegistered<SelectInterfaceController>() &&
-        //     Get.find<SelectInterfaceController>().selectedInterface.value ==
-        //         'Agent')
-        InkWell(
-          onTap: () async {
-            final controller = Get.isRegistered<HomeController>()
-                ? Get.find<HomeController>()
-                : Get.put(HomeController());
-            if (await controller.fetchNotes()) {
-              Get.toNamed(Routes.NOTES);
-            }
-          },
-          child: AppAssets.iconsFileText
-              .svg(width: 20.r)
-              .paddingSymmetric(horizontal: 10.r),
-        ),
+        if (Storage.getValue<String>(
+              SelectInterfaceController.selectedInterfaceKey,
+            ) ==
+            'Agent')
+          InkWell(
+            onTap: () async {
+              final controller = Get.isRegistered<HomeController>()
+                  ? Get.find<HomeController>()
+                  : Get.put(HomeController());
+              if (await controller.fetchNotes()) {
+                Get.toNamed(Routes.NOTES);
+              }
+            },
+            child: AppAssets.iconsFileText
+                .svg(width: 20.r)
+                .paddingSymmetric(horizontal: 10.r),
+          ),
 
         GestureDetector(
           onTap: () {

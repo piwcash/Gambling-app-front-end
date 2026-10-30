@@ -13,6 +13,7 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final Widget? prefixIcon;
   final Widget? labelTrailing;
+  final Widget? inputLeading;
   final Widget? suffixIcon;
   final bool obscureText;
   final TextInputType? keyboardType;
@@ -34,6 +35,7 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.readOnly,
     this.labelTrailing,
+    this.inputLeading,
     this.suffixIcon,
     this.obscureText = false,
     this.keyboardType,
@@ -96,6 +98,15 @@ class CustomTextField extends StatelessWidget {
               isDense: true,
               border: InputBorder.none,
               hintText: hintText,
+              prefixIcon: inputLeading == null
+                  ? null
+                  : Padding(
+                      padding: EdgeInsets.only(right: 8.w),
+                      child: inputLeading,
+                    ),
+              prefixIconConstraints: inputLeading == null
+                  ? null
+                  : const BoxConstraints(minWidth: 0, minHeight: 0),
               hintStyle: TextStyle(
                 color: AppColors.grey929292,
                 fontSize: 16.spMin,
