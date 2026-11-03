@@ -33,6 +33,7 @@ class AuthLoginController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
   final phoneController = TextEditingController();
+  final countryCode = '+91'.obs;
   final passwordController = TextEditingController();
 
   final rememberMe = false.obs;
@@ -261,7 +262,7 @@ class AuthLoginController extends GetxController {
     update();
     try {
       final response = await _apiHelper.postApi(Constants.loginUrl, {
-        "phone_number": phoneController.text.trim(),
+        "phone_number": "${countryCode.value} ${phoneController.text.trim()}",
         "password": passwordController.text.trim(),
         "device_type": Platform.isAndroid ? "android" : "ios",
         "device_token": Storage.getValue(Constants.fcmToken),

@@ -12,6 +12,7 @@ import 'package:sportbetting/app/constants/app_assets.dart';
 import 'package:sportbetting/app/constants/app_colors.dart';
 import 'package:sportbetting/app/constants/app_strings.dart';
 import 'package:sportbetting/app/routes/app_pages.dart';
+import '../auth_signup/auth_signup_controller.dart';
 import 'auth_login_controller.dart';
 
 class AuthLoginView extends GetView<AuthLoginController> {
@@ -62,6 +63,43 @@ class AuthLoginView extends GetView<AuthLoginController> {
                           textInputAction: TextInputAction.done,
                           autofillHints: const [AutofillHints.telephoneNumber],
                           prefixIcon: AppAssets.iconsPhone.svg(),
+                          inputLeading: Obx(
+                            () => DropdownButtonHideUnderline(
+                              child: DropdownButton<String>(
+                                value: controller.countryCode.value,
+                                isDense: true,
+                                menuMaxHeight: 300.h,
+                                dropdownColor: AppColors.black0D1114,
+                                style: TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: 16.spMin,
+                                  fontFamily: AppStrings.fontFamilyManrope,
+                                ),
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: AppColors.grey929292,
+                                  size: 20.spMin,
+                                ),
+                                selectedItemBuilder: (context) =>
+                                    AuthSignupController.countryCodes
+                                        .map((code) => Text(code))
+                                        .toList(),
+                                items: AuthSignupController.countryCodes
+                                    .map(
+                                      (code) => DropdownMenuItem(
+                                        value: code,
+                                        child: Text(code),
+                                      ),
+                                    )
+                                    .toList(),
+                                onChanged: (value) {
+                                  if (value != null) {
+                                    controller.countryCode.value = value;
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
                         ),
                         // Password  field
                         yHeight(16.h),
