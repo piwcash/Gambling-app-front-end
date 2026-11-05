@@ -21,14 +21,7 @@ class OnboardingController extends GetxController {
   }
 
   void navigateToNextScreen() {
-    final token = Storage.getValue<String>(Constants.token)?.trim() ?? '';
-    if (token.isEmpty) {
-      Get.offAllNamed(Routes.SELECT_INTERFACE);
-      return;
-    }
-    final signupData = Storage.getValue<Map<String, dynamic>>('signup_data');
-    final step = signupData?['data']?['step']?.toString().trim();
-    Get.offAllNamed(step == "1" ? Routes.OTP_VERIFY : Routes.DASHBOARD);
+    Get.offAllNamed(Routes.SELECT_INTERFACE);
   }
 
   @override

@@ -277,7 +277,12 @@ class AuthLoginController extends GetxController {
       TextInput.finishAutofillContext(shouldSave: rememberMe.value);
       CustomLoaders.closeDialog();
       didNavigate = true;
-      Get.offAllNamed(Routes.DASHBOARD);
+      final fullName = signupModel.data?.fullName?.toString().trim();
+      Get.offAllNamed(
+        fullName == null || fullName.isEmpty
+            ? Routes.OTP_VERIFY
+            : Routes.DASHBOARD,
+      );
     } on ApiError catch (e) {
       Get.snackbar("Error", e.message, colorText: AppColors.white);
     } catch (e) {
