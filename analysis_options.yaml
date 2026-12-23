@@ -20,6 +20,11 @@ analyzer:
     unnecessary_this: ignore
     
     constant_identifier_names: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   # The lint rules applied to this project can be customized in the
