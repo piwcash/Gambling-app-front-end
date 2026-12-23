@@ -18,7 +18,7 @@ dependencies:
   image_cropper: ^12.2.1
   intl: ^0.20.2
   octo_image: ^2.0.0
-  file_picker: ^11.0.2
+  file_picker: ^13.6.3
   flutter_svg: ^2.2.3
   pin_code_fields: ^9.4.0
   dotted_border: ^3.1.0
