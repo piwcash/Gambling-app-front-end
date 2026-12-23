@@ -15,7 +15,7 @@ dependencies:
   get: ^4.6.1
   get_storage: ^2.0.3
   image_picker: ^1.0.7
-  image_cropper: ^12.2.1
+  image_cropper: ^14.1.0
   intl: ^0.20.2
   octo_image: ^2.0.0
   file_picker: ^11.0.2
