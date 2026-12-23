@@ -22,7 +22,7 @@ dependencies:
   flutter_svg: ^2.2.3
   pin_code_fields: ^9.4.0
   dotted_border: ^3.1.0
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.1.2
   shimmer: ^3.0.0
   adaptive_action_sheet: ^2.0.4
   dio: ^5.9.1
